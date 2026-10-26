@@ -159,3 +159,22 @@ if(WIN32)
     # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
     set_tests_properties(test-table-model PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
 endif()
+
+# test sort cycle
+
+set(TESTSORTCYCLE_SRC
+    TestSortCycle.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+)
+
+set(TESTSORTCYCLE_HDR
+    TestSortCycle.h
+    ../sql/Query.h
+    ../sql/ObjectIdentifier.h
+)
+
+add_executable(test-sort-cycle ${TESTSORTCYCLE_HDR} ${TESTSORTCYCLE_SRC})
+target_link_libraries(test-sort-cycle ${QT_MAJOR}::Test)
+add_test(NAME test-sort-cycle COMMAND $<TARGET_FILE:test-sort-cycle>)
+set_tests_properties(test-sort-cycle PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
