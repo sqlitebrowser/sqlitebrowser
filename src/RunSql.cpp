@@ -211,6 +211,8 @@ bool RunSql::executeNextStatement()
                     sql3status = SQLITE_ROW;
           }
         }
+        const bool stmt_readonly = sqlite3_stmt_readonly(vm) != 0;
+
         // Destroy statement
         sqlite3_finalize(vm);
 
@@ -226,8 +228,9 @@ bool RunSql::executeNextStatement()
 
             lk.lock();
 
-            // Set the modified flag to true if the statement was one of INSERT/UPDATE/DELETE triggered by a possible RETURNING keyword.
-            if (query_type == InsertStatement || query_type == UpdateStatement || query_type == DeleteStatement)
+            // Set the modified flag to true if the statement was one of INSERT/UPDATE/DELETE triggered by a possible RETURNING keyword,
+            // or any other non-readonly statement such as WITH ... INSERT ... RETURNING.
+            if (query_type == InsertStatement || query_type == UpdateStatement || query_type == DeleteStatement || !stmt_readonly)
                 modified = true;
 
             may_continue_with_execution = false;

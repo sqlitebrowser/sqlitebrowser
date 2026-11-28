@@ -66,6 +66,10 @@ void TestRegex::clipboardRows_data()
         << ClipboardRows{{"one", "", "three"}, {"", "five", ""}};
     QTest::newRow("unmatched-quote") << QString("one\n\"two\nthree")
         << ClipboardRows{{"one"}, {"\"two"}, {"three"}};
+    QTest::newRow("unmatched-quotes-on-adjacent-rows") << QString("\"one\n\"two\nthree")
+        << ClipboardRows{{"\"one"}, {"\"two"}, {"three"}};
+    QTest::newRow("single-escaped-quote-in-quoted-cell") << QString("\"say \"\"hi\"\tthere")
+        << ClipboardRows{{"say \"hi", "there"}};
     QTest::newRow("libreoffice-tab") << QString("one\x01two\tthree")
         << ClipboardRows{{"one\ttwo", "three"}};
 }

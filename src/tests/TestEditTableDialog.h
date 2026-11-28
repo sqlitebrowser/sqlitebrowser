@@ -23,6 +23,8 @@ private slots:
     void createTableWithGeneratedColumn();
     void generatedColumnCannotBePrimaryKey();
     void generatedColumnCannotHaveDefault();
+    void moveButtonsDisabledWhenAllFieldsRemoved();
+    void removeSecondCompositePrimaryKeyField();
 };
 
 #endif

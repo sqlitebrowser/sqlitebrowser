@@ -67,6 +67,7 @@ private:
     int dataSource;
     int dataType;
     bool isReadOnly;
+    bool m_promptingSave = false;
     bool mustIndentAndCompact;
     bool mustSortKeys;
     QByteArray removedBom;

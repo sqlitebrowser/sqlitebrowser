@@ -1174,12 +1174,14 @@ void EditTableDialog::fieldSelectionChanged()
 {
     bool hasSelection = ui->treeWidget->selectionModel()->hasSelection();
 
-    // Enable the remove and the move up/down buttons if a field is selected, disable it otherwise
+    // Enable the remove and the move buttons if a field is selected, disable them otherwise
     ui->removeFieldButton->setEnabled(hasSelection);
     ui->buttonMoveUp->setEnabled(hasSelection);
+    ui->buttonMoveTop->setEnabled(hasSelection);
     ui->buttonMoveDown->setEnabled(hasSelection);
+    ui->buttonMoveBottom->setEnabled(hasSelection);
 
-    // If the selected line is the first one disable the move up button, it it's the last one disable the move down button
+    // If the selected line is the first one disable the move up/top buttons, if it's the last one disable the move down/bottom buttons
     if(hasSelection)
     {
         ui->buttonMoveUp->setEnabled(ui->treeWidget->selectionModel()->currentIndex().row() != 0);
@@ -1213,6 +1215,10 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
 {
     int currentRow = ui->treeWidget->currentIndex().row();
     int currentCol = ui->treeWidget->currentIndex().column();
+    int rowCount = ui->treeWidget->topLevelItemCount();
+    if(currentRow < 0 || currentRow >= rowCount)
+        return;
+
     int newRow;
     if(dir == MoveUp)
         newRow = currentRow - 1;
@@ -1221,8 +1227,11 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
     else if(dir == MoveTop)
         newRow = 0;
     else if(dir == MoveBottom)
-        newRow = ui->treeWidget->topLevelItemCount() - 1;
+        newRow = rowCount - 1;
     else
+        return;
+
+    if(newRow < 0 || newRow >= rowCount || newRow == currentRow)
         return;
 
     // Save the comboboxes first by making copies

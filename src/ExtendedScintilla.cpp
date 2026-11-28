@@ -234,7 +234,12 @@ void ExtendedScintilla::reloadLexerSettings(QsciLexer *lexer)
 void ExtendedScintilla::clearErrorIndicators()
 {
     // Clear any error indicators from position (0,0) to the last column of the last line
-    clearIndicatorRange(0, 0, lines(), lineLength(lines()), errorIndicatorNumber);
+    int lineCount = lines();
+    if(lineCount <= 0)
+        return;
+    int lastLine = lineCount - 1;
+    int lastLen = std::max(0, lineLength(lastLine));
+    clearIndicatorRange(0, 0, lastLine, lastLen, errorIndicatorNumber);
 }
 
 void ExtendedScintilla::setErrorIndicator(int fromRow, int fromIndex, int toRow, int toIndex)
@@ -248,11 +253,18 @@ void ExtendedScintilla::setErrorIndicator(int position)
 {
     // Set error indicator for the position until end of line, but only if they're enabled
     if(showErrorIndicators) {
+        int docLen = length();
+        if(docLen <= 0)
+            return;
+        position = std::max(0, std::min(position, docLen));
 
         int column = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_GETCOLUMN, position));
         int line = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_LINEFROMPOSITION, position));
 
-        fillIndicatorRange(line, column, line+1, 0, errorIndicatorNumber);
+        if(line + 1 < lines())
+            fillIndicatorRange(line, column, line + 1, 0, errorIndicatorNumber);
+        else
+            fillIndicatorRange(line, column, line, std::max(0, lineLength(line)), errorIndicatorNumber);
     }
 }
 

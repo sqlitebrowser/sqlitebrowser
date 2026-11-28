@@ -378,6 +378,9 @@ void TestImport::csvQuoteField_data()
     // A lone CR is a line break for many CSV readers, including the one of this application
     QTest::newRow("cr_with_lf_newline") << "a\rb" << QChar(',') << QChar('"') << "\n" << "\"a\rb\"";
     QTest::newRow("crlf_with_lf_newline") << "a\r\nb" << QChar(',') << QChar('"') << "\n" << "\"a\r\nb\"";
+    QTest::newRow("unicode_line_separator") << (QString("a") + QChar(0x2028) + "b") << QChar('\t') << QChar('"') << "\n" << (QString("\"a") + QChar(0x2028) + "b\"");
+    QTest::newRow("unicode_paragraph_separator") << (QString("a") + QChar(0x2029) + "b") << QChar('\t') << QChar('"') << "\n" << (QString("\"a") + QChar(0x2029) + "b\"");
+    QTest::newRow("unicode_next_line") << (QString("a") + QChar(0x0085) + "b") << QChar('\t') << QChar('"') << "\n" << (QString("\"a") + QChar(0x0085) + "b\"");
     QTest::newRow("non_ascii_quote") << QString::fromUtf8("a\xC2\xAB" "b") << QChar(',') << QChar(0xAB) << "\n" << QString::fromUtf8("\xC2\xAB" "a\xC2\xAB\xC2\xAB" "b\xC2\xAB");
     // The UTF-8 encoding of the e acute contains a byte which is also the quote character in Latin-1
     QTest::newRow("non_ascii_no_false_positive") << QString::fromUtf8("\xC3\xA9") << QChar(',') << QChar(0xA9) << "\n" << QString::fromUtf8("\xC3\xA9");

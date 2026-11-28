@@ -794,8 +794,8 @@ void ExtendedTableWidget::paste()
         return;
     }
 
-    // If more than one cell was selected, check if the selection matches the cliboard dimensions
-    if(selectedRows != rows || selectedColumns != columns)
+    // If more than one cell was selected, warn only when the clipboard content is actually bigger than the selected range
+    if(rows > selectedRows || columns > selectedColumns)
     {
         // Ask user if they are sure about this
         if(QMessageBox::question(this, QApplication::applicationName(),

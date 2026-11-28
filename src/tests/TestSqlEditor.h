@@ -30,6 +30,7 @@ private slots:
     void marginClickOutsideMarginDoesNotToggle();
     void marginClickSelectsLineInReadOnlyEditor();
     void marginClickSelectsLineInCellEditor();
+    void errorIndicatorsStayWithinBounds();
 
 private:
     QTemporaryDir settingsDir;

@@ -310,3 +310,19 @@ void TestSqlEditor::marginClickSelectsLineInCellEditor()
     QVERIFY(edit.hasSelectedText());
     QVERIFY(edit.selectedText().startsWith("b"));
 }
+
+void TestSqlEditor::errorIndicatorsStayWithinBounds()
+{
+    SqlTextEdit edit;
+    edit.clearErrorIndicators();
+    edit.setErrorIndicator(0);
+
+    edit.setText("SELECT 1;");
+    edit.setErrorIndicator(0);
+    edit.setErrorIndicator(100);
+    edit.clearErrorIndicators();
+
+    edit.setText("SELECT 1;\nSELECT 2;");
+    edit.setErrorIndicator(10);
+    edit.clearErrorIndicators();
+}
