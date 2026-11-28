@@ -259,9 +259,9 @@ std::vector<BufferRow> parseClipboard(QString clipboard)
 
     result.push_back(BufferRow());
 
-    // A quoted field must start at the beginning of a row or just after a tab.
+    // A quoted field must start at the beginning of a row or just after a tab, and end before a tab, line break, or end of string.
     const static QRegularExpression re(
-        "(?:^|(?<=[\t\n]))(\"(?:[^\t\"]+|\"\"[^\"]*\"\")*)\"|(\t|\r?\n)",
+        "(?:^|(?<=[\t\n]))(\"(?:[^\"]|\"\")*)\"(?=\t|\r?\n|$)|(\t|\r?\n)",
         QRegularExpression::DotMatchesEverythingOption);
     int offset = 0;
     int whitespace_offset = 0;

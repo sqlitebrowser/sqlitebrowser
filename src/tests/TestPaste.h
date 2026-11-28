@@ -13,6 +13,7 @@ private slots:
     void pasteBlobsAndTextIntoSeveralRows();
     void pasteTextIntoSeveralCells();
     void pasteNumberIntoIntegerColumn();
+    void pasteSmallerRangeIntoLargerSelection();
 };
 
 #endif // TESTPASTE_H

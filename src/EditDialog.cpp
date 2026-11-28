@@ -111,7 +111,11 @@ EditDialog::~EditDialog()
 
 void EditDialog::promptSaveData()
 {
+    if (m_promptingSave)
+        return;
+
     if (m_currentIndex.isValid() && isModified()) {
+        m_promptingSave = true;
 
         QMessageBox::StandardButton reply = QMessageBox::question(
             this,
@@ -121,10 +125,14 @@ void EditDialog::promptSaveData()
             .arg(m_currentIndex.row() + 1).arg(m_currentIndex.column()),
             QMessageBox::Apply | QMessageBox::Discard, QMessageBox::Apply);
 
-        if (reply == QMessageBox::Apply)
+        if (reply == QMessageBox::Apply) {
             accept();
-        else
+        } else {
+            setModified(false);
             reject();
+        }
+
+        m_promptingSave = false;
     }
 }
 

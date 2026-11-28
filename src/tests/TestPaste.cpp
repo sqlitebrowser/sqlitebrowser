@@ -143,3 +143,15 @@ void TestPaste::pasteNumberIntoIntegerColumn()
     QCOMPARE(f.cell(3, "a"), text("one"));
     QCOMPARE(f.cell(3, "n"), QString("integer:37"));   // hex() of the number 7 is the hex of the text "7"
 }
+
+void TestPaste::pasteSmallerRangeIntoLargerSelection()
+{
+    Fixture f;
+
+    // Pasting 1x2 into a 2x2 selection must succeed at the top of the selection without warning (#3764)
+    f.copy(0, columnA, 0, columnB);
+    f.paste(2, columnA, 3, columnB);
+
+    QCOMPARE(f.cell(3, "a"), blob("\xDE\xAD\xBE\xEF"));
+    QCOMPARE(f.cell(3, "b"), blob("\xCA\xFE\xBA\xBE"));
+}
