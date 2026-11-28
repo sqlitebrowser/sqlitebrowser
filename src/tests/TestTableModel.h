@@ -11,6 +11,7 @@ private slots:
     void setDataOnCachedRow();
     void setDataOnUncachedRowLoadsRowAndUpdates();
     void createClosesTheHandleOnlyOnce();
+    void queryThatCannotBePreparedReportsError();
 };
 
 #endif // TESTTABLEMODEL_H
