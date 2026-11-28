@@ -10,7 +10,6 @@
 #include <QProgressDialog>
 #include <QPushButton>
 #include <QDateTime>
-#include <QTextCodec>
 #include <QCompleter>
 #include <QComboBox>
 #include <QFile>
@@ -70,7 +69,7 @@ ImportCsvDialog::ImportCsvDialog(const std::vector<QString>& filenames, DBBrowse
     }
 
     // Create a list of all available encodings and create an auto completion list from them
-    encodingCompleter = new QCompleter(toStringList(QTextCodec::availableCodecs()), this);
+    encodingCompleter = new QCompleter(availableEncodings(), this);
     encodingCompleter->setCaseSensitivity(Qt::CaseInsensitive);
     ui->editCustomEncoding->setCompleter(encodingCompleter);
 
@@ -457,7 +456,7 @@ CSVParser::ParserResult ImportCsvDialog::parseCSV(const QString &fileName, std::
     if(count == 0)
         csv.setCSVProgress(new CSVImportProgress(file.size()));
     QTextStream tstream(&file);
-    // textstream.setCodec(QTextCodec::codecForName("UTF-8"));
+    // textstream.setEncoding(QStringConverter::Utf8);
     // is no longer needed in Qt6 since QTextStream defaults to utf-8.
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     tstream.setCodec(currentEncoding().toUtf8());

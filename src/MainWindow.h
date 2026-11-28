@@ -18,6 +18,7 @@ class ExtendedTableWidget;
 class FindReplaceDialog;
 class PlotDock;
 class RunSql;
+class SqlExecutionController;
 class SqliteTableModel;
 class TableBrowser;
 class TableBrowserDock;
@@ -116,7 +117,7 @@ private:
     TableBrowser* currentTableBrowser;
     FindReplaceDialog* findReplaceDialog;
 
-    std::unique_ptr<RunSql> execute_sql_worker;
+    std::unique_ptr<SqlExecutionController> execute_sql_controller;
 
     QString defaultOpenTabs;
     QByteArray defaultWindowState;

@@ -37,8 +37,16 @@ EditDialog::EditDialog(QWidget* parent)
 {
     ui->setupUi(this);
 
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionIndent, SIGNAL(toggled(bool)), this, SLOT(setMustIndentAndCompact(bool)));
+    connect(ui->actionSortKeys, SIGNAL(toggled(bool)), this, SLOT(setMustSortKeys(bool)));
+    connect(ui->buttonAutoSwitchMode, SIGNAL(toggled(bool)), this, SLOT(switchEditorMode(bool)));
+    connect(ui->actionPrint, SIGNAL(triggered()), this, SLOT(openPrintDialog()));
+    connect(ui->actionCopyHexAscii, SIGNAL(triggered()), this, SLOT(copyHexAscii()));
+    connect(ui->actionWordWrap, SIGNAL(toggled(bool)), this, SLOT(setWordWrapping(bool)));
+
     // Add Ctrl-Enter (Cmd-Enter on OSX) as a shortcut for the Apply button
-    ui->buttonApply->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Return));
+    ui->buttonApply->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Return));
     ui->buttonApply->setToolTip(ui->buttonApply->toolTip() + " [" + ui->buttonApply->shortcut().toString(QKeySequence::NativeText) + "]");
 
     // Text editor

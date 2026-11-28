@@ -224,7 +224,7 @@ void EditTableDialog::populateFields()
         }
         typeBox->setCurrentIndex(index);
         typeBox->installEventFilter(this);
-        connect(typeBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(typeBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
         ui->treeWidget->setItemWidget(tbitem, kType, typeBox);
 
@@ -255,7 +255,7 @@ void EditTableDialog::populateFields()
         }
         collationBox->setCurrentIndex(index);
         collationBox->installEventFilter(this);
-        connect(collationBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(collationBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
         ui->treeWidget->setItemWidget(tbitem, kCollation, collationBox);
 
         // Generated columns show their expression. The checkbox tells whether they are stored instead of virtual.
@@ -1106,7 +1106,7 @@ void EditTableDialog::addField()
 
     ui->treeWidget->setItemWidget(tbitem, kType, typeBox);
     typeBox->installEventFilter(this);
-    connect(typeBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+    connect(typeBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
     QComboBox* collationBox = new QComboBox(ui->treeWidget);
     collationBox->setProperty("column", tbitem->text(kName));
@@ -1114,7 +1114,7 @@ void EditTableDialog::addField()
     collationBox->setCurrentIndex(collationBox->findText(""));
     ui->treeWidget->setItemWidget(tbitem, kCollation, collationBox);
     collationBox->installEventFilter(this);
-    connect(collationBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+    connect(collationBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
     tbitem->setCheckState(kNotNull, Qt::Unchecked);
     tbitem->setCheckState(kPrimaryKey, Qt::Unchecked);
@@ -1244,7 +1244,7 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
         newCombo[c] = new QComboBox(ui->treeWidget);
         newCombo[c]->setProperty("column", oldCombo->property("column"));
         newCombo[c]->installEventFilter(this);
-        connect(newCombo[c], SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(newCombo[c], QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
         newCombo[c]->setEditable(oldCombo->isEditable());
         for(int i=0; i < oldCombo->count(); ++i)
             newCombo[c]->addItem(oldCombo->itemText(i));

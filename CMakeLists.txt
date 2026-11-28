@@ -16,13 +16,10 @@ set(CMAKE_AUTOUIC ON)
 add_executable(${PROJECT_NAME})
 
 
-if(QT_MAJOR STREQUAL "Qt5")
-    set(CMAKE_CXX_STANDARD 14)
-elseif(QT_MAJOR STREQUAL "Qt6")
-    set(CMAKE_CXX_STANDARD 17)
-else()
-    message(FATAL_ERROR "Uknown Qt Version: ${QT_MAJOR}")
+if(NOT QT_MAJOR STREQUAL "Qt6")
+    message(FATAL_ERROR "Qt5 support has been dropped; please build with Qt6 (got QT_MAJOR=${QT_MAJOR})")
 endif()
+set(CMAKE_CXX_STANDARD 17)
 
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
@@ -66,23 +63,16 @@ endif()
 
 include(config/platform.cmake)
 
-find_package(${QT_MAJOR} REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml)
 set(QT_LIBS
-    ${QT_MAJOR}::Gui
-    ${QT_MAJOR}::Test
-    ${QT_MAJOR}::PrintSupport
-    ${QT_MAJOR}::Widgets
-    ${QT_MAJOR}::Network
-    ${QT_MAJOR}::Concurrent
-    ${QT_MAJOR}::Xml
+    Qt6::Gui
+    Qt6::Test
+    Qt6::PrintSupport
+    Qt6::Widgets
+    Qt6::Network
+    Qt6::Concurrent
+    Qt6::Xml
 )
-if(QT_MAJOR STREQUAL "Qt6")
-    find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
-    list(APPEND QT_LIBS Qt6::Core5Compat)
-    set_target_properties(${PROJECT_NAME} PROPERTIES
-        AUTOUIC_OPTIONS "--connections=string"
-    )
-endif()
 
 target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE ${CMAKE_CURRENT_LIST_DIR}/libs/json)
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR} src)
@@ -212,6 +202,8 @@ target_sources(${PROJECT_NAME}
     src/ExplainTree.cpp
     src/ForeignKeyEditorDelegate.cpp
     src/PlotDock.cpp
+    src/ProjectFile.cpp
+    src/SqlExecutionController.cpp
     src/FindReplaceDialog.cpp
     src/ExtendedScintilla.cpp
     src/FileExtensionManager.cpp

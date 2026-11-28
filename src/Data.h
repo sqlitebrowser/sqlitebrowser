@@ -31,6 +31,8 @@ QByteArray removeBom(QByteArray& data);
 // Check if a byte array contains an image. Returns the name of the image format for images or a null string for non-image data.
 QString isImageData(const QByteArray& data);
 
+bool isEncodingSupported(const QString& encoding);
+QStringList availableEncodings();
 QStringList toStringList(const QList<QByteArray>& list);
 
 QByteArray encodeString(const QByteArray& str, const QString& encoding);

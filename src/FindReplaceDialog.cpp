@@ -13,6 +13,13 @@ FindReplaceDialog::FindReplaceDialog(QWidget* parent)
 {
     // Create UI
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->findNextButton, SIGNAL(clicked()), this, SLOT(findNext()));
+    connect(ui->replaceButton, SIGNAL(clicked()), this, SLOT(replace()));
+    connect(ui->findAllButton, SIGNAL(clicked()), this, SLOT(findAll()));
+    connect(ui->replaceAllButton, SIGNAL(clicked()), this, SLOT(replaceAll()));
+    connect(ui->buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(buttonBox_clicked(QAbstractButton*)));
 }
 
 FindReplaceDialog::~FindReplaceDialog()

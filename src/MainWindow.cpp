@@ -1,4 +1,5 @@
 #include "MainWindow.h"
+#include "ProjectFile.h"
 #include "sql/ObjectIdentifier.h"
 #include "sql/sqlitetypes.h"
 #include "ui_MainWindow.h"
@@ -25,6 +26,7 @@
 #include "FindReplaceDialog.h"
 #include "GlobalFilter.h"
 #include "RunSql.h"
+#include "SqlExecutionController.h"
 #include "ExtendedTableWidget.h"
 #include "Data.h"
 #include "RemoteNetwork.h"
@@ -81,10 +83,43 @@ MainWindow::MainWindow(QWidget* parent)
       plotDock(new PlotDock(this)),
       currentTableBrowser(nullptr),
       findReplaceDialog(new FindReplaceDialog(this)),
-      execute_sql_worker(nullptr),
       isProjectModified(false)
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionSaveProjectAs, SIGNAL(triggered()), this, SLOT(saveProjectAs()));
+    connect(ui->actionSaveAll, SIGNAL(triggered()), this, SLOT(saveAll()));
+    connect(ui->actionCloseProject, SIGNAL(triggered()), this, SLOT(closeFiles()));
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->fileSaveAsAction, SIGNAL(triggered()), this, SLOT(fileSaveAs()));
+    connect(ui->treeSchemaDock, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(createSchemaDockContextMenu(QPoint)));
+    connect(ui->actionSqlFind, SIGNAL(toggled(bool)), this, SLOT(setFindFrameVisibility(bool)));
+    connect(ui->actionSqlFindReplace, SIGNAL(triggered()), this, SLOT(openFindReplaceDialog()));
+    connect(ui->actionSqlResultsExportJson, SIGNAL(triggered()), this, SLOT(saveSqlResultsAsJson()));
+    connect(ui->actionSqlPrint, SIGNAL(triggered()), this, SLOT(openSqlPrintDialog()));
+    connect(ui->actionDbPrint, SIGNAL(triggered()), this, SLOT(printDbStructure()));
+    connect(ui->actionSqlToggleComment, SIGNAL(triggered()), this, SLOT(toggleSqlBlockComment()));
+    connect(ui->labelPragmaAutomaticIndex, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaCaseSensitiveLike, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaCheckpointFullFsync, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaForeignKeys, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaFullFsync, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaIgnoreCheckConstraints, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaJournalMode, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaLockingMode, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaMaxPageCount, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaPageSize, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaRecursiveTriggers, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaSecureDelete, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaSynchronous, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaTempStore, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaUserVersion, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaWalAutoCheckpoint, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaAutoVacuum, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaAutoVacuum, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelJournalSizeLimit, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
     init();
 
     activateFields(false);
@@ -456,8 +491,8 @@ void MainWindow::init()
     connect(&db, &DBBrowserDB::databaseInUseChanged, this, &MainWindow::updateDatabaseBusyStatus);
 
     connect(ui->actionSqlStop, &QAction::triggered, this, [this]() {
-       if(execute_sql_worker && execute_sql_worker->isRunning())
-           execute_sql_worker->stop();
+       if(execute_sql_controller && execute_sql_controller->isRunning())
+           execute_sql_controller->stop();
     });
 
     // Connect tool pragmas
@@ -746,7 +781,7 @@ bool MainWindow::fileSaveAs() {
 bool MainWindow::fileClose()
 {
     // Stop any running SQL statements before closing the database
-    if(execute_sql_worker && execute_sql_worker->isRunning())
+    if(execute_sql_controller && execute_sql_controller->isRunning())
     {
         if(QMessageBox::warning(this, qApp->applicationName(),
                                 tr("You are still executing SQL statements. Closing the database now will stop their execution, possibly "
@@ -754,8 +789,7 @@ bool MainWindow::fileClose()
                                 QMessageBox::Yes, QMessageBox::Cancel | QMessageBox::Default | QMessageBox::Escape) == QMessageBox::Cancel)
             return false;
 
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
 
     // Close the database but stop the closing process here if the user pressed the cancel button in there
@@ -1244,7 +1278,7 @@ void MainWindow::executeQuery()
         return;
 
     // Check if other task is still running and stop it if necessary
-    if(execute_sql_worker && execute_sql_worker->isRunning())
+    if(execute_sql_controller && execute_sql_controller->isRunning())
     {
         // Ask the user and do nothing if he/she doesn't want to interrupt the running query
         if(QMessageBox::warning(this, qApp->applicationName(),
@@ -1254,8 +1288,7 @@ void MainWindow::executeQuery()
             return;
 
         // Stop the running query
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
 
     // Get current SQL tab and editor
@@ -1395,68 +1428,42 @@ void MainWindow::executeQuery()
     // Prepare the SQL worker to run the query. We set the context of each signal-slot connection to the current SQL execution area.
     // This means that if the tab is closed all these signals are automatically disconnected so the lambdas won't be called for a not
     // existing execution area.
-    execute_sql_worker.reset(new RunSql(db, sql, execute_from_position, execute_to_position, true));
+    if(!execute_sql_controller)
+    {
+        execute_sql_controller = std::make_unique<SqlExecutionController>(db, this);
+        connect(execute_sql_controller.get(), &SqlExecutionController::structureUpdated, this, [this]() {
+            db.updateSchema();
+        });
+    }
 
-    connect(execute_sql_worker.get(), &RunSql::structureUpdated, sqlWidget, [this]() {
-        db.updateSchema();
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementErrored, sqlWidget, [query_logger, this](const QString& status_message, int from_position, int to_position) {
+    SqlExecutionController::Callbacks callbacks;
+    callbacks.onLog = query_logger;
+    callbacks.onStatementFinished = [this]() {
+        // Statements that don't return rows never provide results that can be saved
         ui->actionSqlResultsSave->setEnabled(false);
         ui->actionSqlResultsSaveAsView->setEnabled(false);
-
-        query_logger(false, status_message, from_position, to_position);
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementExecuted, sqlWidget, [query_logger, this](const QString& status_message, int from_position, int to_position) {
-        ui->actionSqlResultsSave->setEnabled(false);
-        ui->actionSqlResultsSaveAsView->setEnabled(false);
-
-        query_logger(true, status_message, from_position, to_position);
-        execute_sql_worker->startNextStatement();
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementReturnsRows, sqlWidget, [query_logger, this, sqlWidget](const QString& query, int from_position, int to_position, qint64 time_in_ms_so_far) {
-        auto time_start = std::chrono::high_resolution_clock::now();
-
+    };
+    callbacks.onBeforeRows = [this, sqlWidget](const QString& query) {
         ui->actionSqlResultsSave->setEnabled(true);
         ui->actionSqlResultsSaveAsView->setEnabled(!db.readOnly());
-
-        auto * model = sqlWidget->getModel();
         sqlWidget->updateResultPresentation(query);
-        model->setQuery(query);
+    };
+    callbacks.onRowsLoaded = [this, sqlWidget]() {
+        attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
 
-        // Wait until the initial loading of data (= first chunk and row count) has been performed
-        auto conn = std::make_shared<QMetaObject::Connection>();
-        *conn = connect(model, &SqliteTableModel::finishedFetch, this, [=](int begin, int end) {
-            // Skip callback if it's is a chunk load.
-            // Now query_logger displays the correct value for "rows returned", not "Prefetch block size"
-            if (begin == 0 && end > 0) {
-                return;
-            }
-            disconnect(*conn);
+        connect(sqlWidget->getTableResult()->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::dataTableSelectionChanged);
+        connect(sqlWidget->getTableResult(), &QTableView::doubleClicked, this, &MainWindow::doubleClickTable);
+    };
+    callbacks.onConfirmPragmaOrVacuum = [this]() {
+        return QMessageBox::question(nullptr, QApplication::applicationName(),
+                                     tr("Setting PRAGMA values or vacuuming will commit your current transaction.\nAre you sure?"),
+                                     QMessageBox::Yes | QMessageBox::Default,
+                                     QMessageBox::No | QMessageBox::Escape) != QMessageBox::No;
+    };
 
-            attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
-
-            connect(sqlWidget->getTableResult()->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::dataTableSelectionChanged);
-            connect(sqlWidget->getTableResult(), &QTableView::doubleClicked, this, &MainWindow::doubleClickTable);
-
-            auto time_end = std::chrono::high_resolution_clock::now();
-            auto time_in_ms = std::chrono::duration_cast<std::chrono::milliseconds>(time_end-time_start);
-            if (model->hasError()) {
-                query_logger(false, model->lastError(), from_position, to_position);
-            } else {
-                query_logger(true, tr("%1 rows returned in %2ms").arg(model->rowCount()).arg(time_in_ms.count()+time_in_ms_so_far), from_position, to_position);
-            }
-            execute_sql_worker->startNextStatement();
-        });
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::confirmSaveBeforePragmaOrVacuum, sqlWidget, [this]() {
-        if(QMessageBox::question(nullptr, QApplication::applicationName(),
-                                 tr("Setting PRAGMA values or vacuuming will commit your current transaction.\nAre you sure?"),
-                                 QMessageBox::Yes | QMessageBox::Default,
-                                 QMessageBox::No | QMessageBox::Escape) == QMessageBox::No)
-            execute_sql_worker->stop();
-
-    }, Qt::BlockingQueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::finished, sqlWidget, [this, current_tab, sqlWidget, logged_queries]() {
+    // Disconnect the finished handler of any previous execution before connecting the one for this tab
+    disconnect(execute_sql_controller.get(), &SqlExecutionController::finished, nullptr, nullptr);
+    connect(execute_sql_controller.get(), &SqlExecutionController::finished, sqlWidget, [this, current_tab, sqlWidget, logged_queries]() {
         // Update the SQL log
         db.logSQL(*logged_queries, kLogMsg_User);
 
@@ -1501,7 +1508,7 @@ void MainWindow::executeQuery()
     attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
 
     // Start the execution
-    execute_sql_worker->start();
+    execute_sql_controller->execute(*sqlWidget->getModel(), sql, execute_from_position, execute_to_position, true, callbacks);
 }
 
 void MainWindow::mainTabSelected(int /*tabindex*/)
@@ -2319,8 +2326,7 @@ void MainWindow::closeSqlTab(int index, bool force, bool askSaving)
                                 QMessageBox::Cancel | QMessageBox::Default | QMessageBox::Escape) == QMessageBox::Cancel)
             return;
 
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
     // Ask for saving and comply with cancel answer.
     bool ignoreUnattachedBuffers = false;
@@ -2809,136 +2815,6 @@ void MainWindow::openLinkDonatePatreon() const
     QDesktopServices::openUrl(QUrl("https://www.patreon.com/bePatron?u=11578749"));
 }
 
-static void loadCondFormatMap(BrowseDataTableSettings::CondFormatMap& condFormats, QXmlStreamReader& xml, const QString& encoding)
-{
-    // using auto solves Qt 5/6 difference, QStringRef vs QStringView
-    const auto name = xml.name();
-
-    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != name) {
-        if (xml.name() == QT_UNICODE_LITERAL("column")) {
-            size_t index = xml.attributes().value("index").toUInt();
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("column")) {
-                if(xml.name() == QT_UNICODE_LITERAL("format")) {
-                    QFont font;
-                    if (xml.attributes().hasAttribute("font"))
-                        font.fromString(xml.attributes().value("font").toString());
-                    else
-                        Settings::getValue("databrowser", "font").toString();
-
-                    CondFormat::Alignment align;
-                    if (xml.attributes().hasAttribute("align"))
-                        align = static_cast<CondFormat::Alignment>(xml.attributes().value("align").toInt());
-                    else
-                        align = CondFormat::AlignLeft;
-
-                    condFormats[index].emplace_back(xml.attributes().value("condition").toString(),
-                                                    QColor(xml.attributes().value("foreground").toString()),
-                                                    QColor(xml.attributes().value("background").toString()),
-                                                    font, align, encoding);
-                    xml.skipCurrentElement();
-                }
-            }
-        }
-    }
-}
-
-static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb::TablePtr obj, QXmlStreamReader& xml)
-{
-    const auto savedNames = QJsonDocument::fromJson(xml.attributes().value("column_names").toUtf8()).array();
-    for(const auto& name : savedNames)
-        settings.columnNames.push_back(name.toString().toStdString());
-    if(settings.columnNames.empty())
-        settings.columnNames = obj->fieldNames();
-
-    settings.showRowid = xml.attributes().value("show_row_id").toInt();
-    settings.encoding = xml.attributes().value("encoding").toString();
-    settings.plotXAxis = xml.attributes().value("plot_x_axis").toString();
-    settings.unlockViewPk = xml.attributes().value("unlock_view_pk").toString();
-    if(xml.attributes().hasAttribute("freeze_columns"))
-        settings.frozenColumns = xml.attributes().value("freeze_columns").toUInt();
-
-    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("table")) {
-        if(xml.name() == QT_UNICODE_LITERAL("sort"))
-        {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("sort"))
-            {
-                if(xml.name() == QT_UNICODE_LITERAL("column"))
-                {
-                    int index = xml.attributes().value("index").toInt();
-                    int mode = xml.attributes().value("mode").toInt();
-                    if(static_cast<size_t>(index) < settings.columnNames.size())
-                        settings.sortColumns.emplace_back(settings.columnNames.at(static_cast<size_t>(index)), mode == Qt::AscendingOrder ? sqlb::OrderBy::Ascending : sqlb::OrderBy::Descending);
-                    xml.skipCurrentElement();
-                }
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("column_widths")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("column_widths")) {
-                if (xml.name() == QT_UNICODE_LITERAL("column")) {
-                    int index = xml.attributes().value("index").toInt();
-                    settings.columnWidths[index] = xml.attributes().value("value").toInt();
-                    xml.skipCurrentElement();
-                }
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("filter_values")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("filter_values")) {
-                if (xml.name() == QT_UNICODE_LITERAL("column")) {
-                    size_t index = xml.attributes().value("index").toUInt();
-                    QString value = xml.attributes().value("value").toString();
-                    if(!value.isEmpty() && index < settings.columnNames.size())
-                        settings.filterValues[settings.columnNames.at(index)] = value;
-                    xml.skipCurrentElement();
-                }
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("conditional_formats")) {
-            loadCondFormatMap(settings.condFormats, xml, settings.encoding);
-        } else if(xml.name() == QT_UNICODE_LITERAL("row_id_formats")) {
-            loadCondFormatMap(settings.rowIdFormats, xml, settings.encoding);
-        } else if(xml.name() == QT_UNICODE_LITERAL("display_formats")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("display_formats")) {
-                if (xml.name() == QT_UNICODE_LITERAL("column")) {
-                    size_t index = xml.attributes().value("index").toUInt();
-                    settings.displayFormats[index] = xml.attributes().value("value").toString();
-                    xml.skipCurrentElement();
-                }
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("hidden_columns")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("hidden_columns")) {
-                if (xml.name() == QT_UNICODE_LITERAL("column")) {
-                    int index = xml.attributes().value("index").toInt();
-                    settings.hiddenColumns[index] = xml.attributes().value("value").toInt();
-                    xml.skipCurrentElement();
-                }
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("plot_y_axes")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("plot_y_axes")) {
-                QString y1AxisName;
-                QString y2AxisName;
-                PlotDock::PlotSettings y1AxisSettings;
-                PlotDock::PlotSettings y2AxisSettings;
-                if (xml.name() == QT_UNICODE_LITERAL("y_axis")) {
-                    y1AxisName = xml.attributes().value("name").toString();
-                    y1AxisSettings.lineStyle = xml.attributes().value("line_style").toInt();
-                    y1AxisSettings.pointShape = xml.attributes().value("point_shape").toInt();
-                    y1AxisSettings.colour = QColor (xml.attributes().value("colour").toString());
-                    y1AxisSettings.active = xml.attributes().value("active").toInt();
-                    xml.skipCurrentElement();
-                }
-                settings.plotYAxes[0][y1AxisName] = y1AxisSettings;
-                if (xml.name() == QT_UNICODE_LITERAL("y2_axis")) {
-                  y2AxisName = xml.attributes().value("name").toString();
-                  y2AxisSettings.lineStyle = xml.attributes().value("line_style").toInt();
-                  y2AxisSettings.pointShape = xml.attributes().value("point_shape").toInt();
-                  y2AxisSettings.colour = QColor (xml.attributes().value("colour").toString());
-                  y2AxisSettings.active = xml.attributes().value("active").toInt();
-                  xml.skipCurrentElement();
-                }
-                settings.plotYAxes[1][y2AxisName] = y2AxisSettings;
-            }
-        } else if(xml.name() == QT_UNICODE_LITERAL("global_filter")) {
-            GlobalFilter::load(settings.globalFilters, xml);
-        }
-    }
-}
 MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool readOnly)
 {
     // Show the open file dialog when no filename was passed as parameter
@@ -3152,7 +3028,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                                             .arg(QString::fromStdString(tableIdentifier.toString()));
                                     } else {
                                         BrowseDataTableSettings settings;
-                                        loadBrowseDataTableSettings(settings, table, xml);
+                                        ProjectFile::loadBrowseDataTableSettings(settings, table, xml);
                                         settings.updateColumnNames(table->fieldNames());
                                         TableBrowser::setSettings(tableIdentifier, settings);
                                     }
@@ -3228,124 +3104,6 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
         // No project was opened
         return Aborted;
     }
-}
-
-static void saveDbTreeState(const QTreeView* tree, QXmlStreamWriter& xml, QModelIndex index = QModelIndex(), int parent_row = -1)
-{
-    for(int i=0;i<tree->model()->rowCount(index);i++)
-    {
-        if(tree->isExpanded(tree->model()->index(i, 0, index)))
-        {
-            xml.writeStartElement("expanded_item");
-            xml.writeAttribute("id", QString::number(i));
-            xml.writeAttribute("parent", QString::number(parent_row));
-            xml.writeEndElement();
-        }
-
-        saveDbTreeState(tree, xml, tree->model()->index(i, 0, index), i);
-    }
-}
-
-static void saveCondFormatMap(const QString& elementName, const BrowseDataTableSettings::CondFormatMap& condFormats, QXmlStreamWriter& xml)
-{
-    xml.writeStartElement(elementName);
-    for(auto iter=condFormats.cbegin(); iter!=condFormats.cend(); ++iter) {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(iter->first));
-        for(const auto& format : iter->second) {
-            xml.writeStartElement("format");
-            xml.writeAttribute("condition", format.filter());
-            xml.writeAttribute("background", format.backgroundColor().name());
-            xml.writeAttribute("foreground", format.foregroundColor().name());
-            xml.writeAttribute("font", format.font().toString());
-            xml.writeAttribute("align", QString().setNum(format.alignment()));
-            xml.writeEndElement();
-        }
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-}
-
-static void saveBrowseDataTableSettings(const BrowseDataTableSettings& object, sqlb::TablePtr obj, QXmlStreamWriter& xml)
-{
-    // Keep numeric indices readable by older versions, and record the layout they refer to.
-    QJsonArray names;
-    for(const auto& name : object.columnNames)
-        names.append(QString::fromStdString(name));
-    xml.writeAttribute("column_names", QString::fromUtf8(QJsonDocument(names).toJson(QJsonDocument::Compact)));
-    xml.writeAttribute("show_row_id", QString::number(object.showRowid));
-    xml.writeAttribute("encoding", object.encoding);
-    xml.writeAttribute("plot_x_axis", object.plotXAxis);
-    xml.writeAttribute("unlock_view_pk", object.unlockViewPk);
-    xml.writeAttribute("freeze_columns", QString::number(object.frozenColumns));
-
-    xml.writeStartElement("sort");
-    for(const auto& column : object.sortColumns)
-    {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(sqlb::getFieldNumber(obj, column.expr)));
-        xml.writeAttribute("mode", QString::number(column.direction));
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-
-    xml.writeStartElement("column_widths");
-    for(auto iter=object.columnWidths.cbegin(); iter!=object.columnWidths.cend(); ++iter) {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(iter->first));
-        xml.writeAttribute("value", QString::number(iter->second));
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-    xml.writeStartElement("filter_values");
-    for(auto iter=object.filterValues.cbegin(); iter!=object.filterValues.cend(); ++iter) {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(sqlb::getFieldNumber(obj, iter->first)));
-        xml.writeAttribute("value", iter->second);
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-    saveCondFormatMap("conditional_formats", object.condFormats, xml);
-    saveCondFormatMap("row_id_formats", object.rowIdFormats, xml);
-    xml.writeStartElement("display_formats");
-    for(auto iter=object.displayFormats.cbegin(); iter!=object.displayFormats.cend(); ++iter) {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(iter->first));
-        xml.writeAttribute("value", iter->second);
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-    xml.writeStartElement("hidden_columns");
-    for(auto iter=object.hiddenColumns.cbegin(); iter!=object.hiddenColumns.cend(); ++iter) {
-        xml.writeStartElement("column");
-        xml.writeAttribute("index", QString::number(iter->first));
-        xml.writeAttribute("value", QString::number(iter->second));
-        xml.writeEndElement();
-    }
-    xml.writeEndElement();
-    xml.writeStartElement("plot_y_axes");
-    for(auto iter=object.plotYAxes[0].cbegin(); iter!=object.plotYAxes[0].cend(); ++iter) {
-        PlotDock::PlotSettings plotSettings = iter->second;
-        xml.writeStartElement("y_axis");
-        xml.writeAttribute("name", iter->first);
-        xml.writeAttribute("line_style", QString::number(plotSettings.lineStyle));
-        xml.writeAttribute("point_shape", QString::number(plotSettings.pointShape));
-        xml.writeAttribute("colour", plotSettings.colour.name());
-        xml.writeAttribute("active", QString::number(plotSettings.active));
-        xml.writeEndElement();
-    }
-    for(auto iter=object.plotYAxes[1].cbegin(); iter!=object.plotYAxes[1].cend(); ++iter) {
-      PlotDock::PlotSettings plotSettings = iter->second;
-      xml.writeStartElement("y2_axis");
-      xml.writeAttribute("name", iter->first);
-      xml.writeAttribute("line_style", QString::number(plotSettings.lineStyle));
-      xml.writeAttribute("point_shape", QString::number(plotSettings.pointShape));
-      xml.writeAttribute("colour", plotSettings.colour.name());
-      xml.writeAttribute("active", QString::number(plotSettings.active));
-      xml.writeEndElement();
-    }
-    xml.writeEndElement();
-    GlobalFilter::save(object.globalFilters, xml);
 }
 
 void MainWindow::removeFilenameSuffix(QString& filename) {
@@ -3441,7 +3199,7 @@ void MainWindow::saveProject(const QString& currentFilename)
             xml.writeAttribute("width", QString::number(ui->dbTreeWidget->columnWidth(i)));
             xml.writeEndElement();
         }
-        saveDbTreeState(ui->dbTreeWidget, xml);                     // Expanded tree items
+        ProjectFile::saveDbTreeState(ui->dbTreeWidget, xml);                     // Expanded tree items
         xml.writeEndElement();
 
         // Browse Data tab settings
@@ -3478,7 +3236,7 @@ void MainWindow::saveProject(const QString& currentFilename)
             xml.writeAttribute("schema", QString::fromStdString(tableIt->first.schema()));
             xml.writeAttribute("name", QString::fromStdString(tableIt->first.name()));
 
-            saveBrowseDataTableSettings(tableIt->second, obj, xml);
+            ProjectFile::saveBrowseDataTableSettings(tableIt->second, obj, xml);
             xml.writeEndElement();
         }
         // </browse_table_settings>

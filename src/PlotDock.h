@@ -111,7 +111,7 @@ private:
      * \param column index of the column to check
      * \return the guessed datatype
      */
-    QVariant::Type guessDataType(SqliteTableModel* model, int column) const;
+    QMetaType::Type guessDataType(SqliteTableModel* model, int column) const;
     void adjustBars();
     void adjustAxisFormat();
     void updateLogScale();

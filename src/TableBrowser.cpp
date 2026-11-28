@@ -19,7 +19,6 @@
 #include <QMessageBox>
 #include <QScrollBar>
 #include <QShortcut>
-#include <QTextCodec>
 #include <QColorDialog>
 
 std::map<sqlb::ObjectIdentifier, BrowseDataTableSettings> TableBrowser::m_settings;
@@ -40,6 +39,12 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     m_columnSearchLastFoundIndex(-1)
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionFilteredTableExportCsv, SIGNAL(triggered()), this, SLOT(exportCsvFilteredTable()));
+    connect(ui->actionFilteredTableExportJson, SIGNAL(triggered()), this, SLOT(exportJsonFilteredTable()));
+    connect(ui->actionFilterSaveAsView, SIGNAL(triggered()), this, SLOT(saveFilterAsView()));
+    connect(ui->actionCopyColumnName, SIGNAL(triggered()), this, SLOT(copyColumnName()));
 
     // Set the validator for the goto line edit
     ui->editGoto->setValidator(gotoValidator);
@@ -1474,7 +1479,10 @@ void TableBrowser::editDisplayFormat()
     // column is always the rowid column. Ultimately, get the column name from the column object
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     size_t field_number = sender()->property("clicked_column").toUInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(field_number-1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || field_number == 0 || field_number > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(field_number-1).name());
 
     // Get the current display format of the field
     QString current_displayformat = m_settings[current_table].displayFormats[field_number];
@@ -1522,7 +1530,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     // Ask the user for a new encoding
     bool ok;
     QString question;
-    QStringList availableCodecs = toStringList(QTextCodec::availableCodecs());
+    QStringList availableCodecs = availableEncodings();
     availableCodecs.removeDuplicates();
     int currentItem = availableCodecs.indexOf(encoding);
 
@@ -1542,7 +1550,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     if(ok)
     {
         // Check if encoding is valid
-        if(!encoding.isEmpty() && !QTextCodec::codecForName(encoding.toUtf8()))
+        if(!encoding.isEmpty() && !isEncodingSupported(encoding))
         {
             QMessageBox::warning(this, qApp->applicationName(), tr("This encoding is either not valid or not supported."));
             return;
@@ -1575,7 +1583,10 @@ void TableBrowser::setDefaultTableEncoding()
 void TableBrowser::copyColumnName(){
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     int col_index = ui->actionBrowseTableEditDisplayFormat->property("clicked_column").toInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(col_index - 1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || col_index < 1 || static_cast<size_t>(col_index) > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(static_cast<size_t>(col_index) - 1).name());
 
     QClipboard *clipboard = QApplication::clipboard();
     clipboard->setText(field_name);

@@ -1,0 +1,151 @@
+name: Build release (Windows x64 + Ubuntu 26.04)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/cleanup-and-qt6]
+    paths:
+      - ".github/workflows/build-release.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    name: Windows x64 (exe installer + zip)
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Qt 6
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: 6.8.3
+          arch: win64_msvc2022_64
+          modules: qtimageformats
+          cache: true
+
+      - name: Setup MSVC
+        uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
+        with:
+          arch: amd64
+
+      - name: Build SQLite
+        run: |
+          Set-Location "$env:GITHUB_WORKSPACE\tools\windows"
+          $Archive = (python download_latest_sqlite.py).Trim()
+          Expand-Archive -Path $Archive -DestinationPath C:\dev\
+          Move-Item -Path C:\dev\sqlite-amalgamation-* C:\dev\SQLite\
+          Set-Location C:\dev\SQLite
+          cl sqlite3.c /O2 -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_STAT4 -DSQLITE_SOUNDEX -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_MATH_FUNCTIONS -DSQLITE_MAX_ATTACHED=125 -DSQLITE_API="__declspec(dllexport)" -link -dll -out:sqlite3.dll
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G "Ninja Multi-Config" -DCMAKE_PREFIX_PATH="C:\dev\SQLite" -DCMAKE_INSTALL_PREFIX="$env:GITHUB_WORKSPACE\stage" -DBUILD_VERSION="dev-$(git rev-parse --short HEAD)"
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Install and deploy Qt
+        run: |
+          cmake --install build --config Release
+          Copy-Item C:\dev\SQLite\sqlite3.dll stage\
+          $Exe = Get-ChildItem stage -Recurse -Filter "DB Browser for SQLite.exe" | Select-Object -First 1
+          if (-not $Exe) { $Exe = Get-ChildItem stage -Recurse -Filter "sqlitebrowser.exe" | Select-Object -First 1 }
+          if (-not $Exe) { throw "Could not find the installed executable" }
+          "EXE_NAME=$($Exe.Name)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          windeployqt --release --no-translations $Exe.FullName
+          Copy-Item "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\*.dll" $Exe.DirectoryName -ErrorAction SilentlyContinue
+          if ($Exe.DirectoryName -ne (Resolve-Path stage).Path) { Copy-Item C:\dev\SQLite\sqlite3.dll $Exe.DirectoryName }
+          "APP_DIR=$($Exe.DirectoryName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Create ZIP
+        run: |
+          $Name = "DB.Browser.for.SQLite-dev-$(git rev-parse --short HEAD)-win-x64"
+          Compress-Archive -Path "$env:APP_DIR\*" -DestinationPath "$Name.zip"
+
+      - name: Create EXE installer (NSIS)
+        run: |
+          choco install nsis -y --no-progress
+          $Short = git rev-parse --short HEAD
+          $Out = "$env:GITHUB_WORKSPACE\DB.Browser.for.SQLite-dev-$Short-win-x64-setup.exe"
+          $Nsi = @"
+          !include "MUI2.nsh"
+          Name "DB Browser for SQLite"
+          OutFile "$Out"
+          InstallDir "`$PROGRAMFILES64\DB Browser for SQLite"
+          RequestExecutionLevel admin
+          !insertmacro MUI_PAGE_DIRECTORY
+          !insertmacro MUI_PAGE_INSTFILES
+          !insertmacro MUI_LANGUAGE "English"
+          Section
+            SetOutPath "`$INSTDIR"
+            File /r "$env:APP_DIR\*.*"
+            CreateShortcut "`$SMPROGRAMS\DB Browser for SQLite.lnk" "`$INSTDIR\$env:EXE_NAME"
+            WriteUninstaller "`$INSTDIR\Uninstall.exe"
+          SectionEnd
+          Section "Uninstall"
+            Delete "`$SMPROGRAMS\DB Browser for SQLite.lnk"
+            RMDir /r "`$INSTDIR"
+          SectionEnd
+          "@
+          Set-Content -Path installer.nsi -Value ($Nsi -replace '(?m)^ {10}','')
+          & "C:\Program Files (x86)\NSIS\makensis.exe" installer.nsi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          path: |
+            DB.Browser.for.SQLite-*-win-x64.zip
+            DB.Browser.for.SQLite-*-win-x64-setup.exe
+          retention-days: 14
+
+  ubuntu-2604:
+    name: Ubuntu 26.04 x64
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container: ubuntu:26.04
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates build-essential cmake ninja-build pkg-config file \
+            qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
+            libqt6svg6-dev libgl1-mesa-dev libqscintilla2-qt6-dev libqcustomplot-dev \
+            libsqlite3-dev libicu-dev dpkg-dev
+
+      - uses: actions/checkout@v7
+
+      - name: Configure
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+            -DENABLE_TESTING=ON -DBUILD_VERSION="dev-$(git rev-parse --short HEAD)"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+
+      - name: Package (.deb and .tar.gz)
+        run: |
+          SHORT=$(git rev-parse --short HEAD)
+          cd build
+          cpack -G DEB
+          cpack -G TGZ
+          mkdir -p ../dist
+          for f in *.deb; do mv "$f" "../dist/${f%.deb}-ubuntu26.04-x64-$SHORT.deb"; done
+          for f in *.tar.gz; do mv "$f" "../dist/${f%.tar.gz}-ubuntu26.04-x64-$SHORT.tar.gz"; done
+          ls -l ../dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ubuntu-26.04-x64
+          path: dist/*
+          retention-days: 14

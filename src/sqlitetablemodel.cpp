@@ -8,7 +8,6 @@
 
 #include <QMessageBox>
 #include <QApplication>
-#include <QTextCodec>
 #include <QMimeData>
 #include <QFile>
 #include <QUrl>
@@ -425,7 +424,7 @@ QVariant SqliteTableModel::data(const QModelIndex &index, int role) const
     const size_t row = static_cast<size_t>(index.row());
     const size_t column = static_cast<size_t>(index.column());
 
-    const bool row_available = m_cache.count(row);
+    const bool row_available = m_cache.count(row) && column < m_cache.at(row).size();
     const QByteArray blank_data("");
     const QByteArray& data = row_available ? m_cache.at(row).at(column) : blank_data;
 
@@ -464,11 +463,11 @@ QVariant SqliteTableModel::data(const QModelIndex &index, int role) const
         bool converted = false;
         // For the edit role, return the data according to its column type if possible.
         if(m_vDataTypes.at(column) == SQLITE_INTEGER &&
-           decodedData.canConvert(QMetaType::LongLong)) {
-            converted = convertedData.convert(QMetaType::LongLong);
+           decodedData.canConvert(QMetaType(QMetaType::LongLong))) {
+            converted = convertedData.convert(QMetaType(QMetaType::LongLong));
         } else if(m_vDataTypes.at(column) == SQLITE_FLOAT &&
-                  decodedData.canConvert(QMetaType::Double)) {
-            converted = convertedData.convert(QMetaType::Double);
+                  decodedData.canConvert(QMetaType(QMetaType::Double))) {
+            converted = convertedData.convert(QMetaType(QMetaType::Double));
         }
         return converted? convertedData : decodedData;
     } else if(role == Qt::FontRole) {
@@ -616,6 +615,8 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
 
         auto & cached_row = m_cache.at(row);
         const size_t column = static_cast<size_t>(index.column());
+        if(column >= cached_row.size() || column >= m_headers.size() || column >= m_vDataTypes.size())
+            return false;
 
         QByteArray newValue = encode(value.toByteArray());
         QByteArray oldValue = cached_row.at(column);

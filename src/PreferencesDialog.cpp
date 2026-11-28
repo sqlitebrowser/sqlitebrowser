@@ -21,6 +21,9 @@ PreferencesDialog::PreferencesDialog(QWidget* parent, Tabs tab)
       m_dbFileExtensions(Settings::getValue("General", "DBFileExtensions").toString().split(";;"))
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(buttonBoxClicked(QAbstractButton*)));
     ui->treeSyntaxHighlighting->setColumnHidden(0, true);
 
     ui->fr_bin_bg->installEventFilter(this);
@@ -44,7 +47,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent, Tabs tab)
 
     loadSettings();
 
-    connect(ui->appStyleCombo, SIGNAL(currentIndexChanged(int)), this, SLOT(adjustColorsToStyle(int)));
+    connect(ui->appStyleCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PreferencesDialog::adjustColorsToStyle);
 
     // Avoid different heights due to having check boxes or not
     ui->treeSyntaxHighlighting->setUniformRowHeights(true);

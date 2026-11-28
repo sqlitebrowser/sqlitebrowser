@@ -11,7 +11,6 @@
 #include <QSaveFile>
 #include <QTextStream>
 #include <QMessageBox>
-#include <QTextCodec>
 #include <json.hpp>
 
 using json = nlohmann::json;
@@ -258,8 +257,7 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
                     case SQLITE_BLOB: {
                         QByteArray content(reinterpret_cast<const char*>(sqlite3_column_blob(stmt, i)),
                                            sqlite3_column_bytes(stmt, i));
-                        QTextCodec *codec = QTextCodec::codecForName("UTF-8");
-                        QString string = codec->toUnicode(content.toBase64(QByteArray::Base64Encoding));
+                        QString string = QString::fromUtf8(content.toBase64(QByteArray::Base64Encoding));
                         json_row[column_name] = string.toStdString();
                         break;
                     }

@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         bundle: [SQLCipher, SQLite]
-        os: [ubuntu-22.04, ubuntu-22.04-arm]
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
     steps:
       - if: inputs.NIGHTLY && inputs.NIGHTLY_DATE == ''
         run: exit 1
@@ -40,7 +40,7 @@ jobs:
       - name: Install and cache dependencies
         uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
         with:
-          packages: ccache libfuse2 libicu-dev libqcustomplot-dev libqscintilla2-qt5-dev libqt5svg5 qttools5-dev
+          packages: ccache libfuse2 libicu-dev libqcustomplot-dev libqscintilla2-qt6-dev libqt6svg6-dev qt6-base-dev qt6-l10n-tools qt6-tools-dev qt6-tools-dev-tools libgl1-mesa-dev
           version: ${{ matrix.os }}
 
       - if: matrix.bundle == 'SQLCipher'
@@ -117,7 +117,7 @@ jobs:
             VERSION="dev-$(git rev-parse --short HEAD)"
           fi
           export VERSION
-          QT_TRANSLATIONS=$(qmake -query QT_INSTALL_TRANSLATIONS)
+          QT_TRANSLATIONS=$(qmake6 -query QT_INSTALL_TRANSLATIONS)
           python3 tools/collect_qt_translations.py --qt-translations "$QT_TRANSLATIONS" --copy-to appdir/usr/translations
           LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib:$RUNNER_TEMP/sqlcipher/prefix/lib" "./linuxdeploy-$(uname -m).AppImage" --appdir=appdir --desktop-file=appdir/usr/share/applications/sqlitebrowser.desktop --plugin qt --output appimage
 
@@ -139,7 +139,7 @@ jobs:
       - if: ${{ !cancelled() }}
         name: Summary
         run: |
-          QT_VERSION=$(qmake --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
+          QT_VERSION=$(qmake6 --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
           if [ "${{ matrix.bundle }}" = "SQLCipher" ]; then
               OPENSSL_VERSION=$(openssl version 2> /dev/null | awk '{print $2}') || true
               SQLCIPHER_VERSION=$("$RUNNER_TEMP/sqlcipher/prefix/bin/sqlcipher" ":memory:" "PRAGMA cipher_version;" 2> /dev/null | awk '{print $1}') || true

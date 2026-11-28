@@ -29,11 +29,7 @@ SqlTextEdit::SqlTextEdit(QWidget* parent) :
     registerImage(SqlUiLexer::ApiCompleterIconIdColumn, QImage(":/icons/field"));
     registerImage(SqlUiLexer::ApiCompleterIconIdSchema, QImage(":/icons/database"));
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #define CAST_KEYS(k) QKeyCombination(k).toCombined()
-#else
-#define CAST_KEYS(k) k
-#endif
 
     // Remove command bindings that would interfere with our shortcutToggleComment
     QsciCommand * command = standardCommands()->boundTo(CAST_KEYS(Qt::ControlModifier | Qt::Key_Slash));

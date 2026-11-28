@@ -57,7 +57,7 @@ jobs:
         run: |
           brew tap sqlitebrowser/tap
           brew trust sqlitebrowser/tap
-          brew install sqlb-qt@5 sqlb-sqlcipher sqlb-sqlite sqlb-icu4c
+          brew install sqlb-qt@6 sqlb-sqlcipher sqlb-sqlite sqlb-icu4c
           npm install -g appdmg
 
       - name: Set up ccache
@@ -135,7 +135,7 @@ jobs:
       - if: ${{ !cancelled() }}
         name: Summary
         run: |
-          QT_VERSION=$("$(brew --prefix sqlb-qt@5)/bin/qmake" --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
+          QT_VERSION=$("$(brew --prefix sqlb-qt@6)/bin/qmake" --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
           if [ "${{ matrix.bundle }}" = "SQLCipher" ]; then
               OPENSSL_VERSION=$("$(brew --prefix sqlb-openssl@3)/bin/openssl" version 2> /dev/null | awk '{print $2}') || true
               SQLCIPHER_VERSION=$("$(brew --prefix sqlb-sqlcipher)/bin/sqlcipher" ":memory:" "PRAGMA cipher_version;" 2> /dev/null | awk '{print $1}') || true
