@@ -1,1321 +1,274 @@
-include_directories("${CMAKE_CURRENT_BINARY_DIR}" ..)
-
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
-
-find_package(${QT_MAJOR} REQUIRED COMPONENTS Test Widgets)
-if(QT_MAJOR STREQUAL "Qt6")
-    find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
-    set(QT5_COMPAT Qt6::Core5Compat)
-endif()
-
-# test-sqlobjects
-
-set(TESTSQLOBJECTS_SRC
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    testsqlobjects.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTSQLOBJECTS_HDR
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
-    testsqlobjects.h
-)
-
-add_executable(test-sqlobjects ${TESTSQLOBJECTS_HDR} ${TESTSQLOBJECTS_SRC})
-target_link_libraries(test-sqlobjects ${QT_MAJOR}::Test)
-add_test(NAME test-sqlobjects COMMAND $<TARGET_FILE:test-sqlobjects>)
-
-# test-import
-
-set(TESTIMPORT_SRC
-    ../csvparser.cpp
-    TestImport.cpp
-)
-
-set(TESTIMPORT_MOC_HDR
-    TestImport.h
-)
-
-add_executable(test-import ${TESTIMPORT_MOC_HDR} ${TESTIMPORT_SRC})
-target_link_libraries(test-import ${QT_MAJOR}::Test)
-add_test(NAME test-import COMMAND $<TARGET_FILE:test-import>)
-
-# test regex
-
-set(TESTREGEX_SRC
-    TestRegex.cpp
-    ../Data.cpp
-)
-
-set(TESTREGEX_HDR
-    ../Data.h
-    TestRegex.h
-)
-
-add_executable(test-regex ${TESTREGEX_HDR} ${TESTREGEX_SRC})
-target_link_libraries(test-regex ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT5_COMPAT})
-add_test(NAME test-regex COMMAND $<TARGET_FILE:test-regex>)
-
-# test global filter
-
-set(TESTGLOBALFILTER_SRC
-    TestGlobalFilter.cpp
-    GlobalFilterTestSupport.cpp
-    ../GlobalFilter.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-)
-
-set(TESTGLOBALFILTER_HDR
-    TestGlobalFilter.h
-    ../GlobalFilter.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-)
-
-add_executable(test-global-filter ${TESTGLOBALFILTER_HDR} ${TESTGLOBALFILTER_SRC})
-target_link_libraries(test-global-filter ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-global-filter COMMAND $<TARGET_FILE:test-global-filter>)
-if(WIN32)
-    set(_gf_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _gf_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _gf_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _gf_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTGLOBALFILTER_PATH "${_gf_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-global-filter PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
-endif()
-
-# test drop order
-
-set(TESTDROPORDER_SRC
-    TestDropOrder.cpp
-    ../sql/DropOrder.cpp
-    ../sql/ObjectIdentifier.cpp
-)
-
-set(TESTDROPORDER_HDR
-    TestDropOrder.h
-    ../sql/DropOrder.h
-    ../sql/ObjectIdentifier.h
-)
-
-add_executable(test-drop-order ${TESTDROPORDER_HDR} ${TESTDROPORDER_SRC})
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-drop-order PROPERTIES
-        AUTOUIC_OPTIONS "--connections=string"
-    )
-endif()
-target_link_libraries(test-drop-order ${QT_MAJOR}::Test ${LIBSQLITE_NAME})
-add_test(NAME test-drop-order COMMAND $<TARGET_FILE:test-drop-order>)
-set_tests_properties(test-drop-order PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-if(WIN32)
-    set(_do_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _do_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _do_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _do_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTDROPORDER_PATH "${_do_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-drop-order PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTDROPORDER_PATH}")
-endif()
-
-# test cache
-
-set(TESTCACHE_SRC
-    TestRowCache.cpp
-)
-
-set(TESTCACHE_HDR
-    TestRowCache.h
-)
-
-add_executable(test-cache ${TESTCACHE_HDR} ${TESTCACHE_SRC})
-target_link_libraries(test-cache ${QT_MAJOR}::Test)
-add_test(NAME test-cache COMMAND $<TARGET_FILE:test-cache>)
-
-
-# --- Added from PR #4262 ---
-
-add_executable(test-browse-settings TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp)
-target_link_libraries(test-browse-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
-add_test(NAME test-browse-settings COMMAND $<TARGET_FILE:test-browse-settings>)
-
-
-# --- Added from PR #4225 ---
-
-# test table model
-
-set(TESTTABLEMODEL_SRC
-    TestTableModel.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
+# Shared core static library compiled once and linked by test executables
+add_library(db4s_core STATIC
     ../sqlitedb.cpp
-    ../CipherSettings.cpp
-    ../CipherDialog.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTTABLEMODEL_HDR
-    TestTableModel.h
-)
-
-add_executable(test-table-model ${TESTTABLEMODEL_HDR} ${TESTTABLEMODEL_SRC})
-target_link_libraries(test-table-model ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-if(QT_MAJOR STREQUAL "Qt6")
-    # Same as for the main target: the .ui files connect to slots that only exist in Qt5 unless connections are by string
-    set_target_properties(test-table-model PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-add_test(NAME test-table-model COMMAND $<TARGET_FILE:test-table-model>)
-if(WIN32)
-    # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
-    set_tests_properties(test-table-model PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
-endif()
-
-
-# --- Added from PR #4233 ---
-
-# test run sql
-
-set(TESTRUNSQL_SRC
-    TestRunSql.cpp
-    ../RunSql.cpp
-    ../sqlitedb.cpp
+    ../sqlitedb.h
     ../sqlitetablemodel.cpp
+    ../sqlitetablemodel.h
     ../RowLoader.cpp
+    ../RowLoader.h
+    ../RowCache.h
     ../CipherDialog.cpp
+    ../CipherDialog.h
     ../CipherDialog.ui
     ../CipherSettings.cpp
-    ../Settings.cpp
-    ../Data.cpp
-    ../CondFormat.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTRUNSQL_HDR
-    TestRunSql.h
-    ../RunSql.h
-    ../sqlitedb.h
-)
-
-add_executable(test-run-sql ${TESTRUNSQL_HDR} ${TESTRUNSQL_SRC})
-target_link_libraries(test-run-sql ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-run-sql PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-add_test(NAME test-run-sql COMMAND $<TARGET_FILE:test-run-sql>)
-set_tests_properties(test-run-sql PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-if(WIN32)
-    set(_rs_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _rs_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _rs_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _rs_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTRUNSQL_PATH "${_rs_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-run-sql PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTRUNSQL_PATH}")
-endif()
-
-
-# --- Added from PR #4234 ---
-
-# test duplicate record
-
-set(TESTDUPLICATERECORD_SRC
-    TestDuplicateRecord.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTDUPLICATERECORD_HDR
-    TestDuplicateRecord.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
     ../CipherSettings.h
+    ../CondFormat.cpp
     ../CondFormat.h
+    ../Data.cpp
     ../Data.h
+    ../Settings.cpp
     ../Settings.h
+    ../sql/sqlitetypes.cpp
     ../sql/sqlitetypes.h
+    ../sql/Query.cpp
     ../sql/Query.h
+    ../sql/ObjectIdentifier.cpp
     ../sql/ObjectIdentifier.h
+    ../sql/parser/ParserDriver.cpp
     ../sql/parser/ParserDriver.h
+    ../sql/parser/sqlite3_lexer.cpp
     ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
+    ../sql/parser/sqlite3_parser.cpp
     ../sql/parser/sqlite3_parser.hpp
 )
+target_include_directories(db4s_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_include_directories(db4s_core SYSTEM PUBLIC ${CMAKE_SOURCE_DIR}/libs/json)
+set_target_properties(db4s_core PROPERTIES AUTOUIC_OPTIONS "--connections=string")
+target_link_libraries(db4s_core PUBLIC
+    Qt6::Widgets
+    Qt6::PrintSupport
+    Qt6::Concurrent
+    Qt6::Core5Compat
+    ${LIBSQLITE_NAME}
+)
 
-add_executable(test-duplicate-record ${TESTDUPLICATERECORD_HDR} ${TESTDUPLICATERECORD_SRC} ../CipherDialog.ui)
-target_include_directories(test-duplicate-record SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-duplicate-record PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-duplicate-record ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-duplicate-record COMMAND $<TARGET_FILE:test-duplicate-record>)
+# Compute shared Windows DLL PATH for test execution
 if(WIN32)
-    set(_dr_extra_paths "")
+    set(_db4s_test_extra_paths "")
     foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _dr_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
+        list(APPEND _db4s_test_extra_paths "${_p}" "${_p}/bin")
         if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _dr_extra_paths "${_p}/bin/x64")
+            list(APPEND _db4s_test_extra_paths "${_p}/bin/x64")
         else()
-            list(APPEND _dr_extra_paths "${_p}/bin/x86")
+            list(APPEND _db4s_test_extra_paths "${_p}/bin/x86")
         endif()
     endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTDUPLICATERECORD_PATH "${_dr_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-duplicate-record PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTDUPLICATERECORD_PATH}")
-else()
-    set_tests_properties(test-duplicate-record PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    string(REPLACE ";" "\\;" DB4S_TEST_WIN_PATH "${_db4s_test_extra_paths};$ENV{PATH}")
 endif()
 
+# Helper function to register a DB4S unit test target
+function(add_db4s_test TARGET_NAME)
+    cmake_parse_arguments(ARG "NO_CORE;OFFSCREEN" "" "SOURCES;LIBS;INCLUDES;RESOURCES" ${ARGN})
 
-# --- Added from PR #4243 ---
+    add_executable(${TARGET_NAME} ${ARG_SOURCES} ${ARG_RESOURCES})
+    set_target_properties(${TARGET_NAME} PROPERTIES AUTOUIC_OPTIONS "--connections=string")
 
-# test row loader
+    target_include_directories(${TARGET_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/src ${ARG_INCLUDES})
 
-set(TESTROWLOADER_SRC
-    TestRowLoader.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
+    target_link_libraries(${TARGET_NAME} PRIVATE Qt6::Test ${ARG_LIBS})
+    if(NOT ARG_NO_CORE)
+        target_link_libraries(${TARGET_NAME} PRIVATE db4s_core)
+    endif()
 
-set(TESTROWLOADER_HDR
-    TestRowLoader.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
-)
+    add_test(NAME ${TARGET_NAME} COMMAND $<TARGET_FILE:${TARGET_NAME}>)
 
-add_executable(test-row-loader ${TESTROWLOADER_HDR} ${TESTROWLOADER_SRC} ../CipherDialog.ui)
-target_include_directories(test-row-loader SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-row-loader PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-row-loader ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-row-loader COMMAND $<TARGET_FILE:test-row-loader>)
-if(WIN32)
-    set(_rl_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _rl_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _rl_extra_paths "${_p}/bin/x64")
+    if(WIN32)
+        if(ARG_OFFSCREEN)
+            set_tests_properties(${TARGET_NAME} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${DB4S_TEST_WIN_PATH}")
         else()
-            list(APPEND _rl_extra_paths "${_p}/bin/x86")
+            set_tests_properties(${TARGET_NAME} PROPERTIES ENVIRONMENT "PATH=${DB4S_TEST_WIN_PATH}")
         endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTROWLOADER_PATH "${_rl_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-row-loader PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTROWLOADER_PATH}")
-else()
-    set_tests_properties(test-row-loader PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
+    elseif(ARG_OFFSCREEN)
+        set_tests_properties(${TARGET_NAME} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    endif()
+endfunction()
 
+# --- Pure / lightweight unit tests ---
 
-# --- Added from PR #4245 ---
-
-# test paste
-
-set(TESTPASTE_SRC
-    TestPaste.cpp
-    ../ExtendedTableWidget.cpp
-    ../FilterTableHeader.cpp
-    ../FilterLineEdit.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-sqlobjects
+    SOURCES testsqlobjects.cpp testsqlobjects.h
 )
 
-set(TESTPASTE_HDR
-    TestPaste.h
-    ../ExtendedTableWidget.h
-    ../FilterTableHeader.h
-    ../FilterLineEdit.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-import NO_CORE
+    SOURCES TestImport.cpp TestImport.h ../csvparser.cpp ../csvparser.h
 )
 
-add_executable(test-paste ${TESTPASTE_HDR} ${TESTPASTE_SRC} ../CipherDialog.ui)
-target_include_directories(test-paste SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-paste PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-paste ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${QT_MAJOR}::PrintSupport ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-paste COMMAND $<TARGET_FILE:test-paste>)
-if(WIN32)
-    set(_paste_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _paste_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _paste_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _paste_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTPASTE_PATH "${_paste_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-paste PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTPASTE_PATH}")
-else()
-    set_tests_properties(test-paste PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-
-# --- Added from PR #4248 ---
-
-# test row loader
-
-set(TESTROWCOUNT_SRC
-    TestRowCount.cpp
-    ../RowLoader.cpp
+add_db4s_test(test-regex
+    SOURCES TestRegex.cpp TestRegex.h
 )
 
-set(TESTROWCOUNT_HDR
-    TestRowCount.h
-    ../RowLoader.h
-    ../RowCache.h
+add_db4s_test(test-global-filter
+    SOURCES TestGlobalFilter.cpp TestGlobalFilter.h GlobalFilterTestSupport.cpp ../GlobalFilter.cpp ../GlobalFilter.h
 )
 
-add_executable(test-row-count ${TESTROWCOUNT_HDR} ${TESTROWCOUNT_SRC})
-target_link_libraries(test-row-count ${QT_MAJOR}::Test ${LIBSQLITE_NAME})
-add_test(NAME test-row-count COMMAND $<TARGET_FILE:test-row-count>)
-if(WIN32)
-    set(_rl_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _rl_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _rl_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _rl_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\;" TESTROWCOUNT_PATH "${_rl_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-row-count PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTROWCOUNT_PATH}")
-else()
-    set_tests_properties(test-row-count PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# test settings
-
-set(TESTSETTINGS_SRC
-    TestSettings.cpp
-    ../Settings.cpp
+add_db4s_test(test-drop-order NO_CORE
+    SOURCES TestDropOrder.cpp TestDropOrder.h ../sql/DropOrder.cpp ../sql/DropOrder.h ../sql/ObjectIdentifier.cpp ../sql/ObjectIdentifier.h
+    LIBS ${LIBSQLITE_NAME}
 )
 
-set(TESTSETTINGS_HDR
-    TestSettings.h
-    ../Settings.h
+add_db4s_test(test-cache NO_CORE
+    SOURCES TestRowCache.cpp TestRowCache.h
 )
 
-add_executable(test-settings ${TESTSETTINGS_HDR} ${TESTSETTINGS_SRC})
-target_link_libraries(test-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
-add_test(NAME test-settings COMMAND $<TARGET_FILE:test-settings>)
-set_tests_properties(test-settings PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-
-# test plot dock
-
-set(TESTPLOTDOCK_SRC
-    TestPlotDock.cpp
-    ../PlotDock.cpp
-    ../Palette.cpp
-    ../FileDialog.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-browse-settings NO_CORE
+    SOURCES TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp
+    LIBS Qt6::Widgets
 )
 
-set(TESTPLOTDOCK_HDR
-    TestPlotDock.h
-    ../PlotDock.h
-    ../Palette.h
-    ../FileDialog.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-row-count
+    SOURCES TestRowCount.cpp TestRowCount.h
 )
 
-add_executable(test-plot-dock ${TESTPLOTDOCK_HDR} ${TESTPLOTDOCK_SRC} ../CipherDialog.ui ../PlotDock.ui)
-target_include_directories(test-plot-dock SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-plot-dock PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-plot-dock ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${QT_MAJOR}::PrintSupport QCustomPlot::QCustomPlot ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-plot-dock COMMAND $<TARGET_FILE:test-plot-dock>)
-if(WIN32)
-    set(_pd_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _pd_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _pd_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _pd_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\;" TESTPLOTDOCK_PATH "${_pd_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-plot-dock PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTPLOTDOCK_PATH}")
-else()
-    set_tests_properties(test-plot-dock PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-
-# --- Added from PR #4244 (TestRunSqlLines) ---
-set(TESTRUNSQLLINES_SRC
-    TestRunSqlLines.cpp
-    ../RunSql.cpp
-    ../sqlitedb.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-set(TESTRUNSQLLINES_HDR
-    TestRunSqlLines.h
-    ../RunSql.h
-    ../sqlitedb.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_parser.hpp
-)
-add_executable(test-run-sql-lines ${TESTRUNSQLLINES_HDR} ${TESTRUNSQLLINES_SRC} ../CipherDialog.ui)
-target_include_directories(test-run-sql-lines SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-run-sql-lines PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-run-sql-lines ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-run-sql-lines COMMAND $<TARGET_FILE:test-run-sql-lines>)
-set_tests_properties(test-run-sql-lines PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-
-# --- Added from PR #4227 ---
-
-# test JSONB detection
-
-set(TESTJSONB_SRC
-    TestJsonb.cpp
-    ../JsonbUtil.cpp
+add_db4s_test(test-settings
+    SOURCES TestSettings.cpp TestSettings.h
 )
 
-set(TESTJSONB_HDR
-    TestJsonb.h
-    ../JsonbUtil.h
+add_db4s_test(test-jsonb NO_CORE
+    SOURCES TestJsonb.cpp TestJsonb.h ../JsonbUtil.cpp ../JsonbUtil.h
+    LIBS ${LIBSQLITE_NAME}
 )
 
-add_executable(test-jsonb ${TESTJSONB_HDR} ${TESTJSONB_SRC})
-target_link_libraries(test-jsonb ${QT_MAJOR}::Test ${LIBSQLITE_NAME})
-add_test(NAME test-jsonb COMMAND $<TARGET_FILE:test-jsonb>)
-if(WIN32)
-    # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
-    set_tests_properties(test-jsonb PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
-endif()
-
-# test edit dialog
-
-set(TESTEDITDIALOG_SRC
-    TestEditDialog.cpp
-    ../EditDialog.cpp
-    ../EditDialog.ui
-    ../docktextedit.cpp
-    ../sqltextedit.cpp
-    ../ExtendedScintilla.cpp
-    ../FindReplaceDialog.cpp
-    ../FindReplaceDialog.ui
-    ../ImageViewer.cpp
-    ../ImageViewer.ui
-    ../FileDialog.cpp
-    ../SqlUiLexer.cpp
-    ../JsonbUtil.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherSettings.cpp
-    ../CipherDialog.cpp
-    ../CipherDialog.ui
-    ../CondFormat.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-explain-tree NO_CORE OFFSCREEN
+    SOURCES TestExplainTree.cpp TestExplainTree.h ../ExplainTree.cpp ../ExplainTree.h
+    LIBS Qt6::Widgets ${LIBSQLITE_NAME}
 )
 
-set(TESTEDITDIALOG_HDR
-    TestEditDialog.h
+add_db4s_test(test-sort-cycle NO_CORE
+    SOURCES TestSortCycle.cpp TestSortCycle.h ../sql/Query.cpp ../sql/Query.h ../sql/ObjectIdentifier.cpp ../sql/ObjectIdentifier.h
 )
 
-add_executable(test-edit-dialog ${TESTEDITDIALOG_HDR} ${TESTEDITDIALOG_SRC})
-target_include_directories(test-edit-dialog PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-target_link_libraries(test-edit-dialog ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${QT_MAJOR}::Xml ${QT_MAJOR}::PrintSupport
-    QHexEdit::QHexEdit QScintilla::QScintilla ${LIBSQLITE_NAME} ${QT5_COMPAT})
-if(QT_MAJOR STREQUAL "Qt6")
-    # Same as for the main target: the .ui files connect to slots that only exist in Qt5 unless connections are by string
-    set_target_properties(test-edit-dialog PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-add_test(NAME test-edit-dialog COMMAND $<TARGET_FILE:test-edit-dialog>)
-if(WIN32)
-    # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
-    set_tests_properties(test-edit-dialog PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
-endif()
+add_db4s_test(test-action-shortcuts NO_CORE OFFSCREEN
+    SOURCES TestActionShortcuts.cpp TestActionShortcuts.h
+    LIBS Qt6::Widgets
+)
+target_compile_definitions(test-action-shortcuts PRIVATE SOURCE_DIR="${CMAKE_SOURCE_DIR}/src")
 
-# --- Added from PR #4228 ---
-find_package(${QT_MAJOR} REQUIRED COMPONENTS Concurrent PrintSupport Test Widgets)
+# --- Core database, model & worker tests ---
 
-# test edit table dialog
-
-set(TESTEDITTABLE_SRC
-    TestEditTableDialog.cpp
-    ../EditTableDialog.cpp
-    ../ForeignKeyEditorDelegate.cpp
-    ../SelectItemsPopup.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../Settings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../sqltextedit.cpp
-    ../SqlUiLexer.cpp
-    ../ExtendedScintilla.cpp
-    ../FindReplaceDialog.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-table-model OFFSCREEN
+    SOURCES TestTableModel.cpp TestTableModel.h
 )
 
-set(TESTEDITTABLE_HDR
-    TestEditTableDialog.h
-    ../EditTableDialog.h
-    ../ForeignKeyEditorDelegate.h
-    ../SelectItemsPopup.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../Settings.h
-    ../CondFormat.h
-    ../Data.h
-    ../CipherDialog.h
+add_db4s_test(test-run-sql OFFSCREEN
+    SOURCES TestRunSql.cpp TestRunSql.h ../RunSql.cpp ../RunSql.h
 )
 
-add_executable(test-edit-table ${TESTEDITTABLE_HDR} ${TESTEDITTABLE_SRC} ../CipherDialog.ui)
-target_include_directories(test-edit-table PRIVATE "${PROJECT_BINARY_DIR}")
-target_link_libraries(test-edit-table ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${QT_MAJOR}::PrintSupport QScintilla::QScintilla ${LIBSQLITE_NAME} ${QT5_COMPAT})
-if(QT_MAJOR STREQUAL "Qt6")
-    # Same as for the main target: the .ui files connect to slots that only exist in Qt5 unless connections are by string
-    set_target_properties(test-edit-table PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-add_test(NAME test-edit-table COMMAND $<TARGET_FILE:test-edit-table>)
-if(WIN32)
-    # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
-    set_tests_properties(test-edit-table PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
-endif()
-
-# --- Added from PR #4237 ---
-
-# test explain tree
-
-set(TESTEXPLAINTREE_SRC
-    TestExplainTree.cpp
-    ../ExplainTree.cpp
+add_db4s_test(test-run-sql-lines OFFSCREEN
+    SOURCES TestRunSqlLines.cpp TestRunSqlLines.h ../RunSql.cpp ../RunSql.h
 )
 
-set(TESTEXPLAINTREE_HDR
-    TestExplainTree.h
-    ../ExplainTree.h
+add_db4s_test(test-duplicate-record OFFSCREEN
+    SOURCES TestDuplicateRecord.cpp TestDuplicateRecord.h
 )
 
-add_executable(test-explain-tree ${TESTEXPLAINTREE_HDR} ${TESTEXPLAINTREE_SRC})
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-explain-tree PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-explain-tree ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${LIBSQLITE_NAME})
-add_test(NAME test-explain-tree COMMAND $<TARGET_FILE:test-explain-tree>)
-set(TESTEXPLAINTREE_ENV "QT_QPA_PLATFORM=offscreen")
-if(WIN32)
-    set(_et_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _et_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _et_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _et_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTEXPLAINTREE_PATH "${_et_extra_paths};$ENV{PATH}")
-    list(APPEND TESTEXPLAINTREE_ENV "PATH=${TESTEXPLAINTREE_PATH}")
-endif()
-set_tests_properties(test-explain-tree PROPERTIES ENVIRONMENT "${TESTEXPLAINTREE_ENV}")
-
-# --- Added from PR #4239 ---
-
-# test sort cycle
-
-set(TESTSORTCYCLE_SRC
-    TestSortCycle.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
+add_db4s_test(test-row-loader OFFSCREEN
+    SOURCES TestRowLoader.cpp TestRowLoader.h
 )
 
-set(TESTSORTCYCLE_HDR
-    TestSortCycle.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
+add_db4s_test(test-result-sort OFFSCREEN
+    SOURCES TestResultSort.cpp TestResultSort.h
 )
 
-add_executable(test-sort-cycle ${TESTSORTCYCLE_HDR} ${TESTSORTCYCLE_SRC})
-target_link_libraries(test-sort-cycle ${QT_MAJOR}::Test)
-add_test(NAME test-sort-cycle COMMAND $<TARGET_FILE:test-sort-cycle>)
-set_tests_properties(test-sort-cycle PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-
-# test action shortcuts
-
-set(TESTACTIONSHORTCUTS_SRC
-    TestActionShortcuts.cpp
+add_db4s_test(test-blob-display OFFSCREEN
+    SOURCES TestBlobDisplay.cpp TestBlobDisplay.h
 )
 
-set(TESTACTIONSHORTCUTS_HDR
-    TestActionShortcuts.h
+add_db4s_test(test-locale-numbers OFFSCREEN
+    SOURCES TestLocaleNumbers.cpp TestLocaleNumbers.h
 )
 
-add_executable(test-action-shortcuts ${TESTACTIONSHORTCUTS_HDR} ${TESTACTIONSHORTCUTS_SRC})
-target_compile_definitions(test-action-shortcuts PRIVATE SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(test-action-shortcuts ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
-add_test(NAME test-action-shortcuts COMMAND $<TARGET_FILE:test-action-shortcuts>)
-set_tests_properties(test-action-shortcuts PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# --- Widget & dialog tests ---
 
-# --- Added from PR #4241 ---
-
-# test result sort
-
-set(TESTRESULTSORT_SRC
-    TestResultSort.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-paste OFFSCREEN
+    SOURCES
+        TestPaste.cpp TestPaste.h
+        ../ExtendedTableWidget.cpp ../ExtendedTableWidget.h
+        ../FilterTableHeader.cpp ../FilterTableHeader.h
+        ../FilterLineEdit.cpp ../FilterLineEdit.h
+        ../BrowseDataTableSettings.cpp
 )
 
-set(TESTRESULTSORT_HDR
-    TestResultSort.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-extended-table-widget OFFSCREEN
+    SOURCES
+        TestExtendedTableWidget.cpp TestExtendedTableWidget.h
+        ../ExtendedTableWidget.cpp ../ExtendedTableWidget.h
+        ../FilterTableHeader.cpp ../FilterTableHeader.h
+        ../FilterLineEdit.cpp ../FilterLineEdit.h
+        ../BrowseDataTableSettings.cpp
 )
 
-add_executable(test-result-sort ${TESTRESULTSORT_HDR} ${TESTRESULTSORT_SRC} ../CipherDialog.ui)
-target_include_directories(test-result-sort SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-result-sort PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-result-sort ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-result-sort COMMAND $<TARGET_FILE:test-result-sort>)
-if(WIN32)
-    set(_rs_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _rs_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _rs_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _rs_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTRESULTSORT_PATH "${_rs_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-result-sort PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTRESULTSORT_PATH}")
-else()
-    set_tests_properties(test-result-sort PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# test blob display
-
-set(TESTBLOBDISPLAY_SRC
-    TestBlobDisplay.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-plot-dock OFFSCREEN
+    SOURCES
+        TestPlotDock.cpp TestPlotDock.h
+        ../PlotDock.cpp ../PlotDock.h ../PlotDock.ui
+        ../Palette.cpp ../Palette.h
+        ../FileDialog.cpp ../FileDialog.h
+        ../BrowseDataTableSettings.cpp
+    LIBS qcustomplot
 )
 
-set(TESTBLOBDISPLAY_HDR
-    TestBlobDisplay.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-edit-dialog OFFSCREEN
+    SOURCES
+        TestEditDialog.cpp TestEditDialog.h
+        ../EditDialog.cpp ../EditDialog.h ../EditDialog.ui
+        ../docktextedit.cpp ../docktextedit.h
+        ../sqltextedit.cpp ../sqltextedit.h
+        ../ExtendedScintilla.cpp ../ExtendedScintilla.h
+        ../SqlUiLexer.cpp ../SqlUiLexer.h
+        ../FindReplaceDialog.cpp ../FindReplaceDialog.h ../FindReplaceDialog.ui
+        ../ImageViewer.cpp ../ImageViewer.h
+        ../FileDialog.cpp ../FileDialog.h
+        ../JsonbUtil.cpp ../JsonbUtil.h
+        ../Palette.cpp ../Palette.h
+    LIBS Qt6::Xml QScintilla::QScintilla qhexedit
+    RESOURCES ../icons/icons.qrc
 )
 
-add_executable(test-blob-display ${TESTBLOBDISPLAY_HDR} ${TESTBLOBDISPLAY_SRC} ../CipherDialog.ui)
-target_include_directories(test-blob-display SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-blob-display PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-blob-display ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-blob-display COMMAND $<TARGET_FILE:test-blob-display>)
-if(WIN32)
-    set(_bd_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _bd_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _bd_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _bd_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTBLOBDISPLAY_PATH "${_bd_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-blob-display PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTBLOBDISPLAY_PATH}")
-else()
-    set_tests_properties(test-blob-display PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# --- Added from PR #4246 ---
-
-# test import csv dialog
-
-set(TESTIMPORTCSVDIALOG_SRC
-    TestImportCsvDialog.cpp
-    ../ImportCsvDialog.cpp
-    ../csvparser.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-edit-table OFFSCREEN
+    SOURCES
+        TestEditTableDialog.cpp TestEditTableDialog.h
+        ../EditTableDialog.cpp ../EditTableDialog.h ../EditTableDialog.ui
+        ../ForeignKeyEditorDelegate.cpp ../ForeignKeyEditorDelegate.h
+        ../SelectItemsPopup.cpp ../SelectItemsPopup.h ../SelectItemsPopup.ui
+        ../sqltextedit.cpp ../sqltextedit.h
+        ../ExtendedScintilla.cpp ../ExtendedScintilla.h
+        ../SqlUiLexer.cpp ../SqlUiLexer.h
+        ../FindReplaceDialog.cpp ../FindReplaceDialog.h ../FindReplaceDialog.ui
+    LIBS QScintilla::QScintilla
+    RESOURCES ../icons/icons.qrc
 )
 
-set(TESTIMPORTCSVDIALOG_HDR
-    TestImportCsvDialog.h
-    ../ImportCsvDialog.h
-    ../csvparser.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-import-csv-dialog OFFSCREEN
+    SOURCES
+        TestImportCsvDialog.cpp TestImportCsvDialog.h
+        ../ImportCsvDialog.cpp ../ImportCsvDialog.h ../ImportCsvDialog.ui
+        ../csvparser.cpp ../csvparser.h
 )
 
-add_executable(test-import-csv-dialog ${TESTIMPORTCSVDIALOG_HDR} ${TESTIMPORTCSVDIALOG_SRC} ../ImportCsvDialog.ui ../CipherDialog.ui)
-target_include_directories(test-import-csv-dialog SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-import-csv-dialog PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-import-csv-dialog ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-import-csv-dialog COMMAND $<TARGET_FILE:test-import-csv-dialog>)
-if(WIN32)
-    set(_icd_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _icd_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _icd_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _icd_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\;" TESTIMPORTCSVDIALOG_PATH "${_icd_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-import-csv-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTIMPORTCSVDIALOG_PATH}")
-else()
-    set_tests_properties(test-import-csv-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# --- Added from PR #4249 ---
-
-# test sql editor
-
-set(TESTSQLEDITOR_SRC
-    TestSqlEditor.cpp
-    SqlEditorTestSupport.cpp
-    ../sqltextedit.cpp
-    ../docktextedit.cpp
-    ../ExtendedScintilla.cpp
-    ../FindReplaceDialog.cpp
-    ../SqlUiLexer.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/Query.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-import-csv-options OFFSCREEN
+    SOURCES
+        TestImportCsvOptions.cpp TestImportCsvOptions.h
+        ../ImportCsvDialog.cpp ../ImportCsvDialog.h ../ImportCsvDialog.ui
+        ../csvparser.cpp ../csvparser.h
 )
 
-set(TESTSQLEDITOR_HDR
-    TestSqlEditor.h
-    ../sqltextedit.h
-    ../docktextedit.h
-    ../ExtendedScintilla.h
-    ../FindReplaceDialog.h
-    ../SqlUiLexer.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
+add_db4s_test(test-sql-editor OFFSCREEN
+    SOURCES
+        TestSqlEditor.cpp TestSqlEditor.h
+        SqlEditorTestSupport.cpp
+        ../sqltextedit.cpp ../sqltextedit.h
+        ../docktextedit.cpp ../docktextedit.h
+        ../ExtendedScintilla.cpp ../ExtendedScintilla.h
+        ../SqlUiLexer.cpp ../SqlUiLexer.h
+        ../FindReplaceDialog.cpp ../FindReplaceDialog.h ../FindReplaceDialog.ui
+    LIBS QScintilla::QScintilla
+    RESOURCES ../icons/icons.qrc
 )
 
-add_executable(test-sql-editor ${TESTSQLEDITOR_HDR} ${TESTSQLEDITOR_SRC} ../FindReplaceDialog.ui)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-sql-editor PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-sql-editor ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::PrintSupport QScintilla::QScintilla ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-sql-editor COMMAND $<TARGET_FILE:test-sql-editor>)
-if(WIN32)
-    set(_se_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _se_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _se_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _se_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTSQLEDITOR_PATH "${_se_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-sql-editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTSQLEDITOR_PATH}")
-else()
-    set_tests_properties(test-sql-editor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# --- Added from PR #4250 ---
-
-# test extended table widget
-
-set(TESTEXTENDEDTABLEWIDGET_SRC
-    TestExtendedTableWidget.cpp
-    ../ExtendedTableWidget.cpp
-    ../FilterTableHeader.cpp
-    ../FilterLineEdit.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
+add_db4s_test(test-project-file OFFSCREEN
+    SOURCES
+        TestProjectFile.cpp TestProjectFile.h
+        ../ProjectFile.cpp ../ProjectFile.h
+        ../GlobalFilter.cpp ../GlobalFilter.h
+        ../BrowseDataTableSettings.cpp
 )
-
-set(TESTEXTENDEDTABLEWIDGET_HDR
-    TestExtendedTableWidget.h
-    ../ExtendedTableWidget.h
-    ../FilterTableHeader.h
-    ../FilterLineEdit.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
-)
-
-add_executable(test-extended-table-widget ${TESTEXTENDEDTABLEWIDGET_HDR} ${TESTEXTENDEDTABLEWIDGET_SRC} ../CipherDialog.ui)
-target_include_directories(test-extended-table-widget SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-extended-table-widget PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-extended-table-widget ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::PrintSupport ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-extended-table-widget COMMAND $<TARGET_FILE:test-extended-table-widget>)
-if(WIN32)
-    set(_etw_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _etw_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _etw_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _etw_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\;" TESTEXTENDEDTABLEWIDGET_PATH "${_etw_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-extended-table-widget PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTEXTENDEDTABLEWIDGET_PATH}")
-else()
-    set_tests_properties(test-extended-table-widget PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# --- Added from PR #4251 ---
-
-# test import csv dialog options
-
-set(TESTIMPORTCSVOPTIONS_SRC
-    TestImportCsvOptions.cpp
-    ../ImportCsvDialog.cpp
-    ../csvparser.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTIMPORTCSVOPTIONS_HDR
-    TestImportCsvOptions.h
-    ../ImportCsvDialog.h
-    ../csvparser.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
-)
-
-add_executable(test-import-csv-options ${TESTIMPORTCSVOPTIONS_HDR} ${TESTIMPORTCSVOPTIONS_SRC} ../ImportCsvDialog.ui ../CipherDialog.ui)
-target_include_directories(test-import-csv-options SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-import-csv-options PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-import-csv-options ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-import-csv-options COMMAND $<TARGET_FILE:test-import-csv-options>)
-if(WIN32)
-    set(_ico_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _ico_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _ico_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _ico_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTIMPORTCSVOPTIONS_PATH "${_ico_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-import-csv-options PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTIMPORTCSVOPTIONS_PATH}")
-else()
-    set_tests_properties(test-import-csv-options PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
-# test locale numbers
-
-set(TESTLOCALENUMBERS_SRC
-    TestLocaleNumbers.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-
-set(TESTLOCALENUMBERS_HDR
-    TestLocaleNumbers.h
-    ../sqlitedb.h
-    ../sqlitetablemodel.h
-    ../RowLoader.h
-    ../RowCache.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_location.h
-    ../sql/parser/sqlite3_parser.hpp
-)
-
-add_executable(test-locale-numbers ${TESTLOCALENUMBERS_HDR} ${TESTLOCALENUMBERS_SRC} ../CipherDialog.ui)
-target_include_directories(test-locale-numbers SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-locale-numbers PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-locale-numbers ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-locale-numbers COMMAND $<TARGET_FILE:test-locale-numbers>)
-if(WIN32)
-    set(_ln_extra_paths "")
-    foreach(_p IN LISTS CMAKE_PREFIX_PATH)
-        list(APPEND _ln_extra_paths "${_p}" "${_p}/bin")
-        # OpenSSL 3 Universal installer layout: bin/x86, bin/x64
-        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-            list(APPEND _ln_extra_paths "${_p}/bin/x64")
-        else()
-            list(APPEND _ln_extra_paths "${_p}/bin/x86")
-        endif()
-    endforeach()
-    # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
-    string(REPLACE ";" "\\;" TESTLOCALENUMBERS_PATH "${_ln_extra_paths};$ENV{PATH}")
-    set_tests_properties(test-locale-numbers PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTLOCALENUMBERS_PATH}")
-else()
-    set_tests_properties(test-locale-numbers PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()

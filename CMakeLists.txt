@@ -206,6 +206,8 @@ target_sources(${PROJECT_NAME}
     src/ExplainTree.cpp
     src/ForeignKeyEditorDelegate.cpp
     src/PlotDock.cpp
+    src/ProjectFile.cpp
+    src/SqlExecutionController.cpp
     src/FindReplaceDialog.cpp
     src/ExtendedScintilla.cpp
     src/FileExtensionManager.cpp
