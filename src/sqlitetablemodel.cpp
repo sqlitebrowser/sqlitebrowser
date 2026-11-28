@@ -1,4 +1,4 @@
-﻿#include "sqlitetablemodel.h"
+#include "sqlitetablemodel.h"
 #include "sqlitedb.h"
 #include "sqlite.h"
 #include "Settings.h"
@@ -464,11 +464,11 @@ QVariant SqliteTableModel::data(const QModelIndex &index, int role) const
         bool converted = false;
         // For the edit role, return the data according to its column type if possible.
         if(m_vDataTypes.at(column) == SQLITE_INTEGER &&
-           decodedData.canConvert(QMetaType::LongLong)) {
-            converted = convertedData.convert(QMetaType::LongLong);
+           decodedData.canConvert(QMetaType(QMetaType::LongLong))) {
+            converted = convertedData.convert(QMetaType(QMetaType::LongLong));
         } else if(m_vDataTypes.at(column) == SQLITE_FLOAT &&
-                  decodedData.canConvert(QMetaType::Double)) {
-            converted = convertedData.convert(QMetaType::Double);
+                  decodedData.canConvert(QMetaType(QMetaType::Double))) {
+            converted = convertedData.convert(QMetaType(QMetaType::Double));
         }
         return converted? convertedData : decodedData;
     } else if(role == Qt::FontRole) {

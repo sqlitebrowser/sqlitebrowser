@@ -24,11 +24,11 @@ FileExtensionManager::FileExtensionManager(QStringList init, QWidget *parent) :
         i++;
     }
 
-    connect(ui->buttonAdd, SIGNAL(clicked(bool)), this, SLOT(addItem()));
-    connect(ui->buttonRemove, SIGNAL(clicked(bool)), this, SLOT(removeItem()));
+    connect(ui->buttonAdd, &QAbstractButton::clicked, this, &FileExtensionManager::addItem);
+    connect(ui->buttonRemove, &QAbstractButton::clicked, this, &FileExtensionManager::removeItem);
 
-    connect(ui->buttonDown, SIGNAL(clicked(bool)), this, SLOT(downItem()));
-    connect(ui->buttonUp, SIGNAL(clicked(bool)), this, SLOT(upItem()));
+    connect(ui->buttonDown, &QAbstractButton::clicked, this, &FileExtensionManager::downItem);
+    connect(ui->buttonUp, &QAbstractButton::clicked, this, &FileExtensionManager::upItem);
 }
 
 FileExtensionManager::~FileExtensionManager()

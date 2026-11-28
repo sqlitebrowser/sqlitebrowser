@@ -44,7 +44,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent, Tabs tab)
 
     loadSettings();
 
-    connect(ui->appStyleCombo, SIGNAL(currentIndexChanged(int)), this, SLOT(adjustColorsToStyle(int)));
+    connect(ui->appStyleCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PreferencesDialog::adjustColorsToStyle);
 
     // Avoid different heights due to having check boxes or not
     ui->treeSyntaxHighlighting->setUniformRowHeights(true);
