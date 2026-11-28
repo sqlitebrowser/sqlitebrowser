@@ -580,7 +580,9 @@ void TableBrowser::refresh()
     // Retrieve the stored data for this table if there is any. If there are no settings for this table,
     // this will insert and return a settings object with default values.
     const sqlb::ObjectIdentifier tablename = currentlyBrowsedTableName();
-    const BrowseDataTableSettings& storedData = m_settings[tablename];
+    BrowseDataTableSettings& storedData = m_settings[tablename];
+    if(const auto table = db->getTableByName(tablename))
+        storedData.updateColumnNames(table->fieldNames());
 
     // Set column widths to match contents when no column widths were provided in the stored settings.
     // This needs to be done before setting the query because the data is returned asynchronously and
