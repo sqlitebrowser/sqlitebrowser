@@ -292,3 +292,45 @@ if(WIN32)
 else()
     set_tests_properties(test-row-loader PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
+
+# test run sql lines (from PR #4244)
+set(TESTRUNSQLLINES_SRC
+    TestRunSqlLines.cpp
+    ../RunSql.cpp
+    ../sqlitedb.cpp
+    ../CipherDialog.cpp
+    ../CipherSettings.cpp
+    ../CondFormat.cpp
+    ../Data.cpp
+    ../Settings.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
+set(TESTRUNSQLLINES_HDR
+    TestRunSqlLines.h
+    ../RunSql.h
+    ../sqlitedb.h
+    ../CipherDialog.h
+    ../CipherSettings.h
+    ../CondFormat.h
+    ../Data.h
+    ../Settings.h
+    ../sql/sqlitetypes.h
+    ../sql/Query.h
+    ../sql/ObjectIdentifier.h
+    ../sql/parser/ParserDriver.h
+    ../sql/parser/sqlite3_lexer.h
+    ../sql/parser/sqlite3_parser.hpp
+)
+add_executable(test-run-sql-lines ${TESTRUNSQLLINES_HDR} ${TESTRUNSQLLINES_SRC} ../CipherDialog.ui)
+target_include_directories(test-run-sql-lines SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
+if(QT_MAJOR STREQUAL "Qt6")
+    set_target_properties(test-run-sql-lines PROPERTIES AUTOUIC_OPTIONS "--connections=string")
+endif()
+target_link_libraries(test-run-sql-lines ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
+add_test(NAME test-run-sql-lines COMMAND $<TARGET_FILE:test-run-sql-lines>)
+set_tests_properties(test-run-sql-lines PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
