@@ -18,6 +18,9 @@ private slots:
     void foreignKeys();
     void uniqueConstraint();
     void addAndRemoveKeyInConstraint();
+    void moveAutoIncrementPrimaryKey();
+    void renameKeyInForeignKeys();
+    void renameKeyInIndexConstraints();
 
     void parseSQL();
     void parseSQLSquareBrackets();
@@ -35,8 +38,12 @@ private slots:
     void parseSQLEscapedQuotes();
     void parseSQLForeignKeys();
     void parseSQLCheckConstraint();
+    void renameColumnInCheckConstraints();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
+    void generatedColumnSql();
+    void parseGeneratedColumns();
+    void generatedColumnComparison();
     void createTableWithIn();
     void createTableWithNotLikeConstraint();
     void rowValues();
@@ -46,6 +53,11 @@ private slots:
     void moduloOperator();
     void complexExpression();
     void parseIdentifierWithDollar();
+
+    void onConflictAccessors();
+    void onConflictRoundTrip();
+    void onConflictRoundTrip_data();
+    void onConflictSurvivesTableEdits();
 
     void parseTest();
     void parseTest_data();

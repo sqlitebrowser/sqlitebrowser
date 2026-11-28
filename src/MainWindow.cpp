@@ -46,6 +46,8 @@
 #include <QScrollBar>
 #include <QMimeData>
 #include <QDesktopServices>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 #include <QInputDialog>
@@ -498,6 +500,7 @@ void MainWindow::init()
     ui->fileCloseAction->setShortcuts({QKeySequence(tr("Ctrl+F4")), QKeySequence(tr("Alt+Shift+W"))});
     ui->actionCloseProject->setShortcuts({QKeySequence(tr("Ctrl+Shift+W")), QKeySequence(tr("Ctrl+Shift+F4"))});
     addShortcutsTooltip(ui->fileCloseAction);
+    addShortcutsTooltip(ui->fileRevertAction);
 
     // Load all settings
     reloadSettings();
@@ -916,8 +919,89 @@ void MainWindow::compact()
     dialog.exec();
 }
 
+// Collect all tables, views, indexes and triggers which are selected in the Database Structure tree
+static std::vector<sqlb::DropItem> selectedDropItems(const QTreeView& view)
+{
+    std::vector<sqlb::DropItem> items;
+    QSet<QModelIndex> seen;
+    const QModelIndexList selected = view.selectionModel()->selectedIndexes();
+    for(const QModelIndex& index : selected)
+    {
+        // Every selected row has one selected index per column. Only look at each row once.
+        const QModelIndex nameIndex = index.sibling(index.row(), DbStructureModel::ColumnName);
+        if(seen.contains(nameIndex))
+            continue;
+        seen.insert(nameIndex);
+
+        const QString type = nameIndex.sibling(nameIndex.row(), DbStructureModel::ColumnObjectType).data(Qt::EditRole).toString();
+        if(type != "table" && type != "view" && type != "trigger" && type != "index")
+            continue;
+
+        items.push_back({type.toStdString(), sqlb::ObjectIdentifier(
+            nameIndex.sibling(nameIndex.row(), DbStructureModel::ColumnSchema).data(Qt::EditRole).toString().toStdString(),
+            nameIndex.data(Qt::EditRole).toString().toStdString())});
+    }
+    return items;
+}
+
+void MainWindow::deleteObjects(const std::vector<sqlb::DropItem>& items)
+{
+    // List all objects in the confirmation, but keep the dialog at a sensible size
+    const size_t maxListed = 15;
+    QString list;
+    for(size_t i = 0; i < items.size() && i < maxListed; ++i)
+        list += QString("\n%1 '%2'").arg(QString::fromStdString(items[i].type), QString::fromStdString(items[i].object.toDisplayString()));
+    if(items.size() > maxListed)
+        list += "\n" + tr("... and %n more", nullptr, static_cast<int>(items.size() - maxListed));
+
+    const QString message = tr("Are you sure you want to delete the following %n objects?\nAll data associated with deleted tables will be lost.", nullptr, static_cast<int>(items.size())) + "\n" + list;
+    if(QMessageBox::warning(this, QApplication::applicationName(), message,
+                            QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+        return;
+
+    // Delete everything in one savepoint so that either all or none of the objects are removed
+    // The restore point makes sure the changes are not written to disk before the user saves them.
+    const bool wasDirty = db.getDirty();
+    const std::string savepoint = db.generateSavepointName("deleteobjects");
+    if(!db.setSavepoint() || !db.setSavepoint(savepoint))
+    {
+        QMessageBox::warning(this, QApplication::applicationName(), tr("Error: could not delete the selected objects.") + " " +
+                             tr("Message from database engine:\n%1").arg(db.lastError()));
+        return;
+    }
+    for(const sqlb::DropItem& item : items)
+    {
+        if(!db.executeSQL(sqlb::dropStatement(item), false, true))
+        {
+            const QString error = tr("Message from database engine:\n%1").arg(db.lastError());
+            db.revertToSavepoint(savepoint);
+            if(!wasDirty)
+                db.revertToSavepoint();     // Nothing changed, so don't leave the database marked as modified
+            QMessageBox::warning(this, QApplication::applicationName(),
+                                 tr("Error: could not delete the selected objects. No objects were deleted.") + " " + error);
+            return;
+        }
+    }
+    db.releaseSavepoint(savepoint);
+
+    refreshTableBrowsers();
+    changeObjectSelection();
+}
+
 void MainWindow::deleteObject()
 {
+    // If more than one object is selected in the Database Structure tab, delete all of them with a single confirmation
+    if(ui->mainTab->currentWidget() == ui->structure)
+    {
+        // Ordering also removes duplicates, e.g. a table which is selected in both the Tables and the Browsables branch
+        const std::vector<sqlb::DropItem> items = sqlb::orderForDrop(selectedDropItems(*ui->dbTreeWidget));
+        if(items.size() > 1)
+        {
+            deleteObjects(items);
+            return;
+        }
+    }
+
     // Get name and type of object to delete
     sqlb::ObjectIdentifier obj;
     QString type;
@@ -1217,26 +1301,11 @@ void MainWindow::executeQuery()
         } break;
     case Line:
         {
-            // Start position is the first character of the current line, except for those cases where we're in the middle of a
-            // statement which started on one the previous line. In that case the start position is actually a bit earlier. For
-            // the end position we set the last character of the current line. If the statement(s) continue(s) into the next line,
-            // SQLite will execute it/them anyway and we'll stop afterwards.
+            // The positions are the ones of the line the cursor is in, or of the beginning of the statement if the line is in the middle of one
             int execute_from_line, dummy;
             editor->getCursorPosition(&execute_from_line, &dummy);
-            execute_from_position = editor->positionFromLineIndex(execute_from_line, 0);
-
-            // Need to set the end position here before adjusting the start line
-            int execute_to_line = execute_from_line;
-            int execute_to_index = editor->text(execute_to_line).remove('\n').remove('\r').length();     // This chops the line break at the end of the line
-            execute_to_position = editor->positionFromLineIndex(execute_to_line, execute_to_index);
-
-            QByteArray firstPartEntireSQL = sqlWidget->getSql().toUtf8().left(execute_from_position);
-            if(firstPartEntireSQL.lastIndexOf(';') != -1) {
-                execute_from_position -= firstPartEntireSQL.length() - firstPartEntireSQL.lastIndexOf(';') - 1;
-            } else {
-                // No semicolon before the current line, execute from the first line.
-                execute_from_position = editor->positionFromLineIndex(0, 0);
-            }
+            RunSql::getCurrentLineRange(sqlWidget->getSql().toUtf8(), editor->positionFromLineIndex(execute_from_line, 0),
+                                        execute_from_position, execute_to_position);
 
             db.logSQL(tr("-- EXECUTING LINE IN '%1'\n--").arg(tabName), kLogMsg_User);
         } break;
@@ -1351,6 +1420,7 @@ void MainWindow::executeQuery()
         ui->actionSqlResultsSaveAsView->setEnabled(!db.readOnly());
 
         auto * model = sqlWidget->getModel();
+        sqlWidget->updateResultPresentation(query);
         model->setQuery(query);
 
         // Wait until the initial loading of data (= first chunk and row count) has been performed
@@ -2744,10 +2814,10 @@ static void loadCondFormatMap(BrowseDataTableSettings::CondFormatMap& condFormat
     // using auto solves Qt 5/6 difference, QStringRef vs QStringView
     const auto name = xml.name();
 
-    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != name) {
+    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != name) {
         if (xml.name() == QT_UNICODE_LITERAL("column")) {
             size_t index = xml.attributes().value("index").toUInt();
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("column")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("column")) {
                 if(xml.name() == QT_UNICODE_LITERAL("format")) {
                     QFont font;
                     if (xml.attributes().hasAttribute("font"))
@@ -2774,6 +2844,12 @@ static void loadCondFormatMap(BrowseDataTableSettings::CondFormatMap& condFormat
 
 static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb::TablePtr obj, QXmlStreamReader& xml)
 {
+    const auto savedNames = QJsonDocument::fromJson(xml.attributes().value("column_names").toUtf8()).array();
+    for(const auto& name : savedNames)
+        settings.columnNames.push_back(name.toString().toStdString());
+    if(settings.columnNames.empty())
+        settings.columnNames = obj->fieldNames();
+
     settings.showRowid = xml.attributes().value("show_row_id").toInt();
     settings.encoding = xml.attributes().value("encoding").toString();
     settings.plotXAxis = xml.attributes().value("plot_x_axis").toString();
@@ -2781,22 +2857,22 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
     if(xml.attributes().hasAttribute("freeze_columns"))
         settings.frozenColumns = xml.attributes().value("freeze_columns").toUInt();
 
-    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("table")) {
+    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("table")) {
         if(xml.name() == QT_UNICODE_LITERAL("sort"))
         {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("sort"))
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("sort"))
             {
                 if(xml.name() == QT_UNICODE_LITERAL("column"))
                 {
                     int index = xml.attributes().value("index").toInt();
                     int mode = xml.attributes().value("mode").toInt();
-                    if(static_cast<size_t>(index) < obj->fields.size())
-                        settings.sortColumns.emplace_back(obj->fields.at(static_cast<size_t>(index)).name(), mode == Qt::AscendingOrder ? sqlb::OrderBy::Ascending : sqlb::OrderBy::Descending);
+                    if(static_cast<size_t>(index) < settings.columnNames.size())
+                        settings.sortColumns.emplace_back(settings.columnNames.at(static_cast<size_t>(index)), mode == Qt::AscendingOrder ? sqlb::OrderBy::Ascending : sqlb::OrderBy::Descending);
                     xml.skipCurrentElement();
                 }
             }
         } else if(xml.name() == QT_UNICODE_LITERAL("column_widths")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("column_widths")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("column_widths")) {
                 if (xml.name() == QT_UNICODE_LITERAL("column")) {
                     int index = xml.attributes().value("index").toInt();
                     settings.columnWidths[index] = xml.attributes().value("value").toInt();
@@ -2804,12 +2880,12 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
                 }
             }
         } else if(xml.name() == QT_UNICODE_LITERAL("filter_values")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("filter_values")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("filter_values")) {
                 if (xml.name() == QT_UNICODE_LITERAL("column")) {
                     size_t index = xml.attributes().value("index").toUInt();
                     QString value = xml.attributes().value("value").toString();
-                    if(!value.isEmpty())
-                        settings.filterValues[obj->fields.at(index).name()] = value;
+                    if(!value.isEmpty() && index < settings.columnNames.size())
+                        settings.filterValues[settings.columnNames.at(index)] = value;
                     xml.skipCurrentElement();
                 }
             }
@@ -2818,7 +2894,7 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
         } else if(xml.name() == QT_UNICODE_LITERAL("row_id_formats")) {
             loadCondFormatMap(settings.rowIdFormats, xml, settings.encoding);
         } else if(xml.name() == QT_UNICODE_LITERAL("display_formats")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("display_formats")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("display_formats")) {
                 if (xml.name() == QT_UNICODE_LITERAL("column")) {
                     size_t index = xml.attributes().value("index").toUInt();
                     settings.displayFormats[index] = xml.attributes().value("value").toString();
@@ -2826,7 +2902,7 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
                 }
             }
         } else if(xml.name() == QT_UNICODE_LITERAL("hidden_columns")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("hidden_columns")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("hidden_columns")) {
                 if (xml.name() == QT_UNICODE_LITERAL("column")) {
                     int index = xml.attributes().value("index").toInt();
                     settings.hiddenColumns[index] = xml.attributes().value("value").toInt();
@@ -2834,7 +2910,7 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
                 }
             }
         } else if(xml.name() == QT_UNICODE_LITERAL("plot_y_axes")) {
-            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("plot_y_axes")) {
+            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("plot_y_axes")) {
                 QString y1AxisName;
                 QString y2AxisName;
                 PlotDock::PlotSettings y1AxisSettings;
@@ -2935,7 +3011,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                         db.setPragma("synchronous", xml.attributes().value("synchronous").toString());
                     loadPragmas();
                 } else if(xml.name() == QT_UNICODE_LITERAL("attached")) {
-                    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("attached"))
+                    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("attached"))
                     {
                         if(xml.name() == QT_UNICODE_LITERAL("db"))
                         {
@@ -2945,7 +3021,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                     }
                 } else if(xml.name() == QT_UNICODE_LITERAL("window")) {
                     // Window settings
-                    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("window"))
+                    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("window"))
                     {
                         if(xml.name() == QT_UNICODE_LITERAL("main_tabs")) {
                             projectRestoreTabs = xml.attributes().value("open").toString();
@@ -2960,7 +3036,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                     }
                 } else if(xml.name() == QT_UNICODE_LITERAL("tab_structure")) {
                     // Database Structure tab settings
-                    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("tab_structure"))
+                    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("tab_structure"))
                     {
                         if(xml.name() == QT_UNICODE_LITERAL("column_width"))
                         {
@@ -2987,7 +3063,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                         delete d;
 
                     // Browse Data tab settings
-                    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("tab_browse"))
+                    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("tab_browse"))
                     {
                         if(xml.name() == QT_UNICODE_LITERAL("current_table"))
                         {
@@ -3064,7 +3140,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                             xml.skipCurrentElement();
                         } else if(xml.name() == QT_UNICODE_LITERAL("browse_table_settings")) {
 
-                            while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("browse_table_settings")) {
+                            while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("browse_table_settings")) {
                                 if (xml.name() == QT_UNICODE_LITERAL("table")) {
 
                                     sqlb::ObjectIdentifier tableIdentifier =
@@ -3077,6 +3153,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                                     } else {
                                         BrowseDataTableSettings settings;
                                         loadBrowseDataTableSettings(settings, table, xml);
+                                        settings.updateColumnNames(table->fieldNames());
                                         TableBrowser::setSettings(tableIdentifier, settings);
                                     }
                                 }
@@ -3091,7 +3168,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                         closeSqlTab(i, true);
 
                     // Execute SQL tab data
-                    while(xml.readNext() != QXmlStreamReader::EndElement && xml.name() != QT_UNICODE_LITERAL("tab_sql"))
+                    while(xml.readNext() != QXmlStreamReader::EndElement && !xml.atEnd() && xml.name() != QT_UNICODE_LITERAL("tab_sql"))
                     {
                         if(xml.name() == QT_UNICODE_LITERAL("sql"))
                         {
@@ -3120,6 +3197,14 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
         }
 
         file.close();
+
+        // The parts of a damaged project which could be read have been restored, but tell the user that there is more
+        if(xml.hasError())
+        {
+            QMessageBox::warning(this, qApp->applicationName(),
+                                 tr("The project file could not be read completely, it is probably damaged. Only part of it has been loaded.\n"
+                                    "Reason: %1 (line %2, column %3)").arg(xml.errorString()).arg(xml.lineNumber()).arg(xml.columnNumber()));
+        }
 
         if (projectRestoreIdx != -1 && !projectRestoreTabs.isEmpty()) {
             ui->mainTab->blockSignals(true);
@@ -3180,6 +3265,11 @@ static void saveCondFormatMap(const QString& elementName, const BrowseDataTableS
 
 static void saveBrowseDataTableSettings(const BrowseDataTableSettings& object, sqlb::TablePtr obj, QXmlStreamWriter& xml)
 {
+    // Keep numeric indices readable by older versions, and record the layout they refer to.
+    QJsonArray names;
+    for(const auto& name : object.columnNames)
+        names.append(QString::fromStdString(name));
+    xml.writeAttribute("column_names", QString::fromUtf8(QJsonDocument(names).toJson(QJsonDocument::Compact)));
     xml.writeAttribute("show_row_id", QString::number(object.showRowid));
     xml.writeAttribute("encoding", object.encoding);
     xml.writeAttribute("plot_x_axis", object.plotXAxis);
@@ -3373,14 +3463,18 @@ void MainWindow::saveProject(const QString& currentFilename)
         xml.writeEndElement();
 
         xml.writeStartElement("browse_table_settings");
-        const auto settings = TableBrowser::allSettings();
-        for(auto tableIt=settings.cbegin(); tableIt!=settings.cend(); ++tableIt) {
+        auto settings = TableBrowser::allSettings();
+        for(auto tableIt=settings.begin(); tableIt!=settings.end(); ++tableIt) {
+
+            const auto obj = db.getTableByName(tableIt->first);
+            if(!obj)
+                continue;
+            tableIt->second.updateColumnNames(obj->fieldNames());
 
             xml.writeStartElement("table");
             xml.writeAttribute("schema", QString::fromStdString(tableIt->first.schema()));
             xml.writeAttribute("name", QString::fromStdString(tableIt->first.name()));
 
-            auto obj = db.getTableByName(tableIt->first);
             saveBrowseDataTableSettings(tableIt->second, obj, xml);
             xml.writeEndElement();
         }

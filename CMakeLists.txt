@@ -109,9 +109,11 @@ target_sources(${PROJECT_NAME}
     src/sql/sqlitetypes.h
     src/sql/Query.h
     src/sql/ObjectIdentifier.h
+    src/sql/DropOrder.h
     src/csvparser.h
     src/sqlite.h
     src/Data.h
+    src/JsonbUtil.h
     src/IconCache.h
     src/sql/parser/ParserDriver.h
     src/sql/parser/sqlite3_lexer.h
@@ -151,6 +153,7 @@ target_sources(${PROJECT_NAME}
     src/ColumnDisplayFormatDialog.h
     src/FilterLineEdit.h
     src/GlobalFilter.h
+    src/ExplainTree.h
     src/ForeignKeyEditorDelegate.h
     src/PlotDock.h
     src/FindReplaceDialog.h
@@ -191,6 +194,7 @@ target_sources(${PROJECT_NAME}
     src/sql/sqlitetypes.cpp
     src/sql/Query.cpp
     src/sql/ObjectIdentifier.cpp
+    src/sql/DropOrder.cpp
     src/sqltextedit.cpp
     src/docktextedit.cpp
     src/csvparser.cpp
@@ -205,6 +209,7 @@ target_sources(${PROJECT_NAME}
     src/ColumnDisplayFormatDialog.cpp
     src/FilterLineEdit.cpp
     src/GlobalFilter.cpp
+    src/ExplainTree.cpp
     src/ForeignKeyEditorDelegate.cpp
     src/PlotDock.cpp
     src/FindReplaceDialog.cpp
@@ -212,6 +217,7 @@ target_sources(${PROJECT_NAME}
     src/FileExtensionManager.cpp
     src/CondFormatManager.cpp
     src/Data.cpp
+    src/JsonbUtil.cpp
     src/CipherSettings.cpp
     src/Palette.cpp
     src/CondFormat.cpp
@@ -219,6 +225,7 @@ target_sources(${PROJECT_NAME}
     src/ProxyDialog.cpp
     src/IconCache.cpp
     src/SelectItemsPopup.cpp
+    src/BrowseDataTableSettings.cpp
     src/TableBrowser.cpp
     src/sql/parser/ParserDriver.cpp
     src/sql/parser/sqlite3_lexer.cpp
