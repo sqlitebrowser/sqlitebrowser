@@ -329,6 +329,8 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
             return true;
         if(name == "sort_cycle_none")
             return false;
+        if(name == "row_padding")
+            return 10;
         if(name == "indent_compact")
             return false;
         if (name == "sort_keys")

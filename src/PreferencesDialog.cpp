@@ -125,6 +125,7 @@ void PreferencesDialog::loadSettings()
     ui->checkCellWordWrap->setChecked(Settings::getValue("databrowser", "cell_word_wrap").toBool());
     ui->checkSortCycleNone->setChecked(Settings::getValue("databrowser", "sort_cycle_none").toBool());
     ui->spinBlobHexLimit->setValue(Settings::getValue("databrowser", "blob_hex_limit").toInt());
+    ui->spinRowPadding->setValue(Settings::getValue("databrowser", "row_padding").toInt());
     ui->txtNull->setText(Settings::getValue("databrowser", "null_text").toString());
     ui->txtBlob->setText(Settings::getValue("databrowser", "blob_text").toString());
     ui->editFilterEscape->setText(Settings::getValue("databrowser", "filter_escape").toString());
@@ -215,6 +216,7 @@ void PreferencesDialog::saveSettings(bool accept)
     Settings::setValue("databrowser", "cell_word_wrap", ui->checkCellWordWrap->isChecked());
     Settings::setValue("databrowser", "sort_cycle_none", ui->checkSortCycleNone->isChecked());
     Settings::setValue("databrowser", "blob_hex_limit", ui->spinBlobHexLimit->value());
+    Settings::setValue("databrowser", "row_padding", ui->spinRowPadding->value());
     saveColorSetting(ui->fr_null_fg, "null_fg");
     saveColorSetting(ui->fr_null_bg, "null_bg");
     saveColorSetting(ui->fr_reg_fg, "reg_fg");
