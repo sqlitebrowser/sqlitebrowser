@@ -170,6 +170,7 @@ void PreferencesDialog::loadSettings()
     ui->checkHorizontalTiling->setChecked(Settings::getValue("editor", "horizontal_tiling").toBool());
     ui->checkSortResults->setChecked(Settings::getValue("editor", "sort_results").toBool());
     ui->checkCloseButtonOnTabs->setChecked(Settings::getValue("editor", "close_button_on_tabs").toBool());
+    ui->checkToggleCommentOnMarginClick->setChecked(Settings::getValue("editor", "toggle_comment_on_margin_click").toBool());
 
     ui->listExtensions->addItems(Settings::getValue("extensions", "list").toStringList());
     for (int i=0;i<ui->listBuiltinExtensions->count();++i)
@@ -250,6 +251,7 @@ void PreferencesDialog::saveSettings(bool accept)
     Settings::setValue("editor", "horizontal_tiling", ui->checkHorizontalTiling->isChecked());
     Settings::setValue("editor", "sort_results", ui->checkSortResults->isChecked());
     Settings::setValue("editor", "close_button_on_tabs", ui->checkCloseButtonOnTabs->isChecked());
+    Settings::setValue("editor", "toggle_comment_on_margin_click", ui->checkToggleCommentOnMarginClick->isChecked());
 
     QStringList extList;
     for(int i=0;i<ui->listExtensions->count();++i)
