@@ -31,18 +31,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: x86
-            icu-arch: Win32
-            installer: windows
-            msvc-arch: amd64_x86
-            openssl-arch: x86,Win32
-            openssl1-bits: 32
-            os: windows-2022
-            qt-arch: win32_msvc2019
-            qt-major: Qt5
-            qt-modules: ""
-            qt-version: 5.15.2
-            timeout: 60
           - arch: x64
             icu-arch: Win64
             installer: windows
@@ -50,10 +38,10 @@ jobs:
             openssl-arch: x64,Win64A
             openssl1-bits: 64
             os: windows-2022
-            qt-arch: win64_msvc2019_64
-            qt-major: Qt5
-            qt-modules: ""
-            qt-version: 5.15.2
+            qt-arch: win64_msvc2022_64
+            qt-major: Qt6
+            qt-modules: qtimageformats
+            qt-version: 6.8.3
             timeout: 60
           - arch: arm64
             icu-arch: WinARM64
@@ -63,7 +51,7 @@ jobs:
             os: windows-11-vs2026-arm
             qt-arch: win64_msvc2022_arm64
             qt-major: Qt6
-            qt-modules: qt5compat qtimageformats
+            qt-modules: qtimageformats
             qt-version: 6.8.3
             timeout: 90
     defaults:
@@ -132,31 +120,6 @@ jobs:
           path: C:\dev\WiX
           key: ${{ steps.wix-cache.outputs.cache-primary-key }}
 
-      # Qt 5.15.2 loads OpenSSL at runtime for TLS, e.g. for the update check, and only looks for the OpenSSL 1.1 DLLs
-      # (libssl-1_1(-x64).dll and libcrypto-1_1(-x64).dll), while SQLCipher 4.7.0 and later requires OpenSSL 3.
-      # So the Qt 5 builds also ship the OpenSSL 1.1.1 DLLs, which only Qt Network uses. Remove this step when the
-      # x86/x64 builds move to Qt 6, which loads OpenSSL 3 like the ARM64 build.
-      - if: matrix.qt-major == 'Qt5'
-        name: Install OpenSSL 1.1.1 for Qt5 Network
-        run: |
-          cd $env:GITHUB_WORKSPACE/tools/windows/
-          $OpenSSL1InstallerFileName = (python download_latest_openssl.py --version-prefix 1.1. --arch INTEL --bits ${{ matrix.openssl1-bits }} --light).Trim()
-          $Installer = Start-Process -FilePath ".\$OpenSSL1InstallerFileName" -ArgumentList '/ALLUSERS /verysilent /dir="C:\dev\OpenSSL-1.1"' -Wait -PassThru
-          if ($Installer.ExitCode -ne 0) {
-            throw "The OpenSSL 1.1.1 installer failed with exit code $($Installer.ExitCode)."
-          }
-
-          $Suffix = if ("${{ matrix.arch }}" -eq "x64") { "-x64" } else { "" }
-          $RequiredFiles = @("libcrypto-1_1$Suffix.dll", "libssl-1_1$Suffix.dll")
-          $BinDir = @("C:\dev\OpenSSL-1.1", "C:\dev\OpenSSL-1.1\bin") | Where-Object {
-            $Directory = $_
-            @($RequiredFiles | Where-Object { -not (Test-Path (Join-Path $Directory $_)) }).Count -eq 0
-          } | Select-Object -First 1
-          if (-not $BinDir) {
-            throw "Could not locate $($RequiredFiles -join ', ') in C:\dev\OpenSSL-1.1 or its bin directory."
-          }
-          "OPENSSL1_BIN_DIR=$BinDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-
       - name: Resolve OpenSSL directories
         run: |
           $Candidates = "${{ matrix.openssl-arch }}".Split(",")
@@ -187,8 +150,7 @@ jobs:
           modules: ${{ matrix.qt-modules }}
           version: ${{ matrix.qt-version }}
 
-      # The Qt 5 binaries for MSVC2019 are binary compatible with the VS2022 toolset.
-      - name: Setup MSVC
+            - name: Setup MSVC
         uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
         with:
           arch: ${{ matrix.msvc-arch }}
@@ -468,11 +430,6 @@ jobs:
           }
 
           $OPENSSL_VERSION = Get-Version { ((& "$env:OPENSSL_BIN_DIR\openssl.exe" version) -split '\s+')[1] }
-          if ("${{ matrix.qt-major }}" -eq "Qt5") {
-            $Suffix = if ("${{ matrix.arch }}" -eq "x64") { "-x64" } else { "" }
-            $OPENSSL1_VERSION = Get-Version { (Get-Item "$env:OPENSSL1_BIN_DIR\libcrypto-1_1$Suffix.dll" -ErrorAction Stop).VersionInfo.ProductVersion }
-            $OPENSSL_VERSION = "$OPENSSL_VERSION (SQLCipher), $OPENSSL1_VERSION (Qt)"
-          }
           $QT_VERSION = Get-Version { & "$env:QT_ROOT_DIR\bin\qmake.exe" --version | Select-String "Using Qt version" | ForEach-Object { $_.ToString().Split()[3] } }
           $SQLCIPHER_VERSION = Get-Version {
             if ((Get-Content "C:\dev\SQLCipher\src\sqlcipher.c" -Raw -ErrorAction Stop) -match '#define CIPHER_VERSION_NUMBER\s+([\d\.]+)') { $Matches[1] }

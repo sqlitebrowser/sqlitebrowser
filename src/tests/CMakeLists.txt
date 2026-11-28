@@ -33,12 +33,10 @@ add_library(db4s_core STATIC
 )
 target_include_directories(db4s_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_include_directories(db4s_core SYSTEM PUBLIC ${CMAKE_SOURCE_DIR}/libs/json)
-set_target_properties(db4s_core PROPERTIES AUTOUIC_OPTIONS "--connections=string")
 target_link_libraries(db4s_core PUBLIC
     Qt6::Widgets
     Qt6::PrintSupport
     Qt6::Concurrent
-    Qt6::Core5Compat
     ${LIBSQLITE_NAME}
 )
 
@@ -61,7 +59,6 @@ function(add_db4s_test TARGET_NAME)
     cmake_parse_arguments(ARG "NO_CORE;OFFSCREEN" "" "SOURCES;LIBS;INCLUDES;RESOURCES" ${ARGN})
 
     add_executable(${TARGET_NAME} ${ARG_SOURCES} ${ARG_RESOURCES})
-    set_target_properties(${TARGET_NAME} PROPERTIES AUTOUIC_OPTIONS "--connections=string")
 
     target_include_directories(${TARGET_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/src ${ARG_INCLUDES})
 

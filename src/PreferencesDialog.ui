@@ -2312,22 +2312,6 @@ Can be set to 0 for disabling completion.</string>
    </hints>
   </connection>
   <connection>
-   <sender>buttonBox</sender>
-   <signal>clicked(QAbstractButton*)</signal>
-   <receiver>PreferencesDialog</receiver>
-   <slot>buttonBoxClicked(QAbstractButton*)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>644</x>
-     <y>614</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>385</x>
-     <y>306</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>buttonManageFileExtension</sender>
    <signal>clicked()</signal>
    <receiver>PreferencesDialog</receiver>

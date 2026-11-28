@@ -63,7 +63,7 @@ endif()
 
 include(config/platform.cmake)
 
-find_package(Qt6 REQUIRED COMPONENTS Concurrent Core5Compat Gui LinguistTools Network PrintSupport Test Widgets Xml)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml)
 set(QT_LIBS
     Qt6::Gui
     Qt6::Test
@@ -72,10 +72,6 @@ set(QT_LIBS
     Qt6::Network
     Qt6::Concurrent
     Qt6::Xml
-    Qt6::Core5Compat
-)
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    AUTOUIC_OPTIONS "--connections=string"
 )
 
 target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE ${CMAKE_CURRENT_LIST_DIR}/libs/json)

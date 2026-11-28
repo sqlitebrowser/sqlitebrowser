@@ -395,22 +395,6 @@
     </hint>
    </hints>
   </connection>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>helpRequested()</signal>
-   <receiver>CipherDialog</receiver>
-   <slot>help()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>355</x>
-     <y>300</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>355</x>
-     <y>160</y>
-    </hint>
-   </hints>
-  </connection>
  </connections>
  <slots>
   <slot>checkInputFields()</slot>

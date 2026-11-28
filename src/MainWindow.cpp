@@ -86,6 +86,40 @@ MainWindow::MainWindow(QWidget* parent)
       isProjectModified(false)
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionSaveProjectAs, SIGNAL(triggered()), this, SLOT(saveProjectAs()));
+    connect(ui->actionSaveAll, SIGNAL(triggered()), this, SLOT(saveAll()));
+    connect(ui->actionCloseProject, SIGNAL(triggered()), this, SLOT(closeFiles()));
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->fileSaveAsAction, SIGNAL(triggered()), this, SLOT(fileSaveAs()));
+    connect(ui->treeSchemaDock, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(createSchemaDockContextMenu(QPoint)));
+    connect(ui->actionSqlFind, SIGNAL(toggled(bool)), this, SLOT(setFindFrameVisibility(bool)));
+    connect(ui->actionSqlFindReplace, SIGNAL(triggered()), this, SLOT(openFindReplaceDialog()));
+    connect(ui->actionSqlResultsExportJson, SIGNAL(triggered()), this, SLOT(saveSqlResultsAsJson()));
+    connect(ui->actionSqlPrint, SIGNAL(triggered()), this, SLOT(openSqlPrintDialog()));
+    connect(ui->actionDbPrint, SIGNAL(triggered()), this, SLOT(printDbStructure()));
+    connect(ui->actionSqlToggleComment, SIGNAL(triggered()), this, SLOT(toggleSqlBlockComment()));
+    connect(ui->labelPragmaAutomaticIndex, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaCaseSensitiveLike, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaCheckpointFullFsync, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaForeignKeys, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaFullFsync, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaIgnoreCheckConstraints, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaJournalMode, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaLockingMode, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaMaxPageCount, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaPageSize, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaRecursiveTriggers, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaSecureDelete, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaSynchronous, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaTempStore, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaUserVersion, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaWalAutoCheckpoint, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaAutoVacuum, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelPragmaAutoVacuum, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
+    connect(ui->labelJournalSizeLimit, SIGNAL(linkHovered(QString)), this, SLOT(showStatusMessage5s(QString)));
     init();
 
     activateFields(false);

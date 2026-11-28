@@ -16,6 +16,9 @@ ImageViewer::ImageViewer(QWidget* parent) :
     m_pan_mode{false}
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionPrintImage, SIGNAL(triggered()), this, SLOT(openPrintImageDialog()));
     ui->scrollArea->viewport()->installEventFilter(this);
     connect(ui->buttonOriginalSize, &QToolButton::clicked, this, [this]{ scaleImage(100); });
 
@@ -75,13 +78,13 @@ bool ImageViewer::eventFilter(QObject* /*obj*/, QEvent* e) {
         auto *mouse_event = static_cast<QMouseEvent*>(e);
         if (e_type == QEvent::MouseButtonPress && mouse_event->button() == Qt::LeftButton &&
             !isQSizeCovered(ui->labelView->size())) {
-            m_mouse_down = mouse_event->globalPos();
+            m_mouse_down = mouse_event->globalPosition().toPoint();
             m_pan_mode = true;
             ui->scrollArea->setCursor(Qt::ClosedHandCursor);
         } else if (e_type == QEvent::MouseMove && m_pan_mode) {
-            auto dx = mouse_event->globalX() - m_mouse_down.x();
-            auto dy = mouse_event->globalY() - m_mouse_down.y();
-            m_mouse_down = mouse_event->globalPos();
+            auto dx = qRound(mouse_event->globalPosition().x()) - m_mouse_down.x();
+            auto dy = qRound(mouse_event->globalPosition().y()) - m_mouse_down.y();
+            m_mouse_down = mouse_event->globalPosition().toPoint();
             if (dx != 0) {
                 ui->scrollArea->horizontalScrollBar()->setValue(ui->scrollArea->horizontalScrollBar()->value() - dx);
             }

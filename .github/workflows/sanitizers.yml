@@ -21,7 +21,7 @@ jobs:
             cmake ninja-build ccache \
             libsqlite3-dev \
             qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
-            libqt6svg6-dev libqt6core5compat6-dev libqscintilla2-qt6-dev libqcustomplot-dev
+            libqt6svg6-dev libqscintilla2-qt6-dev libqcustomplot-dev
 
       - name: Configure with ASan + UBSan
         run: |

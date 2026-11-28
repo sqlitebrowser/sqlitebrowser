@@ -8,7 +8,6 @@
 
 #include <QMessageBox>
 #include <QApplication>
-#include <QTextCodec>
 #include <QMimeData>
 #include <QFile>
 #include <QUrl>

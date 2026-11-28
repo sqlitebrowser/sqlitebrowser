@@ -19,7 +19,6 @@
 #include <QMessageBox>
 #include <QScrollBar>
 #include <QShortcut>
-#include <QTextCodec>
 #include <QColorDialog>
 
 std::map<sqlb::ObjectIdentifier, BrowseDataTableSettings> TableBrowser::m_settings;
@@ -40,6 +39,12 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     m_columnSearchLastFoundIndex(-1)
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionFilteredTableExportCsv, SIGNAL(triggered()), this, SLOT(exportCsvFilteredTable()));
+    connect(ui->actionFilteredTableExportJson, SIGNAL(triggered()), this, SLOT(exportJsonFilteredTable()));
+    connect(ui->actionFilterSaveAsView, SIGNAL(triggered()), this, SLOT(saveFilterAsView()));
+    connect(ui->actionCopyColumnName, SIGNAL(triggered()), this, SLOT(copyColumnName()));
 
     // Set the validator for the goto line edit
     ui->editGoto->setValidator(gotoValidator);
@@ -1522,7 +1527,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     // Ask the user for a new encoding
     bool ok;
     QString question;
-    QStringList availableCodecs = toStringList(QTextCodec::availableCodecs());
+    QStringList availableCodecs = availableEncodings();
     availableCodecs.removeDuplicates();
     int currentItem = availableCodecs.indexOf(encoding);
 
@@ -1542,7 +1547,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     if(ok)
     {
         // Check if encoding is valid
-        if(!encoding.isEmpty() && !QTextCodec::codecForName(encoding.toUtf8()))
+        if(!encoding.isEmpty() && !isEncodingSupported(encoding))
         {
             QMessageBox::warning(this, qApp->applicationName(), tr("This encoding is either not valid or not supported."));
             return;
