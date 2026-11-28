@@ -380,7 +380,12 @@ QString quoteCsvField(const QString& content, QChar separator, QChar quote, cons
 {
     // Everything which could be taken for a line break needs to be quoted, not only the configured line break. A lone CR or LF is a
     // line break for many CSV readers, including the parser in this file, even when the records are separated by something else.
-    const bool containsLineBreak = content.contains(QChar('\r')) || content.contains(QChar('\n')) || (!newline.isEmpty() && content.contains(newline));
+    // Also quote Unicode line-break characters (VT, FF, NEL U+0085, LS U+2028, PS U+2029).
+    const bool containsLineBreak = content.contains(QChar('\r')) || content.contains(QChar('\n')) ||
+                                   content.contains(QChar('\v')) || content.contains(QChar('\f')) ||
+                                   content.contains(QChar(0x0085)) || content.contains(QChar(0x2028)) ||
+                                   content.contains(QChar(0x2029)) ||
+                                   (!newline.isEmpty() && content.contains(newline));
 
     if(quote.isNull())
     {

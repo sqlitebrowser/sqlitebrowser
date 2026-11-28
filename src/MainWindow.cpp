@@ -3162,6 +3162,9 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                             xml.skipCurrentElement();
                         }
                     }
+                    // <browse_table_settings> is stored after <table> elements, so refresh open browser tabs
+                    // now that all table settings (display formats, filters, sort order, etc.) are loaded.
+                    refreshTableBrowsers(true);
                 } else if(xml.name() == QT_UNICODE_LITERAL("tab_sql")) {
                     // Close all open tabs first
                     for(int i=ui->tabSqlAreas->count()-1;i>=0;i--)
