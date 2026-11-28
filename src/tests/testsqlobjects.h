@@ -41,6 +41,9 @@ private slots:
     void renameColumnInCheckConstraints();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
+    void generatedColumnSql();
+    void parseGeneratedColumns();
+    void generatedColumnComparison();
     void createTableWithIn();
     void createTableWithNotLikeConstraint();
     void rowValues();
