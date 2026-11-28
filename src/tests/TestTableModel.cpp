@@ -111,6 +111,32 @@ void TestTableModel::queryThatCannotBePreparedReportsError()
     QVERIFY(f.model->lastError().contains("no such table"));
 }
 
+void TestTableModel::withInsertReturningExecutesAndReturnsRows()
+{
+    Fixture f;
+    QVERIFY(f.db.executeSQL("CREATE TABLE demo (id INTEGER PRIMARY KEY, value TEXT NOT NULL);"));
+
+    f.model->setQuery(QString(
+        "WITH cte(value) AS (VALUES('foo')) "
+        "INSERT INTO demo (id, value) VALUES (1, (SELECT value FROM cte)) RETURNING id;"));
+    f.model->waitUntilIdle();
+    QTRY_COMPARE_WITH_TIMEOUT(f.model->rowCount(), 1, 5000);
+    QVERIFY2(!f.model->hasError(), qPrintable(f.model->lastError()));
+    QCOMPARE(f.model->data(f.model->index(0, 0), Qt::EditRole).toInt(), 1);
+}
+
+void TestTableModel::returningReportsConstraintError()
+{
+    Fixture f;
+    QVERIFY(f.db.executeSQL("CREATE TABLE foo (id INTEGER PRIMARY KEY, value TEXT NOT NULL UNIQUE);"));
+    QVERIFY(f.db.executeSQL("INSERT INTO foo (value) VALUES ('bar');"));
+
+    f.model->setQuery(QString("INSERT INTO foo (value) VALUES ('bar') RETURNING TRUE;"));
+    f.model->waitUntilIdle();
+    QTRY_VERIFY_WITH_TIMEOUT(f.model->hasError(), 5000);
+    QVERIFY(f.model->lastError().contains("UNIQUE constraint failed"));
+}
+
 int main(int argc, char* argv[])
 {
     // The model needs a QApplication, but the tests must also run on machines without a display (e.g. CI)

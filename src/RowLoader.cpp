@@ -212,11 +212,21 @@ void RowLoader::run ()
 void RowLoader::process (Task & t)
 {
     QString sLimitQuery;
+    bool isModifyingWith = false;
+    if(query.startsWith("WITH", Qt::CaseInsensitive))
+    {
+        QByteArray utf8Check = query.toUtf8();
+        sqlite3_stmt* checkStmt = nullptr;
+        if(sqlite3_prepare_v2(pDb.get(), utf8Check, utf8Check.size(), &checkStmt, nullptr) == SQLITE_OK)
+            isModifyingWith = (sqlite3_stmt_readonly(checkStmt) == 0);
+        sqlite3_finalize(checkStmt);
+    }
+
     if(query.startsWith("PRAGMA", Qt::CaseInsensitive) || query.startsWith("EXPLAIN", Qt::CaseInsensitive) ||
         // With RETURNING keyword DELETE,INSERT,UPDATE can return rows
         // https://www.sqlite.org/lang_returning.html
         query.startsWith("DELETE", Qt::CaseInsensitive) || query.startsWith("INSERT", Qt::CaseInsensitive) ||
-        query.startsWith("UPDATE", Qt::CaseInsensitive))
+        query.startsWith("UPDATE", Qt::CaseInsensitive) || isModifyingWith)
     {
         sLimitQuery = query;
     } else {
