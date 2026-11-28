@@ -1479,7 +1479,10 @@ void TableBrowser::editDisplayFormat()
     // column is always the rowid column. Ultimately, get the column name from the column object
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     size_t field_number = sender()->property("clicked_column").toUInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(field_number-1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || field_number == 0 || field_number > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(field_number-1).name());
 
     // Get the current display format of the field
     QString current_displayformat = m_settings[current_table].displayFormats[field_number];
@@ -1580,7 +1583,10 @@ void TableBrowser::setDefaultTableEncoding()
 void TableBrowser::copyColumnName(){
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     int col_index = ui->actionBrowseTableEditDisplayFormat->property("clicked_column").toInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(col_index - 1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || col_index < 1 || static_cast<size_t>(col_index) > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(static_cast<size_t>(col_index) - 1).name());
 
     QClipboard *clipboard = QApplication::clipboard();
     clipboard->setText(field_name);

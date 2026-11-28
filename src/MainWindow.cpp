@@ -26,6 +26,7 @@
 #include "FindReplaceDialog.h"
 #include "GlobalFilter.h"
 #include "RunSql.h"
+#include "SqlExecutionController.h"
 #include "ExtendedTableWidget.h"
 #include "Data.h"
 #include "RemoteNetwork.h"
@@ -82,7 +83,6 @@ MainWindow::MainWindow(QWidget* parent)
       plotDock(new PlotDock(this)),
       currentTableBrowser(nullptr),
       findReplaceDialog(new FindReplaceDialog(this)),
-      execute_sql_worker(nullptr),
       isProjectModified(false)
 {
     ui->setupUi(this);
@@ -491,8 +491,8 @@ void MainWindow::init()
     connect(&db, &DBBrowserDB::databaseInUseChanged, this, &MainWindow::updateDatabaseBusyStatus);
 
     connect(ui->actionSqlStop, &QAction::triggered, this, [this]() {
-       if(execute_sql_worker && execute_sql_worker->isRunning())
-           execute_sql_worker->stop();
+       if(execute_sql_controller && execute_sql_controller->isRunning())
+           execute_sql_controller->stop();
     });
 
     // Connect tool pragmas
@@ -781,7 +781,7 @@ bool MainWindow::fileSaveAs() {
 bool MainWindow::fileClose()
 {
     // Stop any running SQL statements before closing the database
-    if(execute_sql_worker && execute_sql_worker->isRunning())
+    if(execute_sql_controller && execute_sql_controller->isRunning())
     {
         if(QMessageBox::warning(this, qApp->applicationName(),
                                 tr("You are still executing SQL statements. Closing the database now will stop their execution, possibly "
@@ -789,8 +789,7 @@ bool MainWindow::fileClose()
                                 QMessageBox::Yes, QMessageBox::Cancel | QMessageBox::Default | QMessageBox::Escape) == QMessageBox::Cancel)
             return false;
 
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
 
     // Close the database but stop the closing process here if the user pressed the cancel button in there
@@ -1279,7 +1278,7 @@ void MainWindow::executeQuery()
         return;
 
     // Check if other task is still running and stop it if necessary
-    if(execute_sql_worker && execute_sql_worker->isRunning())
+    if(execute_sql_controller && execute_sql_controller->isRunning())
     {
         // Ask the user and do nothing if he/she doesn't want to interrupt the running query
         if(QMessageBox::warning(this, qApp->applicationName(),
@@ -1289,8 +1288,7 @@ void MainWindow::executeQuery()
             return;
 
         // Stop the running query
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
 
     // Get current SQL tab and editor
@@ -1430,68 +1428,42 @@ void MainWindow::executeQuery()
     // Prepare the SQL worker to run the query. We set the context of each signal-slot connection to the current SQL execution area.
     // This means that if the tab is closed all these signals are automatically disconnected so the lambdas won't be called for a not
     // existing execution area.
-    execute_sql_worker.reset(new RunSql(db, sql, execute_from_position, execute_to_position, true));
+    if(!execute_sql_controller)
+    {
+        execute_sql_controller = std::make_unique<SqlExecutionController>(db, this);
+        connect(execute_sql_controller.get(), &SqlExecutionController::structureUpdated, this, [this]() {
+            db.updateSchema();
+        });
+    }
 
-    connect(execute_sql_worker.get(), &RunSql::structureUpdated, sqlWidget, [this]() {
-        db.updateSchema();
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementErrored, sqlWidget, [query_logger, this](const QString& status_message, int from_position, int to_position) {
+    SqlExecutionController::Callbacks callbacks;
+    callbacks.onLog = query_logger;
+    callbacks.onStatementFinished = [this]() {
+        // Statements that don't return rows never provide results that can be saved
         ui->actionSqlResultsSave->setEnabled(false);
         ui->actionSqlResultsSaveAsView->setEnabled(false);
-
-        query_logger(false, status_message, from_position, to_position);
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementExecuted, sqlWidget, [query_logger, this](const QString& status_message, int from_position, int to_position) {
-        ui->actionSqlResultsSave->setEnabled(false);
-        ui->actionSqlResultsSaveAsView->setEnabled(false);
-
-        query_logger(true, status_message, from_position, to_position);
-        execute_sql_worker->startNextStatement();
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::statementReturnsRows, sqlWidget, [query_logger, this, sqlWidget](const QString& query, int from_position, int to_position, qint64 time_in_ms_so_far) {
-        auto time_start = std::chrono::high_resolution_clock::now();
-
+    };
+    callbacks.onBeforeRows = [this, sqlWidget](const QString& query) {
         ui->actionSqlResultsSave->setEnabled(true);
         ui->actionSqlResultsSaveAsView->setEnabled(!db.readOnly());
-
-        auto * model = sqlWidget->getModel();
         sqlWidget->updateResultPresentation(query);
-        model->setQuery(query);
+    };
+    callbacks.onRowsLoaded = [this, sqlWidget]() {
+        attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
 
-        // Wait until the initial loading of data (= first chunk and row count) has been performed
-        auto conn = std::make_shared<QMetaObject::Connection>();
-        *conn = connect(model, &SqliteTableModel::finishedFetch, this, [=](int begin, int end) {
-            // Skip callback if it's is a chunk load.
-            // Now query_logger displays the correct value for "rows returned", not "Prefetch block size"
-            if (begin == 0 && end > 0) {
-                return;
-            }
-            disconnect(*conn);
+        connect(sqlWidget->getTableResult()->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::dataTableSelectionChanged);
+        connect(sqlWidget->getTableResult(), &QTableView::doubleClicked, this, &MainWindow::doubleClickTable);
+    };
+    callbacks.onConfirmPragmaOrVacuum = [this]() {
+        return QMessageBox::question(nullptr, QApplication::applicationName(),
+                                     tr("Setting PRAGMA values or vacuuming will commit your current transaction.\nAre you sure?"),
+                                     QMessageBox::Yes | QMessageBox::Default,
+                                     QMessageBox::No | QMessageBox::Escape) != QMessageBox::No;
+    };
 
-            attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
-
-            connect(sqlWidget->getTableResult()->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::dataTableSelectionChanged);
-            connect(sqlWidget->getTableResult(), &QTableView::doubleClicked, this, &MainWindow::doubleClickTable);
-
-            auto time_end = std::chrono::high_resolution_clock::now();
-            auto time_in_ms = std::chrono::duration_cast<std::chrono::milliseconds>(time_end-time_start);
-            if (model->hasError()) {
-                query_logger(false, model->lastError(), from_position, to_position);
-            } else {
-                query_logger(true, tr("%1 rows returned in %2ms").arg(model->rowCount()).arg(time_in_ms.count()+time_in_ms_so_far), from_position, to_position);
-            }
-            execute_sql_worker->startNextStatement();
-        });
-    }, Qt::QueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::confirmSaveBeforePragmaOrVacuum, sqlWidget, [this]() {
-        if(QMessageBox::question(nullptr, QApplication::applicationName(),
-                                 tr("Setting PRAGMA values or vacuuming will commit your current transaction.\nAre you sure?"),
-                                 QMessageBox::Yes | QMessageBox::Default,
-                                 QMessageBox::No | QMessageBox::Escape) == QMessageBox::No)
-            execute_sql_worker->stop();
-
-    }, Qt::BlockingQueuedConnection);
-    connect(execute_sql_worker.get(), &RunSql::finished, sqlWidget, [this, current_tab, sqlWidget, logged_queries]() {
+    // Disconnect the finished handler of any previous execution before connecting the one for this tab
+    disconnect(execute_sql_controller.get(), &SqlExecutionController::finished, nullptr, nullptr);
+    connect(execute_sql_controller.get(), &SqlExecutionController::finished, sqlWidget, [this, current_tab, sqlWidget, logged_queries]() {
         // Update the SQL log
         db.logSQL(*logged_queries, kLogMsg_User);
 
@@ -1536,7 +1508,7 @@ void MainWindow::executeQuery()
     attachPlot(sqlWidget->getTableResult(), sqlWidget->getModel());
 
     // Start the execution
-    execute_sql_worker->start();
+    execute_sql_controller->execute(*sqlWidget->getModel(), sql, execute_from_position, execute_to_position, true, callbacks);
 }
 
 void MainWindow::mainTabSelected(int /*tabindex*/)
@@ -2354,8 +2326,7 @@ void MainWindow::closeSqlTab(int index, bool force, bool askSaving)
                                 QMessageBox::Cancel | QMessageBox::Default | QMessageBox::Escape) == QMessageBox::Cancel)
             return;
 
-        execute_sql_worker->stop();
-        execute_sql_worker->wait();
+        execute_sql_controller->stop();
     }
     // Ask for saving and comply with cancel answer.
     bool ignoreUnattachedBuffers = false;

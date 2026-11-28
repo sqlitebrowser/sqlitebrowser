@@ -269,3 +269,10 @@ add_db4s_test(test-project-file OFFSCREEN
         ../GlobalFilter.cpp ../GlobalFilter.h
         ../BrowseDataTableSettings.cpp
 )
+
+add_db4s_test(test-sql-execution-controller OFFSCREEN
+    SOURCES
+        TestSqlExecutionController.cpp TestSqlExecutionController.h
+        ../SqlExecutionController.cpp ../SqlExecutionController.h
+        ../RunSql.cpp ../RunSql.h
+)

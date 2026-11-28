@@ -424,7 +424,7 @@ QVariant SqliteTableModel::data(const QModelIndex &index, int role) const
     const size_t row = static_cast<size_t>(index.row());
     const size_t column = static_cast<size_t>(index.column());
 
-    const bool row_available = m_cache.count(row);
+    const bool row_available = m_cache.count(row) && column < m_cache.at(row).size();
     const QByteArray blank_data("");
     const QByteArray& data = row_available ? m_cache.at(row).at(column) : blank_data;
 
@@ -615,6 +615,8 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
 
         auto & cached_row = m_cache.at(row);
         const size_t column = static_cast<size_t>(index.column());
+        if(column >= cached_row.size() || column >= m_headers.size() || column >= m_vDataTypes.size())
+            return false;
 
         QByteArray newValue = encode(value.toByteArray());
         QByteArray oldValue = cached_row.at(column);
