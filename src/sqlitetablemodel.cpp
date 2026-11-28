@@ -1,4 +1,4 @@
-﻿#include "sqlitetablemodel.h"
+#include "sqlitetablemodel.h"
 #include "sqlitedb.h"
 #include "sqlite.h"
 #include "Settings.h"
@@ -1344,6 +1344,8 @@ QModelIndex SqliteTableModel::nextMatch(const QModelIndex& start, const std::vec
         {
             triggerCacheLoad(static_cast<int>(row));
             waitUntilIdle();
+            if(!m_cache.count(row))
+                return QModelIndex();
         }
         const Row* row_data = &m_cache.at(row);
 

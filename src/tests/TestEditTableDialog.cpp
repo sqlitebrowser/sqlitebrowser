@@ -449,6 +449,70 @@ void TestEditTableDialog::generatedColumnCannotHaveDefault()
     QCOMPARE(tableField("c").defaultValue(), "");
 }
 
+void TestEditTableDialog::moveButtonsDisabledWhenAllFieldsRemoved()
+{
+    EditTableDialog dialog(*g_db, sqlb::ObjectIdentifier(), true);
+    auto* addBtn = dialog.findChild<QToolButton*>("addFieldButton");
+    auto* removeBtn = dialog.findChild<QToolButton*>("removeFieldButton");
+    auto* moveTopBtn = dialog.findChild<QToolButton*>("buttonMoveTop");
+    auto* moveBottomBtn = dialog.findChild<QToolButton*>("buttonMoveBottom");
+    QVERIFY(addBtn && removeBtn && moveTopBtn && moveBottomBtn);
+
+    addBtn->click();
+    addBtn->click();
+    QTreeWidget* tree = fieldTree(dialog);
+    QCOMPARE(tree->topLevelItemCount(), 2);
+
+    tree->setCurrentItem(tree->topLevelItem(0));
+    QVERIFY(moveBottomBtn->isEnabled());
+    removeBtn->click();
+    tree->setCurrentItem(tree->topLevelItem(0));
+    removeBtn->click();
+    QCOMPARE(tree->topLevelItemCount(), 0);
+
+    QVERIFY(!moveTopBtn->isEnabled());
+    QVERIFY(!moveBottomBtn->isEnabled());
+    // Must not crash even if triggered directly
+    QMetaObject::invokeMethod(&dialog, "moveTop");
+    QMetaObject::invokeMethod(&dialog, "moveBottom");
+}
+
+void TestEditTableDialog::removeSecondCompositePrimaryKeyField()
+{
+    SKIP_IF_MESSAGE_BOXES_CRASH();
+    exec(R"(CREATE TABLE "t" ("key_1" INTEGER NOT NULL, "key_2" INTEGER NOT NULL, PRIMARY KEY("key_1","key_2"));)");
+
+    {
+        MessageBoxCloser boxes(QMessageBox::Yes);
+        EditTableDialog dialog(*g_db, tableId, false);
+        QTreeWidget* tree = fieldTree(dialog);
+        auto* item2 = fieldItem(dialog, "key_2");
+        QVERIFY(item2);
+        tree->setCurrentItem(item2);
+        auto* removeBtn = dialog.findChild<QToolButton*>("removeFieldButton");
+        QVERIFY(removeBtn);
+        removeBtn->click();
+        QCOMPARE(boxes.count(), 1);
+        acceptDialog(dialog);
+        QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+    }
+
+    exec("DROP TABLE t;");
+    exec(R"(CREATE TABLE "t" ("key_1" INTEGER NOT NULL, "key_2" INTEGER NOT NULL, PRIMARY KEY("key_1","key_2"));)");
+
+    {
+        EditTableDialog dialog(*g_db, tableId, false);
+        QTreeWidget* tree = fieldTree(dialog);
+        const int pkCol = column(tree, "PK");
+        QVERIFY(pkCol != -1);
+        auto* item2 = fieldItem(dialog, "key_2");
+        QVERIFY(item2);
+        item2->setCheckState(pkCol, Qt::Unchecked);
+        acceptDialog(dialog);
+        QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+    }
+}
+
 int main(int argc, char* argv[])
 {
     // The dialog needs a QApplication but the tests must also run without a display
