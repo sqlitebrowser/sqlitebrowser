@@ -1,2 +1,2 @@
-packaging==26.3
+packaging==26.4
 requests==2.34.2
