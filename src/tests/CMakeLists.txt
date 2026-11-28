@@ -124,9 +124,15 @@ add_executable(test-cache ${TESTCACHE_HDR} ${TESTCACHE_SRC})
 target_link_libraries(test-cache ${QT_MAJOR}::Test)
 add_test(NAME test-cache COMMAND $<TARGET_FILE:test-cache>)
 
+
+# --- Added from PR #4262 ---
+
 add_executable(test-browse-settings TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp)
 target_link_libraries(test-browse-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
 add_test(NAME test-browse-settings COMMAND $<TARGET_FILE:test-browse-settings>)
+
+
+# --- Added from PR #4225 ---
 
 # test table model
 
@@ -137,36 +143,6 @@ set(TESTTABLEMODEL_SRC
     ../sqlitedb.cpp
     ../CipherSettings.cpp
     ../CipherDialog.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-
-# test run sql
-
-set(TESTRUNSQL_SRC
-    TestRunSql.cpp
-    ../RunSql.cpp
-
-# test duplicate record
-
-set(TESTDUPLICATERECORD_SRC
-    TestDuplicateRecord.cpp
-
-# test row loader
-
-set(TESTROWLOADER_SRC
-    TestRowLoader.cpp
-    ../sqlitedb.cpp
-    ../sqlitetablemodel.cpp
-    ../RowLoader.cpp
-    ../CipherDialog.cpp
-    ../CipherDialog.ui
-    ../CipherSettings.cpp
-    ../Settings.cpp
-    ../Data.cpp
-    ../CondFormat.cpp
-
-    ../CipherSettings.cpp
     ../CondFormat.cpp
     ../Data.cpp
     ../Settings.cpp
@@ -192,6 +168,32 @@ add_test(NAME test-table-model COMMAND $<TARGET_FILE:test-table-model>)
 if(WIN32)
     # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
     set_tests_properties(test-table-model PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
+endif()
+
+
+# --- Added from PR #4233 ---
+
+# test run sql
+
+set(TESTRUNSQL_SRC
+    TestRunSql.cpp
+    ../RunSql.cpp
+    ../sqlitedb.cpp
+    ../sqlitetablemodel.cpp
+    ../RowLoader.cpp
+    ../CipherDialog.cpp
+    ../CipherDialog.ui
+    ../CipherSettings.cpp
+    ../Settings.cpp
+    ../Data.cpp
+    ../CondFormat.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
 
 set(TESTRUNSQL_HDR
     TestRunSql.h
@@ -220,12 +222,33 @@ if(WIN32)
     # SQLite and SQLCipher are built as DLLs in the CMake prefix by the Windows CI jobs.
     string(REPLACE ";" "\\;" TESTRUNSQL_PATH "${_rs_extra_paths};$ENV{PATH}")
     set_tests_properties(test-run-sql PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTRUNSQL_PATH}")
+endif()
+
+
+# --- Added from PR #4234 ---
+
+# test duplicate record
+
+set(TESTDUPLICATERECORD_SRC
+    TestDuplicateRecord.cpp
+    ../sqlitedb.cpp
+    ../sqlitetablemodel.cpp
+    ../RowLoader.cpp
+    ../CipherDialog.cpp
+    ../CipherSettings.cpp
+    ../CondFormat.cpp
+    ../Data.cpp
+    ../Settings.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
 
 set(TESTDUPLICATERECORD_HDR
     TestDuplicateRecord.h
-
-set(TESTROWLOADER_HDR
-    TestRowLoader.h
     ../sqlitedb.h
     ../sqlitetablemodel.h
     ../RowLoader.h
@@ -267,6 +290,50 @@ if(WIN32)
     set_tests_properties(test-duplicate-record PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTDUPLICATERECORD_PATH}")
 else()
     set_tests_properties(test-duplicate-record PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+
+# --- Added from PR #4243 ---
+
+# test row loader
+
+set(TESTROWLOADER_SRC
+    TestRowLoader.cpp
+    ../sqlitedb.cpp
+    ../sqlitetablemodel.cpp
+    ../RowLoader.cpp
+    ../CipherDialog.cpp
+    ../CipherSettings.cpp
+    ../CondFormat.cpp
+    ../Data.cpp
+    ../Settings.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
+
+set(TESTROWLOADER_HDR
+    TestRowLoader.h
+    ../sqlitedb.h
+    ../sqlitetablemodel.h
+    ../RowLoader.h
+    ../RowCache.h
+    ../CipherDialog.h
+    ../CipherSettings.h
+    ../CondFormat.h
+    ../Data.h
+    ../Settings.h
+    ../sql/sqlitetypes.h
+    ../sql/Query.h
+    ../sql/ObjectIdentifier.h
+    ../sql/parser/ParserDriver.h
+    ../sql/parser/sqlite3_lexer.h
+    ../sql/parser/sqlite3_location.h
+    ../sql/parser/sqlite3_parser.hpp
+)
 
 add_executable(test-row-loader ${TESTROWLOADER_HDR} ${TESTROWLOADER_SRC} ../CipherDialog.ui)
 target_include_directories(test-row-loader SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
@@ -293,47 +360,8 @@ else()
     set_tests_properties(test-row-loader PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
-# test run sql lines (from PR #4244)
-set(TESTRUNSQLLINES_SRC
-    TestRunSqlLines.cpp
-    ../RunSql.cpp
-    ../sqlitedb.cpp
-    ../CipherDialog.cpp
-    ../CipherSettings.cpp
-    ../CondFormat.cpp
-    ../Data.cpp
-    ../Settings.cpp
-    ../sql/sqlitetypes.cpp
-    ../sql/Query.cpp
-    ../sql/ObjectIdentifier.cpp
-    ../sql/parser/ParserDriver.cpp
-    ../sql/parser/sqlite3_lexer.cpp
-    ../sql/parser/sqlite3_parser.cpp
-)
-set(TESTRUNSQLLINES_HDR
-    TestRunSqlLines.h
-    ../RunSql.h
-    ../sqlitedb.h
-    ../CipherDialog.h
-    ../CipherSettings.h
-    ../CondFormat.h
-    ../Data.h
-    ../Settings.h
-    ../sql/sqlitetypes.h
-    ../sql/Query.h
-    ../sql/ObjectIdentifier.h
-    ../sql/parser/ParserDriver.h
-    ../sql/parser/sqlite3_lexer.h
-    ../sql/parser/sqlite3_parser.hpp
-)
-add_executable(test-run-sql-lines ${TESTRUNSQLLINES_HDR} ${TESTRUNSQLLINES_SRC} ../CipherDialog.ui)
-target_include_directories(test-run-sql-lines SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
-if(QT_MAJOR STREQUAL "Qt6")
-    set_target_properties(test-run-sql-lines PROPERTIES AUTOUIC_OPTIONS "--connections=string")
-endif()
-target_link_libraries(test-run-sql-lines ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
-add_test(NAME test-run-sql-lines COMMAND $<TARGET_FILE:test-run-sql-lines>)
-set_tests_properties(test-run-sql-lines PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# --- Added from PR #4245 ---
 
 # test paste
 
@@ -405,6 +433,9 @@ if(WIN32)
 else()
     set_tests_properties(test-paste PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
+
+
+# --- Added from PR #4248 ---
 
 # test row loader
 
@@ -527,3 +558,46 @@ if(WIN32)
 else()
     set_tests_properties(test-plot-dock PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
+
+
+# --- Added from PR #4244 (TestRunSqlLines) ---
+set(TESTRUNSQLLINES_SRC
+    TestRunSqlLines.cpp
+    ../RunSql.cpp
+    ../sqlitedb.cpp
+    ../CipherDialog.cpp
+    ../CipherSettings.cpp
+    ../CondFormat.cpp
+    ../Data.cpp
+    ../Settings.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
+set(TESTRUNSQLLINES_HDR
+    TestRunSqlLines.h
+    ../RunSql.h
+    ../sqlitedb.h
+    ../CipherDialog.h
+    ../CipherSettings.h
+    ../CondFormat.h
+    ../Data.h
+    ../Settings.h
+    ../sql/sqlitetypes.h
+    ../sql/Query.h
+    ../sql/ObjectIdentifier.h
+    ../sql/parser/ParserDriver.h
+    ../sql/parser/sqlite3_lexer.h
+    ../sql/parser/sqlite3_parser.hpp
+)
+add_executable(test-run-sql-lines ${TESTRUNSQLLINES_HDR} ${TESTRUNSQLLINES_SRC} ../CipherDialog.ui)
+target_include_directories(test-run-sql-lines SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/libs/json)
+if(QT_MAJOR STREQUAL "Qt6")
+    set_target_properties(test-run-sql-lines PROPERTIES AUTOUIC_OPTIONS "--connections=string")
+endif()
+target_link_libraries(test-run-sql-lines ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${LIBSQLITE_NAME} ${QT5_COMPAT})
+add_test(NAME test-run-sql-lines COMMAND $<TARGET_FILE:test-run-sql-lines>)
+set_tests_properties(test-run-sql-lines PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
