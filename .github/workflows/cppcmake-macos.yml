@@ -3,15 +3,9 @@ name: Build (macOS)
 on:
   workflow_call:
     inputs:
-      NIGHTLY:
-        default: false
-        type: boolean
-      NIGHTLY_DATE:
-        default: ""
+      RELEASE_TAG:
+        required: true
         type: string
-      CONSOLIDATE_DEPENDENCY_SUMMARY:
-        default: false
-        type: boolean
     secrets:
       MACOS_CODESIGN_APPLE_ID:
         required: false
@@ -27,7 +21,6 @@ on:
         required: false
       MACOS_CODESIGN_TEAM_ID:
         required: false
-  workflow_dispatch:
 
 jobs:
   build:
@@ -39,17 +32,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bundle: [SQLCipher, SQLite]
+        bundle: [SQLCipher]
         os: [macos-26]
     env:
       CODESIGN: ${{ github.event_name != 'pull_request' }}
-      # TODO: When we move to Xcode 27 in the future, we will need to change this to 12.0.
-      # For reference, see the https://developer.apple.com/xcode/system-requirements page.
-      MACOSX_DEPLOYMENT_TARGET: 10.13
+      MACOSX_DEPLOYMENT_TARGET: "14.4"
     steps:
-      - if: inputs.NIGHTLY && inputs.NIGHTLY_DATE == ''
-        run: exit 1
-
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -57,8 +45,17 @@ jobs:
         run: |
           brew tap sqlitebrowser/tap
           brew trust sqlitebrowser/tap
-          brew install sqlb-qt@5 sqlb-sqlcipher sqlb-sqlite sqlb-icu4c
+          brew install sqlb-sqlcipher sqlb-sqlite sqlb-icu4c
           npm install -g appdmg
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          arch: clang_64
+          cache: true
+          cache-key-prefix: "cache"
+          modules: qt5compat qtimageformats
+          version: 6.12.1
 
       - name: Set up ccache
         uses: hendrikmuhs/ccache-action@f09c25b45002a07be2955cbe52e8cee55643f89d # v1.2.24
@@ -71,29 +68,17 @@ jobs:
 
       - name: Configure build
         run: |
-          if [ "${{ inputs.NIGHTLY }}" = "true" ]; then
-            if [ "${{ matrix.bundle }}" = "SQLCipher" ]; then
-                sed -i "" 's/"DB Browser for SQLite"/"DB Browser for SQLCipher Nightly"/' config/platform_apple.cmake
-            else
-                sed -i "" 's/"DB Browser for SQLite"/"DB Browser for SQLite Nightly"/' config/platform_apple.cmake
-            fi
-          else
-            if [ "${{ matrix.bundle }}" = "SQLCipher" ]; then
-                sed -i "" 's/"DB Browser for SQLite"/"DB Browser for SQLCipher-dev-'"$(git rev-parse --short --verify HEAD)"'"/' config/platform_apple.cmake
-            else
-                sed -i "" 's/"DB Browser for SQLite"/"DB Browser for SQLite-dev-'"$(git rev-parse --short --verify HEAD)"'"/' config/platform_apple.cmake
-            fi
-          fi
-
           mkdir -v build && cd build
           cmake -G Ninja \
+                -DBUILD_STABLE_VERSION=ON \
                 -DCMAKE_BUILD_TYPE=Release \
                 -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-                -DCMAKE_CXX_STANDARD=14 \
                 -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+                -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
                 -DcustomTap=1 \
                 -DENABLE_TESTING=ON \
-                -Dsqlcipher=${{ matrix.bundle == 'SQLCipher' }} ..
+                -DQT_MAJOR=Qt6 \
+                -Dsqlcipher=ON ..
 
       - name: Build
         working-directory: ./build
@@ -114,9 +99,7 @@ jobs:
           KEYCHAIN_PW: ${{ secrets.MACOS_CODESIGN_KEYCHAIN_PW }}
           P12: ${{ secrets.MACOS_CODESIGN_P12 }}
           P12_PW: ${{ secrets.MACOS_CODESIGN_P12_PW }}
-          NIGHTLY: ${{ inputs.NIGHTLY || false }}
-          NIGHTLY_DATE: ${{ inputs.NIGHTLY_DATE }}
-          SQLCIPHER: ${{ matrix.bundle == 'SQLCipher'}}
+          RELEASE_TAG: ${{ inputs.RELEASE_TAG }}
           TEAM_ID: ${{ secrets.MACOS_CODESIGN_TEAM_ID }}
 
       - if: always() && env.CODESIGN == 'true' && steps.package.conclusion != 'skipped'
@@ -135,16 +118,10 @@ jobs:
       - if: ${{ !cancelled() }}
         name: Summary
         run: |
-          QT_VERSION=$("$(brew --prefix sqlb-qt@5)/bin/qmake" --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
-          if [ "${{ matrix.bundle }}" = "SQLCipher" ]; then
-              OPENSSL_VERSION=$("$(brew --prefix sqlb-openssl@3)/bin/openssl" version 2> /dev/null | awk '{print $2}') || true
-              SQLCIPHER_VERSION=$("$(brew --prefix sqlb-sqlcipher)/bin/sqlcipher" ":memory:" "PRAGMA cipher_version;" 2> /dev/null | awk '{print $1}') || true
-              SQLITE_VERSION="Not applicable"
-          else
-              OPENSSL_VERSION="Not applicable"
-              SQLCIPHER_VERSION="Not applicable"
-              SQLITE_VERSION=$("$(brew --prefix sqlb-sqlite)/bin/sqlite3" --version 2> /dev/null | awk '{print $1}') || true
-          fi
+          QT_VERSION=$("$QT_ROOT_DIR/bin/qmake" --version 2> /dev/null | awk '/Using Qt version/ {print $4}') || true
+          OPENSSL_VERSION=$("$(brew --prefix sqlb-openssl@3)/bin/openssl" version 2> /dev/null | awk '{print $2}') || true
+          SQLCIPHER_VERSION=$("$(brew --prefix sqlb-sqlcipher)/bin/sqlcipher" ":memory:" "PRAGMA cipher_version;" 2> /dev/null | awk '{print $1}') || true
+          SQLITE_VERSION="Not applicable"
 
           mkdir -p dependency-summary
           SUMMARY_ROW="| Build (macOS) | ${{ matrix.os }} / ${{ matrix.bundle }} | ${OPENSSL_VERSION:-N/A} | ${QT_VERSION:-N/A} | ${SQLCIPHER_VERSION:-N/A} | ${SQLITE_VERSION:-N/A} |"
@@ -157,21 +134,3 @@ jobs:
           name: dependency-summary-macos-${{ matrix.os }}-${{ matrix.bundle }}
           path: dependency-summary/*.md
           retention-days: 3
-
-  summarize-dependencies:
-    if: always() && inputs.CONSOLIDATE_DEPENDENCY_SUMMARY != true && !cancelled()
-    needs: build
-    name: Summarize Dependencies
-    permissions:
-      actions: read
-      contents: read
-    uses: ./.github/workflows/summarize-dependencies.yml
-
-  release:
-    if: github.event_name == 'workflow_dispatch' && github.workflow == 'Build (macOS)'
-    needs: build
-    name: Release
-    permissions:
-      actions: read
-      contents: write
-    uses: ./.github/workflows/release.yml

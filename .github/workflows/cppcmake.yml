@@ -1,69 +1,85 @@
 name: CI
 
 on:
-  push:
-    branches: [master]
   pull_request:
-  schedule:
-    - cron: "0 0 * * *"  # Every day at midnight UTC
   workflow_dispatch:
     inputs:
-      NIGHTLY:
-        description: "Run as a nightly build"
-        default: false
+      TAG:
+        description: "Release tag"
         required: true
-        type: boolean
+        type: string
 
 run-name: >-
   ${{
-    (github.event_name == 'schedule' || inputs.NIGHTLY == true)
-      && 'Build and Deploy Nightly Builds'
+    github.event_name == 'workflow_dispatch'
+      && format('Release {0}', inputs.TAG)
       || github.event.pull_request.title
-      || github.event.head_commit.message
-      || format('{0} on {1}', github.workflow, github.ref_name)
   }}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'schedule' || inputs.NIGHTLY == true) && 'nightly' || 'continuous' }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' && inputs.NIGHTLY != true }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check-skippable:
-    name: Check Skippable
+  prepare:
+    name: Prepare
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       contents: read
     outputs:
-      skip: ${{ steps.set-skippable.outputs.skippable || 'false' }}
-      nightly-date: ${{ steps.nightly-date.outputs.date }}
+      name: ${{ steps.tag.outputs.name }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - name: Set nightly date
-        id: nightly-date
-        run: echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v7
 
-      - name: Check and set skippable
-        id: set-skippable
-        continue-on-error: true
+      - name: Check the release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.TAG }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            git fetch origin tag nightly
-            LAST_COMMIT_HASH=$(git rev-list -n 1 nightly)
-            if [ "$(git rev-parse HEAD)" = "$LAST_COMMIT_HASH" ]; then
-              echo "::notice::No new commits since last nightly build, skipping this build."
-              echo "skippable=true" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            echo "skippable=false" >> "$GITHUB_OUTPUT"
+          VERSION=$(sed -n 's/^[[:space:]]*VERSION[[:space:]]\{1,\}\([0-9][0-9.]*\)[[:space:]]*$/\1/p' CMakeLists.txt | head -n 1)
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read the version from CMakeLists.txt."
+            exit 1
           fi
 
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
+            TAG="v$VERSION"
+          else
+            TAG=$INPUT_TAG
+            PATTERN="^v${VERSION//./\\.}(-[0-9A-Za-z.]+)?$"
+            if ! [[ "$TAG" =~ $PATTERN ]]; then
+              echo "::error::The tag must be v$VERSION or v$VERSION-<suffix>, e.g. v$VERSION-rc1, because CMakeLists.txt has the version $VERSION."
+              exit 1
+            fi
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+              echo "::error::The tag $TAG already exists."
+              exit 1
+            fi
+          fi
+
+          if [[ "$TAG" == *-* ]]; then
+            SUFFIX=$(tr '[:lower:]' '[:upper:]' <<< "${TAG#*-}")
+            NAME="DB Browser for SQLite ${TAG%%-*} $SUFFIX"
+            PRERELEASE=true
+          else
+            NAME="DB Browser for SQLite $TAG"
+            PRERELEASE=false
+          fi
+
+          {
+            echo "name=$NAME"
+            echo "prerelease=$PRERELEASE"
+            echo "tag=$TAG"
+          } >> "$GITHUB_OUTPUT"
+          echo "::notice::Tag: $TAG, name: $NAME, pre-release: $PRERELEASE"
+
   build-macos:
-    needs: check-skippable
-    if: needs.check-skippable.outputs.skip != 'true'
+    needs: prepare
     permissions:
-      actions: read
-      contents: write
+      contents: read
     uses: ./.github/workflows/cppcmake-macos.yml
     secrets:
       MACOS_CODESIGN_APPLE_ID: ${{ secrets.MACOS_CODESIGN_APPLE_ID }}
@@ -74,40 +90,31 @@ jobs:
       MACOS_CODESIGN_P12_PW: ${{ secrets.MACOS_CODESIGN_P12_PW }}
       MACOS_CODESIGN_TEAM_ID: ${{ secrets.MACOS_CODESIGN_TEAM_ID }}
     with:
-      NIGHTLY: ${{ github.event_name == 'schedule' || inputs.NIGHTLY == true }}
-      NIGHTLY_DATE: ${{ needs.check-skippable.outputs.nightly-date }}
-      CONSOLIDATE_DEPENDENCY_SUMMARY: true
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
 
   build-ubuntu:
-    needs: check-skippable
-    if: needs.check-skippable.outputs.skip != 'true'
+    needs: prepare
     permissions:
-      actions: read
-      contents: write
+      contents: read
     uses: ./.github/workflows/cppcmake-ubuntu.yml
     with:
-      NIGHTLY: ${{ github.event_name == 'schedule' || inputs.NIGHTLY == true }}
-      NIGHTLY_DATE: ${{ needs.check-skippable.outputs.nightly-date }}
-      CONSOLIDATE_DEPENDENCY_SUMMARY: true
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
 
   build-windows:
-    needs: check-skippable
-    if: needs.check-skippable.outputs.skip != 'true'
+    needs: prepare
     permissions:
       actions: read
-      contents: write
+      contents: read
     uses: ./.github/workflows/cppcmake-windows.yml
     secrets:
       SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
       SIGNPATH_ORGANIZATION_ID: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
     with:
-      NIGHTLY: ${{ github.event_name == 'schedule' || inputs.NIGHTLY == true }}
-      NIGHTLY_DATE: ${{ needs.check-skippable.outputs.nightly-date }}
-      CONSOLIDATE_DEPENDENCY_SUMMARY: true
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
 
   summarize-dependencies:
-    needs: [check-skippable, build-macos, build-ubuntu, build-windows]
-    if: always() && needs.check-skippable.outputs.skip != 'true' && !cancelled()
+    needs: [build-macos, build-ubuntu, build-windows]
+    if: ${{ !cancelled() }}
     name: Summarize Dependencies
     permissions:
       actions: read
@@ -115,12 +122,14 @@ jobs:
     uses: ./.github/workflows/summarize-dependencies.yml
 
   release:
-    if: github.event_name != 'pull_request'
-    needs: [check-skippable, build-macos, build-ubuntu, build-windows]
+    if: github.event_name == 'workflow_dispatch'
+    needs: [prepare, build-macos, build-ubuntu, build-windows]
     name: Release
     permissions:
       actions: read
       contents: write
     uses: ./.github/workflows/release.yml
     with:
-      NIGHTLY_DATE: ${{ needs.check-skippable.outputs.nightly-date }}
+      NAME: ${{ needs.prepare.outputs.name }}
+      PRERELEASE: ${{ needs.prepare.outputs.prerelease == 'true' }}
+      TAG: ${{ needs.prepare.outputs.tag }}

@@ -52,14 +52,21 @@
     -->
 
     <?define QtPath="$(env.QT_ROOT_DIR)" ?>
+    <?define QtMajor="$(env.QtMajor)" ?>
+    <?if $(var.QtMajor)!="Qt5" AND $(var.QtMajor)!="Qt6"?>
+        <?error QtMajor must be "Qt5" or "Qt6" ?>
+    <?endif?>
     <?define SQLitePath="$(env.SQLitePath)" ?>
     <?define SQLCipherPath="$(env.SQLCipherPath)" ?>
     <?define OpenSSLBinPath="$(env.OpenSSLBinPath)" ?>
-    <!--
-    The directory containing the OpenSSL 1.1.1 DLLs of the target architecture, e.g. "C:\dev\OpenSSL-1.1".
-    Qt 5.15.2 only loads OpenSSL 1.1 at runtime, while SQLCipher needs OpenSSL 3, so both are deployed.
-    -->
-    <?define OpenSSL1BinPath="$(env.OpenSSL1BinPath)" ?>
+    <?if $(var.QtMajor)="Qt5"?>
+        <!--
+        The directory containing the OpenSSL 1.1.1 DLLs of the target architecture, e.g. "C:\dev\OpenSSL-1.1".
+        Qt 5.15.2 only loads OpenSSL 1.1 at runtime, while SQLCipher needs OpenSSL 3, so both are deployed.
+        Qt 6 loads OpenSSL 3, so the Qt 6 build does not need it.
+        -->
+        <?define OpenSSL1BinPath="$(env.OpenSSL1BinPath)" ?>
+    <?endif?>
     <?define SqleanPath="$(env.SqleanPath)" ?>
     <?define ICUPath="$(env.ICUPath)" ?>
     <?define ICUMajorVersion="$(env.ICUMajorVersion)" ?>

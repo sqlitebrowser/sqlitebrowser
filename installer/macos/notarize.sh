@@ -22,7 +22,8 @@ if [ "$CODESIGN" = "true" ]; then
     security list-keychain -d user -s "$KEYCHAIN_PATH"
 fi
 
-QT_PREFIX=$(brew --prefix sqlb-qt@5)
+QT_PREFIX=${QT_ROOT_DIR:?QT_ROOT_DIR must be the directory of the Qt that the app is built with.}
+DMG="DB.Browser.for.SQLite-${RELEASE_TAG:?RELEASE_TAG must be the release tag, e.g. v3.14.0-rc1.}.dmg"
 
 APPS=()
 while IFS= read -r -d '' APP; do
@@ -73,14 +74,11 @@ for TARGET in "${APPS[@]}"; do
 done
 
 # Copy the license file to the app bundle
+# macdeployqt of Qt 6 does not create Contents/Resources, unlike that of Qt 5, which put qt.conf there.
 for TARGET in "${APPS[@]}"; do
+    mkdir -p "$TARGET/Contents/Resources"
     cp LICENSE* "$TARGET/Contents/Resources/"
-
-    if [ "$SQLCIPHER" = "true" ]; then
-        cp "$(brew --prefix sqlb-sqlcipher)/share/sqlb-sqlcipher/LICENSE-ICU" "$TARGET/Contents/Resources/"
-    else
-        cp "$(brew --prefix sqlb-sqlite)/share/sqlb-sqlite/LICENSE-ICU" "$TARGET/Contents/Resources/"
-    fi
+    cp "$(brew --prefix sqlb-sqlcipher)/share/sqlb-sqlcipher/LICENSE-ICU" "$TARGET/Contents/Resources/"
 done
 
 COPY_ARGS=()
@@ -91,8 +89,8 @@ python3 tools/collect_qt_translations.py --qt-translations "$QT_PREFIX/translati
 
 # Copy the icon file to the app bundle
 for TARGET in "${APPS[@]}"; do
-    cp installer/macos/macapp-nightly.icns "$TARGET/Contents/Resources/"
-    /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile macapp-nightly.icns" "$TARGET/Contents/Info.plist"
+    cp installer/macos/macapp.icns "$TARGET/Contents/Resources/"
+    /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile macapp.icns" "$TARGET/Contents/Info.plist"
 done
 
 # Sign the manually added extensions
@@ -108,32 +106,7 @@ fi
 mv build/*.app installer/macos
 
 # Create the DMG
-if [ "$NIGHTLY" != "false" ]; then
-    DATE=${NIGHTLY_DATE:?A nightly build needs NIGHTLY_DATE, the date of the whole run.}
-fi
-SHORT_SHA=$(git rev-parse --short --verify HEAD)
-
-if [ "$SQLCIPHER" = "true" ]; then
-    if [ "$NIGHTLY" = "false" ]; then
-    # Continuous with SQLCipher
-    sed -i "" 's/"DB Browser for SQLCipher Nightly.app"/"DB Browser for SQLCipher-dev-'"$SHORT_SHA"'.app"/' installer/macos/sqlcipher-nightly.json
-    DMG="DB.Browser.for.SQLCipher-dev-$SHORT_SHA.dmg"
-    else
-    # Nightly with SQLCipher
-    DMG="DB.Browser.for.SQLCipher-universal_$DATE.dmg"
-    fi
-    appdmg --quiet installer/macos/sqlcipher-nightly.json "$DMG"
-else
-    if [ "$NIGHTLY" = "false" ]; then
-    # Continuous without SQLCipher
-    sed -i "" 's/"DB Browser for SQLite Nightly.app"/"DB Browser for SQLite-dev-'"$SHORT_SHA"'.app"/' installer/macos/nightly.json
-    DMG="DB.Browser.for.SQLite-dev-$SHORT_SHA.dmg"
-    else
-    # Nightly without SQLCipher
-    DMG="DB.Browser.for.SQLite-universal_$DATE.dmg"
-    fi
-    appdmg --quiet installer/macos/nightly.json "$DMG"
-fi
+appdmg --quiet installer/macos/nightly.json "$DMG"
 
 if [ "$CODESIGN" != "true" ]; then
     echo "Created $DMG without signing and notarization."

@@ -6,7 +6,8 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 find_package(${QT_MAJOR} REQUIRED COMPONENTS PrintSupport Widgets)
 
-if(APPLE)
+# Qt 6 has no Mac Extras module, and MacPasteboardMime.cpp only uses it with Qt 5, like qscintilla.pro.
+if(APPLE AND QT_MAJOR STREQUAL "Qt5")
     find_package(${QT_MAJOR} REQUIRED COMPONENTS MacExtras)
 endif()
 
@@ -316,7 +317,7 @@ target_include_directories(qscintilla2 INTERFACE .)
 
 target_link_libraries(qscintilla2 ${QT_MAJOR}::Widgets ${QT_MAJOR}::PrintSupport)
 
-if (APPLE)
+if(APPLE AND QT_MAJOR STREQUAL "Qt5")
     target_link_libraries(qscintilla2 ${QT_MAJOR}::MacExtras)
 endif()
 

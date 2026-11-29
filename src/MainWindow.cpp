@@ -62,7 +62,8 @@
 #include <QUrl>
 #include <QActionGroup>
 
-#ifdef Q_OS_MACX //Needed only on macOS
+// Needed only on macOS with Qt 5, see MainWindow::init()
+#if defined(Q_OS_MACX) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     #include <QOpenGLWidget>
 #endif
 
@@ -107,8 +108,10 @@ void MainWindow::init()
     tabifyDockWidget(ui->dockLog, ui->dockPlot);
     tabifyDockWidget(ui->dockLog, ui->dockSchema);
 
-#ifdef Q_OS_MACX
-    // Add OpenGL Context for macOS
+#if defined(Q_OS_MACX) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    // Add OpenGL Context for macOS, which made the rendering on 4k/5k displays faster with Qt 5 (#1233).
+    // Not with Qt 6, where QOpenGLWidget is in the separate Qt OpenGL Widgets module, and where it would switch the
+    // composition of the whole window to OpenGL, which macOS deprecated.
     QOpenGLWidget *ogl = new QOpenGLWidget(this);
     ui->verticalLayout->addWidget(ogl);
     ogl->setHidden(true);

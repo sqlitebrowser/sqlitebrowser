@@ -30,6 +30,15 @@
             AllowDowngrades="yes"
         />
 
+        <!--
+        Qt 6 requires Windows 10 1809 (build 17763) or later. The build number is read from the Registry, because the
+        VersionNT and WindowsBuild properties of Windows Installer report Windows 8.1 on Windows 10 and later.
+        -->
+        <Property Id="WINDOWS_BUILD_NUMBER">
+            <RegistrySearch Id="RS_WINDOWS_BUILD_NUMBER" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" />
+        </Property>
+        <Condition Message="$(var.Name) requires Windows 10 version 1809 or later.">Installed OR WINDOWS_BUILD_NUMBER >= 17763</Condition>
+
         <!-- ========================================= Add/Remove Programs ========================================= -->
 
         <Icon Id="app.ico" SourceFile="$(var.AppIcon)" />

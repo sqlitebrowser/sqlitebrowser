@@ -3,21 +3,14 @@ name: Build (Windows)
 on:
   workflow_call:
     inputs:
-      NIGHTLY:
-        default: false
-        type: boolean
-      NIGHTLY_DATE:
-        default: ""
+      RELEASE_TAG:
+        required: true
         type: string
-      CONSOLIDATE_DEPENDENCY_SUMMARY:
-        default: false
-        type: boolean
     secrets:
       SIGNPATH_API_TOKEN:
         required: false
       SIGNPATH_ORGANIZATION_ID:
         required: false
-  workflow_dispatch:
 
 jobs:
   build:
@@ -32,6 +25,7 @@ jobs:
       matrix:
         include:
           - arch: x86
+            asset-suffix: win32
             icu-arch: Win32
             installer: windows
             msvc-arch: amd64_x86
@@ -44,18 +38,20 @@ jobs:
             qt-version: 5.15.2
             timeout: 60
           - arch: x64
+            aqt-source: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
+            asset-suffix: win64
             icu-arch: Win64
             installer: windows
             msvc-arch: amd64
             openssl-arch: x64,Win64A
-            openssl1-bits: 64
             os: windows-2022
-            qt-arch: win64_msvc2019_64
-            qt-major: Qt5
-            qt-modules: ""
-            qt-version: 5.15.2
+            qt-arch: win64_msvc2022_64
+            qt-major: Qt6
+            qt-modules: qt5compat qtimageformats
+            qt-version: 6.12.1
             timeout: 60
           - arch: arm64
+            asset-suffix: arm64
             icu-arch: WinARM64
             installer: windows_on_arm
             msvc-arch: arm64
@@ -64,7 +60,7 @@ jobs:
             qt-arch: win64_msvc2022_arm64
             qt-major: Qt6
             qt-modules: qt5compat qtimageformats
-            qt-version: 6.8.3
+            qt-version: 6.12.1
             timeout: 90
     defaults:
       run:
@@ -76,16 +72,13 @@ jobs:
       CCACHE_BASEDIR: ${{ github.workspace }}
       GH_TOKEN: ${{ github.token }}
       ICU_VERSION: "78.3"
-      NIGHTLY_DATE: ${{ inputs.NIGHTLY_DATE }}
       # TODO: Unpin commit hash.
       OPENSSL_INCLUDE_DIR: C:\dev\OpenSSL\include
+      RELEASE_TAG: ${{ inputs.RELEASE_TAG }}
       SQLEAN_ARM64_COMMIT: 315178b95aee90b90a1dc25d18d117bfacb9133e
       WIX_ZIP_SHA256: 6ac824e1642d6f7277d0ed7ea09411a508f6116ba6fae0aa5f2c7daa2ff43d31
       WIX_ZIP_URL: https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
     steps:
-      - if: inputs.NIGHTLY && inputs.NIGHTLY_DATE == ''
-        run: exit 1
-
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -116,10 +109,10 @@ jobs:
           }
           "WIX=C:\dev\WiX" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
-          # OpenSSL 3.x
+          # OpenSSL 3.5.x (LTS)
           cd $env:GITHUB_WORKSPACE/tools/windows/
           python -m pip install --disable-pip-version-check -r requirements/download_latest_openssl.txt
-          $OpenSSLInstallerFileName = (python download_latest_openssl.py).Trim()
+          $OpenSSLInstallerFileName = (python download_latest_openssl.py --version-prefix 3.5.).Trim()
           $Installer = Start-Process -FilePath ".\$OpenSSLInstallerFileName" -ArgumentList '/ALLUSERS /verysilent /dir="C:\dev\OpenSSL"' -Wait -PassThru
           if ($Installer.ExitCode -ne 0) {
             throw "The OpenSSL installer failed with exit code $($Installer.ExitCode)."
@@ -134,8 +127,7 @@ jobs:
 
       # Qt 5.15.2 loads OpenSSL at runtime for TLS, e.g. for the update check, and only looks for the OpenSSL 1.1 DLLs
       # (libssl-1_1(-x64).dll and libcrypto-1_1(-x64).dll), while SQLCipher 4.7.0 and later requires OpenSSL 3.
-      # So the Qt 5 builds also ship the OpenSSL 1.1.1 DLLs, which only Qt Network uses. Remove this step when the
-      # x86/x64 builds move to Qt 6, which loads OpenSSL 3 like the ARM64 build.
+      # So the Qt 5 build (x86) also ships the OpenSSL 1.1.1 DLLs, which only Qt Network uses.
       - if: matrix.qt-major == 'Qt5'
         name: Install OpenSSL 1.1.1 for Qt5 Network
         run: |
@@ -181,6 +173,7 @@ jobs:
       - name: Install Qt
         uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         with:
+          aqtsource: ${{ matrix.aqt-source }}
           arch: ${{ matrix.qt-arch }}
           cache: true
           cache-key-prefix: "cache"
@@ -326,7 +319,7 @@ jobs:
       - name: Configure build (SQLite)
         run: |
           mkdir release-sqlite && cd release-sqlite
-          cmake -G "Ninja Multi-Config" -DCMAKE_PREFIX_PATH="C:\dev\OpenSSL;C:\dev\SQLite" -DOPENSSL_INCLUDE_DIR="$env:OPENSSL_INCLUDE_DIR" -DOPENSSL_CRYPTO_LIBRARY="$env:OPENSSL_LIB_DIR\libcrypto.lib" -DOPENSSL_SSL_LIBRARY="$env:OPENSSL_LIB_DIR\libssl.lib" -DENABLE_TESTING=ON -DQT_MAJOR=${{ matrix.qt-major }} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DBUILD_VERSION="$env:NIGHTLY_DATE" ..\
+          cmake -G "Ninja Multi-Config" -DCMAKE_PREFIX_PATH="C:\dev\OpenSSL;C:\dev\SQLite" -DOPENSSL_INCLUDE_DIR="$env:OPENSSL_INCLUDE_DIR" -DOPENSSL_CRYPTO_LIBRARY="$env:OPENSSL_LIB_DIR\libcrypto.lib" -DOPENSSL_SSL_LIBRARY="$env:OPENSSL_LIB_DIR\libssl.lib" -DENABLE_TESTING=ON -DQT_MAJOR=${{ matrix.qt-major }} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DBUILD_STABLE_VERSION=ON ..\
 
       - name: Build (SQLite)
         run: |
@@ -341,7 +334,7 @@ jobs:
       - name: Configure build (SQLCipher)
         run: |
           mkdir release-sqlcipher && cd release-sqlcipher
-          cmake -G "Ninja Multi-Config" -Dsqlcipher=1 -DCMAKE_PREFIX_PATH="C:\dev\OpenSSL;C:\dev\SQLCipher" -DOPENSSL_INCLUDE_DIR="$env:OPENSSL_INCLUDE_DIR" -DOPENSSL_CRYPTO_LIBRARY="$env:OPENSSL_LIB_DIR\libcrypto.lib" -DOPENSSL_SSL_LIBRARY="$env:OPENSSL_LIB_DIR\libssl.lib" -DENABLE_TESTING=ON -DQT_MAJOR=${{ matrix.qt-major }} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DBUILD_VERSION="$env:NIGHTLY_DATE" ..\
+          cmake -G "Ninja Multi-Config" -Dsqlcipher=1 -DCMAKE_PREFIX_PATH="C:\dev\OpenSSL;C:\dev\SQLCipher" -DOPENSSL_INCLUDE_DIR="$env:OPENSSL_INCLUDE_DIR" -DOPENSSL_CRYPTO_LIBRARY="$env:OPENSSL_LIB_DIR\libcrypto.lib" -DOPENSSL_SSL_LIBRARY="$env:OPENSSL_LIB_DIR\libssl.lib" -DENABLE_TESTING=ON -DQT_MAJOR=${{ matrix.qt-major }} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DBUILD_STABLE_VERSION=ON ..\
 
       - name: Build (SQLCipher)
         run: |
@@ -375,17 +368,14 @@ jobs:
           ICUPath: C:\dev\ICU
           OpenSSLBinPath: ${{ env.OPENSSL_BIN_DIR }}
           OpenSSL1BinPath: ${{ env.OPENSSL1_BIN_DIR }}
+          QtMajor: ${{ matrix.qt-major }}
           SQLCipherPath: C:\dev\SQLCipher
           SqleanPath: ${{ matrix.arch == 'arm64' && 'C:\dev\sqlean' || format('{0}\sqlean', github.workspace) }}
           SQLitePath: C:\dev\SQLite
         run: |
           cd installer\${{ matrix.installer }}
           ./build.cmd ${{ matrix.arch }}
-          if ("${{ inputs.NIGHTLY }}" -eq "true") {
-            mv DB.Browser.for.SQLite-*.msi "DB.Browser.for.SQLite-$env:NIGHTLY_DATE-win-${{ matrix.arch }}.msi"
-          } else {
-            mv DB.Browser.for.SQLite-*.msi "DB.Browser.for.SQLite-dev-$(git rev-parse --short HEAD)-win-${{ matrix.arch }}.msi"
-          }
+          mv DB.Browser.for.SQLite-*.msi "DB.Browser.for.SQLite-$env:RELEASE_TAG-${{ matrix.asset-suffix }}.msi"
 
       - name: Validate MSI
         run: |
@@ -418,7 +408,7 @@ jobs:
           path: installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi
           retention-days: 3
 
-      # Change the signing-policy-slug when you release an RC, RTM or stable release.
+      # TODO: Change the signing-policy-slug to "release-signing" before the final release.
       - if: github.event_name != 'pull_request'
         name: Code signing with SignPath
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
@@ -433,11 +423,7 @@ jobs:
 
       - name: Create ZIP
         run: |
-          if ("${{ inputs.NIGHTLY }}" -eq "true") {
-            $FILENAME_FORMAT="DB.Browser.for.SQLite-$env:NIGHTLY_DATE-win-${{ matrix.arch }}.zip"
-          } else {
-            $FILENAME_FORMAT="DB.Browser.for.SQLite-dev-$(git rev-parse --short HEAD)-win-${{ matrix.arch }}.zip"
-          }
+          $FILENAME_FORMAT="DB.Browser.for.SQLite-$env:RELEASE_TAG-${{ matrix.asset-suffix }}.zip"
           $Msiexec = Start-Process msiexec.exe -ArgumentList "/a $(dir installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi) /q TARGETDIR=$PWD\target\" -Wait -PassThru
           if ($Msiexec.ExitCode -ne 0) {
             throw "The administrative installation of the MSI failed with exit code $($Msiexec.ExitCode)."
@@ -492,21 +478,3 @@ jobs:
           name: dependency-summary-windows-${{ matrix.os }}-${{ matrix.arch }}
           path: dependency-summary/*.md
           retention-days: 3
-
-  summarize-dependencies:
-    if: always() && inputs.CONSOLIDATE_DEPENDENCY_SUMMARY != true && !cancelled()
-    needs: build
-    name: Summarize Dependencies
-    permissions:
-      actions: read
-      contents: read
-    uses: ./.github/workflows/summarize-dependencies.yml
-
-  release:
-    if: github.event_name == 'workflow_dispatch' && github.workflow == 'Build (Windows)'
-    needs: build
-    name: Release
-    permissions:
-      actions: read
-      contents: write
-    uses: ./.github/workflows/release.yml

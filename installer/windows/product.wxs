@@ -30,6 +30,17 @@
             AllowDowngrades="yes"
         />
 
+        <!--
+        Qt 6 requires Windows 10 1809 (build 17763) or later. The build number is read from the Registry, because the
+        VersionNT and WindowsBuild properties of Windows Installer report Windows 8.1 on Windows 10 and later.
+        -->
+        <?if $(var.QtMajor)="Qt6"?>
+            <Property Id="WINDOWS_BUILD_NUMBER">
+                <RegistrySearch Id="RS_WINDOWS_BUILD_NUMBER" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" />
+            </Property>
+            <Condition Message="$(var.Name) requires Windows 10 version 1809 or later.">Installed OR WINDOWS_BUILD_NUMBER >= 17763</Condition>
+        <?endif?>
+
         <!-- ========================================= Add/Remove Programs ========================================= -->
 
         <Icon Id="app.ico" SourceFile="$(var.AppIcon)" />
@@ -72,11 +83,17 @@
                     </Component>
 
                     <Directory Id="styles" Name="styles">
-                        <Component><File Source="$(var.QtPath)\plugins\styles\qwindowsvistastyle.dll" /></Component>
+                        <?if $(var.QtMajor)="Qt5"?>
+                            <Component><File Source="$(var.QtPath)\plugins\styles\qwindowsvistastyle.dll" /></Component>
+                        <?else?>
+                            <Component><File Source="$(var.QtPath)\plugins\styles\qmodernwindowsstyle.dll" /></Component>
+                        <?endif?>
                     </Directory>
-                    <Directory Id="bearer" Name="bearer">
-                        <Component><File Source="$(var.QtPath)\plugins\bearer\qgenericbearer.dll" /></Component>
-                    </Directory>
+                    <?if $(var.QtMajor)="Qt5"?>
+                        <Directory Id="bearer" Name="bearer">
+                            <Component><File Source="$(var.QtPath)\plugins\bearer\qgenericbearer.dll" /></Component>
+                        </Directory>
+                    <?endif?>
                     <Directory Id="extensions" Name="extensions">
                         <Component><File Source="$(var.SQLitePath)\formats.dll" /></Component>
                         <Component><File Source="$(var.SqleanPath)\sqlean.dll" /></Component>
@@ -98,9 +115,15 @@
                     <Directory Id="platforms" Name="platforms">
                         <Component><File Source="$(var.QtPath)\plugins\platforms\qwindows.dll" /></Component>
                     </Directory>
-                    <Directory Id="printsupport" Name="printsupport">
-                        <Component><File Source="$(var.QtPath)\plugins\printsupport\windowsprintersupport.dll" /></Component>
-                    </Directory>
+                    <?if $(var.QtMajor)="Qt5"?>
+                        <Directory Id="printsupport" Name="printsupport">
+                            <Component><File Source="$(var.QtPath)\plugins\printsupport\windowsprintersupport.dll" /></Component>
+                        </Directory>
+                    <?else?>
+                        <Directory Id="tls" Name="tls">
+                            <Component><File Source="$(var.QtPath)\plugins\tls\qopensslbackend.dll" /></Component>
+                        </Directory>
+                    <?endif?>
                     <Directory Id="licenses" Name="licenses">
                         <Component><File Source="..\..\LICENSE" /></Component>
                         <Component><File Source="..\..\LICENSE-GPL-3.0" /></Component>
@@ -109,15 +132,27 @@
                         <Component><File Source="..\..\LICENSE-PLUGINS" /></Component>
                         <Component><File Id="LICENSE_ICU" Name="LICENSE-ICU" Source="$(var.ICUPath)\LICENSE" /></Component>
                     </Directory>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Concurrent.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Core.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Gui.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Network.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5PrintSupport.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Widgets.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Xml.dll" /></Component>
-                    <Component><File Source="$(var.QtPath)\bin\Qt5Svg.dll" /></Component>
-                    <!-- OpenSSL 3.x, used by SQLCipher -->
+                    <?if $(var.QtMajor)="Qt5"?>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Concurrent.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Core.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Gui.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Network.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5PrintSupport.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Widgets.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Xml.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt5Svg.dll" /></Component>
+                    <?else?>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Concurrent.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Core.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Core5Compat.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Gui.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Network.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6PrintSupport.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Widgets.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Xml.dll" /></Component>
+                        <Component><File Source="$(var.QtPath)\bin\Qt6Svg.dll" /></Component>
+                    <?endif?>
+                    <!-- OpenSSL 3.x, used by SQLCipher, and by Qt 6 for TLS -->
                     <?if $(sys.BUILDARCH)="x64"?>
                         <Component><File Id="libcrypto.dll" Source="$(var.OpenSSLBinPath)\libcrypto-3-x64.dll" /></Component>
                         <Component><File Id="libssl.dll" Source="$(var.OpenSSLBinPath)\libssl-3-x64.dll" /></Component>
@@ -126,12 +161,14 @@
                         <Component><File Id="libssl.dll" Source="$(var.OpenSSLBinPath)\libssl-3.dll" /></Component>
                     <?endif?>
                     <!-- OpenSSL 1.1.1, which Qt 5.15.2 loads at runtime for TLS, because it only looks for these file names -->
-                    <?if $(sys.BUILDARCH)="x64"?>
-                        <Component><File Id="libcrypto_1_1.dll" Source="$(var.OpenSSL1BinPath)\libcrypto-1_1-x64.dll" /></Component>
-                        <Component><File Id="libssl_1_1.dll" Source="$(var.OpenSSL1BinPath)\libssl-1_1-x64.dll" /></Component>
-                    <?elseif $(sys.BUILDARCH)="x86"?>
-                        <Component><File Id="libcrypto_1_1.dll" Source="$(var.OpenSSL1BinPath)\libcrypto-1_1.dll" /></Component>
-                        <Component><File Id="libssl_1_1.dll" Source="$(var.OpenSSL1BinPath)\libssl-1_1.dll" /></Component>
+                    <?if $(var.QtMajor)="Qt5"?>
+                        <?if $(sys.BUILDARCH)="x64"?>
+                            <Component><File Id="libcrypto_1_1.dll" Source="$(var.OpenSSL1BinPath)\libcrypto-1_1-x64.dll" /></Component>
+                            <Component><File Id="libssl_1_1.dll" Source="$(var.OpenSSL1BinPath)\libssl-1_1-x64.dll" /></Component>
+                        <?elseif $(sys.BUILDARCH)="x86"?>
+                            <Component><File Id="libcrypto_1_1.dll" Source="$(var.OpenSSL1BinPath)\libcrypto-1_1.dll" /></Component>
+                            <Component><File Id="libssl_1_1.dll" Source="$(var.OpenSSL1BinPath)\libssl-1_1.dll" /></Component>
+                        <?endif?>
                     <?endif?>
                     <!-- ICU -->
                     <Component><File Id="icudt.dll" Source="$(var.ICUPath)\bin\icudt$(var.ICUMajorVersion).dll" /></Component>
@@ -209,8 +246,10 @@
             <!-- Translations -->
             <ComponentGroupRef Id="TranslationsGroup" />
 
-            <!-- Bearer -->
-            <ComponentRef Id="qgenericbearer.dll" />
+            <?if $(var.QtMajor)="Qt5"?>
+                <!-- Bearer -->
+                <ComponentRef Id="qgenericbearer.dll" />
+            <?endif?>
             <!-- Plugins -->
             <ComponentRef Id="qsvgicon.dll" />
             <ComponentRef Id="qgif.dll" />
@@ -224,10 +263,17 @@
             <ComponentRef Id="qwebp.dll" />
             <!-- Platforms -->
             <ComponentRef Id="qwindows.dll" />
-            <!-- Windows Vista Style -->
+            <?if $(var.QtMajor)="Qt5"?>
+                <!-- Windows Vista Style -->
                 <ComponentRef Id="qwindowsvistastyle.dll" />
-            <!-- Printer -->
-            <ComponentRef Id="windowsprintersupport.dll" />
+                <!-- Printer -->
+                <ComponentRef Id="windowsprintersupport.dll" />
+            <?else?>
+                <!-- TLS -->
+                <ComponentRef Id="qopensslbackend.dll" />
+                <!-- Windows Modern Style -->
+                <ComponentRef Id="qmodernwindowsstyle.dll" />
+            <?endif?>
             <!-- Licenses -->
             <ComponentRef Id="LICENSE" />
             <ComponentRef Id="LICENSE_GPL_3.0" />
@@ -236,19 +282,33 @@
             <ComponentRef Id="LICENSE_PLUGINS" />
             <ComponentRef Id="LICENSE_ICU" />
             <!-- Qt -->
-            <ComponentRef Id="Qt5Concurrent.dll" />
-            <ComponentRef Id="Qt5Core.dll" />
-            <ComponentRef Id="Qt5Gui.dll" />
-            <ComponentRef Id="Qt5Network.dll" />
-            <ComponentRef Id="Qt5PrintSupport.dll" />
-            <ComponentRef Id="Qt5Widgets.dll" />
-            <ComponentRef Id="Qt5Xml.dll" />
-            <ComponentRef Id="Qt5Svg.dll" />
+            <?if $(var.QtMajor)="Qt5"?>
+                <ComponentRef Id="Qt5Concurrent.dll" />
+                <ComponentRef Id="Qt5Core.dll" />
+                <ComponentRef Id="Qt5Gui.dll" />
+                <ComponentRef Id="Qt5Network.dll" />
+                <ComponentRef Id="Qt5PrintSupport.dll" />
+                <ComponentRef Id="Qt5Widgets.dll" />
+                <ComponentRef Id="Qt5Xml.dll" />
+                <ComponentRef Id="Qt5Svg.dll" />
+            <?else?>
+                <ComponentRef Id="Qt6Concurrent.dll" />
+                <ComponentRef Id="Qt6Core.dll" />
+                <ComponentRef Id="Qt6Core5Compat.dll" />
+                <ComponentRef Id="Qt6Gui.dll" />
+                <ComponentRef Id="Qt6Network.dll" />
+                <ComponentRef Id="Qt6PrintSupport.dll" />
+                <ComponentRef Id="Qt6Widgets.dll" />
+                <ComponentRef Id="Qt6Xml.dll" />
+                <ComponentRef Id="Qt6Svg.dll" />
+            <?endif?>
             <!-- OpenSSL -->
             <ComponentRef Id="libcrypto.dll" />
             <ComponentRef Id="libssl.dll" />
-            <ComponentRef Id="libcrypto_1_1.dll" />
-            <ComponentRef Id="libssl_1_1.dll" />
+            <?if $(var.QtMajor)="Qt5"?>
+                <ComponentRef Id="libcrypto_1_1.dll" />
+                <ComponentRef Id="libssl_1_1.dll" />
+            <?endif?>
             <!-- ICU -->
             <ComponentRef Id="icudt.dll" />
             <ComponentRef Id="icuin.dll" />

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(sqlitebrowser
-    VERSION 3.13.99
+    VERSION 3.14.0
     DESCRIPTION "GUI editor for SQLite databases"
     LANGUAGES CXX
 )
