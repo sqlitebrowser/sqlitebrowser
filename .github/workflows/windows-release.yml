@@ -63,22 +63,17 @@ jobs:
           set -e
           cmake -S . -B build-win64 -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX="$PWD/dist/sqlitebrowser2" \
             -DENABLE_TESTING=OFF
           ninja -C build-win64
-          ninja -C build-win64 install
 
       - name: Bundle Windows runtime, DLLs, and Qt6 plugins
         run: |
           set -e
           DIST="$PWD/dist/sqlitebrowser2"
+          mkdir -p "$DIST"
 
-          # Move sqlitebrowser.exe to top-level of dist bundle for clean portable layout
-          if [ -f "$DIST/bin/sqlitebrowser.exe" ]; then
-            mv "$DIST/bin/sqlitebrowser.exe" "$DIST/sqlitebrowser.exe"
-            rmdir "$DIST/bin" || true
-          fi
-          strip "$DIST/sqlitebrowser.exe" || true
+          cp "build-win64/DB Browser for SQLite.exe" "$DIST/DB Browser for SQLite.exe"
+          strip "$DIST/DB Browser for SQLite.exe" || true
 
           # Deploy Qt6 runtime and plugins (including SVG)
           if command -v windeployqt-qt6 >/dev/null 2>&1; then
@@ -88,7 +83,7 @@ jobs:
           else
             WINDEPLOYQT=windeployqt
           fi
-          "$WINDEPLOYQT" --release --no-compiler-runtime --no-translations "$DIST/sqlitebrowser.exe"
+          "$WINDEPLOYQT" --release --no-compiler-runtime --no-translations "$DIST/DB Browser for SQLite.exe"
 
           # Copy all required UCRT64 DLL dependencies recursively
           copy_deps() {
@@ -102,7 +97,7 @@ jobs:
               fi
             done
           }
-          copy_deps "$DIST/sqlitebrowser.exe"
+          copy_deps "$DIST/DB Browser for SQLite.exe"
           find "$DIST" -name '*.dll' | while read -r dll; do
             copy_deps "$dll"
           done
@@ -135,7 +130,7 @@ jobs:
             SetOutPath "\$INSTDIR"
             File /r "${DIST_WIN}\\*.*"
             CreateDirectory "\$SMPROGRAMS\\SQLiteBrowser2"
-            CreateShortCut "\$SMPROGRAMS\\SQLiteBrowser2\\SQLiteBrowser2.lnk" "\$INSTDIR\\sqlitebrowser.exe"
+            CreateShortCut "\$SMPROGRAMS\\SQLiteBrowser2\\SQLiteBrowser2.lnk" "\$INSTDIR\\DB Browser for SQLite.exe"
             CreateShortCut "\$SMPROGRAMS\\SQLiteBrowser2\\Uninstall SQLiteBrowser2.lnk" "\$INSTDIR\\uninstall.exe"
             WriteUninstaller "\$INSTDIR\\uninstall.exe"
             SetRegView 64
@@ -145,7 +140,7 @@ jobs:
             WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "UninstallString" '"\$INSTDIR\\uninstall.exe"'
             WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "QuietUninstallString" '"\$INSTDIR\\uninstall.exe" /S'
             WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "InstallLocation" "\$INSTDIR"
-            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "DisplayIcon" "\$INSTDIR\\sqlitebrowser.exe"
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "DisplayIcon" "\$INSTDIR\\DB Browser for SQLite.exe"
             WriteRegDWORD HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "NoModify" 1
             WriteRegDWORD HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "NoRepair" 1
           SectionEnd
