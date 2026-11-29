@@ -3,9 +3,7 @@ name: Build release (Windows x64 + Ubuntu 26.04)
 on:
   workflow_dispatch:
   push:
-    branches: [feat/cleanup-and-qt6]
-    paths:
-      - ".github/workflows/build-release.yml"
+    tags: ["v*"]
 
 permissions:
   contents: read

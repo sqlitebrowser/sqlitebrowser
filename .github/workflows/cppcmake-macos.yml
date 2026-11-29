@@ -166,12 +166,3 @@ jobs:
       actions: read
       contents: read
     uses: ./.github/workflows/summarize-dependencies.yml
-
-  release:
-    if: github.event_name == 'workflow_dispatch' && github.workflow == 'Build (macOS)'
-    needs: build
-    name: Release
-    permissions:
-      actions: read
-      contents: write
-    uses: ./.github/workflows/release.yml

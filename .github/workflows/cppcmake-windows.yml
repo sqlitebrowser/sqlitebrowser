@@ -150,7 +150,7 @@ jobs:
           modules: ${{ matrix.qt-modules }}
           version: ${{ matrix.qt-version }}
 
-            - name: Setup MSVC
+      - name: Setup MSVC
         uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
         with:
           arch: ${{ matrix.msvc-arch }}
@@ -458,12 +458,3 @@ jobs:
       actions: read
       contents: read
     uses: ./.github/workflows/summarize-dependencies.yml
-
-  release:
-    if: github.event_name == 'workflow_dispatch' && github.workflow == 'Build (Windows)'
-    needs: build
-    name: Release
-    permissions:
-      actions: read
-      contents: write
-    uses: ./.github/workflows/release.yml
