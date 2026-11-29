@@ -1,0 +1,158 @@
+name: Ubuntu Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to publish (e.g., v3.13.99-ubuntu)'
+        required: true
+        default: 'v0.0.1-ubuntu'
+      prerelease:
+        description: 'Mark as prerelease'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-ubuntu-amd64:
+    name: Build Ubuntu 24.04 (amd64 .deb)
+    runs-on: ubuntu-24.04
+
+    env:
+      UBUNTU_CODENAME: noble
+      PKG_NAME: sqlitebrowser2
+      PKG_RELEASE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION="${{ github.ref_name }}"
+          else
+            VERSION="${{ inputs.release_tag }}"
+          fi
+          CLEAN_VER="${VERSION#v}"
+          echo "ARTIFACT_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "PKG_VERSION=${CLEAN_VER}" >> "$GITHUB_ENV"
+
+      - name: Build .deb in Ubuntu 24.04 container
+        run: |
+          mkdir -p output
+          docker run --rm --platform linux/amd64 \
+            -v "${{ github.workspace }}:/src:ro" \
+            -v "${{ github.workspace }}/output:/output" \
+            -e DEBIAN_FRONTEND=noninteractive \
+            -e PKG_NAME="${PKG_NAME}" \
+            -e PKG_VERSION="${PKG_VERSION}" \
+            -e PKG_RELEASE="${PKG_RELEASE}" \
+            ubuntu:${UBUNTU_CODENAME} bash -c '
+              set -ex
+              ARCH=$(dpkg --print-architecture)
+              PKG_ROOT="/tmp/pkgroot"
+              NPROC=$(nproc)
+
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                build-essential cmake ninja-build pkg-config dpkg-dev file \
+                libsqlite3-dev \
+                qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
+                libqt6svg6-dev libqscintilla2-qt6-dev libqcustomplot-dev
+
+              cd /src
+              cmake -S . -B /tmp/sb-build -G Ninja \
+                -DCMAKE_INSTALL_PREFIX=/usr \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DENABLE_TESTING=OFF
+              ninja -C /tmp/sb-build -j${NPROC}
+              DESTDIR=${PKG_ROOT} ninja -C /tmp/sb-build install
+
+              cd ${PKG_ROOT}
+              mkdir -p debian
+              {
+                echo "Source: ${PKG_NAME}"
+                echo "Package: ${PKG_NAME}"
+                echo "Architecture: ${ARCH}"
+              } > debian/control
+
+              ELF_LIST=""
+              while IFS= read -r f; do
+                if file -b "$f" | grep -qE "ELF.*(executable|shared object)"; then
+                  ELF_LIST="${ELF_LIST} $f"
+                fi
+              done < <(find ${PKG_ROOT}/usr -type f \( -perm -u+x -o -name "*.so*" \))
+
+              DEPENDS=$(dpkg-shlibdeps -O --ignore-missing-info -S${PKG_ROOT} ${ELF_LIST} 2>/dev/null | sed -e "s/^shlibs:Depends=//")
+              DEPENDS="${DEPENDS}, libqt6svg6"
+              rm -rf debian
+
+              mkdir -p ${PKG_ROOT}/DEBIAN
+              INSTALLED_SIZE=$(du -sk ${PKG_ROOT} | cut -f1)
+
+              cat > ${PKG_ROOT}/DEBIAN/control << EOF
+          Package: ${PKG_NAME}
+          Version: ${PKG_VERSION}-${PKG_RELEASE}
+          Architecture: ${ARCH}
+          Maintainer: mrcodetastic
+          Installed-Size: ${INSTALLED_SIZE}
+          Depends: ${DEPENDS}
+          Section: database
+          Priority: optional
+          Homepage: https://github.com/mrcodetastic/sqlitebrowser2
+          Description: DB Browser for SQLite (Qt6)
+           Visual tool to create, design, and edit database files compatible with SQLite.
+          EOF
+
+              DEB_FILE="/output/${PKG_NAME}_${PKG_VERSION}-${PKG_RELEASE}_ubuntu24.04_${ARCH}.deb"
+              dpkg-deb --build ${PKG_ROOT} ${DEB_FILE}
+              ls -lh ${DEB_FILE}
+            '
+
+      - name: Upload Ubuntu release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlitebrowser2-ubuntu24.04-amd64-release
+          path: output/*.deb
+
+  publish-release:
+    name: Publish Ubuntu Release
+    needs: build-ubuntu-amd64
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Ubuntu release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sqlitebrowser2-ubuntu24.04-amd64-release
+          path: release-assets
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=${{ inputs.prerelease }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: "SQLiteBrowser2 Ubuntu (${{ steps.tag.outputs.name }})"
+          prerelease: ${{ steps.tag.outputs.prerelease }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*.deb

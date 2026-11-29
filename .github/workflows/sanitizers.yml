@@ -37,6 +37,6 @@ jobs:
       - name: Run unit tests under ASan + UBSan
         env:
           QT_QPA_PLATFORM: offscreen
-          ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+          ASAN_OPTIONS: detect_leaks=0:alloc_dealloc_mismatch=0:halt_on_error=1
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
         run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,205 @@
+name: Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to publish (e.g., v3.13.99-win64)'
+        required: true
+        default: 'v0.0.1-win64'
+      prerelease:
+        description: 'Mark as prerelease'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (x86_64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-sqlite3
+            mingw-w64-ucrt-x86_64-nsis
+            zip
+            unzip
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION="${{ github.ref_name }}"
+          else
+            VERSION="${{ inputs.release_tag }}"
+          fi
+          echo "ARTIFACT_VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build SQLiteBrowser2
+        run: |
+          set -e
+          cmake -S . -B build-win64 -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$PWD/dist/sqlitebrowser2" \
+            -DENABLE_TESTING=OFF
+          ninja -C build-win64
+          ninja -C build-win64 install
+
+      - name: Bundle Windows runtime, DLLs, and Qt6 plugins
+        run: |
+          set -e
+          DIST="$PWD/dist/sqlitebrowser2"
+
+          # Move sqlitebrowser.exe to top-level of dist bundle for clean portable layout
+          if [ -f "$DIST/bin/sqlitebrowser.exe" ]; then
+            mv "$DIST/bin/sqlitebrowser.exe" "$DIST/sqlitebrowser.exe"
+            rmdir "$DIST/bin" || true
+          fi
+          strip "$DIST/sqlitebrowser.exe" || true
+
+          # Deploy Qt6 runtime and plugins (including SVG)
+          if command -v windeployqt-qt6 >/dev/null 2>&1; then
+            WINDEPLOYQT=windeployqt-qt6
+          elif command -v windeployqt6 >/dev/null 2>&1; then
+            WINDEPLOYQT=windeployqt6
+          else
+            WINDEPLOYQT=windeployqt
+          fi
+          "$WINDEPLOYQT" --release --no-compiler-runtime --no-translations "$DIST/sqlitebrowser.exe"
+
+          # Copy all required UCRT64 DLL dependencies recursively
+          copy_deps() {
+            local target="$1"
+            ldd "$target" 2>/dev/null | awk -v pfx="$MINGW_PREFIX/bin/" 'index($3, pfx) == 1 { print $3 }' | while read -r dll; do
+              local base
+              base="$(basename "$dll")"
+              if [ ! -f "$DIST/$base" ]; then
+                cp "$dll" "$DIST/$base"
+                copy_deps "$dll"
+              fi
+            done
+          }
+          copy_deps "$DIST/sqlitebrowser.exe"
+          find "$DIST" -name '*.dll' | while read -r dll; do
+            copy_deps "$dll"
+          done
+
+      - name: Package portable ZIP and NSIS installer (.exe)
+        run: |
+          set -e
+          mkdir -p release-assets
+          DIST="$PWD/dist/sqlitebrowser2"
+
+          # 1. Portable ZIP
+          (cd "$PWD/dist" && zip -qr "$OLDPWD/release-assets/sqlitebrowser2-${ARTIFACT_VERSION}-win64-portable.zip" sqlitebrowser2)
+
+          # 2. NSIS Installer (.exe)
+          DIST_WIN="$(cygpath -w "$DIST")"
+          cat > build-win64/sqlitebrowser2-installer.nsi <<EOF
+          !include "MUI2.nsh"
+          Name "SQLiteBrowser2 (${ARTIFACT_VERSION})"
+          OutFile "sqlitebrowser2-${ARTIFACT_VERSION}-win64-setup.exe"
+          InstallDir "\$PROGRAMFILES64\\SQLiteBrowser2"
+          RequestExecutionLevel admin
+          !insertmacro MUI_PAGE_WELCOME
+          !insertmacro MUI_PAGE_DIRECTORY
+          !insertmacro MUI_PAGE_INSTFILES
+          !insertmacro MUI_PAGE_FINISH
+          !insertmacro MUI_UNPAGE_CONFIRM
+          !insertmacro MUI_UNPAGE_INSTFILES
+          !insertmacro MUI_LANGUAGE "English"
+          Section "SQLiteBrowser2"
+            SetOutPath "\$INSTDIR"
+            File /r "${DIST_WIN}\\*.*"
+            CreateDirectory "\$SMPROGRAMS\\SQLiteBrowser2"
+            CreateShortCut "\$SMPROGRAMS\\SQLiteBrowser2\\SQLiteBrowser2.lnk" "\$INSTDIR\\sqlitebrowser.exe"
+            CreateShortCut "\$SMPROGRAMS\\SQLiteBrowser2\\Uninstall SQLiteBrowser2.lnk" "\$INSTDIR\\uninstall.exe"
+            WriteUninstaller "\$INSTDIR\\uninstall.exe"
+            SetRegView 64
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "DisplayName" "SQLiteBrowser2"
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "DisplayVersion" "${ARTIFACT_VERSION}"
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "Publisher" "SQLiteBrowser2"
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "UninstallString" '"\$INSTDIR\\uninstall.exe"'
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "QuietUninstallString" '"\$INSTDIR\\uninstall.exe" /S'
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "InstallLocation" "\$INSTDIR"
+            WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "DisplayIcon" "\$INSTDIR\\sqlitebrowser.exe"
+            WriteRegDWORD HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "NoModify" 1
+            WriteRegDWORD HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2" "NoRepair" 1
+          SectionEnd
+          Section "Uninstall"
+            SetRegView 64
+            DeleteRegKey HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SQLiteBrowser2"
+            Delete "\$SMPROGRAMS\\SQLiteBrowser2\\SQLiteBrowser2.lnk"
+            Delete "\$SMPROGRAMS\\SQLiteBrowser2\\Uninstall SQLiteBrowser2.lnk"
+            RMDir "\$SMPROGRAMS\\SQLiteBrowser2"
+            RMDir /r "\$INSTDIR"
+          SectionEnd
+          EOF
+
+          makensis build-win64/sqlitebrowser2-installer.nsi
+          mv "build-win64/sqlitebrowser2-${ARTIFACT_VERSION}-win64-setup.exe" release-assets/
+          ls -lh release-assets/
+
+      - name: Upload Windows release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlitebrowser2-windows-x86_64-release
+          path: release-assets/*
+
+  publish-release:
+    name: Publish Windows Release
+    needs: build-windows
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Windows release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sqlitebrowser2-windows-x86_64-release
+          path: release-assets
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=${{ inputs.prerelease }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: "SQLiteBrowser2 Windows (${{ steps.tag.outputs.name }})"
+          prerelease: ${{ steps.tag.outputs.prerelease }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*.exe
+            release-assets/*.zip
