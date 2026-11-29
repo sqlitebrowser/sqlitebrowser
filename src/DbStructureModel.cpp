@@ -57,8 +57,10 @@ QVariant DbStructureModel::data(const QModelIndex& index, int role) const
             return QString::fromStdString(sqlb::ObjectIdentifier(item->text(ColumnSchema).toStdString(), item->text(ColumnName).toStdString()).toDisplayString());
         else if(index.column() == ColumnSQL && Settings::getValue("db", "hideschemalinebreaks").toBool())
         {
-            static const QRegularExpression lineBreaks("\\s*[\\r\\n]\\s*");
-            return item->text(index.column()).replace(lineBreaks, " ").trimmed();
+            // Collapse every run of whitespace (line breaks, tabs and the padding used to align
+            // columns in the DDL) into a single space for the compact single-line display.
+            static const QRegularExpression whitespace("\\s+");
+            return item->text(index.column()).replace(whitespace, " ").trimmed();
         }
         else
             return item->text(index.column());
