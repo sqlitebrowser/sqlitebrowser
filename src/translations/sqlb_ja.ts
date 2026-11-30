@@ -285,32 +285,32 @@
         <translation>-o/--option と -O/--save-optionオプションは グループ/設定=値 の形式で引数が必要です</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="365"/>
+        <location filename="../Application.cpp" line="366"/>
         <source>SQLite Version </source>
         <translation>SQLite バージョン </translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="367"/>
+        <location filename="../Application.cpp" line="368"/>
         <source>SQLCipher Version %1 (based on SQLite %2)</source>
         <translation>SQLCipher バージョン %1 (SQLite %2 がベース)</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="370"/>
+        <location filename="../Application.cpp" line="371"/>
         <source>DB Browser for SQLite Version %1.</source>
         <translation>DB Browser for SQLite バージョン %1.</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="371"/>
+        <location filename="../Application.cpp" line="372"/>
         <source>Last commit hash when built: %1</source>
         <translation>ビルド時最新コミットのハッシュ: %1</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="372"/>
+        <location filename="../Application.cpp" line="373"/>
         <source>Built for %1, running on %2</source>
         <translation>%1 向けビルド, %2 で動作中</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="373"/>
+        <location filename="../Application.cpp" line="374"/>
         <source>Qt Version %1</source>
         <translation>Qt バージョン %1</translation>
     </message>
@@ -535,16 +535,21 @@ If any of the other settings were altered for this database file you need to pro
     </message>
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
+        <source>JSON</source>
+        <translation type="unfinished">JSON</translation>
+    </message>
+    <message>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="46"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="147"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="149"/>
         <source>Custom display format must contain a function call applied to %1</source>
         <translation>カスタム表示形式には、%1 に適用される関数呼び出しが含まれている必要があります</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="159"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
         <source>Error in custom display format. Message from database engine:
 
 %1</source>
@@ -553,7 +558,7 @@ If any of the other settings were altered for this database file you need to pro
 %1</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="163"/>
         <source>Custom display format must return only one column but it returned %1.</source>
         <translation>カスタム表示形式はただ1つのカラムを返す必要がありますが、%1 が返ってきました。</translation>
     </message>
@@ -680,166 +685,171 @@ If any of the other settings were altered for this database file you need to pro
 <context>
     <name>DBBrowserDB</name>
     <message>
-        <location filename="../sqlitedb.cpp" line="325"/>
+        <location filename="../sqlitedb.cpp" line="419"/>
         <source>Please specify the database name under which you want to access the attached database</source>
         <translation>接続したデータベースへのアクセス時に使用するデータベース名を指定してください</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="401"/>
+        <location filename="../sqlitedb.cpp" line="495"/>
         <source>Invalid file format</source>
         <translation>不正なファイルフォーマット</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="714"/>
+        <location filename="../sqlitedb.cpp" line="540"/>
+        <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="837"/>
         <source>Do you really want to close this temporary database? All data will be lost.</source>
         <translation>本当にこの一時データベースを閉じますか? すべてのデータは喪失します。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="719"/>
+        <location filename="../sqlitedb.cpp" line="842"/>
         <source>Do you want to save the changes made to the database file %1?</source>
         <translation>データベースファイル &apos;%1&apos; への変更を保存しますか?</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="735"/>
+        <location filename="../sqlitedb.cpp" line="858"/>
         <source>Database didn&apos;t close correctly, probably still busy</source>
         <translation>データベースが正常に閉じられませんでした。多分まだビジー状態です</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="760"/>
+        <location filename="../sqlitedb.cpp" line="883"/>
         <source>Cannot open destination file: &apos;%1&apos;</source>
         <translation>目的のファイル: &apos;%1&apos; を開けません</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="777"/>
-        <location filename="../sqlitedb.cpp" line="795"/>
+        <location filename="../sqlitedb.cpp" line="900"/>
+        <location filename="../sqlitedb.cpp" line="918"/>
         <source>Cannot backup to file: &apos;%1&apos;. Message: %2</source>
         <translation>ファイル: &apos;%1&apos; をバックアップできません。メッセージ: %2</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="835"/>
+        <location filename="../sqlitedb.cpp" line="958"/>
         <source>The database is currently busy: </source>
         <translation>データベースは現在ビジー状態です: </translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="836"/>
+        <location filename="../sqlitedb.cpp" line="959"/>
         <source>Do you want to abort that other operation?</source>
         <translation>他の操作を中断しますか?</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="883"/>
+        <location filename="../sqlitedb.cpp" line="1009"/>
         <source>Exporting database to SQL file...</source>
         <translation>データベースをSQLファイルにエクスポート...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="884"/>
-        <location filename="../sqlitedb.cpp" line="1119"/>
+        <location filename="../sqlitedb.cpp" line="1010"/>
+        <location filename="../sqlitedb.cpp" line="1262"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1077"/>
-        <location filename="../sqlitedb.cpp" line="1109"/>
+        <location filename="../sqlitedb.cpp" line="1220"/>
+        <location filename="../sqlitedb.cpp" line="1252"/>
         <source>No database file opened</source>
         <translation>データベースファイルを開いていません</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1118"/>
+        <location filename="../sqlitedb.cpp" line="1261"/>
         <source>Executing SQL...</source>
         <translation>SQLを実行...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1148"/>
+        <location filename="../sqlitedb.cpp" line="1291"/>
         <source>Action cancelled.</source>
         <translation>操作をキャンセルしました。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1218"/>
-        <location filename="../sqlitedb.cpp" line="1231"/>
+        <location filename="../sqlitedb.cpp" line="1361"/>
+        <location filename="../sqlitedb.cpp" line="1375"/>
         <source>Error in statement #%1: %2.
 Aborting execution%3.</source>
         <translation>この文でエラー #%1: %2。
 実行を中断%3。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1221"/>
-        <location filename="../sqlitedb.cpp" line="1234"/>
+        <location filename="../sqlitedb.cpp" line="1364"/>
+        <location filename="../sqlitedb.cpp" line="1378"/>
         <source> and rolling back</source>
         <translation> ロールバックしました</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1280"/>
+        <location filename="../sqlitedb.cpp" line="1424"/>
         <source>didn&apos;t receive any output from %1</source>
         <translation>%1 から出力を得られませんでした</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1286"/>
+        <location filename="../sqlitedb.cpp" line="1430"/>
         <source>could not execute command: %1</source>
         <translation>コマンド: %1 を実行できませんでした</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1464"/>
+        <location filename="../sqlitedb.cpp" line="1608"/>
         <source>Cannot delete this object</source>
         <translation>このオブジェクトは削除できません</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1507"/>
+        <location filename="../sqlitedb.cpp" line="1651"/>
         <source>Cannot set data on this object</source>
         <translation>このオブジェクトにデータ設定はできません</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1616"/>
-        <location filename="../sqlitedb.cpp" line="1623"/>
+        <location filename="../sqlitedb.cpp" line="1760"/>
+        <location filename="../sqlitedb.cpp" line="1767"/>
         <source>A table with the name &apos;%1&apos; already exists in schema &apos;%2&apos;.</source>
         <translation>名前が &apos;%1&apos; のテーブルはスキーマ &apos;%2&apos; に既に存在します。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1632"/>
+        <location filename="../sqlitedb.cpp" line="1776"/>
         <source>No table with name &apos;%1&apos; exists in schema &apos;%2&apos;.</source>
         <translation>スキーマ &apos;%2&apos; に名前が &apos;%1&apos; のテーブルがありません。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1642"/>
-        <location filename="../sqlitedb.cpp" line="1663"/>
+        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1807"/>
         <source>Cannot find column %1.</source>
         <translation>カラム %1 が見つかりません。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1676"/>
+        <location filename="../sqlitedb.cpp" line="1820"/>
         <source>Creating savepoint failed. DB says: %1</source>
         <translation>セーブポイントの作成に失敗。DBの反応: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1739"/>
+        <location filename="../sqlitedb.cpp" line="1883"/>
         <source>Renaming the column failed. DB says:
 %1</source>
         <translation>カラム名変更に失敗。DBの反応:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1767"/>
-        <location filename="../sqlitedb.cpp" line="1929"/>
+        <location filename="../sqlitedb.cpp" line="1911"/>
+        <location filename="../sqlitedb.cpp" line="2073"/>
         <source>Releasing savepoint failed. DB says: %1</source>
         <translation>セーブポイントの解放に失敗。DBの反応: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1930"/>
         <source>Creating new table failed. DB says: %1</source>
         <translation>新しいテーブルの作成に失敗。DBの反応: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1823"/>
+        <location filename="../sqlitedb.cpp" line="1967"/>
         <source>Copying data to new table failed. DB says:
 %1</source>
         <translation>新しいテーブルへのデータのコピーに失敗。DBの反応:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1895"/>
+        <location filename="../sqlitedb.cpp" line="2039"/>
         <source>Deleting old table failed. DB says: %1</source>
         <translation>古いテーブルの削除に失敗。DBの反応: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1965"/>
+        <location filename="../sqlitedb.cpp" line="2109"/>
         <source>Error renaming table &apos;%1&apos; to &apos;%2&apos;.
 Message from database engine:
 %3</source>
@@ -848,12 +858,12 @@ Message from database engine:
 %3</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2061"/>
+        <location filename="../sqlitedb.cpp" line="2205"/>
         <source>could not get list of db objects: %1</source>
         <translation>DBオブジェクトの一覧を取得できません: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1920"/>
+        <location filename="../sqlitedb.cpp" line="2064"/>
         <source>Restoring some of the objects associated with this table failed. This is most likely because some column names changed. Here&apos;s the SQL statement which you might want to fix and execute manually:
 
 </source>
@@ -863,32 +873,37 @@ Restoring some of the objects associated with this table failed. This is most li
 </translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2067"/>
+        <location filename="../sqlitedb.cpp" line="262"/>
+        <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="2211"/>
         <source>could not get list of databases: %1</source>
         <translation>データベースの一覧を取得できません: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2095"/>
+        <location filename="../sqlitedb.cpp" line="2239"/>
         <source>Error setting pragma %1 to %2: %3</source>
         <translation>プラグマ %1 を %2 に設定時にエラー: %3</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2141"/>
+        <location filename="../sqlitedb.cpp" line="2285"/>
         <source>File not found.</source>
         <translation>ファイルが見つかりません。</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2179"/>
+        <location filename="../sqlitedb.cpp" line="2323"/>
         <source>Error loading extension: %1</source>
         <translation>拡張の読み込みでエラー: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2188"/>
+        <location filename="../sqlitedb.cpp" line="2332"/>
         <source>Error loading built-in extension: %1</source>
         <translation>ビルトイン拡張の読み込みでエラー: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2214"/>
+        <location filename="../sqlitedb.cpp" line="2358"/>
         <source>could not get column information</source>
         <translation>カラム情報が取得できませんでした</translation>
     </message>
@@ -896,62 +911,62 @@ Restoring some of the objects associated with this table failed. This is most li
 <context>
     <name>DbStructureModel</name>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Object</source>
         <translation>オブジェクト</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Type</source>
         <translation>データ型</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Schema</source>
         <translation>スキーマ</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Database</source>
         <translation>データベース</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="163"/>
+        <location filename="../DbStructureModel.cpp" line="173"/>
         <source>Browsables</source>
         <translation>表示可能</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="168"/>
+        <location filename="../DbStructureModel.cpp" line="178"/>
         <source>All</source>
         <translation>すべて</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="178"/>
+        <location filename="../DbStructureModel.cpp" line="188"/>
         <source>Temporary</source>
         <translation>一時</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="352"/>
+        <location filename="../DbStructureModel.cpp" line="395"/>
         <source>Tables (%1)</source>
         <translation>テーブル (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="356"/>
+        <location filename="../DbStructureModel.cpp" line="399"/>
         <source>Indices (%1)</source>
         <translation>インデックス (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="361"/>
+        <location filename="../DbStructureModel.cpp" line="404"/>
         <source>Views (%1)</source>
         <translation>ビュー (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="365"/>
+        <location filename="../DbStructureModel.cpp" line="408"/>
         <source>Triggers (%1)</source>
         <translation>トリガー (%1)</translation>
     </message>
@@ -990,7 +1005,7 @@ Restoring some of the objects associated with this table failed. This is most li
     </message>
     <message>
         <location filename="../EditDialog.ui" line="81"/>
-        <location filename="../EditDialog.cpp" line="303"/>
+        <location filename="../EditDialog.cpp" line="298"/>
         <source>Image</source>
         <translation>画像</translation>
     </message>
@@ -1026,127 +1041,142 @@ Restoring some of the objects associated with this table failed. This is most li
         <translation>自動切替</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="176"/>
+        <location filename="../EditDialog.ui" line="177"/>
         <source>This Qt editor is used for right-to-left scripts, which are not supported by the default Text editor. The presence of right-to-left characters is detected and this editor mode is automatically selected.</source>
         <translation>このQtエディターは右書きの文章に使われます。これはデフォルトのテキストエディターではサポートされていません。右書きの文字の存在が検知されると、このエディターモードが自動的に選択されます。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="203"/>
+        <location filename="../EditDialog.ui" line="204"/>
         <source>Identification of the cell currently in the editor</source>
         <translation>エディター内の現在のセルの識別値</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="225"/>
+        <location filename="../EditDialog.ui" line="226"/>
         <source>Type and size of data currently in table</source>
         <translation>現在テーブルにあるデータ型とサイズ</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="246"/>
+        <location filename="../EditDialog.ui" line="247"/>
         <source>Apply data to cell</source>
         <translation>セルにデータを適用</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="274"/>
+        <location filename="../EditDialog.ui" line="275"/>
         <source>Open preview dialog for printing the data currently stored in the cell</source>
         <translation>現在セルにあるデータを印刷するプレビューダイアログを開く</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="310"/>
+        <location filename="../EditDialog.ui" line="311"/>
         <source>Auto-format: pretty print on loading, compact on saving.</source>
         <translation>自動整形: きれいに表示、圧縮して保存。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="313"/>
+        <location filename="../EditDialog.ui" line="314"/>
         <source>When enabled, the auto-format feature formats the data on loading, breaking the text in lines and indenting it for maximum readability. On data saving, the auto-format feature compacts the data removing end of lines, and unnecessary whitespace.</source>
         <translation>有効にすると、自動整形機能は読み込み時にデータの可読性を高める改行とインデントを加えます。データの保存時には、改行と不要な空白を取り除きデータを圧縮します。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="370"/>
+        <location filename="../EditDialog.ui" line="326"/>
+        <source>SortKeys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="329"/>
+        <source>Sort Keys: when pretty print is on, will sort the json keys alphabetically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="332"/>
+        <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="389"/>
         <source>Word Wrap</source>
         <translation>ワードラップ</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="373"/>
+        <location filename="../EditDialog.ui" line="392"/>
         <source>Wrap lines on word boundaries</source>
         <translation>単語単位でワードラップ</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="382"/>
-        <location filename="../EditDialog.ui" line="388"/>
+        <location filename="../EditDialog.ui" line="401"/>
+        <location filename="../EditDialog.ui" line="407"/>
         <source>Open in default application or browser</source>
         <translation>デフォルトのアプリケーションかブラウザーで開く</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="385"/>
+        <location filename="../EditDialog.ui" line="404"/>
         <source>Open in application</source>
         <translation>アプリケーションで開く</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="391"/>
+        <location filename="../EditDialog.ui" line="410"/>
         <source>The value is interpreted as a file or URL and opened in the default application or web browser.</source>
         <translation>値はファイルかURLと解釈され、デフォルトのアプリケーションかウェブブラウザで開かれます。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="400"/>
+        <location filename="../EditDialog.ui" line="419"/>
         <source>Save file reference...</source>
         <translation>ファイル参照を保存...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="403"/>
+        <location filename="../EditDialog.ui" line="422"/>
         <source>Save reference to file</source>
         <translation>参照をファイルに保存</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="427"/>
-        <location filename="../EditDialog.ui" line="430"/>
+        <location filename="../EditDialog.ui" line="446"/>
+        <location filename="../EditDialog.ui" line="449"/>
         <source>Open in external application</source>
         <translation>外部のアプリケーションで開く</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="307"/>
+        <location filename="../EditDialog.ui" line="308"/>
         <source>Autoformat</source>
         <translation>自動整形</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="322"/>
+        <location filename="../EditDialog.ui" line="341"/>
         <source>&amp;Export...</source>
         <translation>エクスポート(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="337"/>
-        <location filename="../EditDialog.ui" line="412"/>
+        <location filename="../EditDialog.ui" line="356"/>
+        <location filename="../EditDialog.ui" line="431"/>
         <source>&amp;Import...</source>
         <translation>インポート(&amp;I)...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="340"/>
-        <location filename="../EditDialog.ui" line="415"/>
+        <location filename="../EditDialog.ui" line="359"/>
+        <location filename="../EditDialog.ui" line="434"/>
         <source>Import from file</source>
         <translation>ファイルからインポート</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="343"/>
-        <location filename="../EditDialog.ui" line="418"/>
+        <location filename="../EditDialog.ui" line="362"/>
+        <location filename="../EditDialog.ui" line="437"/>
         <source>Opens a file dialog used to import any kind of data to this database cell.</source>
         <translation>このデータベースのセルに任意の種類のデータをインポートするファイルダイアログを開きます。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="325"/>
+        <location filename="../EditDialog.ui" line="344"/>
         <source>Export to file</source>
         <translation>ファイルへエクスポート</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="328"/>
+        <location filename="../EditDialog.ui" line="347"/>
         <source>Opens a file dialog used to export the contents of this database cell to a file.</source>
         <translation>このデータベースのセルの内容をファイルにエクスポートするファイルダイアログを開きます。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="355"/>
+        <location filename="../EditDialog.ui" line="374"/>
         <source>Erases the contents of the cell</source>
         <translation>セルの内容を削除</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="352"/>
+        <location filename="../EditDialog.ui" line="371"/>
         <source>Set as &amp;NULL</source>
         <translation>NULLに設定(&amp;N)</translation>
     </message>
@@ -1156,87 +1186,87 @@ Restoring some of the objects associated with this table failed. This is most li
         <translation>このデータベースのセルに存在するデータの情報をここに表示</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="249"/>
+        <location filename="../EditDialog.ui" line="250"/>
         <source>This button saves the changes performed in the cell editor to the database cell.</source>
         <translation>このボタンはエディターで行われた変更をデータベースのセルに保存します。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="252"/>
+        <location filename="../EditDialog.ui" line="253"/>
         <source>Apply</source>
         <translation>適用</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="268"/>
+        <location filename="../EditDialog.ui" line="269"/>
         <source>Print...</source>
         <translation>印刷...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="277"/>
+        <location filename="../EditDialog.ui" line="278"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="271"/>
+        <location filename="../EditDialog.ui" line="272"/>
         <source>Open preview dialog for printing displayed text</source>
         <translation>表示されたテキストを印刷するプレビューダイアログを開く</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="289"/>
+        <location filename="../EditDialog.ui" line="290"/>
         <source>Copy Hex and ASCII</source>
         <translation>十六進数とASCIIをコピー</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="292"/>
+        <location filename="../EditDialog.ui" line="293"/>
         <source>Copy selected hexadecimal and ASCII columns to the clipboard</source>
         <translation>選択した十六進数とASCIIのカラムをクリップボードにコピー</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="295"/>
+        <location filename="../EditDialog.ui" line="296"/>
         <source>Ctrl+Shift+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="301"/>
-        <location filename="../EditDialog.cpp" line="310"/>
+        <location filename="../EditDialog.cpp" line="296"/>
+        <location filename="../EditDialog.cpp" line="305"/>
         <source>Image data can&apos;t be viewed in this mode.</source>
         <translation>画像データはこのモードでは表示できません。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="302"/>
-        <location filename="../EditDialog.cpp" line="311"/>
+        <location filename="../EditDialog.cpp" line="297"/>
+        <location filename="../EditDialog.cpp" line="306"/>
         <source>Try switching to Image or Binary mode.</source>
         <translation>画像/バイナリーモードに切り替えてみてください。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="369"/>
-        <location filename="../EditDialog.cpp" line="378"/>
+        <location filename="../EditDialog.cpp" line="364"/>
+        <location filename="../EditDialog.cpp" line="373"/>
         <source>Binary data can&apos;t be viewed in this mode.</source>
         <translation>バイナリーデータはこのモードでは表示できません。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="370"/>
-        <location filename="../EditDialog.cpp" line="379"/>
+        <location filename="../EditDialog.cpp" line="365"/>
+        <location filename="../EditDialog.cpp" line="374"/>
         <source>Try switching to Binary mode.</source>
         <translation>バイナリーモードに切り替えてみてください。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="406"/>
-        <location filename="../EditDialog.cpp" line="426"/>
+        <location filename="../EditDialog.cpp" line="401"/>
+        <location filename="../EditDialog.cpp" line="421"/>
         <source>Image files (%1)</source>
         <translation>画像ファイル (%1)</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="481"/>
+        <location filename="../EditDialog.cpp" line="476"/>
         <source>Binary files (*.bin)</source>
         <translation>バイナリーファイル (*.bin)</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="438"/>
+        <location filename="../EditDialog.cpp" line="433"/>
         <source>Choose a file to import</source>
         <translation>インポートするファイルを選択</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="44"/>
+        <location filename="../EditDialog.cpp" line="45"/>
         <source>The text editor modes let you edit plain text, as well as JSON or XML data with syntax highlighting, automatic formatting and validation before saving.
 
 Errors are indicated with a red squiggle underline.
@@ -1249,87 +1279,87 @@ In the Evaluation mode, entered SQLite expressions are evaluated and the result 
 評価モードでは入力されたSQLite式が評価され、結果がセルに適用されます。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="122"/>
+        <location filename="../EditDialog.cpp" line="117"/>
         <source>Unsaved data in the cell editor</source>
         <translation>セルエディター内の未保存データ</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="123"/>
+        <location filename="../EditDialog.cpp" line="118"/>
         <source>The cell editor contains data not yet applied to the database.
 Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation>データベースにまだ適用されていないデータがセルエディターにあります。
 編集中データを行=%1, 列=%2 に適用しますか?</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="148"/>
+        <location filename="../EditDialog.cpp" line="143"/>
         <source>Editing row=%1, column=%2</source>
         <translation>編集中 行=%1, 列=%2</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="151"/>
+        <location filename="../EditDialog.cpp" line="146"/>
         <source>No cell active.</source>
         <translation>アクティブなセルはありません。</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="477"/>
+        <location filename="../EditDialog.cpp" line="472"/>
         <source>%1 Image</source>
         <translation>%1 画像</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="515"/>
+        <location filename="../EditDialog.cpp" line="510"/>
         <source>Choose a filename to export data</source>
         <translation>エクスポートデータのファイル名を選択</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="581"/>
+        <location filename="../EditDialog.cpp" line="576"/>
         <source>Invalid data for this mode</source>
         <translation>このモードでは不正なデータ</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="582"/>
+        <location filename="../EditDialog.cpp" line="577"/>
         <source>The cell contains invalid %1 data. Reason: %2. Do you really want to apply it to the cell?</source>
         <translation>セルに不正なデータ %1 があります。理由: %2。本当にセルに適用しますか?</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="925"/>
-        <location filename="../EditDialog.cpp" line="1105"/>
+        <location filename="../EditDialog.cpp" line="930"/>
+        <location filename="../EditDialog.cpp" line="1125"/>
         <source>Type: NULL; Size: 0 bytes</source>
         <translation>型: NULL; サイズ: 0 バイト</translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="927"/>
-        <location filename="../EditDialog.cpp" line="1117"/>
+        <location filename="../EditDialog.cpp" line="932"/>
+        <location filename="../EditDialog.cpp" line="1137"/>
         <source>Type: Text / Numeric; Size: %n character(s)</source>
         <translation>
             <numerusform>型: テキスト/数値; サイズ: %n 文字</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1091"/>
+        <location filename="../EditDialog.cpp" line="1111"/>
         <source>Type: %1 Image; Size: %2x%3 pixel(s)</source>
         <translation>型: %1 画像; サイズ: %2x%3 ピクセル</translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1124"/>
+        <location filename="../EditDialog.cpp" line="1144"/>
         <source>Type: Valid JSON; Size: %n character(s)</source>
         <translation>
             <numerusform>型: 正規なJSON; サイズ: %n 文字</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1132"/>
+        <location filename="../EditDialog.cpp" line="1152"/>
         <source>Type: Binary; Size: %n byte(s)</source>
         <translation>
             <numerusform>型: バイナリ―; サイズ: %n バイト</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1275"/>
+        <location filename="../EditDialog.cpp" line="1306"/>
         <source>Couldn&apos;t save file: %1.</source>
         <translation>ファイルを保存できません: %1.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1300"/>
+        <location filename="../EditDialog.cpp" line="1331"/>
         <source>The data has been saved to a temporary file and has been opened with the default application. You can now edit the file and, when you are ready, apply the saved new data to the cell or cancel any changes.</source>
         <translation>データは一時ファイルに保存され、デフォルトのアプリケーションで開かれました。あなたはすぐにファイルを編集でき、準備ができたら、保存した新しいデータをセルに適用、もしくはすべての変更をキャンセルできます。</translation>
     </message>
@@ -1473,7 +1503,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location filename="../EditTableDialog.ui" line="192"/>
         <location filename="../EditTableDialog.ui" line="532"/>
-        <location filename="../EditTableDialog.ui" line="622"/>
+        <location filename="../EditTableDialog.ui" line="626"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
@@ -1501,7 +1531,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <location filename="../EditTableDialog.ui" line="332"/>
         <location filename="../EditTableDialog.ui" line="487"/>
         <location filename="../EditTableDialog.ui" line="576"/>
-        <location filename="../EditTableDialog.ui" line="662"/>
+        <location filename="../EditTableDialog.ui" line="670"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
@@ -1548,7 +1578,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="369"/>
-        <location filename="../EditTableDialog.ui" line="717"/>
+        <location filename="../EditTableDialog.ui" line="725"/>
         <location filename="../EditTableDialog.cpp" line="288"/>
         <source>Unique</source>
         <translation>一意</translation>
@@ -1565,7 +1595,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="382"/>
-        <location filename="../EditTableDialog.ui" line="657"/>
+        <location filename="../EditTableDialog.ui" line="665"/>
         <source>Check</source>
         <translation>検査</translation>
     </message>
@@ -1613,7 +1643,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location filename="../EditTableDialog.ui" line="492"/>
         <location filename="../EditTableDialog.ui" line="586"/>
-        <location filename="../EditTableDialog.ui" line="667"/>
+        <location filename="../EditTableDialog.ui" line="675"/>
         <source>SQL</source>
         <translation>SQL</translation>
     </message>
@@ -1633,23 +1663,23 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation>チェック制約</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="685"/>
+        <location filename="../EditTableDialog.ui" line="693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;Warning: &lt;/span&gt;There is something with this table definition that our parser doesn&apos;t fully understand. Modifying and saving this table might result in problems.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;警告: &lt;/span&gt;テーブル定義に構文解析できないものがあります。このテーブルを変更し保存すると問題が起きるかもしれません。.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="709"/>
+        <location filename="../EditTableDialog.ui" line="717"/>
         <location filename="../EditTableDialog.cpp" line="287"/>
         <source>Primary Key</source>
         <translation>主キー</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="712"/>
+        <location filename="../EditTableDialog.ui" line="720"/>
         <source>Add a primary key constraint</source>
         <translation>主キー制約を追加</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="720"/>
+        <location filename="../EditTableDialog.ui" line="728"/>
         <source>Add a unique constraint</source>
         <translation>一意性制約を追加</translation>
     </message>
@@ -1986,129 +2016,129 @@ All data currently stored in this field will be lost.</source>
 <context>
     <name>ExtendedTableWidget</name>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="278"/>
+        <location filename="../ExtendedTableWidget.cpp" line="208"/>
         <source>Use as Exact Filter</source>
         <translation>抽出フィルターに使う</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="279"/>
+        <location filename="../ExtendedTableWidget.cpp" line="209"/>
         <source>Containing</source>
         <translation>含む</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="280"/>
+        <location filename="../ExtendedTableWidget.cpp" line="210"/>
         <source>Not containing</source>
         <translation>含まない</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="281"/>
+        <location filename="../ExtendedTableWidget.cpp" line="211"/>
         <source>Not equal to</source>
         <translation>等しくない</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="282"/>
+        <location filename="../ExtendedTableWidget.cpp" line="212"/>
         <source>Greater than</source>
         <translation>より大きい</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="283"/>
+        <location filename="../ExtendedTableWidget.cpp" line="213"/>
         <source>Less than</source>
         <translation>未満</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="284"/>
+        <location filename="../ExtendedTableWidget.cpp" line="214"/>
         <source>Greater or equal</source>
         <translation>以上</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="285"/>
+        <location filename="../ExtendedTableWidget.cpp" line="215"/>
         <source>Less or equal</source>
         <translation>以下</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="286"/>
+        <location filename="../ExtendedTableWidget.cpp" line="216"/>
         <source>Between this and...</source>
         <translation>これとの間...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="287"/>
+        <location filename="../ExtendedTableWidget.cpp" line="217"/>
         <source>Regular expression</source>
         <translation>正規表現</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="288"/>
+        <location filename="../ExtendedTableWidget.cpp" line="218"/>
         <source>Edit Conditional Formats...</source>
         <translation>条件付き書式を編集...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="290"/>
+        <location filename="../ExtendedTableWidget.cpp" line="220"/>
         <source>Set to NULL</source>
         <translation>NULLに設定</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="291"/>
+        <location filename="../ExtendedTableWidget.cpp" line="221"/>
         <source>Cut</source>
         <translation>切り取り</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="222"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="293"/>
+        <location filename="../ExtendedTableWidget.cpp" line="223"/>
         <source>Copy with Headers</source>
         <translation>ヘッダーを含めてコピー</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="294"/>
+        <location filename="../ExtendedTableWidget.cpp" line="224"/>
         <source>Copy as SQL</source>
         <translation>SQLとしてコピー</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="295"/>
+        <location filename="../ExtendedTableWidget.cpp" line="225"/>
         <source>Paste</source>
         <translation>貼り付け</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="296"/>
+        <location filename="../ExtendedTableWidget.cpp" line="226"/>
         <source>Print...</source>
         <translation>印刷...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="299"/>
+        <location filename="../ExtendedTableWidget.cpp" line="229"/>
         <source>Use in Filter Expression</source>
         <translation>フィルター式を使用</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="330"/>
+        <location filename="../ExtendedTableWidget.cpp" line="260"/>
         <source>Alt+Del</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="333"/>
+        <location filename="../ExtendedTableWidget.cpp" line="263"/>
         <source>Ctrl+Shift+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="334"/>
+        <location filename="../ExtendedTableWidget.cpp" line="264"/>
         <source>Ctrl+Alt+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="849"/>
+        <location filename="../ExtendedTableWidget.cpp" line="782"/>
         <source>The content of the clipboard is bigger than the range selected.
 Do you want to insert it anyway?</source>
         <translation>クリップボードの内容は選択された範囲より大きいです.
 それでも挿入しますか?</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1214"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1147"/>
         <source>&lt;p&gt;Not all data has been loaded. &lt;b&gt;Do you want to load all data before selecting all the rows?&lt;/b&gt;&lt;p&gt;&lt;p&gt;Answering &lt;b&gt;No&lt;/b&gt; means that no more data will be loaded and the selection will not be performed.&lt;br/&gt;Answering &lt;b&gt;Yes&lt;/b&gt; might take some time while the data is loaded but the selection will be complete.&lt;/p&gt;Warning: Loading all the data might require a great amount of memory for big tables.</source>
         <translation>&lt;p&gt;読み込まれていないデータがあります。&lt;b&gt;すべての行を選択する前に、すべてのデータを読み込みますか?&lt;/b&gt;&lt;p&gt;&lt;p&gt;答えが &lt;b&gt;いいえ&lt;/b&gt; ならば、データは読み込まれず、選択は実行されません。&lt;br/&gt;答えが &lt;b&gt;はい&lt;/b&gt; ならば、時間がかかりますが、すべてのデータを読み込み、選択が実行されます。&lt;/p&gt;警告: 大きいテーブルにあるすべてのデータの読み込みにはかなりの記憶領域を必要とします。</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1230"/>
         <source>Cannot set selection to NULL. Column %1 has a NOT NULL constraint.</source>
         <translation>選択範囲にNULLを設定できません。カラム %1 には非NULL制約があります。</translation>
     </message>
@@ -2501,7 +2531,7 @@ x~y	範囲: xとyの間
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="78"/>
-        <location filename="../ImportCsvDialog.cpp" line="828"/>
+        <location filename="../ImportCsvDialog.cpp" line="844"/>
         <source>Tab</source>
         <translation>タブ</translation>
     </message>
@@ -2643,63 +2673,73 @@ x~y	範囲: xとyの間
         <translation>競合の解決方法</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="446"/>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.ui" line="405"/>
+        <source>Replace non-alphanumeric characters in column name with an underscore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="412"/>
+        <source>Replace non-alphanumeric in column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="463"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Deselect All</source>
         <translation>すべて非選択</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="462"/>
+        <location filename="../ImportCsvDialog.ui" line="479"/>
         <source>Match Similar</source>
         <translation>類似に一致</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Select All</source>
         <translation>すべて選択</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="524"/>
+        <location filename="../ImportCsvDialog.cpp" line="540"/>
         <source>There is already a table named &apos;%1&apos; and an import into an existing table is only possible if the number of columns match.</source>
         <translation>名前が &apos;%1&apos; のテーブルは既に存在しています。既存のテーブルへのインポートはカラムの数が一致する場合のみ可能です。</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="532"/>
+        <location filename="../ImportCsvDialog.cpp" line="548"/>
         <source>There is already a table named &apos;%1&apos;. Do you want to import the data into it?</source>
         <translation>名前が &apos;%1&apos; のテーブルは既に存在しています。データをこれにインポートしますか?</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="566"/>
+        <location filename="../ImportCsvDialog.cpp" line="582"/>
         <source>Creating restore point failed: %1</source>
         <translation>復元ポイントの作成に失敗: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="579"/>
+        <location filename="../ImportCsvDialog.cpp" line="595"/>
         <source>Creating the table failed: %1</source>
         <translation>テーブルの作成に失敗: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="639"/>
+        <location filename="../ImportCsvDialog.cpp" line="655"/>
         <source>importing CSV</source>
         <translation>CSVのインポート</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="642"/>
+        <location filename="../ImportCsvDialog.cpp" line="658"/>
         <source>Could not prepare INSERT statement: %1</source>
         <translation>INSERT文を準備できませんでした: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="730"/>
+        <location filename="../ImportCsvDialog.cpp" line="746"/>
         <source>Inserting row failed: %1</source>
         <translation>行の挿入に失敗: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="732"/>
+        <location filename="../ImportCsvDialog.cpp" line="748"/>
         <source>Unexpected end of file. Please make sure that you have configured the correct quote characters and the file is not malformed.</source>
         <translation>予想外のEoF。正しくクォートされているか、ファイル形式が不正でないか確認してください。</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="746"/>
+        <location filename="../ImportCsvDialog.cpp" line="762"/>
         <source>Importing the file &apos;%1&apos; took %2ms. Of this %3ms were spent in the row function.</source>
         <translation>ファイル &apos;%1&apos; のインポートに %2msかかりました。内 %3ms は行関数に費やされました。</translation>
     </message>
@@ -2721,112 +2761,112 @@ SQL文をオブジェクト行からドラッグしほかのアプリケーシ�
 </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1156"/>
+        <location filename="../MainWindow.ui" line="315"/>
         <source>Warning: this pragma is not readable and this value has been inferred. Writing the pragma might overwrite a redefined LIKE provided by an SQLite extension.</source>
         <translation>警告: このプラグマは読み取り可能でなく、この値は推定です。プラグマを書き込んでも、SQLite 拡張などで上書きされるかもしれません。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1246"/>
+        <location filename="../MainWindow.ui" line="1081"/>
         <source>toolBar1</source>
         <translation>ツールバー1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1295"/>
+        <location filename="../MainWindow.ui" line="1130"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1299"/>
+        <location filename="../MainWindow.ui" line="1134"/>
         <source>&amp;Import</source>
         <translation>インポート(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1307"/>
+        <location filename="../MainWindow.ui" line="1142"/>
         <source>&amp;Export</source>
         <translation>エクスポート(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1345"/>
+        <location filename="../MainWindow.ui" line="1180"/>
         <source>&amp;Edit</source>
         <translation>編集(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1357"/>
+        <location filename="../MainWindow.ui" line="1192"/>
         <source>&amp;View</source>
         <translation>ビュー(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1366"/>
+        <location filename="../MainWindow.ui" line="1201"/>
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1382"/>
+        <location filename="../MainWindow.ui" line="1218"/>
         <source>Too&amp;ls</source>
         <translation>ツール(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1404"/>
+        <location filename="../MainWindow.ui" line="1240"/>
         <source>DB Toolbar</source>
         <translation>DBツールバー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1424"/>
+        <location filename="../MainWindow.ui" line="1260"/>
         <source>Edit Database &amp;Cell</source>
         <translation>データベースのセルを編集(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1433"/>
+        <location filename="../MainWindow.ui" line="1269"/>
         <source>SQL &amp;Log</source>
         <translation>SQLログ(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1463"/>
+        <location filename="../MainWindow.ui" line="1299"/>
         <source>Show S&amp;QL submitted by</source>
         <translation>表示するSQLの送信元は(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1480"/>
+        <location filename="../MainWindow.ui" line="1316"/>
         <source>User</source>
         <translation>ユーザー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="1321"/>
         <source>Application</source>
         <translation>アプリケーション</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1490"/>
+        <location filename="../MainWindow.ui" line="1326"/>
         <source>Error Log</source>
         <translation>エラーログ</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1517"/>
+        <location filename="../MainWindow.ui" line="1353"/>
         <source>This button clears the contents of the SQL logs</source>
         <translation>このボタンでSQLログの内容を消去します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1520"/>
+        <location filename="../MainWindow.ui" line="1356"/>
         <source>&amp;Clear</source>
         <translation>消去(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1529"/>
+        <location filename="../MainWindow.ui" line="1365"/>
         <source>This panel lets you examine a log of all SQL commands issued by the application or by yourself</source>
         <translation>このパネルでアプリケーションやあなたが発行した全てのSQLコマンドのログを調査できます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1574"/>
+        <location filename="../MainWindow.ui" line="1410"/>
         <source>&amp;Plot</source>
         <translation>プロット(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1585"/>
+        <location filename="../MainWindow.ui" line="1421"/>
         <source>DB Sche&amp;ma</source>
         <translation>DBスキーマ(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1610"/>
+        <location filename="../MainWindow.ui" line="1446"/>
         <source>This is the structure of the opened database.
 You can drag multiple object names from the Name column and drop them into the SQL editor and you can adjust the properties of the dropped names using the context menu. This would help you in composing SQL statements.
 You can drag SQL statements from the Schema column and drop them into the SQL editor or into other applications.
@@ -2837,446 +2877,494 @@ SQL文をスキーマカラムからSQLエディターや他のアプリケー�
 </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1649"/>
-        <source>&amp;Remote</source>
-        <translation>リモート(&amp;R)</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="1658"/>
-        <location filename="../MainWindow.ui" line="2518"/>
+        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="2345"/>
         <source>Project Toolbar</source>
         <translation>プロジェクトツールバー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1677"/>
+        <location filename="../MainWindow.ui" line="1504"/>
         <source>Extra DB toolbar</source>
         <translation>追加DBツールバー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1680"/>
-        <location filename="../MainWindow.ui" line="1757"/>
-        <location filename="../MainWindow.ui" line="1760"/>
+        <location filename="../MainWindow.ui" line="1507"/>
+        <location filename="../MainWindow.ui" line="1584"/>
+        <location filename="../MainWindow.ui" line="1587"/>
         <source>Close the current database file</source>
         <translation>現在のデータベースファイルを閉じます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1700"/>
+        <location filename="../MainWindow.ui" line="1527"/>
         <source>&amp;New Database...</source>
         <translation>新しいデータベース(&amp;N)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1706"/>
-        <location filename="../MainWindow.ui" line="1709"/>
+        <location filename="../MainWindow.ui" line="1533"/>
+        <location filename="../MainWindow.ui" line="1536"/>
         <source>Create a new database file</source>
         <translation>新しいデータベースファイルを作成します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1712"/>
+        <location filename="../MainWindow.ui" line="1539"/>
         <source>This option is used to create a new database file.</source>
         <translation>このオプションは新しいデータベースファイルを作成するために使います。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1715"/>
+        <location filename="../MainWindow.ui" line="1542"/>
         <source>Ctrl+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1727"/>
-        <location filename="../MainWindow.ui" line="2545"/>
+        <location filename="../MainWindow.ui" line="1554"/>
+        <location filename="../MainWindow.ui" line="2372"/>
         <source>&amp;Open Database...</source>
         <translation>データベースを開く(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1730"/>
-        <location filename="../MainWindow.ui" line="1733"/>
-        <location filename="../MainWindow.ui" line="2407"/>
-        <location filename="../MainWindow.ui" line="2551"/>
-        <location filename="../MainWindow.ui" line="2554"/>
+        <location filename="../MainWindow.ui" line="1557"/>
+        <location filename="../MainWindow.ui" line="1560"/>
+        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2381"/>
         <source>Open an existing database file</source>
         <translation>既存のデータベースファイルを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1736"/>
-        <location filename="../MainWindow.ui" line="2410"/>
-        <location filename="../MainWindow.ui" line="2557"/>
+        <location filename="../MainWindow.ui" line="1563"/>
+        <location filename="../MainWindow.ui" line="2237"/>
+        <location filename="../MainWindow.ui" line="2384"/>
         <source>This option is used to open an existing database file.</source>
         <translation>このオプションは既存のデータベースファイルを開くために使います。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1739"/>
+        <location filename="../MainWindow.ui" line="1566"/>
         <source>Ctrl+O</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1754"/>
+        <location filename="../MainWindow.ui" line="1581"/>
         <source>&amp;Close Database</source>
         <translation>データベースを閉じる(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1763"/>
+        <location filename="../MainWindow.ui" line="1590"/>
         <source>This button closes the connection to the currently open database file</source>
         <translation>このボタンで現在開いているデータベースファイルとの接続を閉じます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="1906"/>
         <source>New &amp;tab</source>
         <translation>新しいタブ(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2112"/>
+        <location filename="../MainWindow.ui" line="1939"/>
         <source>Open SQL file(s)</source>
         <translation>SQLファイルを開く</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2115"/>
+        <location filename="../MainWindow.ui" line="1942"/>
         <source>This button opens files containing SQL statements and loads them in new editor tabs</source>
         <translation>このボタンはSQL文を含むファイルを開き、新しい編集タブに読み込みます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2154"/>
+        <location filename="../MainWindow.ui" line="1981"/>
         <source>Execute line</source>
         <translation>行を実行</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2246"/>
+        <location filename="../MainWindow.ui" line="2073"/>
         <source>Sa&amp;ve Project</source>
         <translation>プロジェクトを保存(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2258"/>
+        <location filename="../MainWindow.ui" line="2085"/>
         <source>This button lets you save all the settings associated to the open DB to a DB Browser for SQLite project file</source>
         <translation>このボタンはDBを開くことに関係するすべての設定をDB Browser for SQLite プロジェクトファイルに保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2282"/>
+        <location filename="../MainWindow.ui" line="2109"/>
         <source>This button lets you open a DB Browser for SQLite project file</source>
         <translation>このボタンはDB Browser for SQLite プロジェクトファイルを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2413"/>
+        <location filename="../MainWindow.ui" line="2240"/>
         <source>Ctrl+Shift+O</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2446"/>
+        <location filename="../MainWindow.ui" line="2273"/>
         <source>Find</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2473"/>
+        <location filename="../MainWindow.ui" line="2300"/>
         <source>Find or replace</source>
         <translation>検索と置換</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2657"/>
+        <location filename="../MainWindow.ui" line="2400"/>
+        <source>SELECT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2414"/>
+        <source>INSERT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2417"/>
+        <location filename="../MainWindow.ui" line="2420"/>
+        <source>When dragging fields from the same table or a single table, drop an INSERT statement into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2428"/>
+        <source>Just Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2434"/>
+        <source>When dragging fields or tables, drop just the names into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2442"/>
+        <source>Qualified Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2456"/>
+        <source>Enquoted Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2467"/>
+        <source>Copy</source>
+        <translation type="unfinished">コピー</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2474"/>
+        <source>Ctrl+C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2477"/>
+        <location filename="../MainWindow.ui" line="2480"/>
+        <source>Copies to the clipboard the selection according to the chosen Drag &amp; Drop/Clipboard options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2530"/>
         <source>Print text from current SQL editor tab</source>
         <translation>現在のSQLエディタータブのテキストを印刷します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2684"/>
+        <location filename="../MainWindow.ui" line="2557"/>
         <source>Print the structure of the opened database</source>
         <translation>開いているデータベースの構造を印刷します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2705"/>
+        <location filename="../MainWindow.ui" line="2578"/>
         <source>Un/comment block of SQL code</source>
         <translation>SQLコードのブロックをコメント/非コメントに</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2708"/>
+        <location filename="../MainWindow.ui" line="2581"/>
         <source>Un/comment block</source>
         <translation>ブロックをコメント/非コメント</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2711"/>
+        <location filename="../MainWindow.ui" line="2584"/>
         <source>Comment or uncomment current line or selected block of code</source>
         <translation>現在行かコードの選択されたブロックをコメント/非コメントにします</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2714"/>
+        <location filename="../MainWindow.ui" line="2587"/>
         <source>Comment or uncomment the selected lines or the current line, when there is no selection. All the block is toggled according to the first line.</source>
         <translation>選択された行か、選択がないならば現在行をコメント/非コメントにします。ブロック全体はその先頭行に従いコメント/非コメントされます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2717"/>
+        <location filename="../MainWindow.ui" line="2590"/>
         <source>Ctrl+/</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2729"/>
+        <location filename="../MainWindow.ui" line="2602"/>
         <source>Stop SQL execution</source>
         <translation>SQLの実行を中止</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2732"/>
+        <location filename="../MainWindow.ui" line="2605"/>
         <source>Stop execution</source>
         <translation>実行を中止</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2735"/>
+        <location filename="../MainWindow.ui" line="2608"/>
         <source>Stop the currently running SQL script</source>
         <translation>現在実行中の SQL スクリプトを中止します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2744"/>
+        <location filename="../MainWindow.ui" line="2617"/>
         <source>&amp;Save Project As...</source>
         <translation>プロジェクトに名前を付けて保存(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2747"/>
-        <location filename="../MainWindow.ui" line="2750"/>
-        <location filename="../MainWindow.ui" line="2753"/>
+        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2626"/>
         <source>Save the project in a file selected in a dialog</source>
         <translation>ダイアログで選択したファイルにプロジェクトを保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2762"/>
+        <location filename="../MainWindow.ui" line="2635"/>
         <source>Save A&amp;ll</source>
         <translation>すべて保存(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2765"/>
-        <location filename="../MainWindow.ui" line="2768"/>
-        <location filename="../MainWindow.ui" line="2771"/>
+        <location filename="../MainWindow.ui" line="2638"/>
+        <location filename="../MainWindow.ui" line="2641"/>
+        <location filename="../MainWindow.ui" line="2644"/>
         <source>Save DB file, project file and opened SQL files</source>
         <translation>DBファイル、プロジェクトファイル、開いているSQLファイルを保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2774"/>
+        <location filename="../MainWindow.ui" line="2647"/>
         <source>Ctrl+Shift+S</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2783"/>
+        <location filename="../MainWindow.ui" line="2656"/>
         <source>Browse Table</source>
         <translation>テーブルを閲覧</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2788"/>
+        <location filename="../MainWindow.ui" line="2661"/>
         <source>Close Pro&amp;ject</source>
         <translation>プロジェクトを閉じる(&amp;J)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2791"/>
-        <location filename="../MainWindow.ui" line="2794"/>
+        <location filename="../MainWindow.ui" line="2664"/>
+        <location filename="../MainWindow.ui" line="2667"/>
         <source>Close project and database files and return to the initial state</source>
         <translation>プロジェクトとデータベースを閉じて初期状態に戻します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+F4</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2806"/>
-        <location filename="../MainWindow.ui" line="2818"/>
+        <location filename="../MainWindow.ui" line="2679"/>
+        <location filename="../MainWindow.ui" line="2691"/>
         <source>Detach Database</source>
         <translation>データベースを切断</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2809"/>
-        <location filename="../MainWindow.ui" line="2821"/>
+        <location filename="../MainWindow.ui" line="2682"/>
+        <location filename="../MainWindow.ui" line="2694"/>
         <source>Detach database file attached to the current database connection</source>
         <translation>現在のデータベース接続から使用中のデータベースファイルを切り離します</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="197"/>
-        <location filename="../MainWindow.cpp" line="3809"/>
+        <location filename="../MainWindow.cpp" line="3997"/>
         <source>Ctrl+W</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1781"/>
+        <location filename="../MainWindow.ui" line="1608"/>
         <source>&amp;Revert Changes</source>
         <translation>変更を取り消し(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1784"/>
-        <location filename="../MainWindow.ui" line="1787"/>
+        <location filename="../MainWindow.ui" line="1611"/>
+        <location filename="../MainWindow.ui" line="1614"/>
         <source>Revert database to last saved state</source>
         <translation>最後に保存した状態へデータベースを戻します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1790"/>
+        <location filename="../MainWindow.ui" line="1617"/>
         <source>This option is used to revert the current database file to its last saved state. All changes made since the last save operation are lost.</source>
         <translation>このオプションは現在のデータベースファイルを最後に保存した状態に戻すために使います。最後の保存の後に行われたすべての変更は失われます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1829"/>
+        <location filename="../MainWindow.ui" line="1656"/>
         <source>&amp;Write Changes</source>
         <translation>変更を書き込み(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1832"/>
-        <location filename="../MainWindow.ui" line="1835"/>
+        <location filename="../MainWindow.ui" line="1659"/>
+        <location filename="../MainWindow.ui" line="1662"/>
         <source>Write changes to the database file</source>
         <translation>データベースファイルに変更を書き込みます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1838"/>
+        <location filename="../MainWindow.ui" line="1665"/>
         <source>This option is used to save changes to the database file.</source>
         <translation>このオプションはデータベースファイルに変更を保存するために使います。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1841"/>
+        <location filename="../MainWindow.ui" line="1668"/>
         <source>Ctrl+S</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1852"/>
+        <location filename="../MainWindow.ui" line="1679"/>
         <source>Compact &amp;Database...</source>
         <translation>データベースを圧縮(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1855"/>
+        <location filename="../MainWindow.ui" line="1682"/>
         <source>Compact the database file, removing space wasted by deleted records</source>
         <translation>削除されたレコードが残っているスペースを取り除き、データベースファイルを圧縮します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1858"/>
-        <location filename="../MainWindow.ui" line="1861"/>
+        <location filename="../MainWindow.ui" line="1685"/>
+        <location filename="../MainWindow.ui" line="1688"/>
         <source>Compact the database file, removing space wasted by deleted records.</source>
         <translation>削除されたレコードが残っているスペースを取り除き、データベースファイルを圧縮します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1869"/>
+        <location filename="../MainWindow.ui" line="1696"/>
         <source>E&amp;xit</source>
         <translation>終了(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1872"/>
+        <location filename="../MainWindow.ui" line="1699"/>
         <source>Ctrl+Q</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1880"/>
+        <location filename="../MainWindow.ui" line="1707"/>
         <source>&amp;Database from SQL file...</source>
         <translation>SQLファイルからデータベースへ(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1883"/>
+        <location filename="../MainWindow.ui" line="1710"/>
         <source>Import data from an .sql dump text file into a new or existing database.</source>
         <translation>SQLダンプテキストファイルからデータを、新しいもしくは既存のデータベースにインポートします。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1886"/>
+        <location filename="../MainWindow.ui" line="1713"/>
         <source>This option lets you import data from an .sql dump text file into a new or existing database. SQL dump files can be created on most database engines, including MySQL and PostgreSQL.</source>
         <translation>このオプションでSQLダンプテキストファイルからデータを、新しいもしくは既存のデータベースにインポートできます。SQLダンプファイルは、MySQLやPostgreSQLなど、ほとんどのデータベースエンジンで作成できます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1894"/>
+        <location filename="../MainWindow.ui" line="1721"/>
         <source>&amp;Table from CSV file...</source>
         <translation>CSVファイルからテーブルへ(&amp;T)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1897"/>
+        <location filename="../MainWindow.ui" line="1724"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table.</source>
         <translation>カンマ区切りのテキストファイルのデータをデータベースのテーブルにインポートするウィザードを開きます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1900"/>
+        <location filename="../MainWindow.ui" line="1727"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table. CSV files can be created on most database and spreadsheet applications.</source>
         <translation>カンマ区切りのテキストファイルのデータをデータベースのテーブルにインポートするウィザードを開きます。CSVファイルはほとんどのデータベースや表計算アプリケーションで作成できます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1908"/>
+        <location filename="../MainWindow.ui" line="1735"/>
         <source>&amp;Database to SQL file...</source>
         <translation>データベースをSQLファイルへ(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1911"/>
+        <location filename="../MainWindow.ui" line="1738"/>
         <source>Export a database to a .sql dump text file.</source>
         <translation>データベースを .sql ダンプテキストファイルにエクスポートします。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1914"/>
+        <location filename="../MainWindow.ui" line="1741"/>
         <source>This option lets you export a database to a .sql dump text file. SQL dump files contain all data necessary to recreate the database on most database engines, including MySQL and PostgreSQL.</source>
         <translation>このオプションでデータベースを .sql ダンプテキストファイルにエクスポートできます。SQLダンプファイルはデータベースの再作成に必要なすべてのデータを含み、MySQLやPostgreSQLなど、ほとんどのデータベースエンジンで利用できます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1922"/>
+        <location filename="../MainWindow.ui" line="1749"/>
         <source>&amp;Table(s) as CSV file...</source>
         <translation>テーブルをCSVファイルへ(&amp;T)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1925"/>
+        <location filename="../MainWindow.ui" line="1752"/>
         <source>Export a database table as a comma separated text file.</source>
         <translation>データベースのテーブルをカンマ区切りのテキストファイルにエクスポートします。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1928"/>
+        <location filename="../MainWindow.ui" line="1755"/>
         <source>Export a database table as a comma separated text file, ready to be imported into other database or spreadsheet applications.</source>
         <translation>データベースのテーブルをカンマ区切りのテキストファイルにエクスポートします。他のデータベースや表計算アプリケーションでインポートできます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1943"/>
+        <location filename="../MainWindow.ui" line="1770"/>
         <source>&amp;Create Table...</source>
         <translation>テーブルを作成(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1946"/>
+        <location filename="../MainWindow.ui" line="1773"/>
         <source>Open the Create Table wizard, where it is possible to define the name and fields for a new table in the database</source>
         <translation>データベースに新しいテーブルの名前とフィールドを定義できる、テーブル作成ウイザードを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1961"/>
+        <location filename="../MainWindow.ui" line="1788"/>
         <source>&amp;Delete Table...</source>
         <translation>テーブルを削除(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1964"/>
-        <location filename="../MainWindow.cpp" line="1685"/>
+        <location filename="../MainWindow.ui" line="1791"/>
+        <location filename="../MainWindow.cpp" line="1768"/>
         <source>Delete Table</source>
         <translation>テーブルを削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1967"/>
+        <location filename="../MainWindow.ui" line="1794"/>
         <source>Open the Delete Table wizard, where you can select a database table to be dropped.</source>
         <translation>削除するデータベーステーブルを選択できる、テーブル削除ウィザードをひらきます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1982"/>
+        <location filename="../MainWindow.ui" line="1809"/>
         <source>&amp;Modify Table...</source>
         <translation>テーブルを変更(&amp;M)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2000"/>
+        <location filename="../MainWindow.ui" line="1827"/>
         <source>Create &amp;Index...</source>
         <translation>インデックスの作成(&amp;I)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2003"/>
+        <location filename="../MainWindow.ui" line="1830"/>
         <source>Open the Create Index wizard, where it is possible to define a new index on an existing database table.</source>
         <translation>既存のデータベーステーブルに新しいインデックスを定義できる、インデックスウィザードを開きます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2015"/>
+        <location filename="../MainWindow.ui" line="1842"/>
         <source>&amp;Preferences...</source>
         <translation>設定(&amp;P)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2018"/>
-        <location filename="../MainWindow.ui" line="2021"/>
+        <location filename="../MainWindow.ui" line="1845"/>
+        <location filename="../MainWindow.ui" line="1848"/>
         <source>Open the preferences window.</source>
         <translation>設定ウィンドウを開きます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2036"/>
+        <location filename="../MainWindow.ui" line="1863"/>
         <source>&amp;DB Toolbar</source>
         <translation>DBツールバー(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2039"/>
+        <location filename="../MainWindow.ui" line="1866"/>
         <source>Shows or hides the Database toolbar.</source>
         <translation>データベースツールバーを表示/非表示します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2085"/>
+        <location filename="../MainWindow.ui" line="1912"/>
         <source>Ctrl+T</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2051"/>
+        <location filename="../MainWindow.ui" line="1878"/>
         <source>W&amp;hat&apos;s This?</source>
         <translation>これは何(&amp;H)?</translation>
     </message>
@@ -3302,706 +3390,675 @@ SQL文をスキーマカラムからSQLエディターや他のアプリケー�
         <translation>プラグマ編集(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="206"/>
+        <location filename="../MainWindow.ui" line="636"/>
         <source>Temp Store</source>
         <translation>一時保管</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="222"/>
+        <location filename="../MainWindow.ui" line="662"/>
         <source>Secure Delete</source>
         <translation>セキュアな削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="264"/>
+        <location filename="../MainWindow.ui" line="553"/>
         <source>Case Sensitive Like</source>
         <translation>大文字小文字を区別したLike</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="358"/>
+        <location filename="../MainWindow.ui" line="926"/>
         <source>Journal Mode</source>
         <translation>ジャーナルモード</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="374"/>
+        <location filename="../MainWindow.ui" line="1003"/>
         <source>Journal Size Limit</source>
         <translation>ジャーナルサイズ上限</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="390"/>
+        <location filename="../MainWindow.ui" line="208"/>
         <source>Recursive Triggers</source>
         <translation>再帰トリガー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="388"/>
-        <source>Delete</source>
-        <comment>pragma</comment>
-        <translation>削除</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="393"/>
-        <source>Truncate</source>
-        <comment>pragma</comment>
-        <translation>切り捨て</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="398"/>
-        <source>Persist</source>
-        <comment>pragma</comment>
-        <translation>保持</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="403"/>
-        <source>Memory</source>
-        <comment>pragma</comment>
-        <translation>メモリー</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="408"/>
-        <source>WAL</source>
-        <comment>pragma</comment>
-        <translation>WAL</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="429"/>
-        <location filename="../MainWindow.ui" line="910"/>
-        <source>Off</source>
-        <comment>pragma</comment>
-        <translation>オフ</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="468"/>
+        <location filename="../MainWindow.ui" line="751"/>
         <source>Page Size</source>
         <translation>ページサイズ</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="513"/>
+        <location filename="../MainWindow.ui" line="675"/>
         <source>Foreign Keys</source>
         <translation>外部キー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="735"/>
+        <location filename="../MainWindow.ui" line="221"/>
         <source>Auto Vacuum</source>
         <translation>自動開放</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="758"/>
+        <location filename="../MainWindow.ui" line="267"/>
         <source>Max Page Count</source>
         <translation>最大ページ数</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="794"/>
-        <source>Normal</source>
-        <comment>pragma</comment>
-        <translation>通常</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="799"/>
-        <source>Exclusive</source>
-        <comment>pragma</comment>
-        <translation>排他</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="810"/>
+        <location filename="../MainWindow.ui" line="473"/>
         <source>Checkpoint Full FSYNC</source>
         <translation>チェックポイントで完全な FSYNC を行う</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="846"/>
+        <location filename="../MainWindow.ui" line="535"/>
+        <location filename="../MainWindow.ui" line="564"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="851"/>
+        <location filename="../MainWindow.ui" line="569"/>
+        <location filename="../MainWindow.ui" line="814"/>
         <source>Normal</source>
         <translation>通常</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="856"/>
-        <location filename="../MainWindow.ui" line="1106"/>
+        <location filename="../MainWindow.ui" line="389"/>
+        <location filename="../MainWindow.ui" line="574"/>
         <source>Full</source>
         <translation>完全</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="865"/>
+        <location filename="../MainWindow.ui" line="705"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="870"/>
+        <location filename="../MainWindow.ui" line="710"/>
         <source>File</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="875"/>
+        <location filename="../MainWindow.ui" line="525"/>
+        <location filename="../MainWindow.ui" line="715"/>
         <source>Memory</source>
         <translation>メモリー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="950"/>
+        <location filename="../MainWindow.ui" line="990"/>
         <source>Automatic Index</source>
         <translation>自動的なインデックス</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1025"/>
+        <location filename="../MainWindow.ui" line="913"/>
         <source>Ignore Check Constraints</source>
         <translation>チェック制約を無視</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1041"/>
+        <location filename="../MainWindow.ui" line="849"/>
         <source>Full FSYNC</source>
         <translation>完全な FSYNC</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="195"/>
         <source>WAL Auto Checkpoint</source>
         <translation>WAL の自動チェックポイント</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1083"/>
+        <location filename="../MainWindow.ui" line="649"/>
         <source>User Version</source>
         <translation>ユーザーバージョン</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1143"/>
+        <location filename="../MainWindow.ui" line="453"/>
         <source>Synchronous</source>
         <translation>同期</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1173"/>
+        <location filename="../MainWindow.ui" line="384"/>
         <source>None</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1183"/>
+        <location filename="../MainWindow.ui" line="394"/>
         <source>Incremental</source>
         <translation>インクリメンタル</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1194"/>
+        <location filename="../MainWindow.ui" line="354"/>
         <source>Locking Mode</source>
         <translation>ロックモード</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1222"/>
-        <location filename="../MainWindow.ui" line="1225"/>
+        <location filename="../MainWindow.ui" line="510"/>
+        <source>Delete</source>
+        <translation type="unfinished">削除</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="515"/>
+        <source>Truncate</source>
+        <translation type="unfinished">切り捨て</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="520"/>
+        <source>Persist</source>
+        <translation type="unfinished">保持</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="530"/>
+        <source>WAL</source>
+        <translation type="unfinished">WAL</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="819"/>
+        <source>Exclusive</source>
+        <translation type="unfinished">排他</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="1060"/>
         <source>E&amp;xecute SQL</source>
         <extracomment>This has to be equal to the tab title in all the main tabs</extracomment>
         <translation>SQL実行(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1315"/>
+        <location filename="../MainWindow.ui" line="1150"/>
         <source>&amp;Recent Files</source>
         <translation>最近使用したファイル(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1703"/>
+        <location filename="../MainWindow.ui" line="1530"/>
         <source>&amp;New Database</source>
         <translation>新しいデータベース(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1766"/>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.ui" line="1593"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Ctrl+F4</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1805"/>
+        <location filename="../MainWindow.ui" line="1632"/>
         <source>&amp;Undo</source>
         <translation>元に戻す(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1808"/>
-        <location filename="../MainWindow.ui" line="1811"/>
+        <location filename="../MainWindow.ui" line="1635"/>
+        <location filename="../MainWindow.ui" line="1638"/>
         <source>Undo last change to the database</source>
         <translation>データベースへの最後の変更を元に戻します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1814"/>
+        <location filename="../MainWindow.ui" line="1641"/>
         <source>This action undoes the last change performed to the database in the Database Browser or in Execute SQL. Redoing is not possible.</source>
         <translation>この操作はデータ閲覧かSQL実行で最後に行ったデータベースへの変更を元に戻します。やり直しはできません。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1985"/>
+        <location filename="../MainWindow.ui" line="1812"/>
         <source>Open the Modify Table wizard, where it is possible to rename an existing table. It is also possible to add or delete fields from a table, as well as modify field names and types.</source>
         <translation>既存のテーブル名を変更できるテーブル変更ウィザードを開きます。これはテーブルに対しフィ―ルドの追加や削除、フィールド名やデータ型の変更ができます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2054"/>
+        <location filename="../MainWindow.ui" line="1881"/>
         <source>Shift+F1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2062"/>
+        <location filename="../MainWindow.ui" line="1889"/>
         <source>&amp;About</source>
         <translation>DB Browser for SQLite について(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2070"/>
+        <location filename="../MainWindow.ui" line="1897"/>
         <source>&amp;Recently opened</source>
         <translation>最近開いたファイル(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2082"/>
+        <location filename="../MainWindow.ui" line="1909"/>
         <source>This button opens a new tab for the SQL editor</source>
         <translation>このボタンでSQLエディターの新しいタブを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2094"/>
+        <location filename="../MainWindow.ui" line="1921"/>
         <source>&amp;Execute SQL</source>
         <translation>SQL実行(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2100"/>
+        <location filename="../MainWindow.ui" line="1927"/>
         <source>This button executes the currently selected SQL statements. If no text is selected, all SQL statements are executed.</source>
         <translation>このボタンで現在選択しているSQL文を実行します。テキストが選択されていない場合、すべてのSQL文が実行されます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2118"/>
+        <location filename="../MainWindow.ui" line="1945"/>
         <source>Ctrl+Shift+T</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2127"/>
-        <location filename="../MainWindow.ui" line="2342"/>
-        <location filename="../MainWindow.ui" line="2345"/>
+        <location filename="../MainWindow.ui" line="1954"/>
+        <location filename="../MainWindow.ui" line="2169"/>
+        <location filename="../MainWindow.ui" line="2172"/>
         <source>Save SQL file</source>
         <translation>SQLファイルを保存</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2139"/>
+        <location filename="../MainWindow.ui" line="1966"/>
         <source>&amp;Load Extension...</source>
         <translation>拡張を読み込み(&amp;L)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2151"/>
-        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="1978"/>
+        <location filename="../MainWindow.ui" line="1984"/>
         <source>Execute current line</source>
         <translation>現在行を実行</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2160"/>
+        <location filename="../MainWindow.ui" line="1987"/>
         <source>This button executes the SQL statement present in the current editor line</source>
         <translation>このボタンは現在エディターの行にあるSQL文を実行します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2163"/>
+        <location filename="../MainWindow.ui" line="1990"/>
         <source>Shift+F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2171"/>
+        <location filename="../MainWindow.ui" line="1998"/>
         <source>Export as CSV file</source>
         <translation>CSVファイルにエクスポート</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2174"/>
+        <location filename="../MainWindow.ui" line="2001"/>
         <source>Export table as comma separated values file</source>
         <translation>テーブルをカンマ区切りのファイルにエクスポートします</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2183"/>
+        <location filename="../MainWindow.ui" line="2010"/>
         <source>&amp;Wiki</source>
         <translation>ウィキ(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2186"/>
+        <location filename="../MainWindow.ui" line="2013"/>
         <source>F1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2198"/>
+        <location filename="../MainWindow.ui" line="2025"/>
         <source>Bug &amp;Report...</source>
         <translation>バグレポート(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2210"/>
+        <location filename="../MainWindow.ui" line="2037"/>
         <source>Feature Re&amp;quest...</source>
         <translation>機能を要求(&amp;Q)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2222"/>
+        <location filename="../MainWindow.ui" line="2049"/>
         <source>Web&amp;site</source>
         <translation>ウェブサイト(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2061"/>
         <source>&amp;Donate on Patreon...</source>
         <translation>Patreonで寄付(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2249"/>
+        <location filename="../MainWindow.ui" line="2076"/>
         <source>&amp;Save Project</source>
         <translation>プロジェクトを保存(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2252"/>
-        <location filename="../MainWindow.ui" line="2255"/>
+        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="2082"/>
         <source>Save the current session to a file</source>
         <translation>現在のセッションをファイルに保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2097"/>
         <source>Open &amp;Project...</source>
         <translation>プロジェクトを開く(&amp;P)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2273"/>
+        <location filename="../MainWindow.ui" line="2100"/>
         <source>Open &amp;Project</source>
         <translation>プロジェクトを開く(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2276"/>
-        <location filename="../MainWindow.ui" line="2279"/>
+        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="2106"/>
         <source>Load a working session from a file</source>
         <translation>作業中のセッションをファイルから読み込みます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2124"/>
         <source>&amp;Attach Database...</source>
         <translation>データベースに接続(&amp;A)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2300"/>
-        <location filename="../MainWindow.ui" line="2303"/>
+        <location filename="../MainWindow.ui" line="2127"/>
+        <location filename="../MainWindow.ui" line="2130"/>
         <source>Add another database file to the current database connection</source>
         <translation>他のデータベースファイルを現在のデータベース接続に加えます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2306"/>
+        <location filename="../MainWindow.ui" line="2133"/>
         <source>This button lets you add another database file to the current database connection</source>
         <translation>このボタンで他のデータベースファイルを現在のデータベース接続に加えます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2318"/>
+        <location filename="../MainWindow.ui" line="2145"/>
         <source>&amp;Set Encryption...</source>
         <translation>暗号化を設定(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2330"/>
-        <location filename="../MainWindow.ui" line="2333"/>
+        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="2160"/>
         <source>Save SQL file as</source>
         <translation>名前を付けてSQLファイルを保存</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2348"/>
+        <location filename="../MainWindow.ui" line="2175"/>
         <source>This button saves the content of the current SQL editor tab to a file</source>
         <translation>このボタンは現在のSQLエディタータブの内容をファイルに保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2357"/>
+        <location filename="../MainWindow.ui" line="2184"/>
         <source>&amp;Browse Table</source>
         <translation>テーブルを閲覧(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2366"/>
+        <location filename="../MainWindow.ui" line="2193"/>
         <source>Copy Create statement</source>
         <translation>CREATE文をコピー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2369"/>
+        <location filename="../MainWindow.ui" line="2196"/>
         <source>Copy the CREATE statement of the item to the clipboard</source>
         <translation>このアイテムのCREATE文をクリップボードにコピーします</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2205"/>
         <source>SQLCipher &amp;FAQ</source>
         <translation>SQLCipher FAQ(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2381"/>
+        <location filename="../MainWindow.ui" line="2208"/>
         <source>Opens the SQLCipher FAQ in a browser window</source>
         <translation>SQLCipher の FAQ をブラウザで開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2386"/>
+        <location filename="../MainWindow.ui" line="2213"/>
         <source>Table(&amp;s) to JSON...</source>
         <translation>テーブルをJSONへ(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2389"/>
+        <location filename="../MainWindow.ui" line="2216"/>
         <source>Export one or more table(s) to a JSON file</source>
         <translation>1つ以上のテーブルをJSONファイルにエクスポートします</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2401"/>
+        <location filename="../MainWindow.ui" line="2228"/>
         <source>Open Data&amp;base Read Only...</source>
         <translation>データベースを読み取り専用で開く(&amp;B)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2404"/>
+        <location filename="../MainWindow.ui" line="2231"/>
         <source>Open an existing database file in read only mode</source>
         <translation>既存のデータベースファイルを読み取り専用モードで開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2425"/>
+        <location filename="../MainWindow.ui" line="2252"/>
         <source>Save results</source>
         <translation>結果を保存</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2428"/>
+        <location filename="../MainWindow.ui" line="2255"/>
         <source>Save the results view</source>
         <translation>結果のビューを保存</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2258"/>
         <source>This button lets you save the results of the last executed query</source>
         <translation>このボタンで最後に実行したクエリーの結果を保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2443"/>
-        <location filename="../MainWindow.ui" line="2449"/>
+        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2276"/>
         <source>Find text in SQL editor</source>
         <translation>SQLエディターの文字列を検索</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2452"/>
+        <location filename="../MainWindow.ui" line="2279"/>
         <source>This button opens the search bar of the editor</source>
         <translation>このボタンはエディターの検索バーを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2455"/>
+        <location filename="../MainWindow.ui" line="2282"/>
         <source>Ctrl+F</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2470"/>
-        <location filename="../MainWindow.ui" line="2476"/>
+        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2303"/>
         <source>Find or replace text in SQL editor</source>
         <translation>SQLエディターの文字列を検索/置換します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2479"/>
+        <location filename="../MainWindow.ui" line="2306"/>
         <source>This button opens the find/replace dialog for the current editor tab</source>
         <translation>このボタンは現在のエディタータブの検索/置換ダイアログを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2482"/>
+        <location filename="../MainWindow.ui" line="2309"/>
         <source>Ctrl+H</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2490"/>
+        <location filename="../MainWindow.ui" line="2317"/>
         <source>Export to &amp;CSV</source>
         <translation>CSVにエクスポート(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2495"/>
+        <location filename="../MainWindow.ui" line="2322"/>
         <source>Export to &amp;JSON</source>
         <translation>JSONにエクスポート(&amp;J)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2500"/>
+        <location filename="../MainWindow.ui" line="2327"/>
         <source>Save as &amp;view</source>
         <translation>ビューとして保存(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2503"/>
+        <location filename="../MainWindow.ui" line="2330"/>
         <source>Save as view</source>
         <translation>ビューとして保存</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2521"/>
+        <location filename="../MainWindow.ui" line="2348"/>
         <source>Shows or hides the Project toolbar.</source>
         <translation>プロジェクトツールバーを表示/非表示します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2536"/>
+        <location filename="../MainWindow.ui" line="2363"/>
         <source>Extra DB Toolbar</source>
         <translation>追加DBツールバー</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2548"/>
+        <location filename="../MainWindow.ui" line="2375"/>
         <source>&amp;Open Database</source>
         <translation>データベースを開く(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2565"/>
+        <location filename="../MainWindow.ui" line="2392"/>
         <source>New In-&amp;Memory Database</source>
         <translation>新しいインメモリーデータベース(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2573"/>
-        <source>Drag &amp;&amp; Drop SELECT Query</source>
-        <translation>SELECT クエリーをドラッグ&amp;&amp;ドロップ</translation>
+        <location filename="../MainWindow.ui" line="2742"/>
+        <source>Check for Updates...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2576"/>
-        <location filename="../MainWindow.ui" line="2579"/>
+        <location filename="../MainWindow.ui" line="2403"/>
+        <location filename="../MainWindow.ui" line="2406"/>
         <source>When dragging fields from the same table or a single table, drop a SELECT query into the editor</source>
         <translation>同じテーブル、もしくは、単独のテーブルからフィールドをドラッグすると、エディター内にSELECTクエリーがドロップします</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2587"/>
-        <source>Drag &amp;&amp; Drop Qualified Names</source>
-        <translation>正規化名前をドラッグ&amp;&amp;ドロップ</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2590"/>
-        <location filename="../MainWindow.ui" line="2593"/>
+        <location filename="../MainWindow.ui" line="2445"/>
+        <location filename="../MainWindow.ui" line="2448"/>
         <source>Use qualified names (e.g. &quot;Table&quot;.&quot;Field&quot;) when dragging the objects and dropping them into the editor </source>
         <translation>オブジェクトをドラッグしエディターにドロップしたときに、正規化名称(例 &quot;Table&quot;.&quot;Field&quot;)を使います </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2601"/>
-        <source>Drag &amp;&amp; Drop Enquoted Names</source>
-        <translation>クォートされた名前をドラッグ&amp;&amp;ドロップ</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2604"/>
-        <location filename="../MainWindow.ui" line="2607"/>
+        <location filename="../MainWindow.ui" line="2459"/>
+        <location filename="../MainWindow.ui" line="2462"/>
         <source>Use escaped identifiers (e.g. &quot;Table1&quot;) when dragging the objects and dropping them into the editor </source>
         <translation>オブジェクトをドラッグしエディターにドロップしたときに、エスケープされた名前(例 &quot;Table1&quot;)を使います </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2612"/>
+        <location filename="../MainWindow.ui" line="2485"/>
         <source>&amp;Integrity Check</source>
         <translation>整合性検査(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2615"/>
+        <location filename="../MainWindow.ui" line="2488"/>
         <source>Runs the integrity_check pragma over the opened database and returns the results in the Execute SQL tab. This pragma does an integrity check of the entire database.</source>
         <translation>開いているデータベースの整合性検査プラグマを実行し、結果をSQL実行タブに出力します。このプラグマはすべてのデータベースの整合性検査を行います。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2493"/>
         <source>&amp;Foreign-Key Check</source>
         <translation>外部キー検査(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2496"/>
         <source>Runs the foreign_key_check pragma over the opened database and returns the results in the Execute SQL tab</source>
         <translation>開いているデータベースの外部キー検査プラグマを実行し、結果をSQL実行タブに出力します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2628"/>
+        <location filename="../MainWindow.ui" line="2501"/>
         <source>&amp;Quick Integrity Check</source>
         <translation>即時整合性検査(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2631"/>
+        <location filename="../MainWindow.ui" line="2504"/>
         <source>Run a quick integrity check over the open DB</source>
         <translation>開いているDBの高速整合性検査を実行します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2634"/>
+        <location filename="../MainWindow.ui" line="2507"/>
         <source>Runs the quick_check pragma over the opened database and returns the results in the Execute SQL tab. This command does most of the checking of PRAGMA integrity_check but runs much faster.</source>
         <translation>開いているデータベースの高速整合性検査プラグマを実行し、結果をSQL実行タブに出力します。このコマンドは(通常の)整合性検査PRAGMAの大部分を行いますが、より高速に動作します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2639"/>
+        <location filename="../MainWindow.ui" line="2512"/>
         <source>&amp;Optimize</source>
         <translation>最適化(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2642"/>
+        <location filename="../MainWindow.ui" line="2515"/>
         <source>Attempt to optimize the database</source>
         <translation>データベースの最適化を試みます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2645"/>
+        <location filename="../MainWindow.ui" line="2518"/>
         <source>Runs the optimize pragma over the opened database. This pragma might perform optimizations that will improve the performance of future queries.</source>
         <translation>開いているデータベースの最適化プラグマを実行します。このプラグマは将来のクエリーの性能を改善させます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2654"/>
-        <location filename="../MainWindow.ui" line="2681"/>
+        <location filename="../MainWindow.ui" line="2527"/>
+        <location filename="../MainWindow.ui" line="2554"/>
         <source>Print</source>
         <translation>印刷</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2663"/>
+        <location filename="../MainWindow.ui" line="2536"/>
         <source>Open a dialog for printing the text in the current SQL editor tab</source>
         <translation>現在のSQLエディタータブの文字列を印刷するダイアログを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2690"/>
+        <location filename="../MainWindow.ui" line="2563"/>
         <source>Open a dialog for printing the structure of the opened database</source>
         <translation>開いているデータベースの構造を印刷するダイアログを開きます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2797"/>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.ui" line="2670"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+W</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2826"/>
+        <location filename="../MainWindow.ui" line="2699"/>
         <source>Table from CSV data in Clipboard...</source>
         <translation>クリップボードのCSVデータからテーブル...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2829"/>
+        <location filename="../MainWindow.ui" line="2702"/>
         <source>This treats the current clipboard contents as a CSV file and opens the same import wizard that is used for importing CSV data from a file.</source>
         <translation>この処理は現在のクリップボードの内容をCSVファイルとみなして、実際のCSVファイルと同じようにインポートウィザードを開きます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2834"/>
+        <location filename="../MainWindow.ui" line="2707"/>
         <source>Show &amp;Row Counts</source>
         <translation>行数を表示(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2837"/>
+        <location filename="../MainWindow.ui" line="2710"/>
         <source>This shows the number of rows for each table and view in the database.</source>
         <translation>データベース内にあるテーブルとビューそれぞれの行数を表示します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2849"/>
+        <location filename="../MainWindow.ui" line="2722"/>
         <source>Save Database &amp;As...</source>
         <translation>名前を付けてデータベースを保存(&amp;A)...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2852"/>
+        <location filename="../MainWindow.ui" line="2725"/>
         <source>Save the current database as a different file</source>
         <translation>現在のデータベースを別のファイルに保存します</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2861"/>
+        <location filename="../MainWindow.ui" line="2734"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2864"/>
+        <location filename="../MainWindow.ui" line="2737"/>
         <source>Reload the database structure</source>
         <translation>データベース構造を再読み込み</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2666"/>
-        <location filename="../MainWindow.ui" line="2693"/>
+        <location filename="../MainWindow.ui" line="2539"/>
+        <location filename="../MainWindow.ui" line="2566"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2097"/>
+        <location filename="../MainWindow.ui" line="1924"/>
         <source>Execute all/selected SQL</source>
         <translation>すべて/選択したSQLを実行</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="1930"/>
         <source>Ctrl+Return</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="282"/>
+        <location filename="../MainWindow.cpp" line="305"/>
         <source>Ctrl+L</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="287"/>
+        <location filename="../MainWindow.cpp" line="310"/>
         <source>Ctrl+D</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="292"/>
+        <location filename="../MainWindow.cpp" line="315"/>
         <source>Ctrl+I</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="297"/>
+        <location filename="../MainWindow.cpp" line="320"/>
         <source>Ctrl+E</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="337"/>
+        <location filename="../MainWindow.cpp" line="356"/>
         <source>Reset Window Layout</source>
         <translation>ウィンドウレイアウトをリセット</translation>
     </message>
@@ -4021,142 +4078,184 @@ SQL文をスキーマカラムからSQLエディターや他のアプリケー�
         <translation>リストを削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="334"/>
+        <location filename="../MainWindow.cpp" line="262"/>
+        <source>Clipboard/Drop Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="263"/>
+        <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="353"/>
         <source>Window Layout</source>
         <translation>ウィンドウレイアウト</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="338"/>
+        <location filename="../MainWindow.cpp" line="357"/>
         <source>Ctrl+0</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="346"/>
+        <location filename="../MainWindow.cpp" line="365"/>
         <source>Simplify Window Layout</source>
         <translation>ウィンドウレイアウトをシンプルに</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="347"/>
+        <location filename="../MainWindow.cpp" line="366"/>
         <source>Alt+Shift+0</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="356"/>
+        <location filename="../MainWindow.cpp" line="374"/>
         <source>Dock Windows at Bottom</source>
         <translation>ウィンドウを下にドッキング</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="360"/>
+        <location filename="../MainWindow.cpp" line="378"/>
         <source>Dock Windows at Left Side</source>
         <translation>ウィンドウを左にドッキング</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="364"/>
+        <location filename="../MainWindow.cpp" line="382"/>
         <source>Dock Windows at Top</source>
         <translation>ウィンドウを上にドッキング</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="378"/>
+        <location filename="../MainWindow.cpp" line="396"/>
         <source>The database is currently busy.</source>
         <translation>データベースは現在ビジー状態です。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="384"/>
+        <location filename="../MainWindow.cpp" line="402"/>
         <source>Click here to interrupt the currently running query.</source>
         <translation>ここをクリックして、現在実行中のクエリーを中断します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="392"/>
+        <location filename="../MainWindow.cpp" line="410"/>
         <source>Encrypted</source>
         <translation>暗号化</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="393"/>
+        <location filename="../MainWindow.cpp" line="411"/>
         <source>Database is encrypted using SQLCipher</source>
         <translation>データベースはSQLCipherで暗号化されています</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="399"/>
+        <location filename="../MainWindow.cpp" line="417"/>
         <source>Read only</source>
         <translation>読み取り専用</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="400"/>
+        <location filename="../MainWindow.cpp" line="418"/>
         <source>Database file is read only. Editing the database is disabled.</source>
         <translation>データベースは読み取り専用です。データベースの編集はできません。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="406"/>
+        <location filename="../MainWindow.cpp" line="424"/>
         <source>Database encoding</source>
         <translation>データベースのエンコード</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Alt+Shift+W</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="517"/>
-        <location filename="../MainWindow.cpp" line="3283"/>
+        <location filename="../MainWindow.cpp" line="535"/>
+        <location filename="../MainWindow.cpp" line="3461"/>
         <source>Choose a database file</source>
         <translation>データベースファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="582"/>
+        <location filename="../MainWindow.cpp" line="604"/>
         <source>Could not open database file.
 Reason: %1</source>
         <translation>データベースファイルを開けません。
 理由: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="595"/>
-        <location filename="../MainWindow.cpp" line="1559"/>
-        <location filename="../MainWindow.cpp" line="3109"/>
+        <location filename="../MainWindow.cpp" line="617"/>
+        <location filename="../MainWindow.cpp" line="1638"/>
+        <location filename="../MainWindow.cpp" line="3275"/>
         <source>Choose a filename to save under</source>
         <translation>保存するファイル名を下から選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="620"/>
+        <location filename="../MainWindow.cpp" line="642"/>
         <source>In-Memory database</source>
         <translation>インメモリーデータベース</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="702"/>
+        <location filename="../MainWindow.cpp" line="727"/>
         <source>Choose a database file to save under</source>
         <translation>保存するデータベースファイルを下から選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="713"/>
+        <location filename="../MainWindow.cpp" line="738"/>
         <source>Error while saving the database to the new file.</source>
         <translation>データベースを新しいファイルへ保存時にエラー。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="727"/>
+        <location filename="../MainWindow.cpp" line="752"/>
         <source>You are still executing SQL statements. Closing the database now will stop their execution, possibly leaving the database in an inconsistent state. Are you sure you want to close the database?</source>
         <translation>まだSQL文を実行中です。今、データベースを閉じると、実行が中止され、データベースに一貫性がない状態を残すかもしれません。本当にデータベースを閉じますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1005"/>
+        <location filename="../MainWindow.cpp" line="1057"/>
         <source>Edit View %1</source>
         <translation>ビューを編集 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1011"/>
+        <location filename="../MainWindow.cpp" line="1063"/>
         <source>Edit Trigger %1</source>
         <translation>トリガーを編集 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1737"/>
+        <location filename="../MainWindow.cpp" line="1820"/>
         <source>Opened &apos;%1&apos; in read-only mode from recent file list</source>
         <translation>最近使ったファイルリストから読み取り専用モードで &apos;%1&apos; を開きました</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1739"/>
+        <location filename="../MainWindow.cpp" line="1822"/>
         <source>Opened &apos;%1&apos; from recent file list</source>
         <translation>最近使ったファイルリストから &apos;%1&apos; を開きました</translation>
     </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1850"/>
+        <location filename="../MainWindow.cpp" line="4042"/>
+        <source>Recent Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1948"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1950"/>
+        <source>To open it, change its journal mode inside WSL first, for example by running:
+sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1963"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1965"/>
+        <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1968"/>
+        <source>Don&apos;t open</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../MainWindow.cpp" line="1870"/>
+        <location filename="../MainWindow.cpp" line="2008"/>
         <source>Select the action to apply to the dropped file(s). &lt;br/&gt;Note: only &apos;Import&apos; will process more than one file.</source>
         <comment>Note for translation: Although there is no %n in the original, you can use the numerus-form to adjust &apos;files(s)&apos; and remove the note when n = 1. Including %n in the translation will also work.</comment>
         <translation>
@@ -4164,219 +4263,246 @@ Reason: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2106"/>
+        <location filename="../MainWindow.cpp" line="2200"/>
+        <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2201"/>
+        <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2248"/>
         <source>The statements in the tab &apos;%1&apos; are still executing. Closing the tab will stop the execution. This might leave the database in an inconsistent state. Are you sure you want to close the tab?</source>
         <translation>タブ &apos;%1&apos; の文はまだ実行中です。タブを閉じると実行が停止します。これはデータベースの一貫性がなくなる可能性があります。本当にタブを閉じますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2378"/>
+        <location filename="../MainWindow.cpp" line="2526"/>
         <source>Could not find resource file: %1</source>
         <translation>リソースファイルが見つかりません: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2755"/>
+        <location filename="../MainWindow.cpp" line="2667"/>
+        <source>You are using the latest version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2924"/>
         <source>DB file &apos;%1&apos; could not be opened</source>
         <translation>DBファイル &apos;%1&apos; を開けませんでした</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2890"/>
+        <location filename="../MainWindow.cpp" line="3059"/>
         <source>This project file is using an old file format because it was created using DB Browser for SQLite version 3.10 or lower. Loading this file format is no longer fully supported. If you want to load it completely, please use DB Browser for SQLite version 3.12 to convert it to the new file format.</source>
         <translation>このプロジェクトファイルはDB Browser for SQLite バージョン 3.10 以前で作られた古いファイルフォーマットを使用しています。このファイルフォーマットの読み込みは既に完全にはサポートされていません。もし完全に読み込みたい場合は、DB Browser for SQLite バージョン3.12 を使って新しいファイルフォーマットに変換してください。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2909"/>
+        <location filename="../MainWindow.cpp" line="3078"/>
         <source>Table &apos;%1&apos; not found; settings ignored</source>
         <translation>テーブル &apos;%1&apos; が見つかりません; 設定は無視されます</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3125"/>
+        <location filename="../MainWindow.cpp" line="3291"/>
         <source>Could not open project file for writing.
 Reason: %1</source>
         <translation>書き込むプロジェクトファイルを開くことができません。
 理由: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3243"/>
+        <location filename="../MainWindow.cpp" line="3408"/>
         <source>-- Reference to file &quot;%1&quot; (not supported by this version) --</source>
         <translation>-- ファイル &quot;%1&quot; への参照 (このバージョンではサポートされていません) --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3259"/>
+        <location filename="../MainWindow.cpp" line="3421"/>
+        <source>Failed to save project file &apos;%1&apos;!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3437"/>
         <source>Project saved to file &apos;%1&apos;</source>
         <translation>プロジェクトをファイル &apos;%1&apos; に保存しました</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3461"/>
+        <location filename="../MainWindow.cpp" line="3480"/>
+        <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
+
+To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3647"/>
         <source>Yes. Don&apos;t ask again</source>
         <translation>はい。もう聞かないで</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3566"/>
+        <location filename="../MainWindow.cpp" line="3754"/>
         <source>This action will open a new SQL tab with the following statements for you to edit and run:</source>
         <translation>この操作は以下の文を編集実行できる新しいSQLタブを開きます:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3688"/>
+        <location filename="../MainWindow.cpp" line="3876"/>
         <source>Busy (%1)</source>
         <translation>ビジー (%1)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3772"/>
+        <location filename="../MainWindow.cpp" line="3960"/>
         <source>Rename Tab</source>
         <translation>タブ名を変更</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3778"/>
+        <location filename="../MainWindow.cpp" line="3966"/>
         <source>Duplicate Tab</source>
         <translation>タブを複製</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3808"/>
+        <location filename="../MainWindow.cpp" line="3996"/>
         <source>Close Tab</source>
         <translation>タブを閉じる</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3827"/>
+        <location filename="../MainWindow.cpp" line="4015"/>
         <source>Opening &apos;%1&apos;...</source>
         <translation>&apos;%1&apos; を開いています...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3829"/>
+        <location filename="../MainWindow.cpp" line="4017"/>
         <source>There was an error opening &apos;%1&apos;...</source>
         <translation>&apos;%1&apos; を開くときにエラーがありました...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3832"/>
+        <location filename="../MainWindow.cpp" line="4020"/>
         <source>Value is not a valid URL or filename: %1</source>
         <translation>値は正規のURLもしくはファイル名でありません: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="906"/>
+        <location filename="../MainWindow.cpp" line="932"/>
         <source>Are you sure you want to delete the table &apos;%1&apos;?
 All data associated with the table will be lost.</source>
         <translation>本当にテーブル &apos;%1&apos; を削除しますか?
 テーブルに関連するすべてのデータは失われます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="908"/>
+        <location filename="../MainWindow.cpp" line="934"/>
         <source>Are you sure you want to delete the view &apos;%1&apos;?</source>
         <translation>本当にビュー &apos;%1&apos; を削除しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="910"/>
+        <location filename="../MainWindow.cpp" line="936"/>
         <source>Are you sure you want to delete the trigger &apos;%1&apos;?</source>
         <translation>本当にトリガー &apos;%1&apos; を削除しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="912"/>
+        <location filename="../MainWindow.cpp" line="938"/>
         <source>Are you sure you want to delete the index &apos;%1&apos;?</source>
         <translation>本当にインデックス &apos;%1&apos; を削除しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="923"/>
+        <location filename="../MainWindow.cpp" line="949"/>
         <source>Error: could not delete the table.</source>
         <translation>エラー: テーブルを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="925"/>
+        <location filename="../MainWindow.cpp" line="951"/>
         <source>Error: could not delete the view.</source>
         <translation>エラー: ビューを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="927"/>
+        <location filename="../MainWindow.cpp" line="953"/>
         <source>Error: could not delete the trigger.</source>
         <translation>エラー: トリガーを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="929"/>
+        <location filename="../MainWindow.cpp" line="955"/>
         <source>Error: could not delete the index.</source>
         <translation>エラー: インデックスを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="931"/>
+        <location filename="../MainWindow.cpp" line="957"/>
         <source>Message from database engine:
 %1</source>
         <translation>データベースエンジンからのメッセージ。
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="959"/>
+        <location filename="../MainWindow.cpp" line="1011"/>
         <source>Editing the table requires to save all pending changes now.
 Are you sure you want to save the database?</source>
         <translation>テーブルの編集には保留中のすべての変更を今保存する必要があります。
 本当にデータベースを保存しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="978"/>
+        <location filename="../MainWindow.cpp" line="1030"/>
         <source>Error checking foreign keys after table modification. The changes will be reverted.</source>
         <translation>デーブル変更後の外部キー検査でエラー。変更は元に戻ります。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="981"/>
+        <location filename="../MainWindow.cpp" line="1033"/>
         <source>This table did not pass a foreign-key check.&lt;br/&gt;You should run &apos;Tools | Foreign-Key Check&apos; and fix the reported issues.</source>
         <translation>このテーブルは外部キー検査に合格しませんでした。&lt;br/&gt;&apos;ツール | 外部キー検査&apos; を実行し、報告された問題を解決します。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1117"/>
+        <location filename="../MainWindow.cpp" line="1170"/>
         <source>You are already executing SQL statements. Do you want to stop them in order to execute the current statements instead? Note that this might leave the database in an inconsistent state.</source>
         <translation>SQL文は既に実行中です。替わりに現在の文を実行するため、中止しますか? 注意: これはデータベースに一貫性がない状態を残すかもしれません。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1166"/>
+        <location filename="../MainWindow.cpp" line="1219"/>
         <source>-- EXECUTING SELECTION IN &apos;%1&apos;
 --</source>
         <translation>-- &apos;%1 内の選択部分を実行中&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1191"/>
+        <location filename="../MainWindow.cpp" line="1244"/>
         <source>-- EXECUTING LINE IN &apos;%1&apos;
 --</source>
         <translation>-- &apos;%1 内の行を実行中&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1199"/>
+        <location filename="../MainWindow.cpp" line="1252"/>
         <source>-- EXECUTING ALL IN &apos;%1&apos;
 --</source>
         <translation>-- &apos;%1 内をすべて実行中&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
         <source>Result: %1</source>
         <translation>結果: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1303"/>
+        <location filename="../MainWindow.cpp" line="1386"/>
         <source>Setting PRAGMA values or vacuuming will commit your current transaction.
 Are you sure?</source>
         <translation>PRAGMA 値の設定やバキュームは現在のトランザクションをコミットします。
 本当に行いますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1297"/>
+        <location filename="../MainWindow.cpp" line="1379"/>
         <source>%1 rows returned in %2ms</source>
         <translation>%1 行が %2ms で返されました</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>At line %1:</source>
         <translation>%1 行目:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>Result: %2</source>
         <translation>結果: %2</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1411"/>
+        <location filename="../MainWindow.cpp" line="1494"/>
         <source>Choose text files</source>
         <translation>テキストファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1493"/>
+        <location filename="../MainWindow.cpp" line="1568"/>
         <source>Error while saving the database file. This means that not all changes to the database were saved. You need to resolve the following error first.
 
 %1</source>
@@ -4385,62 +4511,64 @@ Are you sure?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1502"/>
+        <location filename="../MainWindow.cpp" line="1577"/>
         <source>Are you sure you want to undo all changes made to the database file &apos;%1&apos; since the last save?</source>
         <translation>本当にデータベースファイル &apos;%1&apos; への最後の保存後に行われたすべての変更を元に戻しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1540"/>
+        <location filename="../MainWindow.cpp" line="1615"/>
         <source>Choose a file to import</source>
         <translation>インポートするファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
         <source>&amp;%1 %2%3</source>
         <translation>&amp;%1 %2%3</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
+        <location filename="../WindowsJumpList.cpp" line="67"/>
+        <location filename="../WindowsJumpList.cpp" line="83"/>
         <source> (read only)</source>
         <translation> (読み取り専用)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1865"/>
+        <location filename="../MainWindow.cpp" line="2003"/>
         <source>Open Database or Project</source>
         <translation>データベース化プロジェクトを開く</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1866"/>
+        <location filename="../MainWindow.cpp" line="2004"/>
         <source>Attach Database...</source>
         <translation>データベースに接続...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1867"/>
+        <location filename="../MainWindow.cpp" line="2005"/>
         <source>Import CSV file(s)...</source>
         <translation>CSVファイルをインポート...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2062"/>
+        <location filename="../MainWindow.cpp" line="2204"/>
         <source>Do you want to save the changes made to SQL tabs in a new project file?</source>
         <translation>新しいプロジェクトファイルにSQLタブで行われた変更を保存しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2063"/>
+        <location filename="../MainWindow.cpp" line="2205"/>
         <source>Do you want to save the changes made to SQL tabs in the project file &apos;%1&apos;?</source>
         <translation>プロジェクトファイル &apos;%1&apos; にSQLタブで行われた変更を保存しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2083"/>
+        <location filename="../MainWindow.cpp" line="2225"/>
         <source>Do you want to save the changes made to the SQL file %1?</source>
         <translation>変更をSQLファイル %1 に保存しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2222"/>
+        <location filename="../MainWindow.cpp" line="2368"/>
         <source>Text files(*.sql *.txt);;All files(*)</source>
         <translation>テキストファイル(*.sql *.txt);;すべてのファイル(*)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1552"/>
+        <location filename="../MainWindow.cpp" line="1627"/>
         <source>Do you want to create a new database file to hold the imported data?
 If you answer no we will attempt to import the data in the SQL file to the current database.</source>
         <translation>インポートしたデータを保持する新しいデータベースを作成しますか
@@ -4452,140 +4580,141 @@ If you answer no we will attempt to import the data in the SQL file to the curre
         <translation>最後に開いたDBファイルを起動時に自動的に読み込む</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="823"/>
+        <location filename="../MainWindow.cpp" line="848"/>
         <source>Do you want to save the changes made to the project file &apos;%1&apos;?</source>
         <translation>プロジェクトファイル &apos;%1&apos; に変更を保存しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1331"/>
+        <location filename="../MainWindow.cpp" line="1414"/>
         <source>Execution finished with errors.</source>
         <translation>エラーがありますが、実行が終了しました。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1333"/>
+        <location filename="../MainWindow.cpp" line="1416"/>
         <source>Execution finished without errors.</source>
         <translation>エラーなしで実行が終了しました。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1563"/>
+        <location filename="../MainWindow.cpp" line="1645"/>
         <source>File %1 already exists. Please choose a different name.</source>
         <translation>ファイル %1 は既に存在しています。違う名前を選んでください。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1590"/>
+        <location filename="../MainWindow.cpp" line="1671"/>
         <source>Error importing data: %1</source>
         <translation>データのインポートでエラー: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1592"/>
+        <location filename="../MainWindow.cpp" line="1673"/>
         <source>Import completed. Some foreign key constraints are violated. Please fix them before saving.</source>
         <translation>インポートが終了しました。いくつかの外部キー制約に違反があります。保存前に修正してください。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1594"/>
+        <location filename="../MainWindow.cpp" line="1675"/>
         <source>Import completed.</source>
         <translation>インポート完了。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1676"/>
+        <location filename="../MainWindow.cpp" line="1759"/>
         <source>Delete View</source>
         <translation>ビューを削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1677"/>
+        <location filename="../MainWindow.cpp" line="1760"/>
         <source>Modify View</source>
         <translation>ビューを変更</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1679"/>
+        <location filename="../MainWindow.cpp" line="1762"/>
         <source>Delete Trigger</source>
         <translation>トリガーを削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1680"/>
+        <location filename="../MainWindow.cpp" line="1763"/>
         <source>Modify Trigger</source>
         <translation>トリガーを変更</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1682"/>
+        <location filename="../MainWindow.cpp" line="1765"/>
         <source>Delete Index</source>
         <translation>インデックスを削除</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1683"/>
+        <location filename="../MainWindow.cpp" line="1766"/>
         <source>Modify Index</source>
         <translation>インデックスを変更</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1686"/>
+        <location filename="../MainWindow.cpp" line="1769"/>
         <source>Modify Table</source>
         <translation>テーブルを変更</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2000"/>
+        <location filename="../MainWindow.cpp" line="2136"/>
         <source>Setting PRAGMA values will commit your current transaction.
 Are you sure?</source>
         <translation>PRAGMA 値の設定は現在のトランザクションをコミットします。
 本当に行いますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2221"/>
+        <location filename="../MainWindow.cpp" line="2367"/>
         <source>Select SQL file to open</source>
         <translation>開くSQLファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2274"/>
+        <location filename="../MainWindow.cpp" line="2420"/>
         <source>Select file name</source>
         <translation>ファイル名を選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2311"/>
+        <location filename="../MainWindow.cpp" line="2457"/>
         <source>Select extension file</source>
         <translation>拡張ファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2318"/>
+        <location filename="../MainWindow.cpp" line="2464"/>
         <source>Extension successfully loaded.</source>
         <translation>拡張の読み込みに成功しました。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2320"/>
+        <location filename="../MainWindow.cpp" line="2466"/>
         <source>Error loading extension: %1</source>
         <translation>拡張の読み込みでエラー: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2474"/>
-        <location filename="../MainWindow.cpp" line="2886"/>
+        <location filename="../MainWindow.cpp" line="1967"/>
+        <location filename="../MainWindow.cpp" line="2646"/>
+        <location filename="../MainWindow.cpp" line="3055"/>
         <source>Don&apos;t show again</source>
         <translation>二度と表示しない</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2477"/>
+        <location filename="../MainWindow.cpp" line="2649"/>
         <source>New version available.</source>
         <translation>新しいバージョンがあります。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2478"/>
+        <location filename="../MainWindow.cpp" line="2650"/>
         <source>A new DB Browser for SQLite version is available (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Please download at &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</source>
         <translation>新しいバージョンの DB Browser for SQLite (%1.%2.%3)があります。&lt;br/&gt;&lt;br/&gt;&lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;からダウンロードしてください。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2708"/>
+        <location filename="../MainWindow.cpp" line="2877"/>
         <source>Choose a project file to open</source>
         <translation>開くプロジェクトファイルを選択</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2709"/>
+        <location filename="../MainWindow.cpp" line="2878"/>
         <source>DB Browser for SQLite project file (*.sqbpro)</source>
         <translation>DB Browser for SQLite プロジェクトファイル (*.sqbpro)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3465"/>
+        <location filename="../MainWindow.cpp" line="3651"/>
         <source>Collation needed! Proceed?</source>
         <translation>照合順序が必要です!続行しますか?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3466"/>
+        <location filename="../MainWindow.cpp" line="3652"/>
         <source>A table in this database requires a special collation function &apos;%1&apos; that this application can&apos;t provide without further knowledge.
 If you choose to proceed, be aware bad things can happen to your database.
 Create a backup!</source>
@@ -4594,42 +4723,42 @@ Create a backup!</source>
 バックアップを作成してください!</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3483"/>
+        <location filename="../MainWindow.cpp" line="3669"/>
         <source>creating collation</source>
         <translation>照合順序の作成中</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3491"/>
+        <location filename="../MainWindow.cpp" line="3677"/>
         <source>Set a new name for the SQL tab. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
         <translation>SQLタブに新しい名前を設定してください。&apos;&amp;&amp;&apos;の文字を使うと、その次の文字をキーボードショートカットにできます。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3543"/>
+        <location filename="../MainWindow.cpp" line="3731"/>
         <source>Please specify the view name</source>
         <translation>ビューの名前を指定してください</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3547"/>
+        <location filename="../MainWindow.cpp" line="3735"/>
         <source>There is already an object with that name. Please choose a different name.</source>
         <translation>その名前のオブジェクトは既に存在します。別の名前を選んでください。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3554"/>
+        <location filename="../MainWindow.cpp" line="3742"/>
         <source>View successfully created.</source>
         <translation>ビューの作成に成功しました。</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3556"/>
+        <location filename="../MainWindow.cpp" line="3744"/>
         <source>Error creating view: %1</source>
         <translation>ビューの作成でエラー: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3564"/>
+        <location filename="../MainWindow.cpp" line="3752"/>
         <source>This action will open a new SQL tab for running:</source>
         <translation>この操作は実行のため新しいSQLタブを開きます:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3570"/>
+        <location filename="../MainWindow.cpp" line="3758"/>
         <source>Press Help for opening the corresponding SQLite reference page.</source>
         <translation>ヘルプを押すと、対応する SQLite のリファレンスページを開きます。</translation>
     </message>
@@ -4824,107 +4953,117 @@ Select the axes or axes labels to drag and zoom only in that orientation.</sourc
     </message>
     <message>
         <location filename="../PlotDock.ui" line="326"/>
-        <location filename="../PlotDock.cpp" line="581"/>
+        <location filename="../PlotDock.cpp" line="604"/>
         <source>Load all data and redraw plot</source>
         <translation>すべてのデータを読み込み再描画</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="83"/>
+        <location filename="../PlotDock.cpp" line="85"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="90"/>
+        <location filename="../PlotDock.cpp" line="92"/>
         <source>Print...</source>
         <translation>印刷...</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="97"/>
+        <location filename="../PlotDock.cpp" line="99"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="103"/>
+        <location filename="../PlotDock.cpp" line="105"/>
         <source>Show legend</source>
         <translation>凡例を表示</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="109"/>
+        <location filename="../PlotDock.cpp" line="111"/>
         <source>Stacked bars</source>
         <translation>値を積み重ねる</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="115"/>
+        <location filename="../PlotDock.cpp" line="117"/>
         <source>Fixed number format</source>
         <translation>固定の数値フォーマット</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="206"/>
+        <location filename="../PlotDock.cpp" line="128"/>
+        <source>Logarithmic scale (X)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="138"/>
+        <source>Logarithmic scale (Y)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="228"/>
         <source>Date/Time</source>
         <translation>日時</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="209"/>
+        <location filename="../PlotDock.cpp" line="231"/>
         <source>Date</source>
         <translation>日付</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="212"/>
+        <location filename="../PlotDock.cpp" line="234"/>
         <source>Time</source>
         <translation>時刻</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="215"/>
-        <location filename="../PlotDock.cpp" line="262"/>
+        <location filename="../PlotDock.cpp" line="237"/>
+        <location filename="../PlotDock.cpp" line="284"/>
         <source>Numeric</source>
         <translation>数値</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="218"/>
+        <location filename="../PlotDock.cpp" line="240"/>
         <source>Label</source>
         <translation>ラベル</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="222"/>
+        <location filename="../PlotDock.cpp" line="244"/>
         <source>Invalid</source>
         <translation>不正</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="260"/>
-        <location filename="../PlotDock.cpp" line="538"/>
-        <location filename="../PlotDock.cpp" line="553"/>
+        <location filename="../PlotDock.cpp" line="282"/>
+        <location filename="../PlotDock.cpp" line="560"/>
+        <location filename="../PlotDock.cpp" line="576"/>
         <source>Row #</source>
         <translation>行 #</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="576"/>
+        <location filename="../PlotDock.cpp" line="599"/>
         <source>Load all data and redraw plot.
 Warning: not all data has been fetched from the table yet due to the partial fetch mechanism.</source>
         <translation>すべてのデータを読み込み再描画します。
 警告: 部分的なフェッチ機構により、まだテーブルからすべてのデータがフェッチされているわけではありません。</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="671"/>
+        <location filename="../PlotDock.cpp" line="694"/>
         <source>Choose an axis color</source>
         <translation>軸の色を選択</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="706"/>
+        <location filename="../PlotDock.cpp" line="729"/>
         <source>Choose a filename to save under</source>
         <translation>保存するファイル名を下から選択</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="707"/>
+        <location filename="../PlotDock.cpp" line="730"/>
         <source>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;All Files(*)</source>
         <translation>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;すべてのファイル(*)</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="743"/>
+        <location filename="../PlotDock.cpp" line="766"/>
         <source>There are curves in this plot and the selected line style can only be applied to graphs sorted by X. Either sort the table or query by X to remove curves or select one of the styles supported by curves: None or Line.</source>
         <translation>このプロットには未ソートなデータがあります。選択した線の種類はX軸でソートされたデータのみに適用できます。テーブルやクエリーをX軸でソートするか、未ソートのデータでも使用できる、 なし や 直線 形式を選択してください。</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="861"/>
+        <location filename="../PlotDock.cpp" line="884"/>
         <source>Loading all remaining data for this table took %1ms.</source>
         <translation>このテーブルの残っているデータすべての読み込みに %1ms かかりました。</translation>
     </message>
@@ -4963,8 +5102,6 @@ Warning: not all data has been fetched from the table yet due to the partial fet
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="85"/>
-        <location filename="../PreferencesDialog.ui" line="1971"/>
-        <location filename="../PreferencesDialog.ui" line="2094"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -4974,244 +5111,241 @@ Warning: not all data has been fetched from the table yet due to the partial fet
         <translation>言語(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="128"/>
+        <location filename="../PreferencesDialog.ui" line="248"/>
         <source>Toolbar style</source>
         <translation>ツールバー形式</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="160"/>
-        <location filename="../PreferencesDialog.ui" line="210"/>
-        <location filename="../PreferencesDialog.ui" line="260"/>
-        <location filename="../PreferencesDialog.ui" line="310"/>
-        <location filename="../PreferencesDialog.ui" line="466"/>
+        <location filename="../PreferencesDialog.ui" line="293"/>
+        <location filename="../PreferencesDialog.ui" line="356"/>
+        <location filename="../PreferencesDialog.ui" line="419"/>
+        <location filename="../PreferencesDialog.ui" line="482"/>
+        <location filename="../PreferencesDialog.ui" line="545"/>
         <source>Only display the icon</source>
         <translation>アイコンのみ表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="165"/>
-        <location filename="../PreferencesDialog.ui" line="215"/>
-        <location filename="../PreferencesDialog.ui" line="265"/>
-        <location filename="../PreferencesDialog.ui" line="315"/>
-        <location filename="../PreferencesDialog.ui" line="471"/>
+        <location filename="../PreferencesDialog.ui" line="298"/>
+        <location filename="../PreferencesDialog.ui" line="361"/>
+        <location filename="../PreferencesDialog.ui" line="424"/>
+        <location filename="../PreferencesDialog.ui" line="487"/>
+        <location filename="../PreferencesDialog.ui" line="550"/>
         <source>Only display the text</source>
         <translation>文字のみ表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="170"/>
-        <location filename="../PreferencesDialog.ui" line="220"/>
-        <location filename="../PreferencesDialog.ui" line="270"/>
-        <location filename="../PreferencesDialog.ui" line="320"/>
-        <location filename="../PreferencesDialog.ui" line="476"/>
+        <location filename="../PreferencesDialog.ui" line="303"/>
+        <location filename="../PreferencesDialog.ui" line="366"/>
+        <location filename="../PreferencesDialog.ui" line="429"/>
+        <location filename="../PreferencesDialog.ui" line="492"/>
+        <location filename="../PreferencesDialog.ui" line="555"/>
         <source>The text appears beside the icon</source>
         <translation>アイコンの横に文字を表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="175"/>
-        <location filename="../PreferencesDialog.ui" line="225"/>
-        <location filename="../PreferencesDialog.ui" line="275"/>
-        <location filename="../PreferencesDialog.ui" line="325"/>
-        <location filename="../PreferencesDialog.ui" line="481"/>
+        <location filename="../PreferencesDialog.ui" line="308"/>
+        <location filename="../PreferencesDialog.ui" line="371"/>
+        <location filename="../PreferencesDialog.ui" line="434"/>
+        <location filename="../PreferencesDialog.ui" line="497"/>
+        <location filename="../PreferencesDialog.ui" line="560"/>
         <source>The text appears under the icon</source>
         <translation>アイコンの下に文字を表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="180"/>
-        <location filename="../PreferencesDialog.ui" line="230"/>
-        <location filename="../PreferencesDialog.ui" line="280"/>
-        <location filename="../PreferencesDialog.ui" line="330"/>
-        <location filename="../PreferencesDialog.ui" line="486"/>
+        <location filename="../PreferencesDialog.ui" line="313"/>
+        <location filename="../PreferencesDialog.ui" line="376"/>
+        <location filename="../PreferencesDialog.ui" line="439"/>
+        <location filename="../PreferencesDialog.ui" line="502"/>
+        <location filename="../PreferencesDialog.ui" line="565"/>
         <source>Follow the style</source>
         <translation>スタイルに従う</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="338"/>
-        <source>Show remote options</source>
-        <translation>リモートオプションを表示する</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="348"/>
-        <location filename="../PreferencesDialog.ui" line="368"/>
-        <location filename="../PreferencesDialog.ui" line="610"/>
-        <location filename="../PreferencesDialog.ui" line="701"/>
-        <location filename="../PreferencesDialog.ui" line="708"/>
-        <location filename="../PreferencesDialog.ui" line="1607"/>
-        <location filename="../PreferencesDialog.ui" line="1693"/>
+        <location filename="../PreferencesDialog.ui" line="238"/>
+        <location filename="../PreferencesDialog.ui" line="587"/>
+        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="732"/>
+        <location filename="../PreferencesDialog.ui" line="739"/>
+        <location filename="../PreferencesDialog.ui" line="786"/>
+        <location filename="../PreferencesDialog.ui" line="809"/>
         <location filename="../PreferencesDialog.ui" line="1713"/>
-        <location filename="../PreferencesDialog.ui" line="1733"/>
-        <location filename="../PreferencesDialog.ui" line="1753"/>
-        <location filename="../PreferencesDialog.ui" line="1773"/>
+        <location filename="../PreferencesDialog.ui" line="1799"/>
+        <location filename="../PreferencesDialog.ui" line="1819"/>
+        <location filename="../PreferencesDialog.ui" line="1839"/>
+        <location filename="../PreferencesDialog.ui" line="1859"/>
+        <location filename="../PreferencesDialog.ui" line="1879"/>
         <source>enabled</source>
         <translation>有効</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="358"/>
+        <location filename="../PreferencesDialog.ui" line="597"/>
         <source>Automatic &amp;updates</source>
         <translation>自動アップデート(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="375"/>
+        <location filename="../PreferencesDialog.ui" line="631"/>
         <source>DB file extensions</source>
         <translation>DBファイル拡張子</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="385"/>
+        <location filename="../PreferencesDialog.ui" line="641"/>
         <source>Manage</source>
         <translation>管理</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="392"/>
+        <location filename="../PreferencesDialog.ui" line="258"/>
         <source>Main Window</source>
         <translation>メインウィンドウ</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="405"/>
+        <location filename="../PreferencesDialog.ui" line="321"/>
         <source>Database Structure</source>
         <translation>データベース構造</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="418"/>
+        <location filename="../PreferencesDialog.ui" line="384"/>
         <source>Browse Data</source>
         <translation>データ閲覧</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="431"/>
+        <location filename="../PreferencesDialog.ui" line="447"/>
         <source>Execute SQL</source>
         <translation>SQL実行</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="494"/>
+        <location filename="../PreferencesDialog.ui" line="510"/>
         <source>Edit Database Cell</source>
         <translation>データベースセル編集</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="513"/>
+        <location filename="../PreferencesDialog.ui" line="144"/>
         <source>When this value is changed, all the other color preferences are also set to matching colors.</source>
         <translation>この値が変更されると、他の色設定すべても一致する色に設定されます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="532"/>
+        <location filename="../PreferencesDialog.ui" line="163"/>
         <source>Follow the desktop style</source>
         <translation>デスクトップスタイルに従う</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="537"/>
+        <location filename="../PreferencesDialog.ui" line="168"/>
         <source>Dark style</source>
         <translation>ダークスタイル</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="550"/>
+        <location filename="../PreferencesDialog.ui" line="128"/>
         <source>Application style</source>
         <translation>アプリケーションスタイル</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="560"/>
+        <location filename="../PreferencesDialog.ui" line="181"/>
         <source>This sets the font size for all UI elements which do not have their own font size option.</source>
         <translation>これは独自のフォントサイズオプションを持たない全てのUI要素のフォントサイズを設定します。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="563"/>
+        <location filename="../PreferencesDialog.ui" line="184"/>
         <source>Font size</source>
         <translation>フォントサイズ</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="576"/>
+        <location filename="../PreferencesDialog.ui" line="197"/>
         <source>Max Recent Files</source>
         <translation>ファイル使用履歴最大数</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="596"/>
+        <location filename="../PreferencesDialog.ui" line="573"/>
         <source>Prompt to save SQL tabs
 in new project file</source>
         <translation>新しいプロジェクトファイルに
 SQLタブを保存するときに尋ねる</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="584"/>
         <source>If this is turned on, then changes to the SQL editor generate a save a project confirmation dialog when closing the SQL editor tab.</source>
         <translation>有効にすると、SQL編集タブを閉じるときに、変更があるとプロジェクト保存確認ダイアル具が表示されます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="621"/>
+        <location filename="../PreferencesDialog.ui" line="649"/>
         <source>&amp;Database</source>
         <translation>データベース(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="632"/>
+        <location filename="../PreferencesDialog.ui" line="660"/>
         <source>Database &amp;encoding</source>
         <translation>データベースのエンコード(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="642"/>
+        <location filename="../PreferencesDialog.ui" line="670"/>
         <source>Open databases with foreign keys enabled.</source>
         <translation>外部キーを有効にしてデータベースを開く。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="645"/>
+        <location filename="../PreferencesDialog.ui" line="673"/>
         <source>&amp;Foreign keys</source>
         <translation>外部キー(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="655"/>
+        <location filename="../PreferencesDialog.ui" line="683"/>
         <source>Remove line breaks in schema &amp;view</source>
         <translation>スキーマビューから改行を取り除く(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="698"/>
+        <location filename="../PreferencesDialog.ui" line="729"/>
         <source>When enabled, the line breaks in the Schema column of the DB Structure tab, dock and printed output are removed.</source>
         <translation>有効にすると、DB構造タブのカラムスキーマ、ドックや印刷された出力にある改行が取り除かれます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="665"/>
+        <location filename="../PreferencesDialog.ui" line="693"/>
         <source>Prefetch block si&amp;ze</source>
         <translation>先読みブロックサイズ(&amp;Z)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="746"/>
+        <location filename="../PreferencesDialog.ui" line="820"/>
         <source>SQ&amp;L to execute after opening database</source>
         <translation>データベースを開いた後に実行するSQL(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="675"/>
+        <location filename="../PreferencesDialog.ui" line="703"/>
         <source>Default field type</source>
         <translation>デフォルトのフィールドデータ形式</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="729"/>
+        <location filename="../PreferencesDialog.ui" line="760"/>
         <source>Database structure font size</source>
         <translation>データベース構造のフォントサイズ</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="775"/>
+        <location filename="../PreferencesDialog.ui" line="849"/>
         <source>Data &amp;Browser</source>
         <translation>データ閲覧(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="789"/>
+        <location filename="../PreferencesDialog.ui" line="863"/>
         <source>Font</source>
         <translation>フォント</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="798"/>
+        <location filename="../PreferencesDialog.ui" line="872"/>
         <source>&amp;Font</source>
         <translation>フォント(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="821"/>
+        <location filename="../PreferencesDialog.ui" line="895"/>
         <source>Font si&amp;ze</source>
         <translation>フォントサイズ(&amp;Z)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1179"/>
+        <location filename="../PreferencesDialog.ui" line="1253"/>
         <source>Content</source>
         <translation>内容</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1185"/>
+        <location filename="../PreferencesDialog.ui" line="1259"/>
         <source>Symbol limit in cell</source>
         <translation>セル内のシンボル上限</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1225"/>
+        <location filename="../PreferencesDialog.ui" line="1312"/>
         <source>This is the maximum number of items allowed for some computationally expensive functionalities to be enabled:
 Maximum number of rows in a table for enabling the value completion based on current values in the column.
 Maximum number of indexes in a selection for calculating sum and average.
@@ -5222,542 +5356,488 @@ Can be set to 0 for disabling the functionalities.</source>
 0に設定するとこの機能を無効にできます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1231"/>
+        <location filename="../PreferencesDialog.ui" line="1318"/>
         <source>This is the maximum number of rows in a table for enabling the value completion based on current values in the column.
 Can be set to 0 for disabling completion.</source>
         <translation>これは現在の値を基にしたカラムの値補完を有効にしたときのテーブル内の行数の最大値です。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="840"/>
+        <location filename="../PreferencesDialog.ui" line="914"/>
         <source>Field display</source>
         <translation>フィールド表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="852"/>
+        <location filename="../PreferencesDialog.ui" line="926"/>
         <source>Displayed &amp;text</source>
         <translation>表示されたテキスト(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="875"/>
+        <location filename="../PreferencesDialog.ui" line="949"/>
         <source>Binary</source>
         <translation>バイナリー</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="865"/>
+        <location filename="../PreferencesDialog.ui" line="939"/>
         <source>NULL</source>
         <translation>NULL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="895"/>
+        <location filename="../PreferencesDialog.ui" line="969"/>
         <source>Regular</source>
         <translation>通常</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="908"/>
-        <location filename="../PreferencesDialog.ui" line="927"/>
-        <location filename="../PreferencesDialog.ui" line="962"/>
-        <location filename="../PreferencesDialog.ui" line="997"/>
-        <location filename="../PreferencesDialog.ui" line="1016"/>
-        <location filename="../PreferencesDialog.ui" line="1035"/>
-        <location filename="../PreferencesDialog.ui" line="1054"/>
-        <location filename="../PreferencesDialog.ui" line="1073"/>
+        <location filename="../PreferencesDialog.ui" line="982"/>
+        <location filename="../PreferencesDialog.ui" line="1001"/>
+        <location filename="../PreferencesDialog.ui" line="1036"/>
+        <location filename="../PreferencesDialog.ui" line="1071"/>
+        <location filename="../PreferencesDialog.ui" line="1090"/>
+        <location filename="../PreferencesDialog.ui" line="1109"/>
+        <location filename="../PreferencesDialog.ui" line="1128"/>
+        <location filename="../PreferencesDialog.ui" line="1147"/>
         <source>Click to set this color</source>
         <translation>クリックでこの色を設定</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="949"/>
+        <location filename="../PreferencesDialog.ui" line="1023"/>
         <source>Text color</source>
         <translation>文字色</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="984"/>
+        <location filename="../PreferencesDialog.ui" line="1058"/>
         <source>Background color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1118"/>
-        <location filename="../PreferencesDialog.ui" line="1139"/>
+        <location filename="../PreferencesDialog.ui" line="1192"/>
+        <location filename="../PreferencesDialog.ui" line="1213"/>
         <source>Preview only (N/A)</source>
         <translation>閲覧のみ(設定不可)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1261"/>
+        <location filename="../PreferencesDialog.ui" line="1358"/>
         <source>Filters</source>
         <translation>フィルター</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1290"/>
+        <location filename="../PreferencesDialog.ui" line="1387"/>
         <source>Escape character</source>
         <translation>エスケープ文字</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1270"/>
+        <location filename="../PreferencesDialog.ui" line="1367"/>
         <source>Delay time (&amp;ms)</source>
         <translation>遅延時間 (ms) (&amp;M)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="542"/>
+        <location filename="../PreferencesDialog.ui" line="173"/>
         <source>Light style</source>
         <translation>ライトスタイル</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="885"/>
+        <location filename="../PreferencesDialog.ui" line="224"/>
+        <source>Read-only Recent File
+Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="235"/>
+        <source>Enable the keyboard shortcuts for opening recent files toggling the read-only mode. Turn this off if Ctrl+Shift+number is ambiguous with your keyboard layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="773"/>
+        <source>When the database is open in readonly mode, watch the database file and refresh when it is updated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="776"/>
+        <source>&amp;When readonly, refresh on changed file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="796"/>
+        <source>When enabled, DB4S searches parent folders for .db4s.env files, which can slow down opening encrypted databases.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="799"/>
+        <source>Search parent folders for .db4s.env SQLCipher passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="959"/>
         <source>Formatted</source>
         <translation>整形済み</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1280"/>
+        <location filename="../PreferencesDialog.ui" line="1289"/>
+        <source>Enable word wrap in cell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1342"/>
+        <source>Enable this option to turn on word wrap in the cells.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1377"/>
         <source>Set the waiting time before a new filter value is applied. Can be set to 0 for disabling waiting.</source>
         <translation>新しいフィルターの値が適用される前の待機時間を設定します。0にすると待機しません。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1313"/>
+        <location filename="../PreferencesDialog.ui" line="1410"/>
         <source>&amp;SQL</source>
         <translation>SQL(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1331"/>
+        <location filename="../PreferencesDialog.ui" line="1428"/>
         <source>Context</source>
         <translation>内容</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1336"/>
+        <location filename="../PreferencesDialog.ui" line="1433"/>
         <source>Colour</source>
         <translation>色</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1341"/>
+        <location filename="../PreferencesDialog.ui" line="1438"/>
         <source>Bold</source>
         <translation>太字</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1346"/>
+        <location filename="../PreferencesDialog.ui" line="1443"/>
         <source>Italic</source>
         <translation>イタリック</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1351"/>
+        <location filename="../PreferencesDialog.ui" line="1448"/>
         <source>Underline</source>
         <translation>下線</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1359"/>
+        <location filename="../PreferencesDialog.ui" line="1456"/>
         <source>Keyword</source>
         <translation>キーワード</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1379"/>
+        <location filename="../PreferencesDialog.ui" line="1476"/>
         <source>Function</source>
         <translation>関数</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1387"/>
+        <location filename="../PreferencesDialog.ui" line="1484"/>
         <source>Table</source>
         <translation>テーブル</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1407"/>
+        <location filename="../PreferencesDialog.ui" line="1504"/>
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1427"/>
+        <location filename="../PreferencesDialog.ui" line="1524"/>
         <source>Identifier</source>
         <translation>識別子</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1447"/>
+        <location filename="../PreferencesDialog.ui" line="1544"/>
         <source>String</source>
         <translation>文字列</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1467"/>
+        <location filename="../PreferencesDialog.ui" line="1564"/>
         <source>Current line</source>
         <translation>現在行</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1475"/>
+        <location filename="../PreferencesDialog.ui" line="1572"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1483"/>
+        <location filename="../PreferencesDialog.ui" line="1580"/>
         <source>Foreground</source>
         <translation>前景</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1491"/>
+        <location filename="../PreferencesDialog.ui" line="1588"/>
         <source>Selection background</source>
         <translation>選択中背景</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1499"/>
+        <location filename="../PreferencesDialog.ui" line="1596"/>
         <source>Selection foreground</source>
         <translation>選択中前景</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1507"/>
+        <location filename="../PreferencesDialog.ui" line="1604"/>
         <source>Highlight</source>
         <translation>強調</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1517"/>
+        <location filename="../PreferencesDialog.ui" line="1614"/>
         <source>SQL editor &amp;font</source>
         <translation>SQLエディターフォント(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1532"/>
+        <location filename="../PreferencesDialog.ui" line="1629"/>
         <source>SQL &amp;editor font size</source>
         <translation>SQLエディターフォントサイズ(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1554"/>
+        <location filename="../PreferencesDialog.ui" line="1654"/>
         <source>SQL &amp;results font size</source>
         <translation>SQL結果フォントサイズ(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1571"/>
+        <location filename="../PreferencesDialog.ui" line="1674"/>
         <source>Tab size</source>
         <translation>タブサイズ</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1594"/>
+        <location filename="../PreferencesDialog.ui" line="1700"/>
         <source>Use tabs for indentation</source>
         <translation>インデントにタブを使う</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1604"/>
+        <location filename="../PreferencesDialog.ui" line="1710"/>
         <source>When set, the Tab key will insert tab and space characters for indentation. Otherwise, just spaces will be used.</source>
         <translation>設定すると、タブキーはインデントにタブと空白文字を挿入します。そうでなければ、空白文字だけを使用します。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1614"/>
+        <location filename="../PreferencesDialog.ui" line="1720"/>
         <source>&amp;Wrap lines</source>
         <translation>ワードラップ(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1625"/>
+        <location filename="../PreferencesDialog.ui" line="1731"/>
         <source>Never</source>
         <translation>しない</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1630"/>
+        <location filename="../PreferencesDialog.ui" line="1736"/>
         <source>At word boundaries</source>
         <translation>単語で</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1635"/>
+        <location filename="../PreferencesDialog.ui" line="1741"/>
         <source>At character boundaries</source>
         <translation>文字で</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1640"/>
+        <location filename="../PreferencesDialog.ui" line="1746"/>
         <source>At whitespace boundaries</source>
         <translation>空白で</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1648"/>
+        <location filename="../PreferencesDialog.ui" line="1754"/>
         <source>&amp;Quotes for identifiers</source>
         <translation>識別子のクォート(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1658"/>
+        <location filename="../PreferencesDialog.ui" line="1764"/>
         <source>Choose the quoting mechanism used by the application for identifiers in SQL code.</source>
         <translation>アプリケーションがSQLコード内で識別子をクォートする仕組みを選択します。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1665"/>
+        <location filename="../PreferencesDialog.ui" line="1771"/>
         <source>&quot;Double quotes&quot; - Standard SQL (recommended)</source>
         <translation>&quot;ダブルクォート&quot; - 一般的な SQL (推奨)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1670"/>
+        <location filename="../PreferencesDialog.ui" line="1776"/>
         <source>`Grave accents` - Traditional MySQL quotes</source>
         <translation>`グレイヴアクセント` - 伝統的な MySQL のクォート</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1675"/>
+        <location filename="../PreferencesDialog.ui" line="1781"/>
         <source>[Square brackets] - Traditional MS SQL Server quotes</source>
         <translation>[角括弧] - 伝統的な MS SQL Server のクォート</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1683"/>
+        <location filename="../PreferencesDialog.ui" line="1789"/>
         <source>Code co&amp;mpletion</source>
         <translation>コード補完(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1700"/>
+        <location filename="../PreferencesDialog.ui" line="1806"/>
         <source>Keywords in &amp;UPPER CASE</source>
         <translation>キーワードを大文字に(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1710"/>
+        <location filename="../PreferencesDialog.ui" line="1816"/>
         <source>When set, the SQL keywords are completed in UPPER CASE letters.</source>
         <translation>設定すると、SQLキーワードを大文字に補完します。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1720"/>
+        <location filename="../PreferencesDialog.ui" line="1826"/>
         <source>Error indicators</source>
         <translation>エラー指摘</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1730"/>
+        <location filename="../PreferencesDialog.ui" line="1836"/>
         <source>When set, the SQL code lines that caused errors during the last execution are highlighted and the results frame indicates the error in the background</source>
         <translation>設定すると、最後の実行でエラーが起きたSQLコードの行が強調され、結果フレームがバックグラウンドでエラーを指摘します</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1740"/>
+        <location filename="../PreferencesDialog.ui" line="1846"/>
         <source>Hori&amp;zontal tiling</source>
         <translation>横に並べる(&amp;Z)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1750"/>
+        <location filename="../PreferencesDialog.ui" line="1856"/>
         <source>If enabled the SQL code editor and the result table view are shown side by side instead of one over the other.</source>
         <translation>有効にすると、重ねる代わりに、SQLコードエディターと結果タブビューが並んで表示されます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1760"/>
+        <location filename="../PreferencesDialog.ui" line="1866"/>
         <source>Close button on tabs</source>
         <translation>タブに閉じるボタンを表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1770"/>
+        <location filename="../PreferencesDialog.ui" line="1876"/>
         <source>If enabled, SQL editor tabs will have a close button. In any case, you can use the contextual menu or the keyboard shortcut to close them.</source>
         <translation>有効にするとSQL編集タブに閉じるボタンを表示します。どのような場合でもコンテキストメニューやキーボードショートカットからタブを閉じることができます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1783"/>
+        <location filename="../PreferencesDialog.ui" line="1889"/>
         <source>&amp;Extensions</source>
         <translation>拡張(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1789"/>
+        <location filename="../PreferencesDialog.ui" line="1895"/>
         <source>Select extensions to load for every database:</source>
         <translation>すべてのデータベースで読み込む拡張を選択:</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1813"/>
+        <location filename="../PreferencesDialog.ui" line="1919"/>
         <source>Add extension</source>
         <translation>拡張を追加</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1824"/>
+        <location filename="../PreferencesDialog.ui" line="1930"/>
         <source>Remove extension</source>
         <translation>拡張を削除</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1852"/>
+        <location filename="../PreferencesDialog.ui" line="1958"/>
         <source>Select built-in extensions to load for every database:</source>
         <translation>すべてのデータベースで読み込むビルトイン拡張を選択</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1866"/>
+        <location filename="../PreferencesDialog.ui" line="1972"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;While supporting the REGEXP operator SQLite doesn&apos;t implement any regular expression&lt;br/&gt;algorithm but calls back the running application. DB Browser for SQLite implements this&lt;br/&gt;algorithm for you to let you use REGEXP out of the box. However, as there are multiple possible&lt;br/&gt;implementations of this and you might want to use another one, you&apos;re free to disable the&lt;br/&gt;application&apos;s implementation and load your own by using an extension. Requires restart of the application.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;REGEXP演算子がサポートされている間、SQLite は正規表現を実装しませんが、実行中のアプリケーションをコールバックします。DB Browser for SQLite はこれを実装しているので、REGEXP をすぐに使えます。しかし、これには複数の実装があり、アプリケーションの実装を無効にし拡張を使って他の実装を読み込むことが自由にできます。アプリケーションの再起動が必要です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1869"/>
+        <location filename="../PreferencesDialog.ui" line="1975"/>
         <source>Disable Regular Expression extension</source>
         <translation>正規表現拡張を無効</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1876"/>
+        <location filename="../PreferencesDialog.ui" line="1982"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite provides an SQL function for loading extensions from a shared library file. Activate this if you want to use the &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; function from SQL code.&lt;/p&gt;&lt;p&gt;For security reasons, extension loading is turned off by default and must be enabled through this setting. You can always load extensions through the GUI, even though this option is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite は共有ライブラリファイルから拡張を読み込むSQL関数を提供します。SQLコードから&lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt;関数を使いたいならば、.これを有効にします。&lt;/p&gt;&lt;p&gt;セキュリティー上の理由から、拡張の読み込みはデフォルトで無効になっており、使用するにはこの設定を有効にする必要があります。このオプションが無効でも、GUIを通じて拡張を読み込むことは常にできます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1879"/>
+        <location filename="../PreferencesDialog.ui" line="1985"/>
         <source>Allow loading extensions from SQL code</source>
         <translation>SQLコードで拡張の読み込みを許可する</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1887"/>
-        <source>Remote</source>
-        <translation>リモート</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1998"/>
-        <source>CA certificates</source>
-        <translation>認証局証明書</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2103"/>
+        <location filename="../PreferencesDialog.ui" line="614"/>
         <source>Proxy</source>
         <translation>プロキシ</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2113"/>
+        <location filename="../PreferencesDialog.ui" line="624"/>
         <source>Configure</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2128"/>
+        <location filename="../PreferencesDialog.ui" line="1998"/>
         <source>Export Settings</source>
         <translation>設定をエクスポート</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2135"/>
+        <location filename="../PreferencesDialog.ui" line="2005"/>
         <source>Import Settings</source>
         <translation>設定をインポート</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1927"/>
-        <location filename="../PreferencesDialog.ui" line="2023"/>
-        <source>Subject CN</source>
-        <translation>対象CN</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2026"/>
-        <source>Common Name</source>
-        <translation>Common Name</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2031"/>
-        <source>Subject O</source>
-        <translation>対象O</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2034"/>
-        <source>Organization</source>
-        <translation>Organization</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1943"/>
-        <location filename="../PreferencesDialog.ui" line="2039"/>
-        <source>Valid from</source>
-        <translation>証明開始</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1948"/>
-        <location filename="../PreferencesDialog.ui" line="2044"/>
-        <source>Valid to</source>
-        <translation>証明終了</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1953"/>
-        <location filename="../PreferencesDialog.ui" line="2049"/>
-        <source>Serial number</source>
-        <translation>シリアル番号</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1897"/>
-        <source>Your certificates</source>
-        <translation>あなたの証明書</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1195"/>
+        <location filename="../PreferencesDialog.ui" line="1269"/>
         <source>Threshold for completion and calculation on selection</source>
         <translation>補完と選択範囲内の計算の閾値</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1205"/>
+        <location filename="../PreferencesDialog.ui" line="1279"/>
         <source>Show images in cell</source>
         <translation>セル内に画像を表示</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1245"/>
+        <location filename="../PreferencesDialog.ui" line="1335"/>
         <source>Enable this option to show a preview of BLOBs containing image data in the cells. This can affect the performance of the data browser, however.</source>
         <translation>このオプションを有効にすると、セル内の画像データを含む BLOB のプレビューができます。しかし、これはデータ閲覧の性能に影響します。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1922"/>
-        <source>File</source>
-        <translation>ファイル</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1930"/>
-        <source>Subject Common Name</source>
-        <translation>対象Common Name</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1935"/>
-        <source>Issuer CN</source>
-        <translation>発行者CN</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1938"/>
-        <source>Issuer Common Name</source>
-        <translation>発行者Common Name</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2063"/>
-        <source>Clone databases into</source>
-        <translation>ここにデータベースを複製</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="76"/>
-        <location filename="../PreferencesDialog.cpp" line="740"/>
+        <location filename="../PreferencesDialog.cpp" line="73"/>
         <source>Choose a directory</source>
         <translation>ディレクトリーを選択</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="356"/>
-        <location filename="../PreferencesDialog.cpp" line="815"/>
+        <location filename="../PreferencesDialog.cpp" line="264"/>
+        <location filename="../PreferencesDialog.cpp" line="634"/>
         <source>The language will change after you restart the application.</source>
         <translation>アプリケーションを再起動すると、言語が変更されます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="437"/>
+        <location filename="../PreferencesDialog.cpp" line="346"/>
         <source>Select extension file</source>
         <translation>拡張ファイルを選択</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="438"/>
+        <location filename="../PreferencesDialog.cpp" line="347"/>
         <source>Extensions(*.so *.dylib *.dll);;All files(*)</source>
         <translation>拡張(*.so *.dylib *.dll);;すべてのファイル(*)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="666"/>
-        <source>Import certificate file</source>
-        <translation>証明書ファイルをインポート</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="674"/>
-        <source>No certificates found in this file.</source>
-        <translation>このファイルに証明書が見つかりません。</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="691"/>
-        <source>Are you sure you want do remove this certificate? All certificate data will be deleted from the application settings!</source>
-        <translation>本当にこの証明書を削除しますか? すべての証明書データはこのアプリケーション設定から削除されます!</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="777"/>
+        <location filename="../PreferencesDialog.cpp" line="596"/>
         <source>Are you sure you want to clear all the saved settings?
 All your preferences will be lost and default values will be used.</source>
         <translation>本当に保存された設定を削除しますか?
 すべての設定は失われ、デフォルト値が使用されます。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
         <source>Save Settings File</source>
         <translation>設定ファイルを保存</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Initialization File (*.ini)</source>
         <translation>INIファイル (*.ini)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="799"/>
+        <location filename="../PreferencesDialog.cpp" line="618"/>
         <source>The settings file has been saved in location :
 </source>
         <translation>設定ファイルをここに保存しました:
 </translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Open Settings File</source>
         <translation>設定ファイルを開く</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="812"/>
+        <location filename="../PreferencesDialog.cpp" line="631"/>
         <source>The settings file was loaded properly.</source>
         <translation>設定ファイルが正しく読み込まれました。</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="819"/>
+        <location filename="../PreferencesDialog.cpp" line="638"/>
         <source>The selected settings file is not a normal settings file.
 Please check again.</source>
         <translation>選択された設定ファイルに異常があります。
@@ -5825,39 +5905,39 @@ Please check again.</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../FileDialog.cpp" line="82"/>
+        <location filename="../FileDialog.cpp" line="87"/>
         <source>All files (*)</source>
         <translation>すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="132"/>
+        <location filename="../ImportCsvDialog.cpp" line="136"/>
         <source>Error importing data</source>
         <translation>データのインポートでエラー</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="134"/>
+        <location filename="../ImportCsvDialog.cpp" line="138"/>
         <source> from record number %1</source>
         <translation> レコード番号 %1 で</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="135"/>
+        <location filename="../ImportCsvDialog.cpp" line="139"/>
         <source>.
 %1</source>
         <translation>.
 %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="147"/>
+        <location filename="../ImportCsvDialog.cpp" line="151"/>
         <source>Importing CSV file...</source>
         <translation>CSVファイルをインポート中...</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="148"/>
+        <location filename="../ImportCsvDialog.cpp" line="152"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../Settings.cpp" line="267"/>
+        <location filename="../Settings.cpp" line="283"/>
         <source>SQLite database files (*.db *.sqlite *.sqlite3 *.db3)</source>
         <translation>SQLite データベースファイル (*.db *.sqlite *.sqlite3 *.db3)</translation>
     </message>
@@ -5963,591 +6043,34 @@ Please check again.</source>
     </message>
 </context>
 <context>
-    <name>QsciCommand</name>
-    <message>
-        <source>Paste</source>
-        <translation type="obsolete">貼り付け</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">キャンセル</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerCPP</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">デフォルト</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">キーワード</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">識別子</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJSON</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">デフォルト</translation>
-    </message>
-    <message>
-        <source>String</source>
-        <translation type="obsolete">文字列</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJavaScript</name>
-    <message>
-        <source>Regular expression</source>
-        <translation type="obsolete">正規表現</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerPython</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">デフォルト</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">コメント</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">キーワード</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">識別子</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerSQL</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">デフォルト</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">コメント</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">キーワード</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">識別子</translation>
-    </message>
-</context>
-<context>
-    <name>QsciScintilla</name>
-    <message>
-        <source>&amp;Undo</source>
-        <translation type="obsolete">元に戻す(&amp;U)</translation>
-    </message>
-    <message>
-        <source>Select All</source>
-        <translation type="obsolete">すべて選択</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteCommitsModel</name>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Commit ID</source>
-        <translation>コミットID</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Message</source>
-        <translation>メッセージ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Date</source>
-        <translation>日付</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Author</source>
-        <translation>作者</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Size</source>
-        <translation>サイズ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="65"/>
-        <source>Authored and committed by %1</source>
-        <translation>%1 が作成、コミットしました</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="67"/>
-        <source>Authored by %1, committed by %2</source>
-        <translation>%1 が作成, %2 がコミットしました</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDatabase</name>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="56"/>
-        <source>Error opening local databases list.
-%1</source>
-        <translation>ローカルデータベースの一覧を開くときにエラー。
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="74"/>
-        <source>Error creating local databases list.
-%1</source>
-        <translation>ローカルデータベースの一覧の作成でエラー。
-%1</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDock</name>
-    <message>
-        <location filename="../RemoteDock.ui" line="14"/>
-        <source>Remote</source>
-        <translation>リモート</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="53"/>
-        <source>Identity</source>
-        <translation>アイデンティティー</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="83"/>
-        <source>Push currently opened database to server</source>
-        <translation>現在開いているデータベースをサーバーにプッシュします</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="86"/>
-        <source>Upload</source>
-        <translation>アップロード</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="106"/>
-        <source>DBHub.io</source>
-        <translation>DBHub.io</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="139"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In this pane, remote databases from dbhub.io website can be added to DB Browser for SQLite. First you need an identity:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Login to the dbhub.io website (use your GitHub credentials or whatever you want)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click the button to &amp;quot;Generate client certificate&amp;quot; (that&apos;s your identity). That&apos;ll give you a certificate file (save it to your local disk).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Go to the Remote tab in DB Browser for SQLite Preferences. Click the button to add a new certificate to DB Browser for SQLite and choose the just downloaded certificate file.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Now the Remote panel shows your identity and you can add remote databases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;この画面では、dbhub.io ウェブサイトのリモートデータベースを DB Browser for SQLite に追加できます。最初に認証が必要です:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;dbhub.io にログイン (GitHub 認証かあなたの望むものを使います)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click the button to &amp;quot;Generate client certificate&amp;quot; (that&apos;s your identity). That&apos;ll give you a certificate file (save it to your local disk).&amp;quot;Generate client certificate&amp;quot ボタンをクリック; (これがあなたの認証情報です) これで証明書ファイルが入手できます(これをあなたのローカルディスクに保存します)。&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;DB Browser for SQLite の設定にあるリモートタブへ移動します。ボタンをクリック、ダウンロードした証明書ファイルを選択し、 DB Browser for SQLite に新しい認証情報を追加します。&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;これでリモートパネルにあなたの認証情報が表示され、りもーとでーたべーすがついかできるようになります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="147"/>
-        <source>Local</source>
-        <translation>ローカル</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="173"/>
-        <source>Current Database</source>
-        <translation>現在のデータベース</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="231"/>
-        <source>Clone</source>
-        <translation>クローン</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="274"/>
-        <source>Branch</source>
-        <translation>ブランチ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="294"/>
-        <source>Commits</source>
-        <translation>コミット</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="314"/>
-        <source>Commits for</source>
-        <translation>これにコミット</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="445"/>
-        <source>Delete Database</source>
-        <translation>データベースを削除</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="448"/>
-        <source>Delete the local clone of this database</source>
-        <translation>このデータベースのローカルクローンを削除</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="457"/>
-        <source>Open in Web Browser</source>
-        <translation>ウェブブラウザーで開く</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="460"/>
-        <source>Open the web page for the current database in your browser</source>
-        <translation>ブラウザで現在のデータベースのウェブページを開く</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="469"/>
-        <source>Clone from Link</source>
-        <translation>リンクからクローン</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="472"/>
-        <source>Use this to download a remote database for local editing using a URL as provided on the web page of the database.</source>
-        <translation>データベースのウェブページで提供されるURLを使って、ローカル編集用のリモートデータベースをダウンロードするには、これを使います。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="481"/>
-        <source>Refresh</source>
-        <translation>更新</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="484"/>
-        <source>Reload all data and update the views</source>
-        <translation>全てのデータを再読み込みしビューを更新する</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="493"/>
-        <source>Clone Database</source>
-        <translation>データベースをクローン</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="508"/>
-        <source>Open Database</source>
-        <translation>データベースを開く</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="511"/>
-        <source>Open the local copy of this database</source>
-        <translation>このデータベースのローカルコピーを開く</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="522"/>
-        <source>Check out Commit</source>
-        <translation>コミットをチェックアウト</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="525"/>
-        <source>Download and open this specific commit</source>
-        <translation>この特定のコミットをダウンロードし開く</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="540"/>
-        <source>Check out Latest Commit</source>
-        <translation>最新のコミットをチェックアウト</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="543"/>
-        <source>Check out the latest commit of the current branch</source>
-        <translation>現在のブランチの最新のコミットをチェックアウト</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="548"/>
-        <source>Save Revision to File</source>
-        <translation>リヴィジョンをファイルに保存</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="551"/>
-        <source>Saves the selected revision of the database to another file</source>
-        <translation>データベースの選択したリヴィジョンをほかのファイルに保存</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="560"/>
-        <source>Upload Database</source>
-        <translation>データベースをアップロード</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="563"/>
-        <source>Upload this database as a new commit</source>
-        <translation>このデータベースを新しいコミットとしてアップロード</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="390"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You are currently using a built-in, read-only identity. For uploading your database, you need to configure and use your DBHub.io account.&lt;/p&gt;&lt;p&gt;No DBHub.io account yet? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;Create one now&lt;/span&gt;&lt;/a&gt; and import your certificate &lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt; to share your databases.&lt;/p&gt;&lt;p&gt;For online help visit &lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;あなたは現在組み込みの読み込み専用のアイデンティティーを使用しています。あなたのデータベースをアップロードするには、あなたの DBHub.io アカウントを設定し使う必要があります。&lt;/p&gt;&lt;p&gt;DBHub.io のアカウントがまだない? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;今すぐアカウントを作り&lt;/span&gt;&lt;/a&gt;、あなたの証明書を&lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;ここから&lt;/span&gt;&lt;/a&gt;インポートしてデータベースを共有してください。&lt;/p&gt;&lt;p&gt;オンラインのヘルプは&lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;ここ&lt;/span&gt;&lt;/a&gt;を見てください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="240"/>
-        <source>&amp;User</source>
-        <translation>ユーザー(&amp;U)</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="257"/>
-        <source>&amp;Database</source>
-        <translation>データベース(&amp;D)</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="400"/>
-        <source>Back</source>
-        <translation>戻る</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="151"/>
-        <source>Select an identity to connect</source>
-        <translation>接続するアイデンティティーを選択</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="163"/>
-        <source>Public</source>
-        <translation>公開</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="216"/>
-        <source>This downloads a database from a remote server for local editing.
-Please enter the URL to clone from. You can generate this URL by
-clicking the &apos;Clone Database in DB4S&apos; button on the web page
-of the database.</source>
-        <translation>これはローカル編集用にリモートサーバーからデータベースをダウンロードします。
-クローン元のURLを入力してください。このURLはデータベースの
-ウェブページにある &apos;Clone Database in DB4S&apos; ボタンを
-クリックして生成できます。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="231"/>
-        <source>Invalid URL: The host name does not match the host name of the current identity.</source>
-        <translation>不正なURL: ホスト名が現在のアイデンティティーのホスト名と一致しません。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="236"/>
-        <source>Invalid URL: No branch name specified.</source>
-        <translation>不正なURL: ブランチ名が指定されていません。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="241"/>
-        <source>Invalid URL: No commit ID specified.</source>
-        <translation>不正なURL: コミットIDが指定されていません。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="289"/>
-        <source>You have modified the local clone of the database. Fetching this commit overrides these local changes.
-Are you sure you want to proceed?</source>
-        <translation>データベースのローカルクローンが編集されています。このコミットをフェッチするとローカルの変更が無視されます。
-本当に実行しますか?</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="333"/>
-        <source>The database has unsaved changes. Are you sure you want to push it before saving?</source>
-        <translation>データベースに保存されていない変更があります。本当に保存前にプッシュしますか?</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="543"/>
-        <source>The database you are trying to delete is currently opened. Please close it before deleting.</source>
-        <translation>削除しようとしたデータベースは現在開かれています。削除前に閉じてください。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="549"/>
-        <source>This deletes the local version of this database with all the changes you have not committed yet. Are you sure you want to delete this database?</source>
-        <translation>これはこのデータベースのローカルバージョンをまだコミットしていない変更と共に削除します。本当にこのデータベースを削除しますか?</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteLocalFilesModel</name>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Name</source>
-        <translation>名前</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Branch</source>
-        <translation>ブランチ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Last modified</source>
-        <translation>最終変更</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Size</source>
-        <translation>サイズ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Commit</source>
-        <translation>コミット</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>File</source>
-        <translation>ファイル</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteModel</name>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Name</source>
-        <translation>名前</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Commit</source>
-        <translation>コミット</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Last modified</source>
-        <translation>最終変更</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Size</source>
-        <translation>サイズ</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="231"/>
-        <source>Size: </source>
-        <translation>サイズ: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="232"/>
-        <source>Last Modified: </source>
-        <translation>最終変更: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="233"/>
-        <source>Licence: </source>
-        <translation>ライセンス: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="234"/>
-        <source>Default Branch: </source>
-        <translation>デフォルトブランチ: </translation>
-    </message>
-</context>
-<context>
     <name>RemoteNetwork</name>
     <message>
-        <location filename="../RemoteNetwork.cpp" line="210"/>
-        <source>Choose a location to save the file</source>
-        <translation>ファイルを保存する場所を選択</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="244"/>
+        <location filename="../RemoteNetwork.cpp" line="143"/>
         <source>Error opening remote file at %1.
 %2</source>
         <translation>%1 のリモートファイルを開くときにエラー.
 %2</translation>
     </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="323"/>
-        <source>Error: Invalid client certificate specified.</source>
-        <translation>エラー: 不正なクライアント証明書が指定されました。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="335"/>
-        <source>Please enter the passphrase for this client certificate in order to authenticate.</source>
-        <translation>このクライアント証明書を確認するためパスフレーズを入力してください。</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="362"/>
-        <source>Cancel</source>
-        <translation>キャンセル</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="367"/>
-        <source>Uploading remote database to
-%1</source>
-        <translation>リモートデータベースをここにアップロード中
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="369"/>
-        <source>Downloading remote database from
-%1</source>
-        <translation>リモートデータベースをここからダウンロード中
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="450"/>
-        <source>Error: Cannot open the file for sending.</source>
-        <translation>エラー: 送信するファイルを開けません。</translation>
-    </message>
-</context>
-<context>
-    <name>RemotePushDialog</name>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="14"/>
-        <source>Push database</source>
-        <translation>データベースをプッシュ</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="22"/>
-        <source>Database na&amp;me to push to</source>
-        <translation>プッシュするデータベースの名前(&amp;M)</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="39"/>
-        <source>Commit message</source>
-        <translation>コミットメッセージ</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="63"/>
-        <source>Database licence</source>
-        <translation>データベースライセンス</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="83"/>
-        <source>Public</source>
-        <translation>公開</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="96"/>
-        <source>Branch</source>
-        <translation>ブランチ</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="116"/>
-        <source>Force push</source>
-        <translation>強制プッシュ</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="129"/>
-        <source>Username</source>
-        <translation>ユーザー名</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="73"/>
-        <source>Database will be public. Everyone has read access to it.</source>
-        <translation>データベースを公開にします。すべての人がアクセスできます。</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="75"/>
-        <source>Database will be private. Only you have access to it.</source>
-        <translation>データベースを非公開にします。あなただけがアクセスできます。</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="79"/>
-        <source>Use with care. This can cause remote commits to be deleted.</source>
-        <translation>注意して使用してください。これはリモートコミットが削除される可能性があります。</translation>
-    </message>
 </context>
 <context>
     <name>RunSql</name>
     <message>
-        <location filename="../RunSql.cpp" line="139"/>
+        <location filename="../RunSql.cpp" line="160"/>
         <source>Execution aborted by user</source>
         <translation>実行はユーザーにより中止されました</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="220"/>
+        <location filename="../RunSql.cpp" line="243"/>
         <source>, %1 rows affected</source>
         <translation>, %1 行に影響を与えました</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="234"/>
+        <location filename="../RunSql.cpp" line="257"/>
         <source>query executed successfully. Took %1ms%2</source>
         <translation>クエリーの実行に成功しました。 %1ms%2 かかりました</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="320"/>
+        <location filename="../RunSql.cpp" line="347"/>
         <source>executing query</source>
         <translation>実行クエリー</translation>
     </message>
@@ -6748,444 +6271,494 @@ Are you sure you want to proceed?</source>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="83"/>
+        <source>(X,...) The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <source>(SEP,X,...) The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <source>(FORMAT,...) The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="86"/>
         <source>(X,Y) The glob(X,Y) function is equivalent to the expression &quot;Y GLOB X&quot;.</source>
         <translation>(X,Y) glob(X,Y) 関数は次の式と同値です。 &quot;Y GLOB X&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <location filename="../SqlUiLexer.cpp" line="87"/>
         <source>(X,Y) The ifnull() function returns a copy of its first non-NULL argument, or NULL if both arguments are NULL.</source>
         <translation>(X,Y) ifnull() 関数は NULL でない引数のうち、最も左の引数のコピーを返します。両方の引数が NULL ならば、NULL を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <location filename="../SqlUiLexer.cpp" line="88"/>
         <source>(X,Y) The instr(X,Y) function finds the first occurrence of string Y within string X and returns the number of prior characters plus 1, or 0 if Y is nowhere found within X.</source>
         <translation>(X,Y) instr(X,Y) 関数は文字列 X 内にある最初の文字列 Y を検索し、その前の文字数に1を加えた値を返します。X に Y がない場合は0を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="86"/>
+        <location filename="../SqlUiLexer.cpp" line="89"/>
         <source>(X) The hex() function interprets its argument as a BLOB and returns a string which is the upper-case hexadecimal rendering of the content of that blob.</source>
         <translation>(X) hex() 関数は引数を BLOB と解釈し、その中身を大文字の十六進数の文字列として返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="87"/>
+        <location filename="../SqlUiLexer.cpp" line="90"/>
         <source>(X,Y,Z) The iif(X,Y,Z) function returns the value Y if X is true, and Z otherwise.</source>
         <translation>(X,Y,Z) iif(X,Y,Z) 関数はXが真ならばYを、そうでなければZを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="88"/>
+        <location filename="../SqlUiLexer.cpp" line="91"/>
         <source>() The last_insert_rowid() function returns the ROWID of the last row insert from the database connection which invoked the function.</source>
         <translation>() last_insert_rowid() 関数は、この関数を呼び出したデータベース接続が最後に INSERT した行の ROWID を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="89"/>
+        <location filename="../SqlUiLexer.cpp" line="92"/>
         <source>(X) For a string value X, the length(X) function returns the number of characters (not bytes) in X prior to the first NUL character.</source>
         <translation>(X) 文字列 X に対し、length(X) 関数は、最初の NULL 文字の前にある文字数(バイト数でなく)を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="90"/>
+        <location filename="../SqlUiLexer.cpp" line="93"/>
         <source>(X,Y) The like() function is used to implement the &quot;Y LIKE X&quot; expression.</source>
         <translation>(X,Y) like() 関数は &quot;Y LIKE X&quot; 式と同値です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="91"/>
+        <location filename="../SqlUiLexer.cpp" line="94"/>
         <source>(X,Y,Z) The like() function is used to implement the &quot;Y LIKE X ESCAPE Z&quot; expression.</source>
         <translation>(X,Y,Z) like() 関数は &quot;Y LIKE X ESCAPE Z&quot; 式と同値です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="92"/>
+        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <source>(X,Y) The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <source>(X) The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="97"/>
         <source>(X) The load_extension(X) function loads SQLite extensions out of the shared library file named X.
 Use of this function must be authorized from Preferences.</source>
         <translation>(X) load_extension(X) 関数は、名前が X の共有ライブラリからすぐに SQLite 拡張を読み込みます。.
 この関数の使用には、設定ダイアログからの認証が必要です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="93"/>
+        <location filename="../SqlUiLexer.cpp" line="98"/>
         <source>(X,Y) The load_extension(X) function loads SQLite extensions out of the shared library file named X using the entry point Y.
 Use of this function must be authorized from Preferences.</source>
         <translation>(X) load_extension(X,Y) 関数は、名前が X の共有ライブラリのエントリーポイント Y からすぐに SQLite 拡張を読み込みます。.
 この関数の使用には、設定ダイアログからの認証が必要です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="94"/>
+        <location filename="../SqlUiLexer.cpp" line="99"/>
         <source>(X) The lower(X) function returns a copy of string X with all ASCII characters converted to lower case.</source>
         <translation>(X) lower(X) 関数は、すべて ASCII 文字である文字列 X を、すべて小文字に変換した文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <location filename="../SqlUiLexer.cpp" line="100"/>
         <source>(X) ltrim(X) removes spaces from the left side of X.</source>
         <translation>(X) ltrim(X) 関数は、X の左端にある空白を取り除きます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <location filename="../SqlUiLexer.cpp" line="101"/>
         <source>(X,Y) The ltrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the left side of X.</source>
         <translation>(X,Y) ltrim(X,Y)関数は、X の左端から、 Y に含まれる文字をすべて取り除いた文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="97"/>
+        <location filename="../SqlUiLexer.cpp" line="102"/>
         <source>(X,Y,...) The multi-argument max() function returns the argument with the maximum value, or return NULL if any argument is NULL.</source>
         <translation>(X,Y,...) 複数の引数を持つ max() 関数は引数の最大値を返します。引数に NULL が含まれている場合は NULL を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="98"/>
+        <location filename="../SqlUiLexer.cpp" line="103"/>
         <source>(X,Y,...) The multi-argument min() function returns the argument with the minimum value.</source>
         <translation>(X,Y,...) 複数の引数を持つ min() 関数は引数の最小値を返します。引数に NULL が含まれている場合は NULL を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="99"/>
+        <location filename="../SqlUiLexer.cpp" line="104"/>
         <source>(X,Y) The nullif(X,Y) function returns its first argument if the arguments are different and NULL if the arguments are the same.</source>
         <translation>(X,Y) nullif(X,Y) 関数は、二つの引数が違う場合第一引数を、同じ場合は NULL を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="100"/>
+        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <source>(X) The octet_length(X) function returns the number of bytes in the encoding of X.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="106"/>
         <source>(FORMAT,...) The printf(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
         <translation>(FORMAT,...) printf(FORMAT,...) SQL 関数は、C言語の sqlite3_mprintf() 関数や、標準Cライブラリーの printf() 関数のように動作します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="101"/>
+        <location filename="../SqlUiLexer.cpp" line="107"/>
         <source>(X) The quote(X) function returns the text of an SQL literal which is the value of its argument suitable for inclusion into an SQL statement.</source>
         <translation>(X) quote(X) 関数は、引数をSQL文に含めるのに適したSQLリテラルの文字にして返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="102"/>
+        <location filename="../SqlUiLexer.cpp" line="108"/>
         <source>() The random() function returns a pseudo-random integer between -9223372036854775808 and +9223372036854775807.</source>
         <translation>() random() 関数は、範囲が -9223372036854775808 から +9223372036854775807 の整数である疑似乱数を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="103"/>
+        <location filename="../SqlUiLexer.cpp" line="109"/>
         <source>(N) The randomblob(N) function return an N-byte blob containing pseudo-random bytes.</source>
         <translation>(N) randomblob(N) 関数は、疑似乱数で構成された N バイトの BLOB を返します。function return an N-byte blob containing pseudo-random bytes.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="104"/>
+        <location filename="../SqlUiLexer.cpp" line="110"/>
         <source>(X,Y,Z) The replace(X,Y,Z) function returns a string formed by substituting string Z for every occurrence of string Y in string X.</source>
         <translation>(X,Y,Z) replace(X,Y,Z) 関数は、文字列 X に含まれる文字列 Y をすべて文字列 Z に置き換えて返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <location filename="../SqlUiLexer.cpp" line="111"/>
         <source>(X) The round(X) function returns a floating-point value X rounded to zero digits to the right of the decimal point.</source>
         <translation>(X)  round(X) 関数は、浮動小数点数 X の小数点以下を四捨五入して返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="106"/>
+        <location filename="../SqlUiLexer.cpp" line="112"/>
         <source>(X,Y) The round(X,Y) function returns a floating-point value X rounded to Y digits to the right of the decimal point.</source>
         <translation>(X,Y) round(X,Y) 関数は、浮動小数点数 X を小数点第 Y 位までになるように四捨五入して返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="107"/>
+        <location filename="../SqlUiLexer.cpp" line="113"/>
         <source>(X) rtrim(X) removes spaces from the right side of X.</source>
         <translation>(X) rtrim(X) 関数は、X の右端にある空白を取り除きます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="108"/>
+        <location filename="../SqlUiLexer.cpp" line="114"/>
         <source>(X,Y) The rtrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the right side of X.</source>
         <translation>(X,Y) rtrim(X,Y) 関数は、X の右端から、 Y に含まれる文字をすべて取り除いた文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="109"/>
+        <location filename="../SqlUiLexer.cpp" line="115"/>
         <source>(X) The soundex(X) function returns a string that is the soundex encoding of the string X.</source>
         <translation>(X) soundex(X) 関数は、文字列 X を soundex にエンコードした文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="110"/>
+        <location filename="../SqlUiLexer.cpp" line="116"/>
         <source>(X,Y) substr(X,Y) returns all characters through the end of the string X beginning with the Y-th.</source>
         <translation>(X,Y) substr(X,Y) 関数は、文字列 Xの、先頭から Y 番目から末尾までの文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="111"/>
+        <location filename="../SqlUiLexer.cpp" line="117"/>
         <source>(X,Y,Z) The substr(X,Y,Z) function returns a substring of input string X that begins with the Y-th character and which is Z characters long.</source>
         <translation>(X,Y,Z) substr(X,Y,Z) 関数は、文字列 X の、先頭から Y 番目から Z 文字の文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="112"/>
+        <location filename="../SqlUiLexer.cpp" line="118"/>
         <source>() The total_changes() function returns the number of row changes caused by INSERT, UPDATE or DELETE statements since the current database connection was opened.</source>
         <translation>() total_changes() 関数は、現在開かれた接続のあるデータベースにおいて、INSERT、UPDATE、DELETEで変更された行数を返します。 returns the number of row changes caused by INSERT, UPDATE or DELETE statements since the current database connection was opened.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="113"/>
+        <location filename="../SqlUiLexer.cpp" line="119"/>
         <source>(X) trim(X) removes spaces from both ends of X.</source>
         <translation>(X) trim(X) 関数は、X の両端にある空白を取り除きます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="114"/>
+        <location filename="../SqlUiLexer.cpp" line="120"/>
         <source>(X,Y) The trim(X,Y) function returns a string formed by removing any and all characters that appear in Y from both ends of X.</source>
         <translation>(X,Y) trim(X,Y) 関数は、X の両端から、 Y に含まれる文字をすべて取り除いた文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="115"/>
+        <location filename="../SqlUiLexer.cpp" line="121"/>
         <source>(X) The typeof(X) function returns a string that indicates the datatype of the expression X.</source>
         <translation>(X) typeof(X) 関数は、式 X のデータ型を示す文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="116"/>
+        <location filename="../SqlUiLexer.cpp" line="122"/>
+        <source>(X) The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="123"/>
+        <source>(X,Y) The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="124"/>
         <source>(X) The unicode(X) function returns the numeric unicode code point corresponding to the first character of the string X.</source>
         <translation>(X) unicode(X) 関数は、文字列 X の最初の文字に対応する Unicode 符号位置を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="117"/>
+        <location filename="../SqlUiLexer.cpp" line="125"/>
+        <source>(X) The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="126"/>
         <source>(X) The upper(X) function returns a copy of input string X in which all lower-case ASCII characters are converted to their upper-case equivalent.</source>
         <translation>(X) upper(X) 関数は、すべて ASCII 文字である文字列 X を、すべて大文字に変換した文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="118"/>
+        <location filename="../SqlUiLexer.cpp" line="127"/>
         <source>(N) The zeroblob(N) function returns a BLOB consisting of N bytes of 0x00.</source>
         <translation>(N) zeroblob(N) 関数は、すべて 0x00 で埋められた、N バイトの BLOB を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="120"/>
-        <location filename="../SqlUiLexer.cpp" line="121"/>
-        <location filename="../SqlUiLexer.cpp" line="122"/>
-        <location filename="../SqlUiLexer.cpp" line="123"/>
+        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="132"/>
         <source>(timestring,modifier,modifier,...)</source>
         <translation>(時刻文字列, 修飾子, 修飾子,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="124"/>
+        <location filename="../SqlUiLexer.cpp" line="133"/>
         <source>(format,timestring,modifier,modifier,...)</source>
         <translation>(フォーマット, 時刻文字列, 修飾子, 修飾子,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="126"/>
+        <location filename="../SqlUiLexer.cpp" line="135"/>
         <source>(X) The avg() function returns the average value of all non-NULL X within a group.</source>
         <translation>(X) avg() 関数は、グループ内の非NULLな値の平均を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="127"/>
+        <location filename="../SqlUiLexer.cpp" line="136"/>
         <source>(X) The count(X) function returns a count of the number of times that X is not NULL in a group.</source>
         <translation>(X) count(X) 関数はグループ内にある、NULLでない X の件数を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="128"/>
+        <location filename="../SqlUiLexer.cpp" line="137"/>
         <source>(X) The group_concat() function returns a string which is the concatenation of all non-NULL values of X.</source>
         <translation>(X) group_concat() 関数は、非NULLなすべての X を連結した文字列を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="138"/>
         <source>(X,Y) The group_concat() function returns a string which is the concatenation of all non-NULL values of X. If parameter Y is present then it is used as the separator between instances of X.</source>
         <translation>(X,Y) group_concat() 関数は、非NULLなすべての X を連結した文字列を返します。もし、引数 Y が存在するならば、X を連結するときの区切り文字として使用します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="139"/>
+        <source>(X,Y) string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="140"/>
         <source>(X) The max() aggregate function returns the maximum value of all values in the group.</source>
         <translation>(X) max() 集計関数は、グループ内の(非NULLである)最大値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="141"/>
         <source>(X) The min() aggregate function returns the minimum non-NULL value of all values in the group.</source>
         <translation>(X) min() 集計関数は、グループ内の(非NULLである)最小値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="132"/>
-        <location filename="../SqlUiLexer.cpp" line="133"/>
+        <location filename="../SqlUiLexer.cpp" line="142"/>
+        <location filename="../SqlUiLexer.cpp" line="143"/>
         <source>(X) The sum() and total() aggregate functions return sum of all non-NULL values in the group.</source>
         <translation>(X) sum() と total() 集計関数は、グループ内の非NULLな値の合計を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="135"/>
+        <location filename="../SqlUiLexer.cpp" line="145"/>
         <source>() The number of the row within the current partition. Rows are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition, or in arbitrary order otherwise.</source>
         <translation>() 現在の分割内の行番号。行は、ウィンドウ定義の ORDER BY 句やそれ以外の任意の順序に従い、1 から順に番号付けされます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="136"/>
+        <location filename="../SqlUiLexer.cpp" line="146"/>
         <source>() The row_number() of the first peer in each group - the rank of the current row with gaps. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1.</source>
         <translation>() 各グループの順位 - 同値は同順位で、次の値は重複分だけ順位がずれます。もし、ORDER BY 句がなければ、すべての行を同順位とみなし、常に 1 を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="137"/>
+        <location filename="../SqlUiLexer.cpp" line="147"/>
         <source>() The number of the current row&apos;s peer group within its partition - the rank of the current row without gaps. Partitions are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1. </source>
         <translation>() 各グループの順位 - 同値は同順位で、次の値は重複に関わらず前の順位+1になります。パーティションはウィンドウ定義の ORDER BY 句やそれ以外の任意の順序に従い、1 から順に番号付けされます。もし、ORDER BY 句がなければ、すべての行を同順位とみなし、常に 1 を返します。 </translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="138"/>
+        <location filename="../SqlUiLexer.cpp" line="148"/>
         <source>() Despite the name, this function always returns a value between 0.0 and 1.0 equal to (rank - 1)/(partition-rows - 1), where rank is the value returned by built-in window function rank() and partition-rows is the total number of rows in the partition. If the partition contains only one row, this function returns 0.0. </source>
         <translation>() その名前にも関わらず、この関数は常に 0.0 から 1.0 の値を返します。この値は、(rank - 1)/(パーティション行数 - 1) です。ここで、rank は組み込みウィンドウ関数の rank()、パーティション行数はパーティション内の行の数です。もし、パーティションに1行しか含まれていなければ、この関数は 0.0 を返します。 </translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="139"/>
+        <location filename="../SqlUiLexer.cpp" line="149"/>
         <source>() The cumulative distribution. Calculated as row-number/partition-rows, where row-number is the value returned by row_number() for the last peer in the group and partition-rows the number of rows in the partition.</source>
         <translation>() 累積分布。(行番号)/(パーティション行数) で計算されます。ここで行番号はグループ内で row_number() で返された値、パーティション行数はパーティション内の行の数です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="140"/>
+        <location filename="../SqlUiLexer.cpp" line="150"/>
         <source>(N) Argument N is handled as an integer. This function divides the partition into N groups as evenly as possible and assigns an integer between 1 and N to each group, in the order defined by the ORDER BY clause, or in arbitrary order otherwise. If necessary, larger groups occur first. This function returns the integer value assigned to the group that the current row is a part of.</source>
         <translation>(N) 引数 N はINTEGERとして扱われます。この関数はパーティションを ORDER BY 句やそれ以外の任意の順序に従い N 個のグループに可能な限り等分し、それぞれのグループに 1 から N のINTEGERをつけます。必要があれば、先頭のほうにあるグループの件数を多くするように割り当てられます。この関数は現在の行が含まれるグループに割り当てられたINTEGERを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="141"/>
+        <location filename="../SqlUiLexer.cpp" line="151"/>
         <source>(expr) Returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL.</source>
         <translation>(expr) パーティション内の前の行に対して式 expr を評価した結果を返します。(先頭行のため)前の行がなければ、NULLを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="142"/>
+        <location filename="../SqlUiLexer.cpp" line="152"/>
         <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows before the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows before the current row, NULL is returned.</source>
         <translation>(expr,offset) 引数 offset が与えられる場合、非負のINTEGERである必要があります。この場合、パーティション内の offset だけ前の行に対して式 expr を評価した結果を返します。offset が 0 ならば、現在行に対して評価します。前の行がなければ、NULLを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="143"/>
-        <location filename="../SqlUiLexer.cpp" line="146"/>
+        <location filename="../SqlUiLexer.cpp" line="153"/>
+        <location filename="../SqlUiLexer.cpp" line="156"/>
         <source>(expr,offset,default) If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist.</source>
         <translation>(expr,offset,default) default が与えられる場合、該当の行がなければ、NULL の代わりに defaul 値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="144"/>
+        <location filename="../SqlUiLexer.cpp" line="154"/>
         <source>(expr) Returns the result of evaluating expression expr against the next row in the partition. Or, if there is no next row (because the current row is the last), NULL.</source>
         <translation>(expr) パーティション内の次の行に対して式 expr を評価した結果を返します。(最終行のため)次の行がなければ、NULLを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="145"/>
+        <location filename="../SqlUiLexer.cpp" line="155"/>
         <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows after the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows after the current row, NULL is returned.</source>
         <translation>(expr,offset) 引数 offset が与えられる場合、非負のINTEGERである必要があります。この場合、パーティション内の offset だけ次の行に対して式 expr を評価した結果を返します。offset が 0 ならば、現在行に対して評価します。次の行がなければ、NULLを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="147"/>
+        <location filename="../SqlUiLexer.cpp" line="157"/>
         <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the first row in the window frame for each row.</source>
         <translation>(expr) この組み込みウィンドウ関数は、同じ集計ウィンドウ関数を使ってそれぞれの行のウィンドウフレームを計算します。各行のウィンドウフレームの最初の行に対して評価される expr の値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="148"/>
+        <location filename="../SqlUiLexer.cpp" line="158"/>
         <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the last row in the window frame for each row.</source>
         <translation>(expr) この組み込みウィンドウ関数は、同じ集計ウィンドウ関数を使ってそれぞれの行のウィンドウフレームを計算します。各行のウィンドウフレームの最後の行に対して評価される expr の値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="149"/>
+        <location filename="../SqlUiLexer.cpp" line="159"/>
         <source>(expr,N) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the row N of the window frame. Rows are numbered within the window frame starting from 1 in the order defined by the ORDER BY clause if one is present, or in arbitrary order otherwise. If there is no Nth row in the partition, then NULL is returned.</source>
         <translation>(expr,N) この組み込みウィンドウ関数は、同じ集計ウィンドウ関数を使ってそれぞれの行のウィンドウフレームを計算します。各行のウィンドウフレームの N 番目の行に対して評価される expr の値を返します。行は、ウィンドウ定義の ORDER BY 句やそれ以外の任意の順序に従い、1 から順に番号付けされます。 N 番目の行がパーティションにない場合、NULL が返されます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="155"/>
+        <location filename="../SqlUiLexer.cpp" line="165"/>
         <source>(X) Return the arccosine of X. The result is in radians.</source>
         <translation>(X) Xの逆余弦(arccos)を返します。結果はラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="156"/>
+        <location filename="../SqlUiLexer.cpp" line="166"/>
         <source>(X) Return the hyperbolic arccosine of X.</source>
         <translation>(X) Xの逆双曲線余弦(arcosh)を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="157"/>
+        <location filename="../SqlUiLexer.cpp" line="167"/>
         <source>(X) Return the arcsine of X. The result is in radians.</source>
         <translation>(X) Xの逆正弦(arcsin)を返します。結果はラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="158"/>
+        <location filename="../SqlUiLexer.cpp" line="168"/>
         <source>(X) Return the hyperbolic arcsine of X.</source>
         <translation>(X) Xの逆双曲線正弦(arsinh)を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="159"/>
+        <location filename="../SqlUiLexer.cpp" line="169"/>
         <source>(X) Return the arctangent of X. The result is in radians.</source>
         <translation>(X) Xの逆正接(arctan)を返します。結果はラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="160"/>
+        <location filename="../SqlUiLexer.cpp" line="170"/>
         <source>(X,Y) Return the arctangent of Y/X. The result is in radians. The result is placed into correct quadrant depending on the signs of X and Y.</source>
         <translation>(X,Y) Y/Xの逆正接(arctan)を返します。 結果はラジアン単位です。結果はXとYの符号により正しい象限に配置されます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="161"/>
+        <location filename="../SqlUiLexer.cpp" line="171"/>
         <source>(X) Return the hyperbolic arctangent of X.</source>
         <translation>(X) Xの逆双曲線正接(artanh)を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="162"/>
-        <location filename="../SqlUiLexer.cpp" line="163"/>
+        <location filename="../SqlUiLexer.cpp" line="172"/>
+        <location filename="../SqlUiLexer.cpp" line="173"/>
         <source>(X) Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero.</source>
         <translation>(X) X以上で最小の整数を返します。Xが正ならば0から遠ざかるように丸めます。Xが負ならば0に近づくように丸めます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="164"/>
+        <location filename="../SqlUiLexer.cpp" line="174"/>
         <source>(X) Return the cosine of X. X is in radians.</source>
         <translation>(X) Xの余弦を返します。Xはラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="165"/>
+        <location filename="../SqlUiLexer.cpp" line="175"/>
         <source>(X) Return the hyperbolic cosine of X.</source>
         <translation>(X) Xの双曲線余弦を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="166"/>
+        <location filename="../SqlUiLexer.cpp" line="176"/>
         <source>(X) Convert value X from radians into degrees.</source>
         <translation>(X) Xをラジアンから度に変換します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="167"/>
+        <location filename="../SqlUiLexer.cpp" line="177"/>
         <source>(X) Compute e (Euler&apos;s number, approximately 2.71828182845905) raised to the power X.</source>
         <translation>(X) e (オイラー数、約2.71828182845905) のX乗を計算します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="168"/>
+        <location filename="../SqlUiLexer.cpp" line="178"/>
         <source>(X) Return the first representable integer value less than or equal to X. For positive numbers, this function rounds toward zero. For negative numbers, this function rounds away from zero.</source>
         <translation>(X) X以下で最大の整数を返します。Xが正ならば0に近づくように丸めます。Xが負ならば0から遠ざかるように丸めます。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="169"/>
+        <location filename="../SqlUiLexer.cpp" line="179"/>
         <source>(X) Return the natural logarithm of X.</source>
         <translation>(X) Xの自然対数を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="170"/>
+        <location filename="../SqlUiLexer.cpp" line="180"/>
         <source>(B,X) Return the base-B logarithm of X.</source>
         <translatorcomment>(B,X) 底をBとしてXの対数を返します。</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="171"/>
-        <location filename="../SqlUiLexer.cpp" line="172"/>
+        <location filename="../SqlUiLexer.cpp" line="181"/>
+        <location filename="../SqlUiLexer.cpp" line="182"/>
         <source>(X) Return the base-10 logarithm for X.</source>
         <translation>(X) 底を10としてXの対数を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="173"/>
+        <location filename="../SqlUiLexer.cpp" line="183"/>
         <source>(X) Return the logarithm base-2 for the number X.</source>
         <translation>(X) 底を2としてXの対数を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="174"/>
+        <location filename="../SqlUiLexer.cpp" line="184"/>
         <source>(X,Y) Return the remainder after dividing X by Y.</source>
         <translation>(X,Y) XをYで割ったときの剰余を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="175"/>
+        <location filename="../SqlUiLexer.cpp" line="185"/>
         <source>() Return an approximation for π.</source>
         <translation>() πの近似値を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="176"/>
-        <location filename="../SqlUiLexer.cpp" line="177"/>
+        <location filename="../SqlUiLexer.cpp" line="186"/>
+        <location filename="../SqlUiLexer.cpp" line="187"/>
         <source>(X,Y) Compute X raised to the power Y.</source>
         <translation>(X,Y) XのY情を計算します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="178"/>
+        <location filename="../SqlUiLexer.cpp" line="188"/>
         <source>(X) Convert X from degrees into radians.</source>
         <translation>(X) Xを度からラジアンに変換します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="179"/>
+        <location filename="../SqlUiLexer.cpp" line="189"/>
         <source>(X) Return the sine of X. X is in radians.</source>
         <translation>(X) Xの正弦を返します。Xはラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="180"/>
+        <location filename="../SqlUiLexer.cpp" line="190"/>
         <source>(X) Return the hyperbolic sine of X.</source>
         <translation>(X) Xの双曲線正弦を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="181"/>
+        <location filename="../SqlUiLexer.cpp" line="191"/>
         <source>(X) Return the square root of X. NULL is returned if X is negative.</source>
         <translation>(X) Xの平方根を返します。Xが負ならばNULLを返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="182"/>
+        <location filename="../SqlUiLexer.cpp" line="192"/>
         <source>(X) Return the tangent of X. X is in radians.</source>
         <translation>(X) Xの正接を返します。Xはラジアン単位です。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="183"/>
+        <location filename="../SqlUiLexer.cpp" line="193"/>
         <source>(X) Return the hyperbolic tangent of X.</source>
         <translation>(X) Xの双曲線正接を返します。</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="184"/>
+        <location filename="../SqlUiLexer.cpp" line="194"/>
         <source>(X) Return the representable integer in between X and 0 (inclusive) that is furthest away from zero. Or, in other words, return the integer part of X, rounding toward zero.</source>
         <translation>(X) Xと0の間にある、0から最も遠い整数を返します。言い換えると、Xを0に近づくように丸めます。</translation>
     </message>
@@ -7198,37 +6771,37 @@ Use of this function must be authorized from Preferences.</source>
         <translation>行を読み込み中</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="349"/>
+        <location filename="../sqlitetablemodel.cpp" line="359"/>
         <source>loading...</source>
         <translation>読み込み中...</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="427"/>
+        <location filename="../sqlitetablemodel.cpp" line="439"/>
         <source>References %1(%2)
 Hold %3Shift and click to jump there</source>
         <translation>これを参照 %1(%2)
 %3Shift を保持しクリックでジャンプ</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="579"/>
+        <location filename="../sqlitetablemodel.cpp" line="591"/>
         <source>Error changing data:
 %1</source>
         <translation>データの変更でエラー:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="771"/>
+        <location filename="../sqlitetablemodel.cpp" line="783"/>
         <source>retrieving list of columns</source>
         <translation>カラムの一覧を取得中</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="998"/>
+        <location filename="../sqlitetablemodel.cpp" line="1010"/>
         <source>Fetching data...</source>
         <translation>データを取得中...</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="999"/>
-        <location filename="../sqlitetablemodel.cpp" line="1001"/>
+        <location filename="../sqlitetablemodel.cpp" line="1011"/>
+        <location filename="../sqlitetablemodel.cpp" line="1013"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -7256,7 +6829,7 @@ Hold %3Shift and click to jump there</source>
         <translation>この一覧を使ってデータベースビューに表示するテーブルを選択</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="178"/>
+        <location filename="../TableBrowser.ui" line="179"/>
         <source>This is the database table view. You can do the following actions:
  - Start writing for editing inline the value.
  - Double-click any record to edit its contents in the cell editor window.
@@ -7273,758 +6846,789 @@ Hold %3Shift and click to jump there</source>
  - 通常の操作で、選択/コピー/貼り付けができます。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="254"/>
+        <location filename="../TableBrowser.ui" line="255"/>
         <source>Text pattern to find considering the checks in this frame</source>
         <translation>このフレームでのチェックボックスを考慮した検索文字列</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="257"/>
+        <location filename="../TableBrowser.ui" line="258"/>
         <source>Find in table</source>
         <translation>テーブルを検索</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="267"/>
+        <location filename="../TableBrowser.ui" line="268"/>
         <source>Find previous match [Shift+F3]</source>
         <translation>前を検索 [Shift+F3]</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="270"/>
+        <location filename="../TableBrowser.ui" line="271"/>
         <source>Find previous match with wrapping</source>
         <translation>折り返して前を検索</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="277"/>
+        <location filename="../TableBrowser.ui" line="278"/>
         <source>Shift+F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="284"/>
+        <location filename="../TableBrowser.ui" line="285"/>
         <source>Find next match [Enter, F3]</source>
         <translation>次を検索 [Enter, F3]</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="287"/>
+        <location filename="../TableBrowser.ui" line="288"/>
         <source>Find next match with wrapping</source>
         <translation>折り返して次を検索</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="294"/>
+        <location filename="../TableBrowser.ui" line="295"/>
         <source>F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="301"/>
+        <location filename="../TableBrowser.ui" line="302"/>
         <source>The found pattern must match in letter case</source>
         <translation>大/小文字を区別します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="304"/>
+        <location filename="../TableBrowser.ui" line="305"/>
+        <location filename="../TableBrowser.ui" line="521"/>
         <source>Case Sensitive</source>
         <translation>大/小文字を区別</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="311"/>
+        <location filename="../TableBrowser.ui" line="312"/>
         <source>The found pattern must be a whole word</source>
         <translation>単語単位で検索します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="314"/>
+        <location filename="../TableBrowser.ui" line="315"/>
         <source>Whole Cell</source>
         <translation>セル全体に一致</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="321"/>
+        <location filename="../TableBrowser.ui" line="322"/>
         <source>Interpret search pattern as a regular expression</source>
         <translation>正規表現で検索</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="324"/>
+        <location filename="../TableBrowser.ui" line="325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;設定すると、検索条件はUNIX正規表現と解釈されます。以下を参照 &lt;a href=&quot;https://ja.wikibooks.org/wiki/%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE&quot;&gt;Wikibooksの正規表現&lt;/a&gt;。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="327"/>
+        <location filename="../TableBrowser.ui" line="328"/>
         <source>Regular Expression</source>
         <translation>正規表現</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="347"/>
-        <location filename="../TableBrowser.ui" line="350"/>
+        <location filename="../TableBrowser.ui" line="348"/>
+        <location filename="../TableBrowser.ui" line="351"/>
         <source>Close Find Bar</source>
         <translation>検索バーを閉じる</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="388"/>
+        <location filename="../TableBrowser.ui" line="389"/>
         <source>Text to replace with</source>
         <translation>この文字列で置き換える</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="391"/>
+        <location filename="../TableBrowser.ui" line="392"/>
         <source>Replace with</source>
         <translation>置換</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="401"/>
+        <location filename="../TableBrowser.ui" line="402"/>
         <source>Replace next match</source>
         <translation>次に一致したものを置き換え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="404"/>
-        <location filename="../TableBrowser.ui" line="1080"/>
+        <location filename="../TableBrowser.ui" line="405"/>
+        <location filename="../TableBrowser.ui" line="1201"/>
         <source>Replace</source>
         <translation>置換</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="411"/>
+        <location filename="../TableBrowser.ui" line="412"/>
         <source>Replace all matches</source>
         <translation>一致したものすべてを置き換え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="414"/>
+        <location filename="../TableBrowser.ui" line="415"/>
         <source>Replace all</source>
         <translation>すべて置換</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="676"/>
+        <location filename="../TableBrowser.ui" line="797"/>
         <source>Export to &amp;JSON</source>
         <translation>JSONにエクスポート(&amp;J)</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="679"/>
-        <location filename="../TableBrowser.ui" line="682"/>
+        <location filename="../TableBrowser.ui" line="800"/>
+        <location filename="../TableBrowser.ui" line="803"/>
         <source>Export the filtered data to JSON</source>
         <translation>フィルターされたデータをJSONにエクスポート</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="685"/>
+        <location filename="../TableBrowser.ui" line="806"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a JSON file.</source>
         <translation>このボタンは閲覧中のテーブルデータを現在の表示通りに(フィルター、表示フォーマット、カラムの順番を維持して)JSONファイルにエクスポートします。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="754"/>
+        <location filename="../TableBrowser.ui" line="875"/>
         <source>Copy column name</source>
         <translation>カラム名をコピー</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="757"/>
+        <location filename="../TableBrowser.ui" line="878"/>
         <source>Copy the database table column name to your clipboard</source>
         <translation>データベース テーブル カラム名をクリップボードにコピー</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="826"/>
+        <location filename="../TableBrowser.ui" line="947"/>
         <source>New Data Browser</source>
         <translation>新しいデータ閲覧</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="829"/>
-        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="950"/>
+        <location filename="../TableBrowser.ui" line="953"/>
         <source>Add a new docked Data Browser</source>
         <translation>新しくドッキングしたデータ閲覧を追加</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="835"/>
+        <location filename="../TableBrowser.ui" line="956"/>
         <source>This button adds a new docked Data Browser, which you can detach and arrange in different layouts.</source>
         <translation>このボタンは新しくドッキングしたデータ閲覧を追加します。これは違うレイアウトで切り離して配置できます。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="454"/>
+        <location filename="../TableBrowser.ui" line="575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scroll to the beginning&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>先頭へ</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="457"/>
+        <location filename="../TableBrowser.ui" line="489"/>
+        <source>Enter column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="499"/>
+        <source>Find previous column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="510"/>
+        <source>Find next column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="541"/>
+        <source>Close column search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="578"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates to the beginning in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンをクリックすると、上のテーブルビューを先頭まで移動します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="460"/>
+        <location filename="../TableBrowser.ui" line="581"/>
         <source>|&lt;</source>
         <translation>|&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="471"/>
+        <location filename="../TableBrowser.ui" line="592"/>
         <source>Scroll one page upwards</source>
         <translation>1ページ前へ</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="474"/>
+        <location filename="../TableBrowser.ui" line="595"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records upwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンをクリックすると、上のテーブルビューを1ページ前へ移動します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="477"/>
+        <location filename="../TableBrowser.ui" line="598"/>
         <source>&lt;</source>
         <translation>&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="488"/>
+        <location filename="../TableBrowser.ui" line="609"/>
         <source>0 - 0 of 0</source>
         <translation>0 - 0 of 0</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="495"/>
+        <location filename="../TableBrowser.ui" line="616"/>
         <source>Scroll one page downwards</source>
         <translation>1ページ後へ</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="498"/>
+        <location filename="../TableBrowser.ui" line="619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records downwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンをクリックすると、上のテーブルビューを1ページ後へ移動します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="501"/>
+        <location filename="../TableBrowser.ui" line="622"/>
         <source>&gt;</source>
         <translation>&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="512"/>
+        <location filename="../TableBrowser.ui" line="633"/>
         <source>Scroll to the end</source>
         <translation>末尾へ</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="515"/>
+        <location filename="../TableBrowser.ui" line="636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates up to the end in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンをクリックすると、上のテーブルビューの末尾まで移動します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="518"/>
+        <location filename="../TableBrowser.ui" line="639"/>
         <source>&gt;|</source>
         <translation>&gt;|</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="542"/>
+        <location filename="../TableBrowser.ui" line="663"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click here to jump to the specified record&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここをクリックして指定のレコードまで移動&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="545"/>
+        <location filename="../TableBrowser.ui" line="666"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button is used to navigate to the record number specified in the Go to area.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンは ここへ移動 の入力欄で指定された番号のレコードへ移動するために使用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="548"/>
+        <location filename="../TableBrowser.ui" line="669"/>
         <source>Go to:</source>
         <translation>ここへ移動:</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="555"/>
+        <location filename="../TableBrowser.ui" line="676"/>
         <source>Enter record number to browse</source>
         <translation>閲覧するレコードの番号を入力</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="558"/>
+        <location filename="../TableBrowser.ui" line="679"/>
         <source>Type a record number in this area and click the Go to: button to display the record in the database view</source>
         <translation>この欄にレコードの番号を入力し、ここへ移動ボタンをクリックすると、データベースビューにレコードが表示されます</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="561"/>
+        <location filename="../TableBrowser.ui" line="682"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="573"/>
+        <location filename="../TableBrowser.ui" line="694"/>
         <source>Show rowid column</source>
         <translation>rowidカラムを表示</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="576"/>
+        <location filename="../TableBrowser.ui" line="697"/>
         <source>Toggle the visibility of the rowid column</source>
         <translation>rowidカラムの表示を切り替えます</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="584"/>
+        <location filename="../TableBrowser.ui" line="705"/>
         <source>Unlock view editing</source>
         <translation>ビューの編集を開放</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="587"/>
+        <location filename="../TableBrowser.ui" line="708"/>
         <source>This unlocks the current view for editing. However, you will need appropriate triggers for editing.</source>
         <translation>これは現在のビューで編集できるようにします。しかし、編集時のトリガーに対応する必要があります。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="592"/>
+        <location filename="../TableBrowser.ui" line="713"/>
         <source>Edit display format</source>
         <translation>表示書式を編集</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="595"/>
+        <location filename="../TableBrowser.ui" line="716"/>
         <source>Edit the display format of the data in this column</source>
         <translation>このカラムのデータの表示書式を編集します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="604"/>
-        <location filename="../TableBrowser.ui" line="640"/>
+        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="761"/>
         <source>New Record</source>
         <translation>新しいレコード</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="607"/>
-        <location filename="../TableBrowser.ui" line="610"/>
+        <location filename="../TableBrowser.ui" line="728"/>
+        <location filename="../TableBrowser.ui" line="731"/>
         <source>Insert a new record in the current table</source>
         <translation>新しいレコードを現在のテーブルに挿入</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="613"/>
+        <location filename="../TableBrowser.ui" line="734"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button creates a new record in the database. Hold the mouse button to open a pop-up menu of different options:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt;: insert a new record with default values in the database.&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Insert Values...&lt;/span&gt;: open a dialog for entering values before they are inserted in the database. This allows to enter values accomplishing the different constraints. This dialog is also open if the &lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt; option fails due to these constraints.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このボタンは新しいレコードをデータベースに作成します。マウスボタンを押したままにすると、違うオプションのポップアップメニューが開きます:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;新しいレコード&lt;/span&gt;: データベースにデフォルト値で新しいレコードを挿入します。&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;値を挿入...&lt;/span&gt;: データベースに挿入する前にデータを入力するダイアログを開きます。これで他の制約を満たす値が入力できます。このダイアログは&lt;span style=&quot; font-weight:600;&quot;&gt;新しいレコード&lt;/span&gt;オプションがそれらの制約のせいで失敗したときにも開きます。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="622"/>
-        <location filename="../TableBrowser.cpp" line="1153"/>
+        <location filename="../TableBrowser.ui" line="743"/>
+        <location filename="../TableBrowser.cpp" line="1189"/>
         <source>Delete Record</source>
         <translation>レコードを削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="625"/>
+        <location filename="../TableBrowser.ui" line="746"/>
         <source>Delete the current record</source>
         <translation>現在のレコードを削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="628"/>
-        <location filename="../TableBrowser.ui" line="631"/>
+        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="752"/>
         <source>This button deletes the record or records currently selected in the table</source>
         <translation>このボタンはテーブルにある現在選択中のレコードを削除します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="643"/>
-        <location filename="../TableBrowser.ui" line="646"/>
+        <location filename="../TableBrowser.ui" line="764"/>
+        <location filename="../TableBrowser.ui" line="767"/>
         <source>Insert new record using default values in browsed table</source>
         <translation>閲覧中のテーブルのデフォルト値を使い新しいレコードを挿入します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="651"/>
+        <location filename="../TableBrowser.ui" line="772"/>
         <source>Insert Values...</source>
         <translation>値を挿入...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="654"/>
-        <location filename="../TableBrowser.ui" line="657"/>
+        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="778"/>
         <source>Open a dialog for inserting values in a new record</source>
         <translation>新しいレコードに値を挿入するダイアログを開きます</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="662"/>
+        <location filename="../TableBrowser.ui" line="783"/>
         <source>Export to &amp;CSV</source>
         <translation>CSVにエクスポート(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="665"/>
-        <location filename="../TableBrowser.ui" line="668"/>
+        <location filename="../TableBrowser.ui" line="786"/>
+        <location filename="../TableBrowser.ui" line="789"/>
         <source>Export the filtered data to CSV</source>
         <translation>フィルターされたデータをCSVにエクスポート</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="671"/>
+        <location filename="../TableBrowser.ui" line="792"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a CSV file.</source>
         <translation>このボタンは閲覧中のテーブルのデータを現在の表示通り(フィルター、表示形式、カラム順番)にCSVファイルにエクスポートします。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="690"/>
+        <location filename="../TableBrowser.ui" line="811"/>
         <source>Save as &amp;view</source>
         <translation>ビューとして保存(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="693"/>
-        <location filename="../TableBrowser.ui" line="696"/>
+        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="817"/>
         <source>Save the current filter, sort column and display formats as a view</source>
         <translation>現在のフィルター、カラム順番、表示形式をビューに保存</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="699"/>
+        <location filename="../TableBrowser.ui" line="820"/>
         <source>This button saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.</source>
         <translation>このボタンは閲覧中のテーブルの現在の表示設定(フィルター、表示形式、カラム順番)をSQLビューとして保存し、あとで閲覧やSQL文として使用できるようにします。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="708"/>
+        <location filename="../TableBrowser.ui" line="829"/>
         <source>Save Table As...</source>
         <translation>テーブルに名前を付けて保存...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="711"/>
-        <location filename="../TableBrowser.ui" line="714"/>
+        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="835"/>
         <source>Save the table as currently displayed</source>
         <translation>現在表示されているものをテーブルに保存</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="717"/>
+        <location filename="../TableBrowser.ui" line="838"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This pop-up menu provides the following options applying to the currently browsed and filtered table:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Export to CSV: this option exports the data of the browsed table as currently displayed (after filters, display formats and order column) to a CSV file.&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Save as view: this option saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このポップアップメニューは現在閲覧しているテーブルに適用される以下のオプションを提供します。:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;CSVにエクスポート: このオプションは閲覧中のテーブルのデータを現在の表示通り(フィルター、表示形式、カラム順番)にCSVファイルにエクスポートします。&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;ビューとして保存: このオプションは閲覧中のテーブルの現在の表示設定(フィルター、表示形式、カラム順番)をSQLビューとして保存し、あとで閲覧やSQL文として使用できるようにします。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="722"/>
+        <location filename="../TableBrowser.ui" line="843"/>
         <source>Hide column(s)</source>
         <translation>カラムを隠す</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="846"/>
         <source>Hide selected column(s)</source>
         <translation>選択したカラムを隠す</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="730"/>
+        <location filename="../TableBrowser.ui" line="851"/>
         <source>Show all columns</source>
         <translation>すべてのカラムを表示</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="733"/>
+        <location filename="../TableBrowser.ui" line="854"/>
         <source>Show all columns that were hidden</source>
         <translation>隠されたすべてのカラムを表示</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="738"/>
-        <location filename="../TableBrowser.cpp" line="1506"/>
+        <location filename="../TableBrowser.ui" line="859"/>
+        <location filename="../TableBrowser.cpp" line="1542"/>
         <source>Set encoding</source>
         <translation>エンコードの設定</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="741"/>
+        <location filename="../TableBrowser.ui" line="862"/>
         <source>Change the encoding of the text in the table cells</source>
         <translation>テーブルのセルにあるテキストのエンコードを変更します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="746"/>
+        <location filename="../TableBrowser.ui" line="867"/>
         <source>Set encoding for all tables</source>
         <translation>すべてのテーブルのエンコードの設定</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="870"/>
         <source>Change the default encoding assumed for all tables in the database</source>
         <translation>データベース内のすべてのテーブルのデフォルトエンコードを変更します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="766"/>
+        <location filename="../TableBrowser.ui" line="887"/>
         <source>Clear Filters</source>
         <translation>フィルターを削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="769"/>
+        <location filename="../TableBrowser.ui" line="890"/>
         <source>Clear all filters</source>
         <translation>すべてのフィルターを消去</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="772"/>
-        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="893"/>
+        <location filename="../TableBrowser.ui" line="896"/>
         <source>This button clears all the filters set in the header input fields for the currently browsed table.</source>
         <translation>このボタンで現在閲覧しているテーブルのヘッダー入力欄に設定されたすべてのフィルターを消去します。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="784"/>
+        <location filename="../TableBrowser.ui" line="905"/>
         <source>Clear Sorting</source>
         <translation>並べ替えを解除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="787"/>
+        <location filename="../TableBrowser.ui" line="908"/>
         <source>Reset the order of rows to the default</source>
         <translation>行の順番をデフォルトにリセットします</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="790"/>
-        <location filename="../TableBrowser.ui" line="793"/>
+        <location filename="../TableBrowser.ui" line="911"/>
+        <location filename="../TableBrowser.ui" line="914"/>
         <source>This button clears the sorting columns specified for the currently browsed table and returns to the default order.</source>
         <translation>このボタンは、現在閲覧中のテーブルにある並び替えたカラムをデフォルトの順番に戻します。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="802"/>
+        <location filename="../TableBrowser.ui" line="923"/>
         <source>Print</source>
         <translation>印刷</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="805"/>
+        <location filename="../TableBrowser.ui" line="926"/>
         <source>Print currently browsed table data</source>
         <translation>現在閲覧中のテーブルデータを印刷</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="811"/>
+        <location filename="../TableBrowser.ui" line="932"/>
         <source>Print currently browsed table data. Print selection if more than one cell is selected.</source>
         <translation>現在閲覧中のテーブルデータを印刷します。複数のセルを選択している場合、選択範囲を印刷します。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="935"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="844"/>
+        <location filename="../TableBrowser.ui" line="965"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="847"/>
+        <location filename="../TableBrowser.ui" line="968"/>
         <source>Refresh the data in the selected table</source>
         <translation>選択したテーブルのデータを更新</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="850"/>
+        <location filename="../TableBrowser.ui" line="971"/>
         <source>This button refreshes the data in the currently selected table.</source>
         <translation>このボタンで現在選択しているテーブルのデータを更新します。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="853"/>
+        <location filename="../TableBrowser.ui" line="974"/>
         <source>F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="868"/>
+        <location filename="../TableBrowser.ui" line="989"/>
         <source>Find in cells</source>
         <translation>セル内を検索</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="871"/>
+        <location filename="../TableBrowser.ui" line="992"/>
         <source>Open the find tool bar which allows you to search for values in the table view below.</source>
         <translation>テーブルビューの下に値を検索するための検索ツールバーを開きます。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1091"/>
+        <location filename="../TableBrowser.ui" line="1216"/>
+        <source>Find Column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1219"/>
+        <source>Search for column names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1227"/>
         <source>Freeze columns</source>
         <translation>カラムを固定する</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1094"/>
+        <location filename="../TableBrowser.ui" line="1230"/>
         <source>Make all columns from the first column up to this column not move when scrolling horizontally</source>
         <translation>水平方向にスクロールしても、先頭からこのカラムまでを移動しないようにします</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="883"/>
-        <location filename="../TableBrowser.ui" line="886"/>
+        <location filename="../TableBrowser.ui" line="1004"/>
+        <location filename="../TableBrowser.ui" line="1007"/>
         <source>Bold</source>
         <translation>太字</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="889"/>
+        <location filename="../TableBrowser.ui" line="1010"/>
         <source>Ctrl+B</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="901"/>
-        <location filename="../TableBrowser.ui" line="904"/>
+        <location filename="../TableBrowser.ui" line="1022"/>
+        <location filename="../TableBrowser.ui" line="1025"/>
         <source>Italic</source>
         <translation>イタリック</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="916"/>
-        <location filename="../TableBrowser.ui" line="919"/>
+        <location filename="../TableBrowser.ui" line="1037"/>
+        <location filename="../TableBrowser.ui" line="1040"/>
         <source>Underline</source>
         <translation>下線</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="922"/>
+        <location filename="../TableBrowser.ui" line="1043"/>
         <source>Ctrl+U</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="934"/>
-        <location filename="../TableBrowser.ui" line="937"/>
+        <location filename="../TableBrowser.ui" line="1055"/>
+        <location filename="../TableBrowser.ui" line="1058"/>
         <source>Align Right</source>
         <translation>右揃え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="949"/>
-        <location filename="../TableBrowser.ui" line="952"/>
+        <location filename="../TableBrowser.ui" line="1070"/>
+        <location filename="../TableBrowser.ui" line="1073"/>
         <source>Align Left</source>
         <translation>左揃え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="964"/>
-        <location filename="../TableBrowser.ui" line="967"/>
+        <location filename="../TableBrowser.ui" line="1085"/>
+        <location filename="../TableBrowser.ui" line="1088"/>
         <source>Center Horizontally</source>
         <translation>中央揃え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="979"/>
-        <location filename="../TableBrowser.ui" line="982"/>
+        <location filename="../TableBrowser.ui" line="1100"/>
+        <location filename="../TableBrowser.ui" line="1103"/>
         <source>Justify</source>
         <translation>均等割付</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="991"/>
-        <location filename="../TableBrowser.ui" line="994"/>
+        <location filename="../TableBrowser.ui" line="1112"/>
+        <location filename="../TableBrowser.ui" line="1115"/>
         <source>Edit Conditional Formats...</source>
         <translation>条件付き書式を編集...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="997"/>
+        <location filename="../TableBrowser.ui" line="1118"/>
         <source>Edit conditional formats for the current column</source>
         <translation>現在のカラムの条件付き書式を編集します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1006"/>
+        <location filename="../TableBrowser.ui" line="1127"/>
         <source>Clear Format</source>
         <translation>書式を削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1009"/>
+        <location filename="../TableBrowser.ui" line="1130"/>
         <source>Clear All Formats</source>
         <translation>すべての書式を削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1012"/>
-        <location filename="../TableBrowser.ui" line="1015"/>
+        <location filename="../TableBrowser.ui" line="1133"/>
+        <location filename="../TableBrowser.ui" line="1136"/>
         <source>Clear all cell formatting from selected cells and all conditional formats from selected columns</source>
         <translation>選択したセルのすべての書式を削除し、選択したカラムのすべての条件付き書式を削除します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1024"/>
-        <location filename="../TableBrowser.ui" line="1027"/>
+        <location filename="../TableBrowser.ui" line="1145"/>
+        <location filename="../TableBrowser.ui" line="1148"/>
         <source>Font Color</source>
         <translation>フォント色</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1036"/>
-        <location filename="../TableBrowser.ui" line="1039"/>
+        <location filename="../TableBrowser.ui" line="1157"/>
+        <location filename="../TableBrowser.ui" line="1160"/>
         <source>Background Color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1051"/>
+        <location filename="../TableBrowser.ui" line="1172"/>
         <source>Toggle Format Toolbar</source>
         <translation>フォーマットツールバーを切り替え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1054"/>
+        <location filename="../TableBrowser.ui" line="1175"/>
         <source>Show/hide format toolbar</source>
         <translation>フォーマットツールバーを表示/非表示します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1057"/>
-        <location filename="../TableBrowser.ui" line="1060"/>
+        <location filename="../TableBrowser.ui" line="1178"/>
+        <location filename="../TableBrowser.ui" line="1181"/>
         <source>This button shows or hides the formatting toolbar of the Data Browser</source>
         <translation>このボタンでデータ閲覧の書式ツールバーを表示/非表示します</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1065"/>
+        <location filename="../TableBrowser.ui" line="1186"/>
         <source>Select column</source>
         <translation>カラムを選択</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1068"/>
+        <location filename="../TableBrowser.ui" line="1189"/>
         <source>Ctrl+Space</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1083"/>
+        <location filename="../TableBrowser.ui" line="1204"/>
         <source>Replace text in cells</source>
         <translation>セル内のテキストを置き換え</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="43"/>
+        <location filename="../TableBrowser.cpp" line="45"/>
         <source>Filter in any column</source>
         <translation>任意のカラムをフィルター</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="113"/>
+        <location filename="../TableBrowser.cpp" line="115"/>
         <source>Ctrl+R</source>
         <translation></translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="517"/>
+        <location filename="../TableBrowser.cpp" line="549"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n 行</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="519"/>
+        <location filename="../TableBrowser.cpp" line="551"/>
         <source>, %n column(s)</source>
         <translation>
             <numerusform>, %n カラム</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="532"/>
+        <location filename="../TableBrowser.cpp" line="564"/>
         <source>. Sum: %1; Average: %2; Min: %3; Max: %4</source>
         <translation>. 合計: %1; 平均: %2; 最低: %3; 最高: %4</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="683"/>
+        <location filename="../TableBrowser.cpp" line="718"/>
         <source>Conditional formats for &quot;%1&quot;</source>
         <translation>&quot;%1&quot; の条件付き書式</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="766"/>
+        <location filename="../TableBrowser.cpp" line="802"/>
         <source>determining row count...</source>
         <translation>行数を計算中...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="769"/>
+        <location filename="../TableBrowser.cpp" line="805"/>
         <source>%L1 - %L2 of &gt;= %L3</source>
         <translation>%L1 - %L2 of &gt;= %L3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="772"/>
+        <location filename="../TableBrowser.cpp" line="808"/>
         <source>%L1 - %L2 of %L3</source>
         <translation>%L1 - %L2 of %L3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="774"/>
+        <location filename="../TableBrowser.cpp" line="810"/>
         <source> (clipped at %L1 rows)</source>
         <translation> (%L1 行を抜き出し)</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1026"/>
+        <location filename="../TableBrowser.cpp" line="1062"/>
         <source>Please enter a pseudo-primary key in order to enable editing on this view. This should be the name of a unique column in the view.</source>
         <translation>このビューでの編集を有効にするため、疑似主キーを入力してください。ビューに一意なカラムの名前が必要です。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1151"/>
+        <location filename="../TableBrowser.cpp" line="1187"/>
         <source>Delete Records</source>
         <translation>レコードを削除</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate records</source>
         <translation>レコードを複製</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate record</source>
         <translation>レコードを複製</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1293"/>
+        <location filename="../TableBrowser.cpp" line="1329"/>
         <source>Ctrl+&quot;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1312"/>
+        <location filename="../TableBrowser.cpp" line="1348"/>
         <source>Adjust rows to contents</source>
         <translation>行を内容に合わせ調整</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1376"/>
+        <location filename="../TableBrowser.cpp" line="1412"/>
         <source>Error deleting record:
 %1</source>
         <translation>レコードの削除でエラー:
 %1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1381"/>
+        <location filename="../TableBrowser.cpp" line="1417"/>
         <source>Please select a record first</source>
         <translation>最初にレコードを選択してください</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1502"/>
+        <location filename="../TableBrowser.cpp" line="1538"/>
         <source>Please choose a new encoding for all tables.</source>
         <translation>すべてのテーブルの新しいエンコードを選択してください。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1504"/>
+        <location filename="../TableBrowser.cpp" line="1540"/>
         <source>Please choose a new encoding for this table.</source>
         <translation>すべてのテーブルの新しいエンコードを選択してください。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1507"/>
+        <location filename="../TableBrowser.cpp" line="1543"/>
         <source>%1
 Leave the field empty for using the database encoding.</source>
         <translation>%1
 データベースのエンコードを使うため、フィールドを空にします。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1519"/>
+        <location filename="../TableBrowser.cpp" line="1555"/>
         <source>This encoding is either not valid or not supported.</source>
         <translation>このエンコードは不正かサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1709"/>
+        <location filename="../TableBrowser.cpp" line="1745"/>
         <source>%1 replacement(s) made.</source>
         <translation>%1 つ置き換えました。</translation>
     </message>

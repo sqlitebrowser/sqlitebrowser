@@ -21,5 +21,6 @@
         <file>sqlb_sv.qm</file>
         <file alias="sqlb_pa">sqlb_pa.qm</file>
         <file alias="sqlb_ro">sqlb_ro.qm</file>
+        <file alias="sqlb_fa">sqlb_fa.qm</file>
     </qresource>
 </RCC>

@@ -276,32 +276,32 @@
         <translation>Невірна опція/файл не існує: %1</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="365"/>
+        <location filename="../Application.cpp" line="366"/>
         <source>SQLite Version </source>
         <translation type="unfinished">Версія SQLite</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="367"/>
+        <location filename="../Application.cpp" line="368"/>
         <source>SQLCipher Version %1 (based on SQLite %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="370"/>
+        <location filename="../Application.cpp" line="371"/>
         <source>DB Browser for SQLite Version %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="371"/>
+        <location filename="../Application.cpp" line="372"/>
         <source>Last commit hash when built: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="372"/>
+        <location filename="../Application.cpp" line="373"/>
         <source>Built for %1, running on %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="373"/>
+        <location filename="../Application.cpp" line="374"/>
         <source>Qt Version %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -501,19 +501,24 @@ If any of the other settings were altered for this database file you need to pro
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="147"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
+        <source>JSON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="149"/>
         <source>Custom display format must contain a function call applied to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="159"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
         <source>Error in custom display format. Message from database engine:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="163"/>
         <source>Custom display format must return only one column but it returned %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -543,7 +548,7 @@ If any of the other settings were altered for this database file you need to pro
         <translation>Windows дата</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="46"/>
         <source>Custom</source>
         <translation>Мій формат</translation>
     </message>
@@ -670,208 +675,218 @@ If any of the other settings were altered for this database file you need to pro
 <context>
     <name>DBBrowserDB</name>
     <message>
-        <location filename="../sqlitedb.cpp" line="325"/>
+        <location filename="../sqlitedb.cpp" line="419"/>
         <source>Please specify the database name under which you want to access the attached database</source>
         <translation>Будь ласка, вкажіть ім&apos;я бази даних, під яким Ви хочете отримати доступ до під&apos;єднаних баз даних</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="401"/>
+        <location filename="../sqlitedb.cpp" line="495"/>
         <source>Invalid file format</source>
         <translation>Неправильний формат файлу</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="714"/>
+        <location filename="../sqlitedb.cpp" line="540"/>
+        <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="837"/>
         <source>Do you really want to close this temporary database? All data will be lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="719"/>
+        <location filename="../sqlitedb.cpp" line="842"/>
         <source>Do you want to save the changes made to the database file %1?</source>
         <translation>Зберегти зроблені зміни у файлі бази даних %1?</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="735"/>
+        <location filename="../sqlitedb.cpp" line="858"/>
         <source>Database didn&apos;t close correctly, probably still busy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="760"/>
+        <location filename="../sqlitedb.cpp" line="883"/>
         <source>Cannot open destination file: &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="777"/>
-        <location filename="../sqlitedb.cpp" line="795"/>
+        <location filename="../sqlitedb.cpp" line="900"/>
+        <location filename="../sqlitedb.cpp" line="918"/>
         <source>Cannot backup to file: &apos;%1&apos;. Message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="835"/>
+        <location filename="../sqlitedb.cpp" line="958"/>
         <source>The database is currently busy: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="836"/>
+        <location filename="../sqlitedb.cpp" line="959"/>
         <source>Do you want to abort that other operation?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="883"/>
+        <location filename="../sqlitedb.cpp" line="1009"/>
         <source>Exporting database to SQL file...</source>
         <translation>Експорт бази даних у файл SQL...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="884"/>
-        <location filename="../sqlitedb.cpp" line="1119"/>
+        <location filename="../sqlitedb.cpp" line="1010"/>
+        <location filename="../sqlitedb.cpp" line="1262"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1077"/>
-        <location filename="../sqlitedb.cpp" line="1109"/>
+        <location filename="../sqlitedb.cpp" line="1220"/>
+        <location filename="../sqlitedb.cpp" line="1252"/>
         <source>No database file opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1118"/>
+        <location filename="../sqlitedb.cpp" line="1261"/>
         <source>Executing SQL...</source>
         <translation>Виконати код SQL...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1148"/>
+        <location filename="../sqlitedb.cpp" line="1291"/>
         <source>Action cancelled.</source>
         <translation>Дію скасовано.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1218"/>
-        <location filename="../sqlitedb.cpp" line="1231"/>
+        <location filename="../sqlitedb.cpp" line="1361"/>
+        <location filename="../sqlitedb.cpp" line="1375"/>
         <source>Error in statement #%1: %2.
 Aborting execution%3.</source>
         <translation>Помилка в операторі #%1: %2.
 Виконання скасовано%3.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1221"/>
-        <location filename="../sqlitedb.cpp" line="1234"/>
+        <location filename="../sqlitedb.cpp" line="1364"/>
+        <location filename="../sqlitedb.cpp" line="1378"/>
         <source> and rolling back</source>
         <translation> і відкочено</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1280"/>
+        <location filename="../sqlitedb.cpp" line="1424"/>
         <source>didn&apos;t receive any output from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1286"/>
+        <location filename="../sqlitedb.cpp" line="1430"/>
         <source>could not execute command: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1464"/>
+        <location filename="../sqlitedb.cpp" line="1608"/>
         <source>Cannot delete this object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1507"/>
+        <location filename="../sqlitedb.cpp" line="1651"/>
         <source>Cannot set data on this object</source>
         <translation>Не вдається встановити дані в цей об&apos;єкт</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1616"/>
-        <location filename="../sqlitedb.cpp" line="1623"/>
+        <location filename="../sqlitedb.cpp" line="1760"/>
+        <location filename="../sqlitedb.cpp" line="1767"/>
         <source>A table with the name &apos;%1&apos; already exists in schema &apos;%2&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1632"/>
+        <location filename="../sqlitedb.cpp" line="1776"/>
         <source>No table with name &apos;%1&apos; exists in schema &apos;%2&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1642"/>
-        <location filename="../sqlitedb.cpp" line="1663"/>
+        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1807"/>
         <source>Cannot find column %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1676"/>
+        <location filename="../sqlitedb.cpp" line="1820"/>
         <source>Creating savepoint failed. DB says: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1739"/>
+        <location filename="../sqlitedb.cpp" line="1883"/>
         <source>Renaming the column failed. DB says:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1767"/>
-        <location filename="../sqlitedb.cpp" line="1929"/>
+        <location filename="../sqlitedb.cpp" line="1911"/>
+        <location filename="../sqlitedb.cpp" line="2073"/>
         <source>Releasing savepoint failed. DB says: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1930"/>
         <source>Creating new table failed. DB says: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1823"/>
+        <location filename="../sqlitedb.cpp" line="1967"/>
         <source>Copying data to new table failed. DB says:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1895"/>
+        <location filename="../sqlitedb.cpp" line="2039"/>
         <source>Deleting old table failed. DB says: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1965"/>
+        <location filename="../sqlitedb.cpp" line="2109"/>
         <source>Error renaming table &apos;%1&apos; to &apos;%2&apos;.
 Message from database engine:
 %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2061"/>
+        <location filename="../sqlitedb.cpp" line="2205"/>
         <source>could not get list of db objects: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1920"/>
+        <location filename="../sqlitedb.cpp" line="2064"/>
         <source>Restoring some of the objects associated with this table failed. This is most likely because some column names changed. Here&apos;s the SQL statement which you might want to fix and execute manually:
 
 </source>
         <translation>Не вдалося скасувати видалення деяких об&apos;єктів, асоційованих із цією таблицею. Найімовірніша причина цього - зміна імен деяких стовпців таблиці. Ось SQL оператор, який потрібно виправити і виконати вручну:</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2067"/>
+        <location filename="../sqlitedb.cpp" line="262"/>
+        <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="2211"/>
         <source>could not get list of databases: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2179"/>
+        <location filename="../sqlitedb.cpp" line="2323"/>
         <source>Error loading extension: %1</source>
         <translation type="unfinished">Помилка завантаження розширення: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2188"/>
+        <location filename="../sqlitedb.cpp" line="2332"/>
         <source>Error loading built-in extension: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2214"/>
+        <location filename="../sqlitedb.cpp" line="2358"/>
         <source>could not get column information</source>
         <translation>неможливо отримати інформацію про стовпець</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2095"/>
+        <location filename="../sqlitedb.cpp" line="2239"/>
         <source>Error setting pragma %1 to %2: %3</source>
         <translation>Помилка встановлення Прагми %1 в %2: %3</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2141"/>
+        <location filename="../sqlitedb.cpp" line="2285"/>
         <source>File not found.</source>
         <translation>Файл не знайдено.</translation>
     </message>
@@ -879,62 +894,62 @@ Message from database engine:
 <context>
     <name>DbStructureModel</name>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Name</source>
         <translation>Ім&apos;я</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Object</source>
         <translation>Об&apos;єкт</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Schema</source>
         <translation>Схема</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="163"/>
+        <location filename="../DbStructureModel.cpp" line="173"/>
         <source>Browsables</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="168"/>
+        <location filename="../DbStructureModel.cpp" line="178"/>
         <source>All</source>
         <translation>Все</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="178"/>
+        <location filename="../DbStructureModel.cpp" line="188"/>
         <source>Temporary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="352"/>
+        <location filename="../DbStructureModel.cpp" line="395"/>
         <source>Tables (%1)</source>
         <translation>Таблиці (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="356"/>
+        <location filename="../DbStructureModel.cpp" line="399"/>
         <source>Indices (%1)</source>
         <translation>Індекси (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="361"/>
+        <location filename="../DbStructureModel.cpp" line="404"/>
         <source>Views (%1)</source>
         <translation>Перегляди (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="365"/>
+        <location filename="../DbStructureModel.cpp" line="408"/>
         <source>Triggers (%1)</source>
         <translation>Тригери (%1)</translation>
     </message>
@@ -963,7 +978,7 @@ Message from database engine:
     </message>
     <message>
         <location filename="../EditDialog.ui" line="81"/>
-        <location filename="../EditDialog.cpp" line="303"/>
+        <location filename="../EditDialog.cpp" line="298"/>
         <source>Image</source>
         <translation>Зображення</translation>
     </message>
@@ -999,162 +1014,177 @@ Message from database engine:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="176"/>
+        <location filename="../EditDialog.ui" line="177"/>
         <source>This Qt editor is used for right-to-left scripts, which are not supported by the default Text editor. The presence of right-to-left characters is detected and this editor mode is automatically selected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="203"/>
+        <location filename="../EditDialog.ui" line="204"/>
         <source>Identification of the cell currently in the editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="225"/>
+        <location filename="../EditDialog.ui" line="226"/>
         <source>Type and size of data currently in table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="274"/>
+        <location filename="../EditDialog.ui" line="275"/>
         <source>Open preview dialog for printing the data currently stored in the cell</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="310"/>
+        <location filename="../EditDialog.ui" line="311"/>
         <source>Auto-format: pretty print on loading, compact on saving.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="313"/>
+        <location filename="../EditDialog.ui" line="314"/>
         <source>When enabled, the auto-format feature formats the data on loading, breaking the text in lines and indenting it for maximum readability. On data saving, the auto-format feature compacts the data removing end of lines, and unnecessary whitespace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="370"/>
+        <location filename="../EditDialog.ui" line="326"/>
+        <source>SortKeys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="329"/>
+        <source>Sort Keys: when pretty print is on, will sort the json keys alphabetically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="332"/>
+        <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="389"/>
         <source>Word Wrap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="373"/>
+        <location filename="../EditDialog.ui" line="392"/>
         <source>Wrap lines on word boundaries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="382"/>
-        <location filename="../EditDialog.ui" line="388"/>
+        <location filename="../EditDialog.ui" line="401"/>
+        <location filename="../EditDialog.ui" line="407"/>
         <source>Open in default application or browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="385"/>
+        <location filename="../EditDialog.ui" line="404"/>
         <source>Open in application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="391"/>
+        <location filename="../EditDialog.ui" line="410"/>
         <source>The value is interpreted as a file or URL and opened in the default application or web browser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="400"/>
+        <location filename="../EditDialog.ui" line="419"/>
         <source>Save file reference...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="403"/>
+        <location filename="../EditDialog.ui" line="422"/>
         <source>Save reference to file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="427"/>
-        <location filename="../EditDialog.ui" line="430"/>
+        <location filename="../EditDialog.ui" line="446"/>
+        <location filename="../EditDialog.ui" line="449"/>
         <source>Open in external application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="307"/>
+        <location filename="../EditDialog.ui" line="308"/>
         <source>Autoformat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="322"/>
+        <location filename="../EditDialog.ui" line="341"/>
         <source>&amp;Export...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="337"/>
-        <location filename="../EditDialog.ui" line="412"/>
+        <location filename="../EditDialog.ui" line="356"/>
+        <location filename="../EditDialog.ui" line="431"/>
         <source>&amp;Import...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="340"/>
-        <location filename="../EditDialog.ui" line="415"/>
+        <location filename="../EditDialog.ui" line="359"/>
+        <location filename="../EditDialog.ui" line="434"/>
         <source>Import from file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="343"/>
-        <location filename="../EditDialog.ui" line="418"/>
+        <location filename="../EditDialog.ui" line="362"/>
+        <location filename="../EditDialog.ui" line="437"/>
         <source>Opens a file dialog used to import any kind of data to this database cell.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="325"/>
+        <location filename="../EditDialog.ui" line="344"/>
         <source>Export to file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="328"/>
+        <location filename="../EditDialog.ui" line="347"/>
         <source>Opens a file dialog used to export the contents of this database cell to a file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="268"/>
+        <location filename="../EditDialog.ui" line="269"/>
         <source>Print...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="277"/>
+        <location filename="../EditDialog.ui" line="278"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="271"/>
+        <location filename="../EditDialog.ui" line="272"/>
         <source>Open preview dialog for printing displayed text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="289"/>
+        <location filename="../EditDialog.ui" line="290"/>
         <source>Copy Hex and ASCII</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="292"/>
+        <location filename="../EditDialog.ui" line="293"/>
         <source>Copy selected hexadecimal and ASCII columns to the clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="295"/>
+        <location filename="../EditDialog.ui" line="296"/>
         <source>Ctrl+Shift+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="352"/>
+        <location filename="../EditDialog.ui" line="371"/>
         <source>Set as &amp;NULL</source>
         <translation>Присвоїти &amp;NULL</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="246"/>
+        <location filename="../EditDialog.ui" line="247"/>
         <source>Apply data to cell</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="249"/>
+        <location filename="../EditDialog.ui" line="250"/>
         <source>This button saves the changes performed in the cell editor to the database cell.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="252"/>
+        <location filename="../EditDialog.ui" line="253"/>
         <source>Apply</source>
         <translation>Застосувати</translation>
     </message>
@@ -1169,7 +1199,7 @@ Message from database engine:
         <translation>Двійкові дані</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="355"/>
+        <location filename="../EditDialog.ui" line="374"/>
         <source>Erases the contents of the cell</source>
         <translation>Очищення вмісту комірки</translation>
     </message>
@@ -1179,54 +1209,54 @@ Message from database engine:
         <translation>Ця зона показує інформацію про дані, що є в цій комірці бази даних</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="515"/>
+        <location filename="../EditDialog.cpp" line="510"/>
         <source>Choose a filename to export data</source>
         <translation>Вибрати ім&apos;я файлу для експорту даних</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="301"/>
-        <location filename="../EditDialog.cpp" line="310"/>
+        <location filename="../EditDialog.cpp" line="296"/>
+        <location filename="../EditDialog.cpp" line="305"/>
         <source>Image data can&apos;t be viewed in this mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="302"/>
-        <location filename="../EditDialog.cpp" line="311"/>
+        <location filename="../EditDialog.cpp" line="297"/>
+        <location filename="../EditDialog.cpp" line="306"/>
         <source>Try switching to Image or Binary mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="369"/>
-        <location filename="../EditDialog.cpp" line="378"/>
+        <location filename="../EditDialog.cpp" line="364"/>
+        <location filename="../EditDialog.cpp" line="373"/>
         <source>Binary data can&apos;t be viewed in this mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="370"/>
-        <location filename="../EditDialog.cpp" line="379"/>
+        <location filename="../EditDialog.cpp" line="365"/>
+        <location filename="../EditDialog.cpp" line="374"/>
         <source>Try switching to Binary mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="406"/>
-        <location filename="../EditDialog.cpp" line="426"/>
+        <location filename="../EditDialog.cpp" line="401"/>
+        <location filename="../EditDialog.cpp" line="421"/>
         <source>Image files (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="481"/>
+        <location filename="../EditDialog.cpp" line="476"/>
         <source>Binary files (*.bin)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="925"/>
-        <location filename="../EditDialog.cpp" line="1105"/>
+        <location filename="../EditDialog.cpp" line="930"/>
+        <location filename="../EditDialog.cpp" line="1125"/>
         <source>Type: NULL; Size: 0 bytes</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="927"/>
-        <location filename="../EditDialog.cpp" line="1117"/>
+        <location filename="../EditDialog.cpp" line="932"/>
+        <location filename="../EditDialog.cpp" line="1137"/>
         <source>Type: Text / Numeric; Size: %n character(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -1235,12 +1265,12 @@ Message from database engine:
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1091"/>
+        <location filename="../EditDialog.cpp" line="1111"/>
         <source>Type: %1 Image; Size: %2x%3 pixel(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1124"/>
+        <location filename="../EditDialog.cpp" line="1144"/>
         <source>Type: Valid JSON; Size: %n character(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -1249,7 +1279,7 @@ Message from database engine:
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1132"/>
+        <location filename="../EditDialog.cpp" line="1152"/>
         <source>Type: Binary; Size: %n byte(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -1258,22 +1288,22 @@ Message from database engine:
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1275"/>
+        <location filename="../EditDialog.cpp" line="1306"/>
         <source>Couldn&apos;t save file: %1.</source>
         <translation type="unfinished">Неможливо зберегти файл: %1.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1300"/>
+        <location filename="../EditDialog.cpp" line="1331"/>
         <source>The data has been saved to a temporary file and has been opened with the default application. You can now edit the file and, when you are ready, apply the saved new data to the cell or cancel any changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="438"/>
+        <location filename="../EditDialog.cpp" line="433"/>
         <source>Choose a file to import</source>
         <translation type="unfinished">Оберіть файл для імпорту</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="44"/>
+        <location filename="../EditDialog.cpp" line="45"/>
         <source>The text editor modes let you edit plain text, as well as JSON or XML data with syntax highlighting, automatic formatting and validation before saving.
 
 Errors are indicated with a red squiggle underline.
@@ -1282,38 +1312,38 @@ In the Evaluation mode, entered SQLite expressions are evaluated and the result 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="122"/>
+        <location filename="../EditDialog.cpp" line="117"/>
         <source>Unsaved data in the cell editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="123"/>
+        <location filename="../EditDialog.cpp" line="118"/>
         <source>The cell editor contains data not yet applied to the database.
 Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="148"/>
+        <location filename="../EditDialog.cpp" line="143"/>
         <source>Editing row=%1, column=%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="151"/>
+        <location filename="../EditDialog.cpp" line="146"/>
         <source>No cell active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="477"/>
+        <location filename="../EditDialog.cpp" line="472"/>
         <source>%1 Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="581"/>
+        <location filename="../EditDialog.cpp" line="576"/>
         <source>Invalid data for this mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="582"/>
+        <location filename="../EditDialog.cpp" line="577"/>
         <source>The cell contains invalid %1 data. Reason: %2. Do you really want to apply it to the cell?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1456,7 +1486,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location filename="../EditTableDialog.ui" line="192"/>
         <location filename="../EditTableDialog.ui" line="532"/>
-        <location filename="../EditTableDialog.ui" line="622"/>
+        <location filename="../EditTableDialog.ui" line="626"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1484,7 +1514,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <location filename="../EditTableDialog.ui" line="332"/>
         <location filename="../EditTableDialog.ui" line="487"/>
         <location filename="../EditTableDialog.ui" line="576"/>
-        <location filename="../EditTableDialog.ui" line="662"/>
+        <location filename="../EditTableDialog.ui" line="670"/>
         <source>Name</source>
         <translation>Ім&apos;я</translation>
     </message>
@@ -1531,7 +1561,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="369"/>
-        <location filename="../EditTableDialog.ui" line="717"/>
+        <location filename="../EditTableDialog.ui" line="725"/>
         <location filename="../EditTableDialog.cpp" line="288"/>
         <source>Unique</source>
         <translation>Унікальне</translation>
@@ -1548,7 +1578,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="382"/>
-        <location filename="../EditTableDialog.ui" line="657"/>
+        <location filename="../EditTableDialog.ui" line="665"/>
         <source>Check</source>
         <translation>Перевірити</translation>
     </message>
@@ -1596,7 +1626,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location filename="../EditTableDialog.ui" line="492"/>
         <location filename="../EditTableDialog.ui" line="586"/>
-        <location filename="../EditTableDialog.ui" line="667"/>
+        <location filename="../EditTableDialog.ui" line="675"/>
         <source>SQL</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1616,23 +1646,23 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="685"/>
+        <location filename="../EditTableDialog.ui" line="693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;Warning: &lt;/span&gt;There is something with this table definition that our parser doesn&apos;t fully understand. Modifying and saving this table might result in problems.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="709"/>
+        <location filename="../EditTableDialog.ui" line="717"/>
         <location filename="../EditTableDialog.cpp" line="287"/>
         <source>Primary Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="712"/>
+        <location filename="../EditTableDialog.ui" line="720"/>
         <source>Add a primary key constraint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="720"/>
+        <location filename="../EditTableDialog.ui" line="728"/>
         <source>Add a unique constraint</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1967,129 +1997,129 @@ All data currently stored in this field will be lost.</source>
 <context>
     <name>ExtendedTableWidget</name>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="278"/>
+        <location filename="../ExtendedTableWidget.cpp" line="208"/>
         <source>Use as Exact Filter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="279"/>
+        <location filename="../ExtendedTableWidget.cpp" line="209"/>
         <source>Containing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="280"/>
+        <location filename="../ExtendedTableWidget.cpp" line="210"/>
         <source>Not containing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="281"/>
+        <location filename="../ExtendedTableWidget.cpp" line="211"/>
         <source>Not equal to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="282"/>
+        <location filename="../ExtendedTableWidget.cpp" line="212"/>
         <source>Greater than</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="283"/>
+        <location filename="../ExtendedTableWidget.cpp" line="213"/>
         <source>Less than</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="284"/>
+        <location filename="../ExtendedTableWidget.cpp" line="214"/>
         <source>Greater or equal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="285"/>
+        <location filename="../ExtendedTableWidget.cpp" line="215"/>
         <source>Less or equal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="286"/>
+        <location filename="../ExtendedTableWidget.cpp" line="216"/>
         <source>Between this and...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="287"/>
+        <location filename="../ExtendedTableWidget.cpp" line="217"/>
         <source>Regular expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="288"/>
+        <location filename="../ExtendedTableWidget.cpp" line="218"/>
         <source>Edit Conditional Formats...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="290"/>
+        <location filename="../ExtendedTableWidget.cpp" line="220"/>
         <source>Set to NULL</source>
         <translation>Встановити в NULL</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="291"/>
+        <location filename="../ExtendedTableWidget.cpp" line="221"/>
         <source>Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="222"/>
         <source>Copy</source>
         <translation>Копіювати</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="293"/>
+        <location filename="../ExtendedTableWidget.cpp" line="223"/>
         <source>Copy with Headers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="294"/>
+        <location filename="../ExtendedTableWidget.cpp" line="224"/>
         <source>Copy as SQL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="295"/>
+        <location filename="../ExtendedTableWidget.cpp" line="225"/>
         <source>Paste</source>
         <translation>Вставити</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="296"/>
+        <location filename="../ExtendedTableWidget.cpp" line="226"/>
         <source>Print...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="299"/>
+        <location filename="../ExtendedTableWidget.cpp" line="229"/>
         <source>Use in Filter Expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="330"/>
+        <location filename="../ExtendedTableWidget.cpp" line="260"/>
         <source>Alt+Del</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="333"/>
+        <location filename="../ExtendedTableWidget.cpp" line="263"/>
         <source>Ctrl+Shift+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="334"/>
+        <location filename="../ExtendedTableWidget.cpp" line="264"/>
         <source>Ctrl+Alt+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="849"/>
+        <location filename="../ExtendedTableWidget.cpp" line="782"/>
         <source>The content of the clipboard is bigger than the range selected.
 Do you want to insert it anyway?</source>
         <translation>Вміст буфера обміну більше ніж обраний діапазон.
 Все одно вставити?</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1214"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1147"/>
         <source>&lt;p&gt;Not all data has been loaded. &lt;b&gt;Do you want to load all data before selecting all the rows?&lt;/b&gt;&lt;p&gt;&lt;p&gt;Answering &lt;b&gt;No&lt;/b&gt; means that no more data will be loaded and the selection will not be performed.&lt;br/&gt;Answering &lt;b&gt;Yes&lt;/b&gt; might take some time while the data is loaded but the selection will be complete.&lt;/p&gt;Warning: Loading all the data might require a great amount of memory for big tables.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1230"/>
         <source>Cannot set selection to NULL. Column %1 has a NOT NULL constraint.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2470,7 +2500,7 @@ x~y	Range: values between x and y
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="78"/>
-        <location filename="../ImportCsvDialog.cpp" line="828"/>
+        <location filename="../ImportCsvDialog.cpp" line="844"/>
         <source>Tab</source>
         <translation>Табуляція</translation>
     </message>
@@ -2612,63 +2642,73 @@ x~y	Range: values between x and y
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="446"/>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.ui" line="405"/>
+        <source>Replace non-alphanumeric characters in column name with an underscore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="412"/>
+        <source>Replace non-alphanumeric in column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="463"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Deselect All</source>
         <translation>Скасувати вибір</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="462"/>
+        <location filename="../ImportCsvDialog.ui" line="479"/>
         <source>Match Similar</source>
         <translation>Співпадіння</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Select All</source>
         <translation type="unfinished">Обрати все</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="524"/>
+        <location filename="../ImportCsvDialog.cpp" line="540"/>
         <source>There is already a table named &apos;%1&apos; and an import into an existing table is only possible if the number of columns match.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="532"/>
+        <location filename="../ImportCsvDialog.cpp" line="548"/>
         <source>There is already a table named &apos;%1&apos;. Do you want to import the data into it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="566"/>
+        <location filename="../ImportCsvDialog.cpp" line="582"/>
         <source>Creating restore point failed: %1</source>
         <translation>Помилка створення точки відновлення: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="579"/>
+        <location filename="../ImportCsvDialog.cpp" line="595"/>
         <source>Creating the table failed: %1</source>
         <translation>Помилка створення таблиці: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="639"/>
+        <location filename="../ImportCsvDialog.cpp" line="655"/>
         <source>importing CSV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="642"/>
+        <location filename="../ImportCsvDialog.cpp" line="658"/>
         <source>Could not prepare INSERT statement: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="732"/>
+        <location filename="../ImportCsvDialog.cpp" line="748"/>
         <source>Unexpected end of file. Please make sure that you have configured the correct quote characters and the file is not malformed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="746"/>
+        <location filename="../ImportCsvDialog.cpp" line="762"/>
         <source>Importing the file &apos;%1&apos; took %2ms. Of this %3ms were spent in the row function.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="730"/>
+        <location filename="../ImportCsvDialog.cpp" line="746"/>
         <source>Inserting row failed: %1</source>
         <translation>Помилка вставки рядка: %1</translation>
     </message>
@@ -2681,17 +2721,12 @@ x~y	Range: values between x and y
         <translation>Оглядач для SQLite</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1246"/>
+        <location filename="../MainWindow.ui" line="1081"/>
         <source>toolBar1</source>
         <translation>панельІнструментів1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1649"/>
-        <source>&amp;Remote</source>
-        <translation>&amp;Віддалений</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="1295"/>
+        <location filename="../MainWindow.ui" line="1130"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>
     </message>
@@ -2717,782 +2752,820 @@ x~y	Range: values between x and y
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1299"/>
+        <location filename="../MainWindow.ui" line="1134"/>
         <source>&amp;Import</source>
         <translation>&amp;Імпорт</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1307"/>
+        <location filename="../MainWindow.ui" line="1142"/>
         <source>&amp;Export</source>
         <translation>&amp;Експорт</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1345"/>
+        <location filename="../MainWindow.ui" line="1180"/>
         <source>&amp;Edit</source>
         <translation>&amp;Редагування</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1357"/>
+        <location filename="../MainWindow.ui" line="1192"/>
         <source>&amp;View</source>
         <translation>&amp;Вид</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1366"/>
+        <location filename="../MainWindow.ui" line="1201"/>
         <source>&amp;Help</source>
         <translation>&amp;Довідка</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1382"/>
+        <location filename="../MainWindow.ui" line="1218"/>
         <source>Too&amp;ls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1404"/>
+        <location filename="../MainWindow.ui" line="1240"/>
         <source>DB Toolbar</source>
         <translation>Панель інструментів БД</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1424"/>
+        <location filename="../MainWindow.ui" line="1260"/>
         <source>Edit Database &amp;Cell</source>
         <translation>Редагування &amp;комірки БД</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1490"/>
+        <location filename="../MainWindow.ui" line="1326"/>
         <source>Error Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1517"/>
+        <location filename="../MainWindow.ui" line="1353"/>
         <source>This button clears the contents of the SQL logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1529"/>
+        <location filename="../MainWindow.ui" line="1365"/>
         <source>This panel lets you examine a log of all SQL commands issued by the application or by yourself</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1585"/>
+        <location filename="../MainWindow.ui" line="1421"/>
         <source>DB Sche&amp;ma</source>
         <translation>Схе&amp;ма БД</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2151"/>
-        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="1978"/>
+        <location filename="../MainWindow.ui" line="1984"/>
         <source>Execute current line</source>
         <translation>Виконати поточний рядок</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2160"/>
+        <location filename="../MainWindow.ui" line="1987"/>
         <source>This button executes the SQL statement present in the current editor line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2163"/>
+        <location filename="../MainWindow.ui" line="1990"/>
         <source>Shift+F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2246"/>
+        <location filename="../MainWindow.ui" line="2073"/>
         <source>Sa&amp;ve Project</source>
         <translation>&amp;Зберегти проект</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2381"/>
+        <location filename="../MainWindow.ui" line="2208"/>
         <source>Opens the SQLCipher FAQ in a browser window</source>
         <translation>Відкрити SQLCiphier ЧаПи в браузері</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2389"/>
+        <location filename="../MainWindow.ui" line="2216"/>
         <source>Export one or more table(s) to a JSON file</source>
         <translation>Експортувати таблиці в JSON файл</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2330"/>
-        <location filename="../MainWindow.ui" line="2333"/>
+        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="2160"/>
         <source>Save SQL file as</source>
         <translation>Зберегти файл SQL як</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2348"/>
+        <location filename="../MainWindow.ui" line="2175"/>
         <source>This button saves the content of the current SQL editor tab to a file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2357"/>
+        <location filename="../MainWindow.ui" line="2184"/>
         <source>&amp;Browse Table</source>
         <translation>Пе&amp;регляд таблиці</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1480"/>
+        <location filename="../MainWindow.ui" line="1316"/>
         <source>User</source>
         <translation>Користувачем</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="1321"/>
         <source>Application</source>
         <translation>Додатком</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1520"/>
+        <location filename="../MainWindow.ui" line="1356"/>
         <source>&amp;Clear</source>
         <translation>О&amp;чистити</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1700"/>
+        <location filename="../MainWindow.ui" line="1527"/>
         <source>&amp;New Database...</source>
         <translation>&amp;Нова база даних...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1706"/>
-        <location filename="../MainWindow.ui" line="1709"/>
+        <location filename="../MainWindow.ui" line="1533"/>
+        <location filename="../MainWindow.ui" line="1536"/>
         <source>Create a new database file</source>
         <translation>Створити новий файл бази даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1712"/>
+        <location filename="../MainWindow.ui" line="1539"/>
         <source>This option is used to create a new database file.</source>
         <translation>Ця опція використовується щоб створити новий файл бази даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1715"/>
+        <location filename="../MainWindow.ui" line="1542"/>
         <source>Ctrl+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1727"/>
-        <location filename="../MainWindow.ui" line="2545"/>
+        <location filename="../MainWindow.ui" line="1554"/>
+        <location filename="../MainWindow.ui" line="2372"/>
         <source>&amp;Open Database...</source>
         <translation>&amp;Відкрити базу даних...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1730"/>
-        <location filename="../MainWindow.ui" line="1733"/>
-        <location filename="../MainWindow.ui" line="2407"/>
-        <location filename="../MainWindow.ui" line="2551"/>
-        <location filename="../MainWindow.ui" line="2554"/>
+        <location filename="../MainWindow.ui" line="1557"/>
+        <location filename="../MainWindow.ui" line="1560"/>
+        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2381"/>
         <source>Open an existing database file</source>
         <translation>Відкрити існуючий файл бази даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1736"/>
-        <location filename="../MainWindow.ui" line="2410"/>
-        <location filename="../MainWindow.ui" line="2557"/>
+        <location filename="../MainWindow.ui" line="1563"/>
+        <location filename="../MainWindow.ui" line="2237"/>
+        <location filename="../MainWindow.ui" line="2384"/>
         <source>This option is used to open an existing database file.</source>
         <translation>Ця опція використовується, щоб відкрити існуючий файл бази даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1739"/>
+        <location filename="../MainWindow.ui" line="1566"/>
         <source>Ctrl+O</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1754"/>
+        <location filename="../MainWindow.ui" line="1581"/>
         <source>&amp;Close Database</source>
         <translation>&amp;Закрити базу даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1763"/>
+        <location filename="../MainWindow.ui" line="1590"/>
         <source>This button closes the connection to the currently open database file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="197"/>
-        <location filename="../MainWindow.cpp" line="3809"/>
+        <location filename="../MainWindow.cpp" line="3997"/>
         <source>Ctrl+W</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1784"/>
-        <location filename="../MainWindow.ui" line="1787"/>
+        <location filename="../MainWindow.ui" line="1611"/>
+        <location filename="../MainWindow.ui" line="1614"/>
         <source>Revert database to last saved state</source>
         <translation>Повернути базу даних до останнього збереженого стану</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1790"/>
+        <location filename="../MainWindow.ui" line="1617"/>
         <source>This option is used to revert the current database file to its last saved state. All changes made since the last save operation are lost.</source>
         <translation>Ця опція використовується, щоб повернути поточний файл бази даних до його останнього збереженого стану. Всі зміни, зроблені з останньої операції збереження, буде втрачено.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1832"/>
-        <location filename="../MainWindow.ui" line="1835"/>
+        <location filename="../MainWindow.ui" line="1659"/>
+        <location filename="../MainWindow.ui" line="1662"/>
         <source>Write changes to the database file</source>
         <translation>Записати зміни у файл бази даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1838"/>
+        <location filename="../MainWindow.ui" line="1665"/>
         <source>This option is used to save changes to the database file.</source>
         <translation>Ця опція використовується, щоб зберегти зміни у файлі бази даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1841"/>
+        <location filename="../MainWindow.ui" line="1668"/>
         <source>Ctrl+S</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1852"/>
+        <location filename="../MainWindow.ui" line="1679"/>
         <source>Compact &amp;Database...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1855"/>
+        <location filename="../MainWindow.ui" line="1682"/>
         <source>Compact the database file, removing space wasted by deleted records</source>
         <translation>Ущільнити базу даних, видаливши простір, зайнятий видаленими записами</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1858"/>
-        <location filename="../MainWindow.ui" line="1861"/>
+        <location filename="../MainWindow.ui" line="1685"/>
+        <location filename="../MainWindow.ui" line="1688"/>
         <source>Compact the database file, removing space wasted by deleted records.</source>
         <translation>Ущільнити базу даних, видаливши простір, зайнятий видаленими записами.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1869"/>
+        <location filename="../MainWindow.ui" line="1696"/>
         <source>E&amp;xit</source>
         <translation>&amp;Вихід</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1872"/>
+        <location filename="../MainWindow.ui" line="1699"/>
         <source>Ctrl+Q</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1883"/>
+        <location filename="../MainWindow.ui" line="1710"/>
         <source>Import data from an .sql dump text file into a new or existing database.</source>
         <translation>Імпортувати дані з текстового файлу .sql в нову або існуючу базу даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1886"/>
+        <location filename="../MainWindow.ui" line="1713"/>
         <source>This option lets you import data from an .sql dump text file into a new or existing database. SQL dump files can be created on most database engines, including MySQL and PostgreSQL.</source>
         <translation>Ця опція дає змогу імпортувати дані з текстового файлу .sql у нову або існуючу базу даних. Файл SQL можна створити на більшості двигунів баз даних, включно з MySQL і PostgreSQL.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1897"/>
+        <location filename="../MainWindow.ui" line="1724"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table.</source>
         <translation>Відкрити майстер, який дає змогу імпортувати дані з файлу CSV у таблицю бази даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1900"/>
+        <location filename="../MainWindow.ui" line="1727"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table. CSV files can be created on most database and spreadsheet applications.</source>
         <translation>Відкрити майстер, який дає змогу імпортувати дані з файлу CSV у таблицю бази даних. Файли CSV можна створити в більшості програм баз даних і електронних таблиць.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1911"/>
+        <location filename="../MainWindow.ui" line="1738"/>
         <source>Export a database to a .sql dump text file.</source>
         <translation>Експортувати базу даних у текстовий файл .sql.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1914"/>
+        <location filename="../MainWindow.ui" line="1741"/>
         <source>This option lets you export a database to a .sql dump text file. SQL dump files contain all data necessary to recreate the database on most database engines, including MySQL and PostgreSQL.</source>
         <translation>Ця опція дає змогу експортувати базу даних у текстовий файл .sql. Файли SQL містять всі дані, необхідні для створення бази даних у більшості движків баз даних, включно з MySQL і PostgreSQL.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1922"/>
+        <location filename="../MainWindow.ui" line="1749"/>
         <source>&amp;Table(s) as CSV file...</source>
         <translation>Таблиці у файл CSV...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1925"/>
+        <location filename="../MainWindow.ui" line="1752"/>
         <source>Export a database table as a comma separated text file.</source>
         <translation>Експортувати таблицю бази даних як CSV текстовий файл.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1928"/>
+        <location filename="../MainWindow.ui" line="1755"/>
         <source>Export a database table as a comma separated text file, ready to be imported into other database or spreadsheet applications.</source>
         <translation>Експортувати таблицю бази даних як CSV текстовий файл, готовий для імпортування в інші бази даних або програми електронних таблиць.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1946"/>
+        <location filename="../MainWindow.ui" line="1773"/>
         <source>Open the Create Table wizard, where it is possible to define the name and fields for a new table in the database</source>
         <translation>Відкрити майстер створення таблиць, де можливо визначити ім&apos;я і поля для нової таблиці в базі даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1967"/>
+        <location filename="../MainWindow.ui" line="1794"/>
         <source>Open the Delete Table wizard, where you can select a database table to be dropped.</source>
         <translation>Відкрити майстер видалення таблиці, де можна вибрати таблицю бази даних для видалення.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2003"/>
+        <location filename="../MainWindow.ui" line="1830"/>
         <source>Open the Create Index wizard, where it is possible to define a new index on an existing database table.</source>
         <translation>Відкрити майстер створення Індексу, в якому можна визначити новий індекс для існуючої таблиці бази даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2015"/>
+        <location filename="../MainWindow.ui" line="1842"/>
         <source>&amp;Preferences...</source>
         <translation>&amp;Налаштування...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2018"/>
-        <location filename="../MainWindow.ui" line="2021"/>
+        <location filename="../MainWindow.ui" line="1845"/>
+        <location filename="../MainWindow.ui" line="1848"/>
         <source>Open the preferences window.</source>
         <translation>Відкрити вікно налаштувань.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2036"/>
+        <location filename="../MainWindow.ui" line="1863"/>
         <source>&amp;DB Toolbar</source>
         <translation>&amp;Панель інструментів БД</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2039"/>
+        <location filename="../MainWindow.ui" line="1866"/>
         <source>Shows or hides the Database toolbar.</source>
         <translation>Показати або приховати панель інструментів БД.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2054"/>
+        <location filename="../MainWindow.ui" line="1881"/>
         <source>Shift+F1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="1906"/>
         <source>New &amp;tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2097"/>
+        <location filename="../MainWindow.ui" line="1924"/>
         <source>Execute all/selected SQL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2100"/>
+        <location filename="../MainWindow.ui" line="1927"/>
         <source>This button executes the currently selected SQL statements. If no text is selected, all SQL statements are executed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2112"/>
+        <location filename="../MainWindow.ui" line="1939"/>
         <source>Open SQL file(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2115"/>
+        <location filename="../MainWindow.ui" line="1942"/>
         <source>This button opens files containing SQL statements and loads them in new editor tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2118"/>
+        <location filename="../MainWindow.ui" line="1945"/>
         <source>Ctrl+Shift+T</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2154"/>
+        <location filename="../MainWindow.ui" line="1981"/>
         <source>Execute line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2183"/>
+        <location filename="../MainWindow.ui" line="2010"/>
         <source>&amp;Wiki</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2186"/>
+        <location filename="../MainWindow.ui" line="2013"/>
         <source>F1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2198"/>
+        <location filename="../MainWindow.ui" line="2025"/>
         <source>Bug &amp;Report...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2210"/>
+        <location filename="../MainWindow.ui" line="2037"/>
         <source>Feature Re&amp;quest...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2222"/>
+        <location filename="../MainWindow.ui" line="2049"/>
         <source>Web&amp;site</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2061"/>
         <source>&amp;Donate on Patreon...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2249"/>
+        <location filename="../MainWindow.ui" line="2076"/>
         <source>&amp;Save Project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2273"/>
+        <location filename="../MainWindow.ui" line="2100"/>
         <source>Open &amp;Project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2124"/>
         <source>&amp;Attach Database...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2300"/>
-        <location filename="../MainWindow.ui" line="2303"/>
+        <location filename="../MainWindow.ui" line="2127"/>
+        <location filename="../MainWindow.ui" line="2130"/>
         <source>Add another database file to the current database connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2306"/>
+        <location filename="../MainWindow.ui" line="2133"/>
         <source>This button lets you add another database file to the current database connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2318"/>
+        <location filename="../MainWindow.ui" line="2145"/>
         <source>&amp;Set Encryption...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2205"/>
         <source>SQLCipher &amp;FAQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2386"/>
+        <location filename="../MainWindow.ui" line="2213"/>
         <source>Table(&amp;s) to JSON...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2401"/>
+        <location filename="../MainWindow.ui" line="2228"/>
         <source>Open Data&amp;base Read Only...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2413"/>
+        <location filename="../MainWindow.ui" line="2240"/>
         <source>Ctrl+Shift+O</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2425"/>
+        <location filename="../MainWindow.ui" line="2252"/>
         <source>Save results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2428"/>
+        <location filename="../MainWindow.ui" line="2255"/>
         <source>Save the results view</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2258"/>
         <source>This button lets you save the results of the last executed query</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2443"/>
-        <location filename="../MainWindow.ui" line="2449"/>
+        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2276"/>
         <source>Find text in SQL editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2446"/>
+        <location filename="../MainWindow.ui" line="2273"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2452"/>
+        <location filename="../MainWindow.ui" line="2279"/>
         <source>This button opens the search bar of the editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2455"/>
+        <location filename="../MainWindow.ui" line="2282"/>
         <source>Ctrl+F</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2470"/>
-        <location filename="../MainWindow.ui" line="2476"/>
+        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2303"/>
         <source>Find or replace text in SQL editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2473"/>
+        <location filename="../MainWindow.ui" line="2300"/>
         <source>Find or replace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2479"/>
+        <location filename="../MainWindow.ui" line="2306"/>
         <source>This button opens the find/replace dialog for the current editor tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2482"/>
+        <location filename="../MainWindow.ui" line="2309"/>
         <source>Ctrl+H</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2490"/>
+        <location filename="../MainWindow.ui" line="2317"/>
         <source>Export to &amp;CSV</source>
         <translation type="unfinished">Експортувати в &amp;CSV</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2495"/>
+        <location filename="../MainWindow.ui" line="2322"/>
         <source>Export to &amp;JSON</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2500"/>
+        <location filename="../MainWindow.ui" line="2327"/>
         <source>Save as &amp;view</source>
         <translation type="unfinished">Зберегти як &amp;вигляд</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2503"/>
+        <location filename="../MainWindow.ui" line="2330"/>
         <source>Save as view</source>
         <translation type="unfinished">Зберегти як вигляд</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2548"/>
+        <location filename="../MainWindow.ui" line="2375"/>
         <source>&amp;Open Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2573"/>
-        <source>Drag &amp;&amp; Drop SELECT Query</source>
+        <location filename="../MainWindow.ui" line="2742"/>
+        <source>Check for Updates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2576"/>
-        <location filename="../MainWindow.ui" line="2579"/>
+        <location filename="../MainWindow.ui" line="2403"/>
+        <location filename="../MainWindow.ui" line="2406"/>
         <source>When dragging fields from the same table or a single table, drop a SELECT query into the editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2783"/>
+        <location filename="../MainWindow.ui" line="2414"/>
+        <source>INSERT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2417"/>
+        <location filename="../MainWindow.ui" line="2420"/>
+        <source>When dragging fields from the same table or a single table, drop an INSERT statement into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2428"/>
+        <source>Just Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2434"/>
+        <source>When dragging fields or tables, drop just the names into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2442"/>
+        <source>Qualified Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2456"/>
+        <source>Enquoted Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2656"/>
         <source>Browse Table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2788"/>
+        <location filename="../MainWindow.ui" line="2661"/>
         <source>Close Pro&amp;ject</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2791"/>
-        <location filename="../MainWindow.ui" line="2794"/>
+        <location filename="../MainWindow.ui" line="2664"/>
+        <location filename="../MainWindow.ui" line="2667"/>
         <source>Close project and database files and return to the initial state</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2797"/>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.ui" line="2670"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2826"/>
+        <location filename="../MainWindow.ui" line="2699"/>
         <source>Table from CSV data in Clipboard...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2829"/>
+        <location filename="../MainWindow.ui" line="2702"/>
         <source>This treats the current clipboard contents as a CSV file and opens the same import wizard that is used for importing CSV data from a file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2834"/>
+        <location filename="../MainWindow.ui" line="2707"/>
         <source>Show &amp;Row Counts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2837"/>
+        <location filename="../MainWindow.ui" line="2710"/>
         <source>This shows the number of rows for each table and view in the database.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2849"/>
+        <location filename="../MainWindow.ui" line="2722"/>
         <source>Save Database &amp;As...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2852"/>
+        <location filename="../MainWindow.ui" line="2725"/>
         <source>Save the current database as a different file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2861"/>
+        <location filename="../MainWindow.ui" line="2734"/>
         <source>Refresh</source>
         <translation type="unfinished">Оновити</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2864"/>
+        <location filename="../MainWindow.ui" line="2737"/>
         <source>Reload the database structure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+F4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2806"/>
-        <location filename="../MainWindow.ui" line="2818"/>
+        <location filename="../MainWindow.ui" line="2679"/>
+        <location filename="../MainWindow.ui" line="2691"/>
         <source>Detach Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2809"/>
-        <location filename="../MainWindow.ui" line="2821"/>
+        <location filename="../MainWindow.ui" line="2682"/>
+        <location filename="../MainWindow.ui" line="2694"/>
         <source>Detach database file attached to the current database connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2521"/>
+        <location filename="../MainWindow.ui" line="2348"/>
         <source>Shows or hides the Project toolbar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2258"/>
+        <location filename="../MainWindow.ui" line="2085"/>
         <source>This button lets you save all the settings associated to the open DB to a DB Browser for SQLite project file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2282"/>
+        <location filename="../MainWindow.ui" line="2109"/>
         <source>This button lets you open a DB Browser for SQLite project file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2536"/>
+        <location filename="../MainWindow.ui" line="2363"/>
         <source>Extra DB Toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2565"/>
+        <location filename="../MainWindow.ui" line="2392"/>
         <source>New In-&amp;Memory Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2587"/>
-        <source>Drag &amp;&amp; Drop Qualified Names</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2590"/>
-        <location filename="../MainWindow.ui" line="2593"/>
+        <location filename="../MainWindow.ui" line="2445"/>
+        <location filename="../MainWindow.ui" line="2448"/>
         <source>Use qualified names (e.g. &quot;Table&quot;.&quot;Field&quot;) when dragging the objects and dropping them into the editor </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2601"/>
-        <source>Drag &amp;&amp; Drop Enquoted Names</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2604"/>
-        <location filename="../MainWindow.ui" line="2607"/>
+        <location filename="../MainWindow.ui" line="2459"/>
+        <location filename="../MainWindow.ui" line="2462"/>
         <source>Use escaped identifiers (e.g. &quot;Table1&quot;) when dragging the objects and dropping them into the editor </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2612"/>
+        <location filename="../MainWindow.ui" line="2467"/>
+        <source>Copy</source>
+        <translation type="unfinished">Копіювати</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2474"/>
+        <source>Ctrl+C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2477"/>
+        <location filename="../MainWindow.ui" line="2480"/>
+        <source>Copies to the clipboard the selection according to the chosen Drag &amp; Drop/Clipboard options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2485"/>
         <source>&amp;Integrity Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2615"/>
+        <location filename="../MainWindow.ui" line="2488"/>
         <source>Runs the integrity_check pragma over the opened database and returns the results in the Execute SQL tab. This pragma does an integrity check of the entire database.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2493"/>
         <source>&amp;Foreign-Key Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2496"/>
         <source>Runs the foreign_key_check pragma over the opened database and returns the results in the Execute SQL tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2628"/>
+        <location filename="../MainWindow.ui" line="2501"/>
         <source>&amp;Quick Integrity Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2631"/>
+        <location filename="../MainWindow.ui" line="2504"/>
         <source>Run a quick integrity check over the open DB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2634"/>
+        <location filename="../MainWindow.ui" line="2507"/>
         <source>Runs the quick_check pragma over the opened database and returns the results in the Execute SQL tab. This command does most of the checking of PRAGMA integrity_check but runs much faster.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2639"/>
+        <location filename="../MainWindow.ui" line="2512"/>
         <source>&amp;Optimize</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2642"/>
+        <location filename="../MainWindow.ui" line="2515"/>
         <source>Attempt to optimize the database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2645"/>
+        <location filename="../MainWindow.ui" line="2518"/>
         <source>Runs the optimize pragma over the opened database. This pragma might perform optimizations that will improve the performance of future queries.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2654"/>
-        <location filename="../MainWindow.ui" line="2681"/>
+        <location filename="../MainWindow.ui" line="2527"/>
+        <location filename="../MainWindow.ui" line="2554"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2657"/>
+        <location filename="../MainWindow.ui" line="2530"/>
         <source>Print text from current SQL editor tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2663"/>
+        <location filename="../MainWindow.ui" line="2536"/>
         <source>Open a dialog for printing the text in the current SQL editor tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2684"/>
+        <location filename="../MainWindow.ui" line="2557"/>
         <source>Print the structure of the opened database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2690"/>
+        <location filename="../MainWindow.ui" line="2563"/>
         <source>Open a dialog for printing the structure of the opened database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2744"/>
+        <location filename="../MainWindow.ui" line="2617"/>
         <source>&amp;Save Project As...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2747"/>
-        <location filename="../MainWindow.ui" line="2750"/>
-        <location filename="../MainWindow.ui" line="2753"/>
+        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2626"/>
         <source>Save the project in a file selected in a dialog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2762"/>
+        <location filename="../MainWindow.ui" line="2635"/>
         <source>Save A&amp;ll</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2765"/>
-        <location filename="../MainWindow.ui" line="2768"/>
-        <location filename="../MainWindow.ui" line="2771"/>
+        <location filename="../MainWindow.ui" line="2638"/>
+        <location filename="../MainWindow.ui" line="2641"/>
+        <location filename="../MainWindow.ui" line="2644"/>
         <source>Save DB file, project file and opened SQL files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2774"/>
+        <location filename="../MainWindow.ui" line="2647"/>
         <source>Ctrl+Shift+S</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2070"/>
+        <location filename="../MainWindow.ui" line="1897"/>
         <source>&amp;Recently opened</source>
         <translation>&amp;Недавно відкриті</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2404"/>
+        <location filename="../MainWindow.ui" line="2231"/>
         <source>Open an existing database file in read only mode</source>
         <translation>Відкрити існуючий файл БД у режимі тільки для читання</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2085"/>
+        <location filename="../MainWindow.ui" line="1912"/>
         <source>Ctrl+T</source>
         <translation></translation>
     </message>
@@ -3504,238 +3577,243 @@ You can drag SQL statements from an object row and drop them into other applicat
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2705"/>
+        <location filename="../MainWindow.ui" line="2400"/>
+        <source>SELECT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2578"/>
         <source>Un/comment block of SQL code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2708"/>
+        <location filename="../MainWindow.ui" line="2581"/>
         <source>Un/comment block</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2711"/>
+        <location filename="../MainWindow.ui" line="2584"/>
         <source>Comment or uncomment current line or selected block of code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2714"/>
+        <location filename="../MainWindow.ui" line="2587"/>
         <source>Comment or uncomment the selected lines or the current line, when there is no selection. All the block is toggled according to the first line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2717"/>
+        <location filename="../MainWindow.ui" line="2590"/>
         <source>Ctrl+/</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2729"/>
+        <location filename="../MainWindow.ui" line="2602"/>
         <source>Stop SQL execution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2732"/>
+        <location filename="../MainWindow.ui" line="2605"/>
         <source>Stop execution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2735"/>
+        <location filename="../MainWindow.ui" line="2608"/>
         <source>Stop the currently running SQL script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1156"/>
+        <location filename="../MainWindow.ui" line="315"/>
         <source>Warning: this pragma is not readable and this value has been inferred. Writing the pragma might overwrite a redefined LIKE provided by an SQLite extension.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="206"/>
+        <location filename="../MainWindow.ui" line="636"/>
         <source>Temp Store</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="222"/>
+        <location filename="../MainWindow.ui" line="662"/>
         <source>Secure Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="264"/>
+        <location filename="../MainWindow.ui" line="553"/>
         <source>Case Sensitive Like</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="358"/>
+        <location filename="../MainWindow.ui" line="926"/>
         <source>Journal Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="374"/>
+        <location filename="../MainWindow.ui" line="1003"/>
         <source>Journal Size Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="390"/>
+        <location filename="../MainWindow.ui" line="208"/>
         <source>Recursive Triggers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="492"/>
+        <location filename="../MainWindow.ui" line="751"/>
         <source>Page Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="541"/>
+        <location filename="../MainWindow.ui" line="675"/>
         <source>Foreign Keys</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="791"/>
+        <location filename="../MainWindow.ui" line="221"/>
         <source>Auto Vacuum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="814"/>
+        <location filename="../MainWindow.ui" line="267"/>
         <source>Max Page Count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="870"/>
+        <location filename="../MainWindow.ui" line="473"/>
         <source>Checkpoint Full FSYNC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="429"/>
-        <location filename="../MainWindow.ui" line="910"/>
+        <location filename="../MainWindow.ui" line="535"/>
+        <location filename="../MainWindow.ui" line="564"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="854"/>
-        <location filename="../MainWindow.ui" line="915"/>
+        <location filename="../MainWindow.ui" line="569"/>
+        <location filename="../MainWindow.ui" line="814"/>
         <source>Normal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="920"/>
-        <location filename="../MainWindow.ui" line="1178"/>
+        <location filename="../MainWindow.ui" line="389"/>
+        <location filename="../MainWindow.ui" line="574"/>
         <source>Full</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="929"/>
+        <location filename="../MainWindow.ui" line="705"/>
         <source>Default</source>
         <translation type="unfinished">За замовчуванням</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="934"/>
+        <location filename="../MainWindow.ui" line="710"/>
         <source>File</source>
         <translation type="unfinished"> Файл</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="419"/>
-        <location filename="../MainWindow.ui" line="939"/>
+        <location filename="../MainWindow.ui" line="525"/>
+        <location filename="../MainWindow.ui" line="715"/>
         <source>Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="404"/>
+        <location filename="../MainWindow.ui" line="510"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="409"/>
+        <location filename="../MainWindow.ui" line="515"/>
         <source>Truncate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="414"/>
+        <location filename="../MainWindow.ui" line="520"/>
         <source>Persist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="424"/>
+        <location filename="../MainWindow.ui" line="530"/>
         <source>WAL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="859"/>
+        <location filename="../MainWindow.ui" line="819"/>
         <source>Exclusive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="950"/>
+        <location filename="../MainWindow.ui" line="990"/>
         <source>Automatic Index</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1025"/>
+        <location filename="../MainWindow.ui" line="913"/>
         <source>Ignore Check Constraints</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1041"/>
+        <location filename="../MainWindow.ui" line="849"/>
         <source>Full FSYNC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="195"/>
         <source>WAL Auto Checkpoint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1083"/>
+        <location filename="../MainWindow.ui" line="649"/>
         <source>User Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1143"/>
+        <location filename="../MainWindow.ui" line="453"/>
         <source>Synchronous</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1173"/>
+        <location filename="../MainWindow.ui" line="384"/>
         <source>None</source>
         <translation type="unfinished">Ні</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1183"/>
+        <location filename="../MainWindow.ui" line="394"/>
         <source>Incremental</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1194"/>
+        <location filename="../MainWindow.ui" line="354"/>
         <source>Locking Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1222"/>
-        <location filename="../MainWindow.ui" line="1225"/>
+        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="1060"/>
         <source>E&amp;xecute SQL</source>
         <extracomment>This has to be equal to the tab title in all the main tabs</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1315"/>
+        <location filename="../MainWindow.ui" line="1150"/>
         <source>&amp;Recent Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1433"/>
+        <location filename="../MainWindow.ui" line="1269"/>
         <source>SQL &amp;Log</source>
         <translation>&amp;Журнал SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1463"/>
+        <location filename="../MainWindow.ui" line="1299"/>
         <source>Show S&amp;QL submitted by</source>
         <translation>По&amp;казати SQL, який виконано</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1574"/>
+        <location filename="../MainWindow.ui" line="1410"/>
         <source>&amp;Plot</source>
         <translation>&amp;Графік</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1610"/>
+        <location filename="../MainWindow.ui" line="1446"/>
         <source>This is the structure of the opened database.
 You can drag multiple object names from the Name column and drop them into the SQL editor and you can adjust the properties of the dropped names using the context menu. This would help you in composing SQL statements.
 You can drag SQL statements from the Schema column and drop them into the SQL editor or into other applications.
@@ -3743,304 +3821,304 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1658"/>
-        <location filename="../MainWindow.ui" line="2518"/>
+        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="2345"/>
         <source>Project Toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1677"/>
+        <location filename="../MainWindow.ui" line="1504"/>
         <source>Extra DB toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1680"/>
-        <location filename="../MainWindow.ui" line="1757"/>
-        <location filename="../MainWindow.ui" line="1760"/>
+        <location filename="../MainWindow.ui" line="1507"/>
+        <location filename="../MainWindow.ui" line="1584"/>
+        <location filename="../MainWindow.ui" line="1587"/>
         <source>Close the current database file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1703"/>
+        <location filename="../MainWindow.ui" line="1530"/>
         <source>&amp;New Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1766"/>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.ui" line="1593"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Ctrl+F4</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1781"/>
+        <location filename="../MainWindow.ui" line="1608"/>
         <source>&amp;Revert Changes</source>
         <translation>&amp;Скасувати зміни</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1805"/>
+        <location filename="../MainWindow.ui" line="1632"/>
         <source>&amp;Undo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1808"/>
-        <location filename="../MainWindow.ui" line="1811"/>
+        <location filename="../MainWindow.ui" line="1635"/>
+        <location filename="../MainWindow.ui" line="1638"/>
         <source>Undo last change to the database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1814"/>
+        <location filename="../MainWindow.ui" line="1641"/>
         <source>This action undoes the last change performed to the database in the Database Browser or in Execute SQL. Redoing is not possible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1829"/>
+        <location filename="../MainWindow.ui" line="1656"/>
         <source>&amp;Write Changes</source>
         <translation>&amp;Записати зміни</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1880"/>
+        <location filename="../MainWindow.ui" line="1707"/>
         <source>&amp;Database from SQL file...</source>
         <translation>&amp;База даних з файлу SQL...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1894"/>
+        <location filename="../MainWindow.ui" line="1721"/>
         <source>&amp;Table from CSV file...</source>
         <translation>&amp;Таблиці з файлу CSV...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1908"/>
+        <location filename="../MainWindow.ui" line="1735"/>
         <source>&amp;Database to SQL file...</source>
         <translation>Базу &amp;даних в файл SQL...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1943"/>
+        <location filename="../MainWindow.ui" line="1770"/>
         <source>&amp;Create Table...</source>
         <translation>&amp;Створити таблицю...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1961"/>
+        <location filename="../MainWindow.ui" line="1788"/>
         <source>&amp;Delete Table...</source>
         <translation>&amp;Видалити таблицю...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1982"/>
+        <location filename="../MainWindow.ui" line="1809"/>
         <source>&amp;Modify Table...</source>
         <translation>&amp;Змінити таблицю...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1985"/>
+        <location filename="../MainWindow.ui" line="1812"/>
         <source>Open the Modify Table wizard, where it is possible to rename an existing table. It is also possible to add or delete fields from a table, as well as modify field names and types.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2000"/>
+        <location filename="../MainWindow.ui" line="1827"/>
         <source>Create &amp;Index...</source>
         <translation>Створити і&amp;ндекс...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2051"/>
+        <location filename="../MainWindow.ui" line="1878"/>
         <source>W&amp;hat&apos;s This?</source>
         <translation>Що &amp;це таке?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2062"/>
+        <location filename="../MainWindow.ui" line="1889"/>
         <source>&amp;About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2082"/>
+        <location filename="../MainWindow.ui" line="1909"/>
         <source>This button opens a new tab for the SQL editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2094"/>
+        <location filename="../MainWindow.ui" line="1921"/>
         <source>&amp;Execute SQL</source>
         <translation>Ви&amp;конати код SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2127"/>
-        <location filename="../MainWindow.ui" line="2342"/>
-        <location filename="../MainWindow.ui" line="2345"/>
+        <location filename="../MainWindow.ui" line="1954"/>
+        <location filename="../MainWindow.ui" line="2169"/>
+        <location filename="../MainWindow.ui" line="2172"/>
         <source>Save SQL file</source>
         <translation>Зберегти файл SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2139"/>
+        <location filename="../MainWindow.ui" line="1966"/>
         <source>&amp;Load Extension...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="297"/>
+        <location filename="../MainWindow.cpp" line="320"/>
         <source>Ctrl+E</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2171"/>
+        <location filename="../MainWindow.ui" line="1998"/>
         <source>Export as CSV file</source>
         <translation>Експортувати у файл CSV</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2174"/>
+        <location filename="../MainWindow.ui" line="2001"/>
         <source>Export table as comma separated values file</source>
         <translation>Експортувати таблицю як CSV файл</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2252"/>
-        <location filename="../MainWindow.ui" line="2255"/>
+        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="2082"/>
         <source>Save the current session to a file</source>
         <translation>Зберегти поточний стан у файл</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2097"/>
         <source>Open &amp;Project...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2276"/>
-        <location filename="../MainWindow.ui" line="2279"/>
+        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="2106"/>
         <source>Load a working session from a file</source>
         <translation>Завантажити робочий стан із файлу</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2366"/>
+        <location filename="../MainWindow.ui" line="2193"/>
         <source>Copy Create statement</source>
         <translation>Копіювати CREATE вираз</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2369"/>
+        <location filename="../MainWindow.ui" line="2196"/>
         <source>Copy the CREATE statement of the item to the clipboard</source>
         <translation>Копіювати CREATE вираз елемента в буффер обміну</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="1930"/>
         <source>Ctrl+Return</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="282"/>
+        <location filename="../MainWindow.cpp" line="305"/>
         <source>Ctrl+L</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2666"/>
-        <location filename="../MainWindow.ui" line="2693"/>
+        <location filename="../MainWindow.ui" line="2539"/>
+        <location filename="../MainWindow.ui" line="2566"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="287"/>
+        <location filename="../MainWindow.cpp" line="310"/>
         <source>Ctrl+D</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="292"/>
+        <location filename="../MainWindow.cpp" line="315"/>
         <source>Ctrl+I</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="392"/>
+        <location filename="../MainWindow.cpp" line="410"/>
         <source>Encrypted</source>
         <translation>Зашифрований</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="399"/>
+        <location filename="../MainWindow.cpp" line="417"/>
         <source>Read only</source>
         <translation>Тільки для читання</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="400"/>
+        <location filename="../MainWindow.cpp" line="418"/>
         <source>Database file is read only. Editing the database is disabled.</source>
         <translation>База даних тільки для читання. Редагування заборонене.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="406"/>
+        <location filename="../MainWindow.cpp" line="424"/>
         <source>Database encoding</source>
         <translation>Кодування бази даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="393"/>
+        <location filename="../MainWindow.cpp" line="411"/>
         <source>Database is encrypted using SQLCipher</source>
         <translation>База даних зашифрована з використанням SQLCipher</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="517"/>
-        <location filename="../MainWindow.cpp" line="3283"/>
+        <location filename="../MainWindow.cpp" line="535"/>
+        <location filename="../MainWindow.cpp" line="3461"/>
         <source>Choose a database file</source>
         <translation>Вибрати файл бази даних</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="582"/>
+        <location filename="../MainWindow.cpp" line="604"/>
         <source>Could not open database file.
 Reason: %1</source>
         <translation>Неможливо відкрити файл бази даних.
 Причина: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="595"/>
-        <location filename="../MainWindow.cpp" line="1559"/>
-        <location filename="../MainWindow.cpp" line="3109"/>
+        <location filename="../MainWindow.cpp" line="617"/>
+        <location filename="../MainWindow.cpp" line="1638"/>
+        <location filename="../MainWindow.cpp" line="3275"/>
         <source>Choose a filename to save under</source>
         <translation>Вибрати ім&apos;я, під яким зберегти дані</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2478"/>
+        <location filename="../MainWindow.cpp" line="2650"/>
         <source>A new DB Browser for SQLite version is available (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Please download at &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</source>
         <translation>Вийшла нова версія оглядача для SQLite (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Вона доступна для скачування за посиланням &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2709"/>
+        <location filename="../MainWindow.cpp" line="2878"/>
         <source>DB Browser for SQLite project file (*.sqbpro)</source>
         <translation>Файл проекту оглядача для SQLite (*.sqbpro)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1502"/>
+        <location filename="../MainWindow.cpp" line="1577"/>
         <source>Are you sure you want to undo all changes made to the database file &apos;%1&apos; since the last save?</source>
         <translation>Скасувати всі зміни, зроблені у файлі бази даних &apos;%1&apos; після останнього збереження?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1540"/>
+        <location filename="../MainWindow.cpp" line="1615"/>
         <source>Choose a file to import</source>
         <translation>Оберіть файл для імпорту</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1552"/>
+        <location filename="../MainWindow.cpp" line="1627"/>
         <source>Do you want to create a new database file to hold the imported data?
 If you answer no we will attempt to import the data in the SQL file to the current database.</source>
         <translation>Створити новий файл бази даних для збереження імпортованих даних?
 Якщо відповідь Ні, то здійсниться спроба імпортувати дані файлу SQL в поточну базу даних.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1563"/>
+        <location filename="../MainWindow.cpp" line="1645"/>
         <source>File %1 already exists. Please choose a different name.</source>
         <translation>Файл %1 вже існує. Оберіть інше ім&apos;я.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1590"/>
+        <location filename="../MainWindow.cpp" line="1671"/>
         <source>Error importing data: %1</source>
         <translation>Помилка імпортування даних: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1594"/>
+        <location filename="../MainWindow.cpp" line="1675"/>
         <source>Import completed.</source>
         <translation>Імпорт завершено.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1676"/>
+        <location filename="../MainWindow.cpp" line="1759"/>
         <source>Delete View</source>
         <translation>Видалити перегляд</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1679"/>
+        <location filename="../MainWindow.cpp" line="1762"/>
         <source>Delete Trigger</source>
         <translation>Видалити тригер</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1682"/>
+        <location filename="../MainWindow.cpp" line="1765"/>
         <source>Delete Index</source>
         <translation>Видалити індекс</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="337"/>
+        <location filename="../MainWindow.cpp" line="356"/>
         <source>Reset Window Layout</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4050,279 +4128,350 @@ If you answer no we will attempt to import the data in the SQL file to the curre
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="378"/>
+        <location filename="../MainWindow.cpp" line="262"/>
+        <source>Clipboard/Drop Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="263"/>
+        <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="396"/>
         <source>The database is currently busy.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="384"/>
+        <location filename="../MainWindow.cpp" line="402"/>
         <source>Click here to interrupt the currently running query.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Alt+Shift+W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="620"/>
+        <location filename="../MainWindow.cpp" line="642"/>
         <source>In-Memory database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="702"/>
+        <location filename="../MainWindow.cpp" line="727"/>
         <source>Choose a database file to save under</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="713"/>
+        <location filename="../MainWindow.cpp" line="738"/>
         <source>Error while saving the database to the new file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="823"/>
+        <location filename="../MainWindow.cpp" line="848"/>
         <source>Do you want to save the changes made to the project file &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="906"/>
+        <location filename="../MainWindow.cpp" line="932"/>
         <source>Are you sure you want to delete the table &apos;%1&apos;?
 All data associated with the table will be lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="908"/>
+        <location filename="../MainWindow.cpp" line="934"/>
         <source>Are you sure you want to delete the view &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="910"/>
+        <location filename="../MainWindow.cpp" line="936"/>
         <source>Are you sure you want to delete the trigger &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="912"/>
+        <location filename="../MainWindow.cpp" line="938"/>
         <source>Are you sure you want to delete the index &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="923"/>
+        <location filename="../MainWindow.cpp" line="949"/>
         <source>Error: could not delete the table.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="925"/>
+        <location filename="../MainWindow.cpp" line="951"/>
         <source>Error: could not delete the view.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="927"/>
+        <location filename="../MainWindow.cpp" line="953"/>
         <source>Error: could not delete the trigger.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="929"/>
+        <location filename="../MainWindow.cpp" line="955"/>
         <source>Error: could not delete the index.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="931"/>
+        <location filename="../MainWindow.cpp" line="957"/>
         <source>Message from database engine:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="959"/>
+        <location filename="../MainWindow.cpp" line="1011"/>
         <source>Editing the table requires to save all pending changes now.
 Are you sure you want to save the database?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="978"/>
+        <location filename="../MainWindow.cpp" line="1030"/>
         <source>Error checking foreign keys after table modification. The changes will be reverted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="981"/>
+        <location filename="../MainWindow.cpp" line="1033"/>
         <source>This table did not pass a foreign-key check.&lt;br/&gt;You should run &apos;Tools | Foreign-Key Check&apos; and fix the reported issues.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1005"/>
+        <location filename="../MainWindow.cpp" line="1057"/>
         <source>Edit View %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1011"/>
+        <location filename="../MainWindow.cpp" line="1063"/>
         <source>Edit Trigger %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1117"/>
+        <location filename="../MainWindow.cpp" line="1170"/>
         <source>You are already executing SQL statements. Do you want to stop them in order to execute the current statements instead? Note that this might leave the database in an inconsistent state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1166"/>
+        <location filename="../MainWindow.cpp" line="1219"/>
         <source>-- EXECUTING SELECTION IN &apos;%1&apos;
 --</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1191"/>
+        <location filename="../MainWindow.cpp" line="1244"/>
         <source>-- EXECUTING LINE IN &apos;%1&apos;
 --</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1199"/>
+        <location filename="../MainWindow.cpp" line="1252"/>
         <source>-- EXECUTING ALL IN &apos;%1&apos;
 --</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>At line %1:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
         <source>Result: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>Result: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1331"/>
+        <location filename="../MainWindow.cpp" line="1414"/>
         <source>Execution finished with errors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1333"/>
+        <location filename="../MainWindow.cpp" line="1416"/>
         <source>Execution finished without errors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1737"/>
+        <location filename="../MainWindow.cpp" line="1820"/>
         <source>Opened &apos;%1&apos; in read-only mode from recent file list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1739"/>
+        <location filename="../MainWindow.cpp" line="1822"/>
         <source>Opened &apos;%1&apos; from recent file list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1850"/>
+        <location filename="../MainWindow.cpp" line="4042"/>
+        <source>Recent Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1868"/>
         <source>&amp;%1 %2%3</source>
         <translation type="unfinished">&amp;%1 %2%3</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
+        <location filename="../WindowsJumpList.cpp" line="67"/>
+        <location filename="../WindowsJumpList.cpp" line="83"/>
         <source> (read only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1865"/>
+        <location filename="../MainWindow.cpp" line="1948"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1950"/>
+        <source>To open it, change its journal mode inside WSL first, for example by running:
+sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1963"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1965"/>
+        <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1968"/>
+        <source>Don&apos;t open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2003"/>
         <source>Open Database or Project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1866"/>
+        <location filename="../MainWindow.cpp" line="2004"/>
         <source>Attach Database...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1867"/>
+        <location filename="../MainWindow.cpp" line="2005"/>
         <source>Import CSV file(s)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2063"/>
+        <location filename="../MainWindow.cpp" line="2200"/>
+        <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2201"/>
+        <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2205"/>
         <source>Do you want to save the changes made to SQL tabs in the project file &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2106"/>
+        <location filename="../MainWindow.cpp" line="2248"/>
         <source>The statements in the tab &apos;%1&apos; are still executing. Closing the tab will stop the execution. This might leave the database in an inconsistent state. Are you sure you want to close the tab?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2755"/>
+        <location filename="../MainWindow.cpp" line="2667"/>
+        <source>You are using the latest version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2924"/>
         <source>DB file &apos;%1&apos; could not be opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2890"/>
+        <location filename="../MainWindow.cpp" line="3059"/>
         <source>This project file is using an old file format because it was created using DB Browser for SQLite version 3.10 or lower. Loading this file format is no longer fully supported. If you want to load it completely, please use DB Browser for SQLite version 3.12 to convert it to the new file format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2909"/>
+        <location filename="../MainWindow.cpp" line="3078"/>
         <source>Table &apos;%1&apos; not found; settings ignored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3243"/>
+        <location filename="../MainWindow.cpp" line="3408"/>
         <source>-- Reference to file &quot;%1&quot; (not supported by this version) --</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3259"/>
+        <location filename="../MainWindow.cpp" line="3421"/>
+        <source>Failed to save project file &apos;%1&apos;!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3437"/>
         <source>Project saved to file &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3461"/>
+        <location filename="../MainWindow.cpp" line="3480"/>
+        <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
+
+To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3647"/>
         <source>Yes. Don&apos;t ask again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3566"/>
+        <location filename="../MainWindow.cpp" line="3754"/>
         <source>This action will open a new SQL tab with the following statements for you to edit and run:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3688"/>
+        <location filename="../MainWindow.cpp" line="3876"/>
         <source>Busy (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3772"/>
+        <location filename="../MainWindow.cpp" line="3960"/>
         <source>Rename Tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3778"/>
+        <location filename="../MainWindow.cpp" line="3966"/>
         <source>Duplicate Tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3808"/>
+        <location filename="../MainWindow.cpp" line="3996"/>
         <source>Close Tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3827"/>
+        <location filename="../MainWindow.cpp" line="4015"/>
         <source>Opening &apos;%1&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3829"/>
+        <location filename="../MainWindow.cpp" line="4017"/>
         <source>There was an error opening &apos;%1&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3832"/>
+        <location filename="../MainWindow.cpp" line="4020"/>
         <source>Value is not a valid URL or filename: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1297"/>
+        <location filename="../MainWindow.cpp" line="1379"/>
         <source>%1 rows returned in %2ms</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4342,52 +4491,52 @@ Are you sure you want to save the database?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="334"/>
+        <location filename="../MainWindow.cpp" line="353"/>
         <source>Window Layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="338"/>
+        <location filename="../MainWindow.cpp" line="357"/>
         <source>Ctrl+0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="346"/>
+        <location filename="../MainWindow.cpp" line="365"/>
         <source>Simplify Window Layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="347"/>
+        <location filename="../MainWindow.cpp" line="366"/>
         <source>Alt+Shift+0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="356"/>
+        <location filename="../MainWindow.cpp" line="374"/>
         <source>Dock Windows at Bottom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="360"/>
+        <location filename="../MainWindow.cpp" line="378"/>
         <source>Dock Windows at Left Side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="364"/>
+        <location filename="../MainWindow.cpp" line="382"/>
         <source>Dock Windows at Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="727"/>
+        <location filename="../MainWindow.cpp" line="752"/>
         <source>You are still executing SQL statements. Closing the database now will stop their execution, possibly leaving the database in an inconsistent state. Are you sure you want to close the database?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1592"/>
+        <location filename="../MainWindow.cpp" line="1673"/>
         <source>Import completed. Some foreign key constraints are violated. Please fix them before saving.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../MainWindow.cpp" line="1870"/>
+        <location filename="../MainWindow.cpp" line="2008"/>
         <source>Select the action to apply to the dropped file(s). &lt;br/&gt;Note: only &apos;Import&apos; will process more than one file.</source>
         <comment>Note for translation: Although there is no %n in the original, you can use the numerus-form to adjust &apos;files(s)&apos; and remove the note when n = 1. Including %n in the translation will also work.</comment>
         <translation type="unfinished">
@@ -4397,38 +4546,38 @@ Are you sure you want to save the database?</source>
         </translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2062"/>
+        <location filename="../MainWindow.cpp" line="2204"/>
         <source>Do you want to save the changes made to SQL tabs in a new project file?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2083"/>
+        <location filename="../MainWindow.cpp" line="2225"/>
         <source>Do you want to save the changes made to the SQL file %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2378"/>
+        <location filename="../MainWindow.cpp" line="2526"/>
         <source>Could not find resource file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2708"/>
+        <location filename="../MainWindow.cpp" line="2877"/>
         <source>Choose a project file to open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3125"/>
+        <location filename="../MainWindow.cpp" line="3291"/>
         <source>Could not open project file for writing.
 Reason: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3465"/>
+        <location filename="../MainWindow.cpp" line="3651"/>
         <source>Collation needed! Proceed?</source>
         <translation type="unfinished">Потрібно виконати зіставлення! Продовжити?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3466"/>
+        <location filename="../MainWindow.cpp" line="3652"/>
         <source>A table in this database requires a special collation function &apos;%1&apos; that this application can&apos;t provide without further knowledge.
 If you choose to proceed, be aware bad things can happen to your database.
 Create a backup!</source>
@@ -4437,70 +4586,70 @@ Create a backup!</source>
 Створіть резервну копію!</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3483"/>
+        <location filename="../MainWindow.cpp" line="3669"/>
         <source>creating collation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3491"/>
+        <location filename="../MainWindow.cpp" line="3677"/>
         <source>Set a new name for the SQL tab. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3543"/>
+        <location filename="../MainWindow.cpp" line="3731"/>
         <source>Please specify the view name</source>
         <translation type="unfinished">Вкажіть ім&apos;я вигляду</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3547"/>
+        <location filename="../MainWindow.cpp" line="3735"/>
         <source>There is already an object with that name. Please choose a different name.</source>
         <translation type="unfinished">Об&apos;єкт із зазначеним ім&apos;ям уже існує. Виберіть інше ім&apos;я.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3554"/>
+        <location filename="../MainWindow.cpp" line="3742"/>
         <source>View successfully created.</source>
         <translation type="unfinished">Вигляд успішно створений.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3556"/>
+        <location filename="../MainWindow.cpp" line="3744"/>
         <source>Error creating view: %1</source>
         <translation type="unfinished">Помилка створення вигляду: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3564"/>
+        <location filename="../MainWindow.cpp" line="3752"/>
         <source>This action will open a new SQL tab for running:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3570"/>
+        <location filename="../MainWindow.cpp" line="3758"/>
         <source>Press Help for opening the corresponding SQLite reference page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1964"/>
-        <location filename="../MainWindow.cpp" line="1685"/>
+        <location filename="../MainWindow.ui" line="1791"/>
+        <location filename="../MainWindow.cpp" line="1768"/>
         <source>Delete Table</source>
         <translation>Видалити таблицю</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2000"/>
+        <location filename="../MainWindow.cpp" line="2136"/>
         <source>Setting PRAGMA values will commit your current transaction.
 Are you sure?</source>
         <translation>Встановлення значень PRAGMA завершить поточну транзакцію. Встановити значення?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1303"/>
+        <location filename="../MainWindow.cpp" line="1386"/>
         <source>Setting PRAGMA values or vacuuming will commit your current transaction.
 Are you sure?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1411"/>
+        <location filename="../MainWindow.cpp" line="1494"/>
         <source>Choose text files</source>
         <translation>Оберіть текстові файли</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1493"/>
+        <location filename="../MainWindow.cpp" line="1568"/>
         <source>Error while saving the database file. This means that not all changes to the database were saved. You need to resolve the following error first.
 
 %1</source>
@@ -4509,63 +4658,64 @@ Are you sure?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2222"/>
+        <location filename="../MainWindow.cpp" line="2368"/>
         <source>Text files(*.sql *.txt);;All files(*)</source>
         <translation>Текстові файли(*.sql *.txt);;Всі файли(*)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1677"/>
+        <location filename="../MainWindow.cpp" line="1760"/>
         <source>Modify View</source>
         <translation>Змінити вид</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1680"/>
+        <location filename="../MainWindow.cpp" line="1763"/>
         <source>Modify Trigger</source>
         <translation>Змінити тригер</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1683"/>
+        <location filename="../MainWindow.cpp" line="1766"/>
         <source>Modify Index</source>
         <translation>Змінити індекс</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1686"/>
+        <location filename="../MainWindow.cpp" line="1769"/>
         <source>Modify Table</source>
         <translation>Змінити таблицю</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2221"/>
+        <location filename="../MainWindow.cpp" line="2367"/>
         <source>Select SQL file to open</source>
         <translation>Обрати файл SQL для відкривання</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2274"/>
+        <location filename="../MainWindow.cpp" line="2420"/>
         <source>Select file name</source>
         <translation>Обрати ім&apos;я файлу</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2311"/>
+        <location filename="../MainWindow.cpp" line="2457"/>
         <source>Select extension file</source>
         <translation>Обрати розширення файлу</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2318"/>
+        <location filename="../MainWindow.cpp" line="2464"/>
         <source>Extension successfully loaded.</source>
         <translation>Розширення успішно завантажено.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2320"/>
+        <location filename="../MainWindow.cpp" line="2466"/>
         <source>Error loading extension: %1</source>
         <translation>Помилка завантаження розширення: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2474"/>
-        <location filename="../MainWindow.cpp" line="2886"/>
+        <location filename="../MainWindow.cpp" line="1967"/>
+        <location filename="../MainWindow.cpp" line="2646"/>
+        <location filename="../MainWindow.cpp" line="3055"/>
         <source>Don&apos;t show again</source>
         <translation>Не показувати наступного разу</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2477"/>
+        <location filename="../MainWindow.cpp" line="2649"/>
         <source>New version available.</source>
         <translation>Доступна нова версія.</translation>
     </message>
@@ -4754,106 +4904,116 @@ Select the axes or axes labels to drag and zoom only in that orientation.</sourc
     </message>
     <message>
         <location filename="../PlotDock.ui" line="326"/>
-        <location filename="../PlotDock.cpp" line="581"/>
+        <location filename="../PlotDock.cpp" line="604"/>
         <source>Load all data and redraw plot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="260"/>
-        <location filename="../PlotDock.cpp" line="538"/>
-        <location filename="../PlotDock.cpp" line="553"/>
+        <location filename="../PlotDock.cpp" line="282"/>
+        <location filename="../PlotDock.cpp" line="560"/>
+        <location filename="../PlotDock.cpp" line="576"/>
         <source>Row #</source>
         <translation>Рядок #</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="83"/>
+        <location filename="../PlotDock.cpp" line="85"/>
         <source>Copy</source>
         <translation type="unfinished">Копіювати</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="90"/>
+        <location filename="../PlotDock.cpp" line="92"/>
         <source>Print...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="97"/>
+        <location filename="../PlotDock.cpp" line="99"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="103"/>
+        <location filename="../PlotDock.cpp" line="105"/>
         <source>Show legend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="109"/>
+        <location filename="../PlotDock.cpp" line="111"/>
         <source>Stacked bars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="115"/>
+        <location filename="../PlotDock.cpp" line="117"/>
         <source>Fixed number format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="206"/>
+        <location filename="../PlotDock.cpp" line="128"/>
+        <source>Logarithmic scale (X)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="138"/>
+        <source>Logarithmic scale (Y)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="228"/>
         <source>Date/Time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="209"/>
+        <location filename="../PlotDock.cpp" line="231"/>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="212"/>
+        <location filename="../PlotDock.cpp" line="234"/>
         <source>Time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="215"/>
-        <location filename="../PlotDock.cpp" line="262"/>
+        <location filename="../PlotDock.cpp" line="237"/>
+        <location filename="../PlotDock.cpp" line="284"/>
         <source>Numeric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="218"/>
+        <location filename="../PlotDock.cpp" line="240"/>
         <source>Label</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="222"/>
+        <location filename="../PlotDock.cpp" line="244"/>
         <source>Invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="576"/>
+        <location filename="../PlotDock.cpp" line="599"/>
         <source>Load all data and redraw plot.
 Warning: not all data has been fetched from the table yet due to the partial fetch mechanism.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="671"/>
+        <location filename="../PlotDock.cpp" line="694"/>
         <source>Choose an axis color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="706"/>
+        <location filename="../PlotDock.cpp" line="729"/>
         <source>Choose a filename to save under</source>
         <translation>Вибрати ім&apos;я, під яким зберегти дані</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="707"/>
+        <location filename="../PlotDock.cpp" line="730"/>
         <source>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;All Files(*)</source>
         <translation>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;Всі файли(*)</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="743"/>
+        <location filename="../PlotDock.cpp" line="766"/>
         <source>There are curves in this plot and the selected line style can only be applied to graphs sorted by X. Either sort the table or query by X to remove curves or select one of the styles supported by curves: None or Line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="861"/>
+        <location filename="../PlotDock.cpp" line="884"/>
         <source>Loading all remaining data for this table took %1ms.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4866,37 +5026,39 @@ Warning: not all data has been fetched from the table yet due to the partial fet
         <translation>Налаштування</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="621"/>
+        <location filename="../PreferencesDialog.ui" line="649"/>
         <source>&amp;Database</source>
         <translation>&amp;База даних</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="632"/>
+        <location filename="../PreferencesDialog.ui" line="660"/>
         <source>Database &amp;encoding</source>
         <translation>&amp;Кодування бази даних</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="642"/>
+        <location filename="../PreferencesDialog.ui" line="670"/>
         <source>Open databases with foreign keys enabled.</source>
         <translation>Відкривати бази даних з увімкненими зовнішніми ключами.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="645"/>
+        <location filename="../PreferencesDialog.ui" line="673"/>
         <source>&amp;Foreign keys</source>
         <translation>&amp;Зовнішні ключі</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="348"/>
-        <location filename="../PreferencesDialog.ui" line="368"/>
-        <location filename="../PreferencesDialog.ui" line="610"/>
-        <location filename="../PreferencesDialog.ui" line="701"/>
-        <location filename="../PreferencesDialog.ui" line="708"/>
-        <location filename="../PreferencesDialog.ui" line="1607"/>
-        <location filename="../PreferencesDialog.ui" line="1693"/>
+        <location filename="../PreferencesDialog.ui" line="238"/>
+        <location filename="../PreferencesDialog.ui" line="587"/>
+        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="732"/>
+        <location filename="../PreferencesDialog.ui" line="739"/>
+        <location filename="../PreferencesDialog.ui" line="786"/>
+        <location filename="../PreferencesDialog.ui" line="809"/>
         <location filename="../PreferencesDialog.ui" line="1713"/>
-        <location filename="../PreferencesDialog.ui" line="1733"/>
-        <location filename="../PreferencesDialog.ui" line="1753"/>
-        <location filename="../PreferencesDialog.ui" line="1773"/>
+        <location filename="../PreferencesDialog.ui" line="1799"/>
+        <location filename="../PreferencesDialog.ui" line="1819"/>
+        <location filename="../PreferencesDialog.ui" line="1839"/>
+        <location filename="../PreferencesDialog.ui" line="1859"/>
+        <location filename="../PreferencesDialog.ui" line="1879"/>
         <source>enabled</source>
         <translation>увімкнені</translation>
     </message>
@@ -4907,8 +5069,6 @@ Warning: not all data has been fetched from the table yet due to the partial fet
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="85"/>
-        <location filename="../PreferencesDialog.ui" line="1971"/>
-        <location filename="../PreferencesDialog.ui" line="2094"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -4938,363 +5098,358 @@ Warning: not all data has been fetched from the table yet due to the partial fet
         <translation>&amp;Мова</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="128"/>
+        <location filename="../PreferencesDialog.ui" line="248"/>
         <source>Toolbar style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="160"/>
-        <location filename="../PreferencesDialog.ui" line="210"/>
-        <location filename="../PreferencesDialog.ui" line="260"/>
-        <location filename="../PreferencesDialog.ui" line="310"/>
-        <location filename="../PreferencesDialog.ui" line="466"/>
+        <location filename="../PreferencesDialog.ui" line="293"/>
+        <location filename="../PreferencesDialog.ui" line="356"/>
+        <location filename="../PreferencesDialog.ui" line="419"/>
+        <location filename="../PreferencesDialog.ui" line="482"/>
+        <location filename="../PreferencesDialog.ui" line="545"/>
         <source>Only display the icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="165"/>
-        <location filename="../PreferencesDialog.ui" line="215"/>
-        <location filename="../PreferencesDialog.ui" line="265"/>
-        <location filename="../PreferencesDialog.ui" line="315"/>
-        <location filename="../PreferencesDialog.ui" line="471"/>
+        <location filename="../PreferencesDialog.ui" line="298"/>
+        <location filename="../PreferencesDialog.ui" line="361"/>
+        <location filename="../PreferencesDialog.ui" line="424"/>
+        <location filename="../PreferencesDialog.ui" line="487"/>
+        <location filename="../PreferencesDialog.ui" line="550"/>
         <source>Only display the text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="170"/>
-        <location filename="../PreferencesDialog.ui" line="220"/>
-        <location filename="../PreferencesDialog.ui" line="270"/>
-        <location filename="../PreferencesDialog.ui" line="320"/>
-        <location filename="../PreferencesDialog.ui" line="476"/>
+        <location filename="../PreferencesDialog.ui" line="303"/>
+        <location filename="../PreferencesDialog.ui" line="366"/>
+        <location filename="../PreferencesDialog.ui" line="429"/>
+        <location filename="../PreferencesDialog.ui" line="492"/>
+        <location filename="../PreferencesDialog.ui" line="555"/>
         <source>The text appears beside the icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="175"/>
-        <location filename="../PreferencesDialog.ui" line="225"/>
-        <location filename="../PreferencesDialog.ui" line="275"/>
-        <location filename="../PreferencesDialog.ui" line="325"/>
-        <location filename="../PreferencesDialog.ui" line="481"/>
+        <location filename="../PreferencesDialog.ui" line="308"/>
+        <location filename="../PreferencesDialog.ui" line="371"/>
+        <location filename="../PreferencesDialog.ui" line="434"/>
+        <location filename="../PreferencesDialog.ui" line="497"/>
+        <location filename="../PreferencesDialog.ui" line="560"/>
         <source>The text appears under the icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="180"/>
-        <location filename="../PreferencesDialog.ui" line="230"/>
-        <location filename="../PreferencesDialog.ui" line="280"/>
-        <location filename="../PreferencesDialog.ui" line="330"/>
-        <location filename="../PreferencesDialog.ui" line="486"/>
+        <location filename="../PreferencesDialog.ui" line="313"/>
+        <location filename="../PreferencesDialog.ui" line="376"/>
+        <location filename="../PreferencesDialog.ui" line="439"/>
+        <location filename="../PreferencesDialog.ui" line="502"/>
+        <location filename="../PreferencesDialog.ui" line="565"/>
         <source>Follow the style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="358"/>
+        <location filename="../PreferencesDialog.ui" line="597"/>
         <source>Automatic &amp;updates</source>
         <translation>&amp;Стежити за оновленнями</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="375"/>
+        <location filename="../PreferencesDialog.ui" line="631"/>
         <source>DB file extensions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="385"/>
+        <location filename="../PreferencesDialog.ui" line="641"/>
         <source>Manage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="746"/>
+        <location filename="../PreferencesDialog.ui" line="820"/>
         <source>SQ&amp;L to execute after opening database</source>
         <translation>SQ&amp;L,який треба виконання після відкривання бази даних</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="775"/>
+        <location filename="../PreferencesDialog.ui" line="849"/>
         <source>Data &amp;Browser</source>
         <translation>Оглядач &amp;даних</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="655"/>
+        <location filename="../PreferencesDialog.ui" line="683"/>
         <source>Remove line breaks in schema &amp;view</source>
         <translation>Видалити розрив рядка в &amp;схемі даних</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="338"/>
-        <source>Show remote options</source>
-        <translation>Показати віддалені опції</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="665"/>
+        <location filename="../PreferencesDialog.ui" line="693"/>
         <source>Prefetch block si&amp;ze</source>
         <translation>Розмір блоку &amp;вибірки</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="675"/>
+        <location filename="../PreferencesDialog.ui" line="703"/>
         <source>Default field type</source>
         <translation>Тип даних за замовчуванням</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="789"/>
+        <location filename="../PreferencesDialog.ui" line="863"/>
         <source>Font</source>
         <translation>Шрифт</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="798"/>
+        <location filename="../PreferencesDialog.ui" line="872"/>
         <source>&amp;Font</source>
         <translation>&amp;Шрифт</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1179"/>
+        <location filename="../PreferencesDialog.ui" line="1253"/>
         <source>Content</source>
         <translation>Вміст</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1185"/>
+        <location filename="../PreferencesDialog.ui" line="1259"/>
         <source>Symbol limit in cell</source>
         <translation>Кількість символів у осередку</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="865"/>
+        <location filename="../PreferencesDialog.ui" line="939"/>
         <source>NULL</source>
         <translation>NULL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="895"/>
+        <location filename="../PreferencesDialog.ui" line="969"/>
         <source>Regular</source>
         <translation>Звичайні</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="875"/>
+        <location filename="../PreferencesDialog.ui" line="949"/>
         <source>Binary</source>
         <translation>Двійкові дані</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1475"/>
+        <location filename="../PreferencesDialog.ui" line="1572"/>
         <source>Background</source>
         <translation>Фон</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1261"/>
+        <location filename="../PreferencesDialog.ui" line="1358"/>
         <source>Filters</source>
         <translation>Фільтри</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1195"/>
+        <location filename="../PreferencesDialog.ui" line="1269"/>
         <source>Threshold for completion and calculation on selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1205"/>
+        <location filename="../PreferencesDialog.ui" line="1279"/>
         <source>Show images in cell</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1245"/>
+        <location filename="../PreferencesDialog.ui" line="1335"/>
         <source>Enable this option to show a preview of BLOBs containing image data in the cells. This can affect the performance of the data browser, however.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1290"/>
+        <location filename="../PreferencesDialog.ui" line="1387"/>
         <source>Escape character</source>
         <translation>Символ екранування</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1270"/>
+        <location filename="../PreferencesDialog.ui" line="1367"/>
         <source>Delay time (&amp;ms)</source>
         <translation>Час затримки (&amp;мс)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1280"/>
+        <location filename="../PreferencesDialog.ui" line="1377"/>
         <source>Set the waiting time before a new filter value is applied. Can be set to 0 for disabling waiting.</source>
         <translation>Час затримки перед застосуванням нового фільтра. Нульове значення припиняє очікування.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1313"/>
+        <location filename="../PreferencesDialog.ui" line="1410"/>
         <source>&amp;SQL</source>
         <translation>Р&amp;едактор SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1331"/>
+        <location filename="../PreferencesDialog.ui" line="1428"/>
         <source>Context</source>
         <translation>Контекст</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1336"/>
+        <location filename="../PreferencesDialog.ui" line="1433"/>
         <source>Colour</source>
         <translation>Колір</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1341"/>
+        <location filename="../PreferencesDialog.ui" line="1438"/>
         <source>Bold</source>
         <translation>Жирний</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1346"/>
+        <location filename="../PreferencesDialog.ui" line="1443"/>
         <source>Italic</source>
         <translation>Курсив</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1351"/>
+        <location filename="../PreferencesDialog.ui" line="1448"/>
         <source>Underline</source>
         <translation>Підкреслення</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1359"/>
+        <location filename="../PreferencesDialog.ui" line="1456"/>
         <source>Keyword</source>
         <translation>Ключове слово</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1379"/>
+        <location filename="../PreferencesDialog.ui" line="1476"/>
         <source>Function</source>
         <translation>Функція</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1387"/>
+        <location filename="../PreferencesDialog.ui" line="1484"/>
         <source>Table</source>
         <translation>Таблиця</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1407"/>
+        <location filename="../PreferencesDialog.ui" line="1504"/>
         <source>Comment</source>
         <translation>Коментар</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1427"/>
+        <location filename="../PreferencesDialog.ui" line="1524"/>
         <source>Identifier</source>
         <translation>Ідентифікатор</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1447"/>
+        <location filename="../PreferencesDialog.ui" line="1544"/>
         <source>String</source>
         <translation>Рядок</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1467"/>
+        <location filename="../PreferencesDialog.ui" line="1564"/>
         <source>Current line</source>
         <translation>Поточна рядок</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1532"/>
+        <location filename="../PreferencesDialog.ui" line="1629"/>
         <source>SQL &amp;editor font size</source>
         <translation>Розмір шрифту в &amp;редакторі SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1571"/>
+        <location filename="../PreferencesDialog.ui" line="1674"/>
         <source>Tab size</source>
         <translation>Розмір табуляції</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1517"/>
+        <location filename="../PreferencesDialog.ui" line="1614"/>
         <source>SQL editor &amp;font</source>
         <translation>&amp;Шрифт у редакторі SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1720"/>
+        <location filename="../PreferencesDialog.ui" line="1826"/>
         <source>Error indicators</source>
         <translation>Індикатори помилок</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1740"/>
+        <location filename="../PreferencesDialog.ui" line="1846"/>
         <source>Hori&amp;zontal tiling</source>
         <translation>Гори&amp;зонтальний розподіл</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1750"/>
+        <location filename="../PreferencesDialog.ui" line="1856"/>
         <source>If enabled the SQL code editor and the result table view are shown side by side instead of one over the other.</source>
         <translation>Якщо ця опція увімкнена, то SQL редактор і результат запиту будуть розташовані поруч по горизонталі.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1683"/>
+        <location filename="../PreferencesDialog.ui" line="1789"/>
         <source>Code co&amp;mpletion</source>
         <translation>Авто&amp;доповнення коду</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="392"/>
+        <location filename="../PreferencesDialog.ui" line="258"/>
         <source>Main Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="405"/>
+        <location filename="../PreferencesDialog.ui" line="321"/>
         <source>Database Structure</source>
         <translation type="unfinished">Структура БД</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="418"/>
+        <location filename="../PreferencesDialog.ui" line="384"/>
         <source>Browse Data</source>
         <translation type="unfinished">Переглянути дані</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="431"/>
+        <location filename="../PreferencesDialog.ui" line="447"/>
         <source>Execute SQL</source>
         <translation type="unfinished">Виконати SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="494"/>
+        <location filename="../PreferencesDialog.ui" line="510"/>
         <source>Edit Database Cell</source>
         <translation type="unfinished"> Редагування комірки БД</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="513"/>
+        <location filename="../PreferencesDialog.ui" line="144"/>
         <source>When this value is changed, all the other color preferences are also set to matching colors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="532"/>
+        <location filename="../PreferencesDialog.ui" line="163"/>
         <source>Follow the desktop style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="537"/>
+        <location filename="../PreferencesDialog.ui" line="168"/>
         <source>Dark style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="550"/>
+        <location filename="../PreferencesDialog.ui" line="128"/>
         <source>Application style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="560"/>
+        <location filename="../PreferencesDialog.ui" line="181"/>
         <source>This sets the font size for all UI elements which do not have their own font size option.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="563"/>
+        <location filename="../PreferencesDialog.ui" line="184"/>
         <source>Font size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="576"/>
+        <location filename="../PreferencesDialog.ui" line="197"/>
         <source>Max Recent Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="596"/>
+        <location filename="../PreferencesDialog.ui" line="573"/>
         <source>Prompt to save SQL tabs
 in new project file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="584"/>
         <source>If this is turned on, then changes to the SQL editor generate a save a project confirmation dialog when closing the SQL editor tab.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="698"/>
+        <location filename="../PreferencesDialog.ui" line="729"/>
         <source>When enabled, the line breaks in the Schema column of the DB Structure tab, dock and printed output are removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="729"/>
+        <location filename="../PreferencesDialog.ui" line="760"/>
         <source>Database structure font size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="821"/>
+        <location filename="../PreferencesDialog.ui" line="895"/>
         <source>Font si&amp;ze</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1225"/>
+        <location filename="../PreferencesDialog.ui" line="1312"/>
         <source>This is the maximum number of items allowed for some computationally expensive functionalities to be enabled:
 Maximum number of rows in a table for enabling the value completion based on current values in the column.
 Maximum number of indexes in a selection for calculating sum and average.
@@ -5302,385 +5457,331 @@ Can be set to 0 for disabling the functionalities.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1231"/>
+        <location filename="../PreferencesDialog.ui" line="1318"/>
         <source>This is the maximum number of rows in a table for enabling the value completion based on current values in the column.
 Can be set to 0 for disabling completion.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="840"/>
+        <location filename="../PreferencesDialog.ui" line="914"/>
         <source>Field display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="542"/>
+        <location filename="../PreferencesDialog.ui" line="173"/>
         <source>Light style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="852"/>
+        <location filename="../PreferencesDialog.ui" line="224"/>
+        <source>Read-only Recent File
+Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="235"/>
+        <source>Enable the keyboard shortcuts for opening recent files toggling the read-only mode. Turn this off if Ctrl+Shift+number is ambiguous with your keyboard layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="773"/>
+        <source>When the database is open in readonly mode, watch the database file and refresh when it is updated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="776"/>
+        <source>&amp;When readonly, refresh on changed file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="796"/>
+        <source>When enabled, DB4S searches parent folders for .db4s.env files, which can slow down opening encrypted databases.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="799"/>
+        <source>Search parent folders for .db4s.env SQLCipher passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="926"/>
         <source>Displayed &amp;text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="885"/>
+        <location filename="../PreferencesDialog.ui" line="959"/>
         <source>Formatted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="908"/>
-        <location filename="../PreferencesDialog.ui" line="927"/>
-        <location filename="../PreferencesDialog.ui" line="962"/>
-        <location filename="../PreferencesDialog.ui" line="997"/>
-        <location filename="../PreferencesDialog.ui" line="1016"/>
-        <location filename="../PreferencesDialog.ui" line="1035"/>
-        <location filename="../PreferencesDialog.ui" line="1054"/>
-        <location filename="../PreferencesDialog.ui" line="1073"/>
+        <location filename="../PreferencesDialog.ui" line="982"/>
+        <location filename="../PreferencesDialog.ui" line="1001"/>
+        <location filename="../PreferencesDialog.ui" line="1036"/>
+        <location filename="../PreferencesDialog.ui" line="1071"/>
+        <location filename="../PreferencesDialog.ui" line="1090"/>
+        <location filename="../PreferencesDialog.ui" line="1109"/>
+        <location filename="../PreferencesDialog.ui" line="1128"/>
+        <location filename="../PreferencesDialog.ui" line="1147"/>
         <source>Click to set this color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="949"/>
+        <location filename="../PreferencesDialog.ui" line="1023"/>
         <source>Text color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="984"/>
+        <location filename="../PreferencesDialog.ui" line="1058"/>
         <source>Background color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1118"/>
-        <location filename="../PreferencesDialog.ui" line="1139"/>
+        <location filename="../PreferencesDialog.ui" line="1192"/>
+        <location filename="../PreferencesDialog.ui" line="1213"/>
         <source>Preview only (N/A)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1483"/>
+        <location filename="../PreferencesDialog.ui" line="1289"/>
+        <source>Enable word wrap in cell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1342"/>
+        <source>Enable this option to turn on word wrap in the cells.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1580"/>
         <source>Foreground</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1491"/>
+        <location filename="../PreferencesDialog.ui" line="1588"/>
         <source>Selection background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1499"/>
+        <location filename="../PreferencesDialog.ui" line="1596"/>
         <source>Selection foreground</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1507"/>
+        <location filename="../PreferencesDialog.ui" line="1604"/>
         <source>Highlight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1554"/>
+        <location filename="../PreferencesDialog.ui" line="1654"/>
         <source>SQL &amp;results font size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1594"/>
+        <location filename="../PreferencesDialog.ui" line="1700"/>
         <source>Use tabs for indentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1604"/>
+        <location filename="../PreferencesDialog.ui" line="1710"/>
         <source>When set, the Tab key will insert tab and space characters for indentation. Otherwise, just spaces will be used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1614"/>
+        <location filename="../PreferencesDialog.ui" line="1720"/>
         <source>&amp;Wrap lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1625"/>
+        <location filename="../PreferencesDialog.ui" line="1731"/>
         <source>Never</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1630"/>
+        <location filename="../PreferencesDialog.ui" line="1736"/>
         <source>At word boundaries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1635"/>
+        <location filename="../PreferencesDialog.ui" line="1741"/>
         <source>At character boundaries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1640"/>
+        <location filename="../PreferencesDialog.ui" line="1746"/>
         <source>At whitespace boundaries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1648"/>
+        <location filename="../PreferencesDialog.ui" line="1754"/>
         <source>&amp;Quotes for identifiers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1658"/>
+        <location filename="../PreferencesDialog.ui" line="1764"/>
         <source>Choose the quoting mechanism used by the application for identifiers in SQL code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1665"/>
+        <location filename="../PreferencesDialog.ui" line="1771"/>
         <source>&quot;Double quotes&quot; - Standard SQL (recommended)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1670"/>
+        <location filename="../PreferencesDialog.ui" line="1776"/>
         <source>`Grave accents` - Traditional MySQL quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1675"/>
+        <location filename="../PreferencesDialog.ui" line="1781"/>
         <source>[Square brackets] - Traditional MS SQL Server quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1700"/>
+        <location filename="../PreferencesDialog.ui" line="1806"/>
         <source>Keywords in &amp;UPPER CASE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1710"/>
+        <location filename="../PreferencesDialog.ui" line="1816"/>
         <source>When set, the SQL keywords are completed in UPPER CASE letters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1730"/>
+        <location filename="../PreferencesDialog.ui" line="1836"/>
         <source>When set, the SQL code lines that caused errors during the last execution are highlighted and the results frame indicates the error in the background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1760"/>
+        <location filename="../PreferencesDialog.ui" line="1866"/>
         <source>Close button on tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1770"/>
+        <location filename="../PreferencesDialog.ui" line="1876"/>
         <source>If enabled, SQL editor tabs will have a close button. In any case, you can use the contextual menu or the keyboard shortcut to close them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1783"/>
+        <location filename="../PreferencesDialog.ui" line="1889"/>
         <source>&amp;Extensions</source>
         <translation>Р&amp;озширення</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1789"/>
+        <location filename="../PreferencesDialog.ui" line="1895"/>
         <source>Select extensions to load for every database:</source>
         <translation>Оберіть розширення, щоб завантажувати їх для кожної бази даних:</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1813"/>
+        <location filename="../PreferencesDialog.ui" line="1919"/>
         <source>Add extension</source>
         <translation>Додати розширення</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1824"/>
+        <location filename="../PreferencesDialog.ui" line="1930"/>
         <source>Remove extension</source>
         <translation>Видалити розширення</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1852"/>
+        <location filename="../PreferencesDialog.ui" line="1958"/>
         <source>Select built-in extensions to load for every database:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1866"/>
+        <location filename="../PreferencesDialog.ui" line="1972"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;While supporting the REGEXP operator SQLite doesn&apos;t implement any regular expression&lt;br/&gt;algorithm but calls back the running application. DB Browser for SQLite implements this&lt;br/&gt;algorithm for you to let you use REGEXP out of the box. However, as there are multiple possible&lt;br/&gt;implementations of this and you might want to use another one, you&apos;re free to disable the&lt;br/&gt;application&apos;s implementation and load your own by using an extension. Requires restart of the application.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Оглядач для SQLite дає змогу використовувати оператор REGEXP &apos;з коробки&apos;. Але попри&lt;br/&gt;це, можливі кілька різних варіантів реалізацій цього оператора й Ви вільні&lt;br/&gt;у виборі, який саме використовувати. Можна відімкнути нашу реалізацію та використовувати іншу -&lt;br/&gt;шляхом завантаження відповідного розширення. В цьому випадку потрібно перезавантажити програму.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1876"/>
+        <location filename="../PreferencesDialog.ui" line="1982"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite provides an SQL function for loading extensions from a shared library file. Activate this if you want to use the &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; function from SQL code.&lt;/p&gt;&lt;p&gt;For security reasons, extension loading is turned off by default and must be enabled through this setting. You can always load extensions through the GUI, even though this option is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1879"/>
+        <location filename="../PreferencesDialog.ui" line="1985"/>
         <source>Allow loading extensions from SQL code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2063"/>
-        <source>Clone databases into</source>
-        <translation>Клонувати бази даних до</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2103"/>
+        <location filename="../PreferencesDialog.ui" line="614"/>
         <source>Proxy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2113"/>
+        <location filename="../PreferencesDialog.ui" line="624"/>
         <source>Configure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2128"/>
+        <location filename="../PreferencesDialog.ui" line="1998"/>
         <source>Export Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2135"/>
+        <location filename="../PreferencesDialog.ui" line="2005"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1869"/>
+        <location filename="../PreferencesDialog.ui" line="1975"/>
         <source>Disable Regular Expression extension</source>
         <translation>Відімкнути розширення Регулярних Виразів</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1887"/>
-        <source>Remote</source>
-        <translation> Віддалений сервер</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1998"/>
-        <source>CA certificates</source>
-        <translation>СА-сертифікати</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1927"/>
-        <location filename="../PreferencesDialog.ui" line="2023"/>
-        <source>Subject CN</source>
-        <translation type="unfinished">Об&apos;єкт CN</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2026"/>
-        <source>Common Name</source>
-        <translation>Звичайне ім&apos;я</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2031"/>
-        <source>Subject O</source>
-        <translation>Об&apos;єкт O</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2034"/>
-        <source>Organization</source>
-        <translation>Організація</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1943"/>
-        <location filename="../PreferencesDialog.ui" line="2039"/>
-        <source>Valid from</source>
-        <translation>Дійсний з</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1948"/>
-        <location filename="../PreferencesDialog.ui" line="2044"/>
-        <source>Valid to</source>
-        <translation>Дійсний до</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1953"/>
-        <location filename="../PreferencesDialog.ui" line="2049"/>
-        <source>Serial number</source>
-        <translation>Серійний номер</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1897"/>
-        <source>Your certificates</source>
-        <translation>Ваш сертифікат</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1922"/>
-        <source>File</source>
-        <translation> Файл</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1930"/>
-        <source>Subject Common Name</source>
-        <translation>Звичайне ім&apos;я об&apos;єкта</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1935"/>
-        <source>Issuer CN</source>
-        <translation>Розповсюдник CN</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1938"/>
-        <source>Issuer Common Name</source>
-        <translation>Звичайне ім&apos;я розповсюдника</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="76"/>
-        <location filename="../PreferencesDialog.cpp" line="740"/>
+        <location filename="../PreferencesDialog.cpp" line="73"/>
         <source>Choose a directory</source>
         <translation>Оберіть каталог</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="356"/>
-        <location filename="../PreferencesDialog.cpp" line="815"/>
+        <location filename="../PreferencesDialog.cpp" line="264"/>
+        <location filename="../PreferencesDialog.cpp" line="634"/>
         <source>The language will change after you restart the application.</source>
         <translation>Мова зміниться після перезапуску програми.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="437"/>
+        <location filename="../PreferencesDialog.cpp" line="346"/>
         <source>Select extension file</source>
         <translation>Обираємо файл розширення</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="438"/>
+        <location filename="../PreferencesDialog.cpp" line="347"/>
         <source>Extensions(*.so *.dylib *.dll);;All files(*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="666"/>
-        <source>Import certificate file</source>
-        <translation>Імпортувати файл сертифіката</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="674"/>
-        <source>No certificates found in this file.</source>
-        <translation>Для цього файлу не знайдено сертифікатів.</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="691"/>
-        <source>Are you sure you want do remove this certificate? All certificate data will be deleted from the application settings!</source>
-        <translation>Ви впевнені, що хочете видалити цей сертифікат? Всі дані сертифіката видаляться з налаштувань програми!</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="777"/>
+        <location filename="../PreferencesDialog.cpp" line="596"/>
         <source>Are you sure you want to clear all the saved settings?
 All your preferences will be lost and default values will be used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
         <source>Save Settings File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Initialization File (*.ini)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="799"/>
+        <location filename="../PreferencesDialog.cpp" line="618"/>
         <source>The settings file has been saved in location :
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Open Settings File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="812"/>
+        <location filename="../PreferencesDialog.cpp" line="631"/>
         <source>The settings file was loaded properly.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="819"/>
+        <location filename="../PreferencesDialog.cpp" line="638"/>
         <source>The selected settings file is not a normal settings file.
 Please check again.</source>
         <translation type="unfinished"></translation>
@@ -5747,39 +5848,39 @@ Please check again.</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="132"/>
+        <location filename="../ImportCsvDialog.cpp" line="136"/>
         <source>Error importing data</source>
         <translation>Помилка імпортування даних</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="134"/>
+        <location filename="../ImportCsvDialog.cpp" line="138"/>
         <source> from record number %1</source>
         <translation> з запису номер %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="135"/>
+        <location filename="../ImportCsvDialog.cpp" line="139"/>
         <source>.
 %1</source>
         <translation>.
 %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="147"/>
+        <location filename="../ImportCsvDialog.cpp" line="151"/>
         <source>Importing CSV file...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="148"/>
+        <location filename="../ImportCsvDialog.cpp" line="152"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../FileDialog.cpp" line="82"/>
+        <location filename="../FileDialog.cpp" line="87"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings.cpp" line="267"/>
+        <location filename="../Settings.cpp" line="283"/>
         <source>SQLite database files (*.db *.sqlite *.sqlite3 *.db3)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5885,576 +5986,34 @@ Please check again.</source>
     </message>
 </context>
 <context>
-    <name>QsciCommand</name>
-    <message>
-        <source>Paste</source>
-        <translation type="obsolete">Вставити</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">Скасувати</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerCPP</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">За замовчуванням</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Ключове слово</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Ідентифікатор</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJSON</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">За замовчуванням</translation>
-    </message>
-    <message>
-        <source>String</source>
-        <translation type="obsolete">Рядок</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerPython</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">За замовчуванням</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Коментар</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Ключове слово</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Ідентифікатор</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerSQL</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">За замовчуванням</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Коментар</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Ключове слово</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Ідентифікатор</translation>
-    </message>
-</context>
-<context>
-    <name>QsciScintilla</name>
-    <message>
-        <source>Select All</source>
-        <translation type="obsolete">Обрати все</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteCommitsModel</name>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Commit ID</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Message</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Author</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Size</source>
-        <translation type="unfinished">Розмір</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="65"/>
-        <source>Authored and committed by %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="67"/>
-        <source>Authored by %1, committed by %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDatabase</name>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="56"/>
-        <source>Error opening local databases list.
-%1</source>
-        <translation>Помилка відкривання списку локальних баз даних.
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="74"/>
-        <source>Error creating local databases list.
-%1</source>
-        <translation type="unfinished">Помилка створення списку локальних баз даних.
-%1</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDock</name>
-    <message>
-        <location filename="../RemoteDock.ui" line="14"/>
-        <source>Remote</source>
-        <translation>Віддалений</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="147"/>
-        <source>Local</source>
-        <translation>Локальний</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="53"/>
-        <source>Identity</source>
-        <translation>Ідентичний</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="83"/>
-        <source>Push currently opened database to server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="86"/>
-        <source>Upload</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="106"/>
-        <source>DBHub.io</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="139"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In this pane, remote databases from dbhub.io website can be added to DB Browser for SQLite. First you need an identity:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Login to the dbhub.io website (use your GitHub credentials or whatever you want)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click the button to &amp;quot;Generate client certificate&amp;quot; (that&apos;s your identity). That&apos;ll give you a certificate file (save it to your local disk).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Go to the Remote tab in DB Browser for SQLite Preferences. Click the button to add a new certificate to DB Browser for SQLite and choose the just downloaded certificate file.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Now the Remote panel shows your identity and you can add remote databases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="173"/>
-        <source>Current Database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="231"/>
-        <source>Clone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="240"/>
-        <source>&amp;User</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="257"/>
-        <source>&amp;Database</source>
-        <translation type="unfinished">&amp;База даних</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="274"/>
-        <source>Branch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="294"/>
-        <source>Commits</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="314"/>
-        <source>Commits for</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="390"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You are currently using a built-in, read-only identity. For uploading your database, you need to configure and use your DBHub.io account.&lt;/p&gt;&lt;p&gt;No DBHub.io account yet? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;Create one now&lt;/span&gt;&lt;/a&gt; and import your certificate &lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt; to share your databases.&lt;/p&gt;&lt;p&gt;For online help visit &lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="400"/>
-        <source>Back</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="445"/>
-        <source>Delete Database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="448"/>
-        <source>Delete the local clone of this database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="457"/>
-        <source>Open in Web Browser</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="460"/>
-        <source>Open the web page for the current database in your browser</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="469"/>
-        <source>Clone from Link</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="472"/>
-        <source>Use this to download a remote database for local editing using a URL as provided on the web page of the database.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="481"/>
-        <source>Refresh</source>
-        <translation type="unfinished">Оновити</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="484"/>
-        <source>Reload all data and update the views</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="493"/>
-        <source>Clone Database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="508"/>
-        <source>Open Database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="511"/>
-        <source>Open the local copy of this database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="522"/>
-        <source>Check out Commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="525"/>
-        <source>Download and open this specific commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="540"/>
-        <source>Check out Latest Commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="543"/>
-        <source>Check out the latest commit of the current branch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="548"/>
-        <source>Save Revision to File</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="551"/>
-        <source>Saves the selected revision of the database to another file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="560"/>
-        <source>Upload Database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="563"/>
-        <source>Upload this database as a new commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="151"/>
-        <source>Select an identity to connect</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="163"/>
-        <source>Public</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="216"/>
-        <source>This downloads a database from a remote server for local editing.
-Please enter the URL to clone from. You can generate this URL by
-clicking the &apos;Clone Database in DB4S&apos; button on the web page
-of the database.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="231"/>
-        <source>Invalid URL: The host name does not match the host name of the current identity.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="236"/>
-        <source>Invalid URL: No branch name specified.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="241"/>
-        <source>Invalid URL: No commit ID specified.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="289"/>
-        <source>You have modified the local clone of the database. Fetching this commit overrides these local changes.
-Are you sure you want to proceed?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="333"/>
-        <source>The database has unsaved changes. Are you sure you want to push it before saving?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="543"/>
-        <source>The database you are trying to delete is currently opened. Please close it before deleting.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="549"/>
-        <source>This deletes the local version of this database with all the changes you have not committed yet. Are you sure you want to delete this database?</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RemoteLocalFilesModel</name>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Name</source>
-        <translation type="unfinished">Ім&apos;я</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Branch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Last modified</source>
-        <translation type="unfinished">Востаннє змінений</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Size</source>
-        <translation type="unfinished">Розмір</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>File</source>
-        <translation type="unfinished"> Файл</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteModel</name>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Name</source>
-        <translation>Ім&apos;я</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Last modified</source>
-        <translation>Востаннє змінений</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Size</source>
-        <translation>Розмір</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Commit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="231"/>
-        <source>Size: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="232"/>
-        <source>Last Modified: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="233"/>
-        <source>Licence: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="234"/>
-        <source>Default Branch: </source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>RemoteNetwork</name>
     <message>
-        <location filename="../RemoteNetwork.cpp" line="210"/>
-        <source>Choose a location to save the file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="244"/>
+        <location filename="../RemoteNetwork.cpp" line="143"/>
         <source>Error opening remote file at %1.
 %2</source>
         <translation type="unfinished">Помилка під час відкривання віддаленого файлу %1.
 %2</translation>
     </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="323"/>
-        <source>Error: Invalid client certificate specified.</source>
-        <translation type="unfinished">Помилка: Вказано неправильний сертифікат клієнта.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="335"/>
-        <source>Please enter the passphrase for this client certificate in order to authenticate.</source>
-        <translation type="unfinished">Будь ласка, введіть парольну фразу для цього сертифіката клієнта, для автентифікації</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="362"/>
-        <source>Cancel</source>
-        <translation type="unfinished">Скасувати</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="367"/>
-        <source>Uploading remote database to
-%1</source>
-        <translation type="unfinished">Вивантаження віддаленої бази даних до
-%1. {1?}</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="369"/>
-        <source>Downloading remote database from
-%1</source>
-        <translation type="unfinished">Завантаження віддаленої бази даних із
-%1. {1?}</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="450"/>
-        <source>Error: Cannot open the file for sending.</source>
-        <translation type="unfinished">Помилка: Неможливо відкрити файл для відправлення.</translation>
-    </message>
-</context>
-<context>
-    <name>RemotePushDialog</name>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="14"/>
-        <source>Push database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="22"/>
-        <source>Database na&amp;me to push to</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="39"/>
-        <source>Commit message</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="63"/>
-        <source>Database licence</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="83"/>
-        <source>Public</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="96"/>
-        <source>Branch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="116"/>
-        <source>Force push</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="129"/>
-        <source>Username</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="73"/>
-        <source>Database will be public. Everyone has read access to it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="75"/>
-        <source>Database will be private. Only you have access to it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="79"/>
-        <source>Use with care. This can cause remote commits to be deleted.</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>RunSql</name>
     <message>
-        <location filename="../RunSql.cpp" line="139"/>
+        <location filename="../RunSql.cpp" line="160"/>
         <source>Execution aborted by user</source>
         <translation type="unfinished">Виконання скасовано користувачем</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="220"/>
+        <location filename="../RunSql.cpp" line="243"/>
         <source>, %1 rows affected</source>
         <translation type="unfinished">, %1 рядків постраждало</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="234"/>
+        <location filename="../RunSql.cpp" line="257"/>
         <source>query executed successfully. Took %1ms%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="320"/>
+        <location filename="../RunSql.cpp" line="347"/>
         <source>executing query</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6648,52 +6207,52 @@ Are you sure you want to proceed?</source>
         <translation>(X,Y,...) Функція coalesce() повертає копію першого аргументу не-NULL, якщо такого немає, то повертає NULL</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <location filename="../SqlUiLexer.cpp" line="87"/>
         <source>(X,Y) The ifnull() function returns a copy of its first non-NULL argument, or NULL if both arguments are NULL.</source>
         <translation>(X,Y) Функція ifnull() повертає копію першого аргументу не-NULL, або якщо обидва аргумента NULL, то повертає NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <location filename="../SqlUiLexer.cpp" line="88"/>
         <source>(X,Y) The instr(X,Y) function finds the first occurrence of string Y within string X and returns the number of prior characters plus 1, or 0 if Y is nowhere found within X.</source>
         <translation>(X,Y) Функція instr(X,Y) повертає кількість символів, починаючи з якого в рядку X знайдено підрядок Y, або 0, якщо такого не знайдено.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="86"/>
+        <location filename="../SqlUiLexer.cpp" line="89"/>
         <source>(X) The hex() function interprets its argument as a BLOB and returns a string which is the upper-case hexadecimal rendering of the content of that blob.</source>
         <translation>(X) Функція hex() інтерпретує аргумент як BLOB і повертає рядок в 16-ричній системі числення із вмістом аргументу.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="87"/>
+        <location filename="../SqlUiLexer.cpp" line="90"/>
         <source>(X,Y,Z) The iif(X,Y,Z) function returns the value Y if X is true, and Z otherwise.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="88"/>
+        <location filename="../SqlUiLexer.cpp" line="91"/>
         <source>() The last_insert_rowid() function returns the ROWID of the last row insert from the database connection which invoked the function.</source>
         <translation>() Функція last_insert_rowid() повертає ROWID останнього вставленого рядка.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="89"/>
+        <location filename="../SqlUiLexer.cpp" line="92"/>
         <source>(X) For a string value X, the length(X) function returns the number of characters (not bytes) in X prior to the first NUL character.</source>
         <translation>(X) Для строкового значення X, функція length(X) повертає кількість символів (НЕ байтів) від початку рядка до першого символу &apos;\0&apos;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="90"/>
+        <location filename="../SqlUiLexer.cpp" line="93"/>
         <source>(X,Y) The like() function is used to implement the &quot;Y LIKE X&quot; expression.</source>
         <translation>(X,Y) фукнція like() еквівалентна виразу &quot;Y LIKE X&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="91"/>
+        <location filename="../SqlUiLexer.cpp" line="94"/>
         <source>(X,Y,Z) The like() function is used to implement the &quot;Y LIKE X ESCAPE Z&quot; expression.</source>
         <translation>(X,Y,Z) Функція like() еквівалент вираження &quot;Y LIKE X ESCAPE Z&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="94"/>
+        <location filename="../SqlUiLexer.cpp" line="99"/>
         <source>(X) The lower(X) function returns a copy of string X with all ASCII characters converted to lower case.</source>
         <translation>(X) Функція lower(X) повертає копію рядка X, в якій усі ACSII символи переведені в нижній регістр.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <location filename="../SqlUiLexer.cpp" line="100"/>
         <source>(X) ltrim(X) removes spaces from the left side of X.</source>
         <translation>(X) ltrim(X) видаляє символи пробілів зліва для рядка X.</translation>
     </message>
@@ -6704,391 +6263,441 @@ Are you sure you want to proceed?</source>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="83"/>
+        <source>(X,...) The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <source>(SEP,X,...) The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <source>(FORMAT,...) The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="86"/>
         <source>(X,Y) The glob(X,Y) function is equivalent to the expression &quot;Y GLOB X&quot;.</source>
         <translation>(X,Y) функція glob(X,Y) еквівалент вираження &quot;Y GLOB X&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="92"/>
+        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <source>(X,Y) The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <source>(X) The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="97"/>
         <source>(X) The load_extension(X) function loads SQLite extensions out of the shared library file named X.
 Use of this function must be authorized from Preferences.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="93"/>
+        <location filename="../SqlUiLexer.cpp" line="98"/>
         <source>(X,Y) The load_extension(X) function loads SQLite extensions out of the shared library file named X using the entry point Y.
 Use of this function must be authorized from Preferences.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <location filename="../SqlUiLexer.cpp" line="101"/>
         <source>(X,Y) The ltrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the left side of X.</source>
         <translation>(X,Y) Функція ltrim (X,Y) повертає новий рядок шляхом видалення з рядка X зліва будь-якого символу з Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="97"/>
+        <location filename="../SqlUiLexer.cpp" line="102"/>
         <source>(X,Y,...) The multi-argument max() function returns the argument with the maximum value, or return NULL if any argument is NULL.</source>
         <translation>(X,Y,...) Функція max() повертає аргумент з максимальним значенням, або NULL, якщо хоча б один аргумент дорівнює NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="98"/>
+        <location filename="../SqlUiLexer.cpp" line="103"/>
         <source>(X,Y,...) The multi-argument min() function returns the argument with the minimum value.</source>
         <translation>(X,Y,...) Функція min() повертає аргумент з мінімальним значенням.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="99"/>
+        <location filename="../SqlUiLexer.cpp" line="104"/>
         <source>(X,Y) The nullif(X,Y) function returns its first argument if the arguments are different and NULL if the arguments are the same.</source>
         <translation>(X,Y) Функція nullif(X,Y) повертає перший аргумент, якщо аргументи різні, або NULL, якщо вони однакові.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="100"/>
+        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <source>(X) The octet_length(X) function returns the number of bytes in the encoding of X.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="106"/>
         <source>(FORMAT,...) The printf(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
         <translation>(FORMAT,...) Функція printf(FORMAT,...) працює так само, як printf() зі стандартної бібліотеки мови програмування Сі.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="101"/>
+        <location filename="../SqlUiLexer.cpp" line="107"/>
         <source>(X) The quote(X) function returns the text of an SQL literal which is the value of its argument suitable for inclusion into an SQL statement.</source>
         <translation>(X) Функція quote(X) повертає змінений рядок X, який можна використовувати в SQL виразах.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="102"/>
+        <location filename="../SqlUiLexer.cpp" line="108"/>
         <source>() The random() function returns a pseudo-random integer between -9223372036854775808 and +9223372036854775807.</source>
         <translation>() Функція random() повертає псевдовипадкове цілочисельне значення з діапозона від -9223372036854775808 до +9223372036854775807.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="103"/>
+        <location filename="../SqlUiLexer.cpp" line="109"/>
         <source>(N) The randomblob(N) function return an N-byte blob containing pseudo-random bytes.</source>
         <translation>(N) Функція randomblob(N) повертає N-байтний BLOB, що містить псевдовипадкові байти.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="104"/>
+        <location filename="../SqlUiLexer.cpp" line="110"/>
         <source>(X,Y,Z) The replace(X,Y,Z) function returns a string formed by substituting string Z for every occurrence of string Y in string X.</source>
         <translation>(X,Y,Z) Функція replace(X,Y,Z) повертає новий рядок на основі рядка X, заміною всіх підрядків Y на Z.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <location filename="../SqlUiLexer.cpp" line="111"/>
         <source>(X) The round(X) function returns a floating-point value X rounded to zero digits to the right of the decimal point.</source>
         <translation>(X) Функція round(X) округлює X до цілого значення.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="106"/>
+        <location filename="../SqlUiLexer.cpp" line="112"/>
         <source>(X,Y) The round(X,Y) function returns a floating-point value X rounded to Y digits to the right of the decimal point.</source>
         <translation>(X,Y) Функція round(X,Y) округлює X до Y чисел після коми праворуч.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="107"/>
+        <location filename="../SqlUiLexer.cpp" line="113"/>
         <source>(X) rtrim(X) removes spaces from the right side of X.</source>
         <translation>(X) rtrim(X) видаляє символи пробілу праворуч від рядка X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="108"/>
+        <location filename="../SqlUiLexer.cpp" line="114"/>
         <source>(X,Y) The rtrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the right side of X.</source>
         <translation>(X,Y) Функція rtrim(X,Y) повертає новий рядок шляхом видалення з рядка X праворуч будь-якого символу з рядка Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="120"/>
-        <location filename="../SqlUiLexer.cpp" line="121"/>
         <location filename="../SqlUiLexer.cpp" line="122"/>
+        <source>(X) The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../SqlUiLexer.cpp" line="123"/>
+        <source>(X,Y) The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="125"/>
+        <source>(X) The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="132"/>
         <source>(timestring,modifier,modifier,...)</source>
         <translation>(timestring,modifier,modifier,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="124"/>
+        <location filename="../SqlUiLexer.cpp" line="133"/>
         <source>(format,timestring,modifier,modifier,...)</source>
         <translation>(format,timestring,modifier,modifier,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="135"/>
-        <source>() The number of the row within the current partition. Rows are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition, or in arbitrary order otherwise.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="136"/>
-        <source>() The row_number() of the first peer in each group - the rank of the current row with gaps. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="137"/>
-        <source>() The number of the current row&apos;s peer group within its partition - the rank of the current row without gaps. Partitions are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="138"/>
-        <source>() Despite the name, this function always returns a value between 0.0 and 1.0 equal to (rank - 1)/(partition-rows - 1), where rank is the value returned by built-in window function rank() and partition-rows is the total number of rows in the partition. If the partition contains only one row, this function returns 0.0. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../SqlUiLexer.cpp" line="139"/>
-        <source>() The cumulative distribution. Calculated as row-number/partition-rows, where row-number is the value returned by row_number() for the last peer in the group and partition-rows the number of rows in the partition.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="140"/>
-        <source>(N) Argument N is handled as an integer. This function divides the partition into N groups as evenly as possible and assigns an integer between 1 and N to each group, in the order defined by the ORDER BY clause, or in arbitrary order otherwise. If necessary, larger groups occur first. This function returns the integer value assigned to the group that the current row is a part of.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="141"/>
-        <source>(expr) Returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="142"/>
-        <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows before the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows before the current row, NULL is returned.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="143"/>
-        <location filename="../SqlUiLexer.cpp" line="146"/>
-        <source>(expr,offset,default) If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="144"/>
-        <source>(expr) Returns the result of evaluating expression expr against the next row in the partition. Or, if there is no next row (because the current row is the last), NULL.</source>
+        <source>(X,Y) string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="145"/>
-        <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows after the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows after the current row, NULL is returned.</source>
+        <source>() The number of the row within the current partition. Rows are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition, or in arbitrary order otherwise.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="146"/>
+        <source>() The row_number() of the first peer in each group - the rank of the current row with gaps. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="147"/>
-        <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the first row in the window frame for each row.</source>
+        <source>() The number of the current row&apos;s peer group within its partition - the rank of the current row without gaps. Partitions are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1. </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="148"/>
-        <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the last row in the window frame for each row.</source>
+        <source>() Despite the name, this function always returns a value between 0.0 and 1.0 equal to (rank - 1)/(partition-rows - 1), where rank is the value returned by built-in window function rank() and partition-rows is the total number of rows in the partition. If the partition contains only one row, this function returns 0.0. </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="149"/>
-        <source>(expr,N) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the row N of the window frame. Rows are numbered within the window frame starting from 1 in the order defined by the ORDER BY clause if one is present, or in arbitrary order otherwise. If there is no Nth row in the partition, then NULL is returned.</source>
+        <source>() The cumulative distribution. Calculated as row-number/partition-rows, where row-number is the value returned by row_number() for the last peer in the group and partition-rows the number of rows in the partition.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="150"/>
+        <source>(N) Argument N is handled as an integer. This function divides the partition into N groups as evenly as possible and assigns an integer between 1 and N to each group, in the order defined by the ORDER BY clause, or in arbitrary order otherwise. If necessary, larger groups occur first. This function returns the integer value assigned to the group that the current row is a part of.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="151"/>
+        <source>(expr) Returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="152"/>
+        <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows before the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows before the current row, NULL is returned.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="153"/>
+        <location filename="../SqlUiLexer.cpp" line="156"/>
+        <source>(expr,offset,default) If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="154"/>
+        <source>(expr) Returns the result of evaluating expression expr against the next row in the partition. Or, if there is no next row (because the current row is the last), NULL.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="155"/>
-        <source>(X) Return the arccosine of X. The result is in radians.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="156"/>
-        <source>(X) Return the hyperbolic arccosine of X.</source>
+        <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows after the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows after the current row, NULL is returned.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="157"/>
-        <source>(X) Return the arcsine of X. The result is in radians.</source>
+        <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the first row in the window frame for each row.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="158"/>
-        <source>(X) Return the hyperbolic arcsine of X.</source>
+        <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the last row in the window frame for each row.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="159"/>
-        <source>(X) Return the arctangent of X. The result is in radians.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="160"/>
-        <source>(X,Y) Return the arctangent of Y/X. The result is in radians. The result is placed into correct quadrant depending on the signs of X and Y.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="161"/>
-        <source>(X) Return the hyperbolic arctangent of X.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="162"/>
-        <location filename="../SqlUiLexer.cpp" line="163"/>
-        <source>(X) Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../SqlUiLexer.cpp" line="164"/>
-        <source>(X) Return the cosine of X. X is in radians.</source>
+        <source>(expr,N) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the row N of the window frame. Rows are numbered within the window frame starting from 1 in the order defined by the ORDER BY clause if one is present, or in arbitrary order otherwise. If there is no Nth row in the partition, then NULL is returned.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="165"/>
-        <source>(X) Return the hyperbolic cosine of X.</source>
+        <source>(X) Return the arccosine of X. The result is in radians.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="166"/>
-        <source>(X) Convert value X from radians into degrees.</source>
+        <source>(X) Return the hyperbolic arccosine of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="167"/>
-        <source>(X) Compute e (Euler&apos;s number, approximately 2.71828182845905) raised to the power X.</source>
+        <source>(X) Return the arcsine of X. The result is in radians.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="168"/>
-        <source>(X) Return the first representable integer value less than or equal to X. For positive numbers, this function rounds toward zero. For negative numbers, this function rounds away from zero.</source>
+        <source>(X) Return the hyperbolic arcsine of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="169"/>
-        <source>(X) Return the natural logarithm of X.</source>
+        <source>(X) Return the arctangent of X. The result is in radians.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="170"/>
-        <source>(B,X) Return the base-B logarithm of X.</source>
+        <source>(X,Y) Return the arctangent of Y/X. The result is in radians. The result is placed into correct quadrant depending on the signs of X and Y.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="171"/>
-        <location filename="../SqlUiLexer.cpp" line="172"/>
-        <source>(X) Return the base-10 logarithm for X.</source>
+        <source>(X) Return the hyperbolic arctangent of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../SqlUiLexer.cpp" line="172"/>
         <location filename="../SqlUiLexer.cpp" line="173"/>
-        <source>(X) Return the logarithm base-2 for the number X.</source>
+        <source>(X) Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="174"/>
-        <source>(X,Y) Return the remainder after dividing X by Y.</source>
+        <source>(X) Return the cosine of X. X is in radians.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="175"/>
-        <source>() Return an approximation for π.</source>
+        <source>(X) Return the hyperbolic cosine of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="176"/>
+        <source>(X) Convert value X from radians into degrees.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../SqlUiLexer.cpp" line="177"/>
-        <source>(X,Y) Compute X raised to the power Y.</source>
+        <source>(X) Compute e (Euler&apos;s number, approximately 2.71828182845905) raised to the power X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="178"/>
-        <source>(X) Convert X from degrees into radians.</source>
+        <source>(X) Return the first representable integer value less than or equal to X. For positive numbers, this function rounds toward zero. For negative numbers, this function rounds away from zero.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="179"/>
-        <source>(X) Return the sine of X. X is in radians.</source>
+        <source>(X) Return the natural logarithm of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="180"/>
-        <source>(X) Return the hyperbolic sine of X.</source>
+        <source>(B,X) Return the base-B logarithm of X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="181"/>
-        <source>(X) Return the square root of X. NULL is returned if X is negative.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../SqlUiLexer.cpp" line="182"/>
-        <source>(X) Return the tangent of X. X is in radians.</source>
+        <source>(X) Return the base-10 logarithm for X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="183"/>
-        <source>(X) Return the hyperbolic tangent of X.</source>
+        <source>(X) Return the logarithm base-2 for the number X.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="184"/>
+        <source>(X,Y) Return the remainder after dividing X by Y.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="185"/>
+        <source>() Return an approximation for π.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="186"/>
+        <location filename="../SqlUiLexer.cpp" line="187"/>
+        <source>(X,Y) Compute X raised to the power Y.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="188"/>
+        <source>(X) Convert X from degrees into radians.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="189"/>
+        <source>(X) Return the sine of X. X is in radians.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="190"/>
+        <source>(X) Return the hyperbolic sine of X.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="191"/>
+        <source>(X) Return the square root of X. NULL is returned if X is negative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="192"/>
+        <source>(X) Return the tangent of X. X is in radians.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="193"/>
+        <source>(X) Return the hyperbolic tangent of X.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="194"/>
         <source>(X) Return the representable integer in between X and 0 (inclusive) that is furthest away from zero. Or, in other words, return the integer part of X, rounding toward zero.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="109"/>
+        <location filename="../SqlUiLexer.cpp" line="115"/>
         <source>(X) The soundex(X) function returns a string that is the soundex encoding of the string X.</source>
         <translation>(X) Функція soundex(X) повертає копію рядка X, кодовану в форматі soundex.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="110"/>
+        <location filename="../SqlUiLexer.cpp" line="116"/>
         <source>(X,Y) substr(X,Y) returns all characters through the end of the string X beginning with the Y-th.</source>
         <translation>(X,Y) substr(X,Y) повертає підрядок з рядка X, починаючи з Y-го символу.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="111"/>
+        <location filename="../SqlUiLexer.cpp" line="117"/>
         <source>(X,Y,Z) The substr(X,Y,Z) function returns a substring of input string X that begins with the Y-th character and which is Z characters long.</source>
         <translation>(X,Y,Z) Функція substr(X,Y,Z) повертає підрядок з рядка X, починаючи з Y-го символу, завдовжки Z-символів.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="112"/>
+        <location filename="../SqlUiLexer.cpp" line="118"/>
         <source>() The total_changes() function returns the number of row changes caused by INSERT, UPDATE or DELETE statements since the current database connection was opened.</source>
         <translation>() Функція total_changes() повертає кількість рядків, змінених за допомогою INSERT, UPDATE або DELETE, починаючи з того моменту, коли під&apos;єднання до бази даних було відкрито.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="113"/>
+        <location filename="../SqlUiLexer.cpp" line="119"/>
         <source>(X) trim(X) removes spaces from both ends of X.</source>
         <translation>(X) trim(X) видаляє пробіли з обох сторін рядка X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="114"/>
+        <location filename="../SqlUiLexer.cpp" line="120"/>
         <source>(X,Y) The trim(X,Y) function returns a string formed by removing any and all characters that appear in Y from both ends of X.</source>
         <translation>(X,Y) Функція trim(X,Y) створює новий рядок з X шляхом видалення з обох кінців символів, які присутні в рядку Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="115"/>
+        <location filename="../SqlUiLexer.cpp" line="121"/>
         <source>(X) The typeof(X) function returns a string that indicates the datatype of the expression X.</source>
         <translation>(X) Функція typeof(X) повертає рядок із типом даних вираження X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="116"/>
+        <location filename="../SqlUiLexer.cpp" line="124"/>
         <source>(X) The unicode(X) function returns the numeric unicode code point corresponding to the first character of the string X.</source>
         <translation>(X) Функція unicode(X) повертає числове значення UNICODE коду символу.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="117"/>
+        <location filename="../SqlUiLexer.cpp" line="126"/>
         <source>(X) The upper(X) function returns a copy of input string X in which all lower-case ASCII characters are converted to their upper-case equivalent.</source>
         <translation>(X) Функція upper(X) повертає копію рядка X, в якій для кожного ASCII символу регістр буде перетворений з нижнього у верхній.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="118"/>
+        <location filename="../SqlUiLexer.cpp" line="127"/>
         <source>(N) The zeroblob(N) function returns a BLOB consisting of N bytes of 0x00.</source>
         <translation>(N) Функція zeroblob(N) повертає BLOB розміром N байт зі значеннями 0x00.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="126"/>
+        <location filename="../SqlUiLexer.cpp" line="135"/>
         <source>(X) The avg() function returns the average value of all non-NULL X within a group.</source>
         <translation>(X) Функція avg() повертає середнє значення для всіх не-NULL значень групи.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="127"/>
+        <location filename="../SqlUiLexer.cpp" line="136"/>
         <source>(X) The count(X) function returns a count of the number of times that X is not NULL in a group.</source>
         <translation>(X) Функція count(X) повертає кількість рядків, у яких X не-NULL у групі.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="128"/>
+        <location filename="../SqlUiLexer.cpp" line="137"/>
         <source>(X) The group_concat() function returns a string which is the concatenation of all non-NULL values of X.</source>
         <translation>(X) Функція group_concat() повертає рядок з усіх значень X не-NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="138"/>
         <source>(X,Y) The group_concat() function returns a string which is the concatenation of all non-NULL values of X. If parameter Y is present then it is used as the separator between instances of X.</source>
         <translation>(X,Y) Функція group_concat() повертає рядок з усіх значень X не-NULL. Y - роздільник між значеннями X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="140"/>
         <source>(X) The max() aggregate function returns the maximum value of all values in the group.</source>
         <translation>(X) Агрегатна функція max() повертає максимальне значення для X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="141"/>
         <source>(X) The min() aggregate function returns the minimum non-NULL value of all values in the group.</source>
         <translation>(X) Агрегатна функція min() повертає мінімальне не-NULL значення для X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="132"/>
-        <location filename="../SqlUiLexer.cpp" line="133"/>
+        <location filename="../SqlUiLexer.cpp" line="142"/>
+        <location filename="../SqlUiLexer.cpp" line="143"/>
         <source>(X) The sum() and total() aggregate functions return sum of all non-NULL values in the group.</source>
         <translation>(X) Агрегатні функції sum() і total() повертають суму всіх не-NULL значень для X.</translation>
     </message>
@@ -7101,36 +6710,36 @@ Use of this function must be authorized from Preferences.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="349"/>
+        <location filename="../sqlitetablemodel.cpp" line="359"/>
         <source>loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="427"/>
+        <location filename="../sqlitetablemodel.cpp" line="439"/>
         <source>References %1(%2)
 Hold %3Shift and click to jump there</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="579"/>
+        <location filename="../sqlitetablemodel.cpp" line="591"/>
         <source>Error changing data:
 %1</source>
         <translation>Помилка зміни даних:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="771"/>
+        <location filename="../sqlitetablemodel.cpp" line="783"/>
         <source>retrieving list of columns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="998"/>
+        <location filename="../sqlitetablemodel.cpp" line="1010"/>
         <source>Fetching data...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="999"/>
-        <location filename="../sqlitetablemodel.cpp" line="1001"/>
+        <location filename="../sqlitetablemodel.cpp" line="1011"/>
+        <location filename="../sqlitetablemodel.cpp" line="1013"/>
         <source>Cancel</source>
         <translation type="unfinished">Скасувати</translation>
     </message>
@@ -7158,7 +6767,7 @@ Hold %3Shift and click to jump there</source>
         <translation type="unfinished">Використовуйте цей список, щоб вибрати таблицю, яку буде показано в переглядачі баз даних</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="178"/>
+        <location filename="../TableBrowser.ui" line="179"/>
         <source>This is the database table view. You can do the following actions:
  - Start writing for editing inline the value.
  - Double-click any record to edit its contents in the cell editor window.
@@ -7169,650 +6778,681 @@ Hold %3Shift and click to jump there</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="254"/>
+        <location filename="../TableBrowser.ui" line="255"/>
         <source>Text pattern to find considering the checks in this frame</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="257"/>
+        <location filename="../TableBrowser.ui" line="258"/>
         <source>Find in table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="267"/>
+        <location filename="../TableBrowser.ui" line="268"/>
         <source>Find previous match [Shift+F3]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="270"/>
+        <location filename="../TableBrowser.ui" line="271"/>
         <source>Find previous match with wrapping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="277"/>
+        <location filename="../TableBrowser.ui" line="278"/>
         <source>Shift+F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="284"/>
+        <location filename="../TableBrowser.ui" line="285"/>
         <source>Find next match [Enter, F3]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="287"/>
+        <location filename="../TableBrowser.ui" line="288"/>
         <source>Find next match with wrapping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="294"/>
+        <location filename="../TableBrowser.ui" line="295"/>
         <source>F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="301"/>
+        <location filename="../TableBrowser.ui" line="302"/>
         <source>The found pattern must match in letter case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="304"/>
+        <location filename="../TableBrowser.ui" line="305"/>
+        <location filename="../TableBrowser.ui" line="521"/>
         <source>Case Sensitive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="311"/>
+        <location filename="../TableBrowser.ui" line="312"/>
         <source>The found pattern must be a whole word</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="314"/>
+        <location filename="../TableBrowser.ui" line="315"/>
         <source>Whole Cell</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="321"/>
+        <location filename="../TableBrowser.ui" line="322"/>
         <source>Interpret search pattern as a regular expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="324"/>
+        <location filename="../TableBrowser.ui" line="325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="327"/>
+        <location filename="../TableBrowser.ui" line="328"/>
         <source>Regular Expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="347"/>
-        <location filename="../TableBrowser.ui" line="350"/>
+        <location filename="../TableBrowser.ui" line="348"/>
+        <location filename="../TableBrowser.ui" line="351"/>
         <source>Close Find Bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="388"/>
+        <location filename="../TableBrowser.ui" line="389"/>
         <source>Text to replace with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="391"/>
+        <location filename="../TableBrowser.ui" line="392"/>
         <source>Replace with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="401"/>
+        <location filename="../TableBrowser.ui" line="402"/>
         <source>Replace next match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="404"/>
-        <location filename="../TableBrowser.ui" line="1080"/>
+        <location filename="../TableBrowser.ui" line="405"/>
+        <location filename="../TableBrowser.ui" line="1201"/>
         <source>Replace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="411"/>
+        <location filename="../TableBrowser.ui" line="412"/>
         <source>Replace all matches</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="414"/>
+        <location filename="../TableBrowser.ui" line="415"/>
         <source>Replace all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="676"/>
+        <location filename="../TableBrowser.ui" line="797"/>
         <source>Export to &amp;JSON</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="679"/>
-        <location filename="../TableBrowser.ui" line="682"/>
+        <location filename="../TableBrowser.ui" line="800"/>
+        <location filename="../TableBrowser.ui" line="803"/>
         <source>Export the filtered data to JSON</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="685"/>
+        <location filename="../TableBrowser.ui" line="806"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a JSON file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="754"/>
+        <location filename="../TableBrowser.ui" line="875"/>
         <source>Copy column name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="757"/>
+        <location filename="../TableBrowser.ui" line="878"/>
         <source>Copy the database table column name to your clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="826"/>
+        <location filename="../TableBrowser.ui" line="947"/>
         <source>New Data Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="829"/>
-        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="950"/>
+        <location filename="../TableBrowser.ui" line="953"/>
         <source>Add a new docked Data Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="835"/>
+        <location filename="../TableBrowser.ui" line="956"/>
         <source>This button adds a new docked Data Browser, which you can detach and arrange in different layouts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="454"/>
+        <location filename="../TableBrowser.ui" line="575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scroll to the beginning&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Прокрутити на початок&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="457"/>
+        <location filename="../TableBrowser.ui" line="489"/>
+        <source>Enter column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="499"/>
+        <source>Find previous column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="510"/>
+        <source>Find next column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="541"/>
+        <source>Close column search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="578"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates to the beginning in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Натискання цієї кнопки переміщує до початку таблиці.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="460"/>
+        <location filename="../TableBrowser.ui" line="581"/>
         <source>|&lt;</source>
         <translation type="unfinished">|&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="471"/>
+        <location filename="../TableBrowser.ui" line="592"/>
         <source>Scroll one page upwards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="474"/>
+        <location filename="../TableBrowser.ui" line="595"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records upwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="477"/>
+        <location filename="../TableBrowser.ui" line="598"/>
         <source>&lt;</source>
         <translation type="unfinished">&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="488"/>
+        <location filename="../TableBrowser.ui" line="609"/>
         <source>0 - 0 of 0</source>
         <translation type="unfinished">0 - 0 з 0</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="495"/>
+        <location filename="../TableBrowser.ui" line="616"/>
         <source>Scroll one page downwards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="498"/>
+        <location filename="../TableBrowser.ui" line="619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records downwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="501"/>
+        <location filename="../TableBrowser.ui" line="622"/>
         <source>&gt;</source>
         <translation type="unfinished">&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="512"/>
+        <location filename="../TableBrowser.ui" line="633"/>
         <source>Scroll to the end</source>
         <translation type="unfinished">Прокрутити до кінця</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="515"/>
+        <location filename="../TableBrowser.ui" line="636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates up to the end in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="518"/>
+        <location filename="../TableBrowser.ui" line="639"/>
         <source>&gt;|</source>
         <translation type="unfinished">&gt;|</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="542"/>
+        <location filename="../TableBrowser.ui" line="663"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click here to jump to the specified record&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Натисніть тут, щоб перейти до зазначеного запису&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="545"/>
+        <location filename="../TableBrowser.ui" line="666"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button is used to navigate to the record number specified in the Go to area.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ця кнопка використовується, щоб переміститися до запису, номер якого зазначений в зоні Перейти до &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="548"/>
+        <location filename="../TableBrowser.ui" line="669"/>
         <source>Go to:</source>
         <translation type="unfinished">Перейти до:</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="555"/>
+        <location filename="../TableBrowser.ui" line="676"/>
         <source>Enter record number to browse</source>
         <translation type="unfinished">Введіть номер запису для перегляду</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="558"/>
+        <location filename="../TableBrowser.ui" line="679"/>
         <source>Type a record number in this area and click the Go to: button to display the record in the database view</source>
         <translation type="unfinished">Надрукуйте номер запису в цій зоні й натисніть кнопку Перейти до:, щоб показати запис у базі даних</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="561"/>
+        <location filename="../TableBrowser.ui" line="682"/>
         <source>1</source>
         <translation type="unfinished">1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="573"/>
+        <location filename="../TableBrowser.ui" line="694"/>
         <source>Show rowid column</source>
         <translation type="unfinished">Показати стовпець rowid</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="576"/>
+        <location filename="../TableBrowser.ui" line="697"/>
         <source>Toggle the visibility of the rowid column</source>
         <translation type="unfinished">Змінити видимість стовпця rowid</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="584"/>
+        <location filename="../TableBrowser.ui" line="705"/>
         <source>Unlock view editing</source>
         <translation type="unfinished">Розблокувати редагування вигляду</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="587"/>
+        <location filename="../TableBrowser.ui" line="708"/>
         <source>This unlocks the current view for editing. However, you will need appropriate triggers for editing.</source>
         <translation type="unfinished">Це розблоковує поточний вигляд для редагування. Проте вам необхідно виділити тригери для редагування</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="592"/>
+        <location filename="../TableBrowser.ui" line="713"/>
         <source>Edit display format</source>
         <translation type="unfinished">Формат показу</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="595"/>
+        <location filename="../TableBrowser.ui" line="716"/>
         <source>Edit the display format of the data in this column</source>
         <translation type="unfinished">Редагування формату показу для даних у цьому стовпці</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="604"/>
-        <location filename="../TableBrowser.ui" line="640"/>
+        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="761"/>
         <source>New Record</source>
         <translation type="unfinished">Додати запис</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="607"/>
-        <location filename="../TableBrowser.ui" line="610"/>
+        <location filename="../TableBrowser.ui" line="728"/>
+        <location filename="../TableBrowser.ui" line="731"/>
         <source>Insert a new record in the current table</source>
         <translation type="unfinished">Додати новий запис у поточну таблицю</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="613"/>
+        <location filename="../TableBrowser.ui" line="734"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button creates a new record in the database. Hold the mouse button to open a pop-up menu of different options:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt;: insert a new record with default values in the database.&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Insert Values...&lt;/span&gt;: open a dialog for entering values before they are inserted in the database. This allows to enter values accomplishing the different constraints. This dialog is also open if the &lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt; option fails due to these constraints.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="622"/>
-        <location filename="../TableBrowser.cpp" line="1153"/>
+        <location filename="../TableBrowser.ui" line="743"/>
+        <location filename="../TableBrowser.cpp" line="1189"/>
         <source>Delete Record</source>
         <translation type="unfinished">Видалити запис</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="625"/>
+        <location filename="../TableBrowser.ui" line="746"/>
         <source>Delete the current record</source>
         <translation type="unfinished">Видалити поточний запис</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="628"/>
-        <location filename="../TableBrowser.ui" line="631"/>
+        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="752"/>
         <source>This button deletes the record or records currently selected in the table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="643"/>
-        <location filename="../TableBrowser.ui" line="646"/>
+        <location filename="../TableBrowser.ui" line="764"/>
+        <location filename="../TableBrowser.ui" line="767"/>
         <source>Insert new record using default values in browsed table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="651"/>
+        <location filename="../TableBrowser.ui" line="772"/>
         <source>Insert Values...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="654"/>
-        <location filename="../TableBrowser.ui" line="657"/>
+        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="778"/>
         <source>Open a dialog for inserting values in a new record</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="662"/>
+        <location filename="../TableBrowser.ui" line="783"/>
         <source>Export to &amp;CSV</source>
         <translation type="unfinished">Експортувати в &amp;CSV</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="665"/>
-        <location filename="../TableBrowser.ui" line="668"/>
+        <location filename="../TableBrowser.ui" line="786"/>
+        <location filename="../TableBrowser.ui" line="789"/>
         <source>Export the filtered data to CSV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="671"/>
+        <location filename="../TableBrowser.ui" line="792"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a CSV file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="690"/>
+        <location filename="../TableBrowser.ui" line="811"/>
         <source>Save as &amp;view</source>
         <translation type="unfinished">Зберегти як &amp;вигляд</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="693"/>
-        <location filename="../TableBrowser.ui" line="696"/>
+        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="817"/>
         <source>Save the current filter, sort column and display formats as a view</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="699"/>
+        <location filename="../TableBrowser.ui" line="820"/>
         <source>This button saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="708"/>
+        <location filename="../TableBrowser.ui" line="829"/>
         <source>Save Table As...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="711"/>
-        <location filename="../TableBrowser.ui" line="714"/>
+        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="835"/>
         <source>Save the table as currently displayed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="717"/>
+        <location filename="../TableBrowser.ui" line="838"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This pop-up menu provides the following options applying to the currently browsed and filtered table:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Export to CSV: this option exports the data of the browsed table as currently displayed (after filters, display formats and order column) to a CSV file.&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Save as view: this option saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="722"/>
+        <location filename="../TableBrowser.ui" line="843"/>
         <source>Hide column(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="846"/>
         <source>Hide selected column(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="730"/>
+        <location filename="../TableBrowser.ui" line="851"/>
         <source>Show all columns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="733"/>
+        <location filename="../TableBrowser.ui" line="854"/>
         <source>Show all columns that were hidden</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="738"/>
-        <location filename="../TableBrowser.cpp" line="1506"/>
+        <location filename="../TableBrowser.ui" line="859"/>
+        <location filename="../TableBrowser.cpp" line="1542"/>
         <source>Set encoding</source>
         <translation type="unfinished">Кодування</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="741"/>
+        <location filename="../TableBrowser.ui" line="862"/>
         <source>Change the encoding of the text in the table cells</source>
         <translation type="unfinished">Змінити кодування тексту в цій комірці таблиці</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="746"/>
+        <location filename="../TableBrowser.ui" line="867"/>
         <source>Set encoding for all tables</source>
         <translation type="unfinished">Встановити кодування для всіх таблиць</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="870"/>
         <source>Change the default encoding assumed for all tables in the database</source>
         <translation type="unfinished">Змінити кодування за замовчуванням для всіх таблиць у базі даних</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="766"/>
+        <location filename="../TableBrowser.ui" line="887"/>
         <source>Clear Filters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="769"/>
+        <location filename="../TableBrowser.ui" line="890"/>
         <source>Clear all filters</source>
         <translation type="unfinished">Очистити всі фільтри</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="772"/>
-        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="893"/>
+        <location filename="../TableBrowser.ui" line="896"/>
         <source>This button clears all the filters set in the header input fields for the currently browsed table.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="784"/>
+        <location filename="../TableBrowser.ui" line="905"/>
         <source>Clear Sorting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="787"/>
+        <location filename="../TableBrowser.ui" line="908"/>
         <source>Reset the order of rows to the default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="790"/>
-        <location filename="../TableBrowser.ui" line="793"/>
+        <location filename="../TableBrowser.ui" line="911"/>
+        <location filename="../TableBrowser.ui" line="914"/>
         <source>This button clears the sorting columns specified for the currently browsed table and returns to the default order.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="802"/>
+        <location filename="../TableBrowser.ui" line="923"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="805"/>
+        <location filename="../TableBrowser.ui" line="926"/>
         <source>Print currently browsed table data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="811"/>
+        <location filename="../TableBrowser.ui" line="932"/>
         <source>Print currently browsed table data. Print selection if more than one cell is selected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="935"/>
         <source>Ctrl+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="844"/>
+        <location filename="../TableBrowser.ui" line="965"/>
         <source>Refresh</source>
         <translation type="unfinished">Оновити</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="847"/>
+        <location filename="../TableBrowser.ui" line="968"/>
         <source>Refresh the data in the selected table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="850"/>
+        <location filename="../TableBrowser.ui" line="971"/>
         <source>This button refreshes the data in the currently selected table.</source>
         <translation type="unfinished">Ця кнопка оновлює дані обраної на цей момент таблиці.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="853"/>
+        <location filename="../TableBrowser.ui" line="974"/>
         <source>F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="868"/>
+        <location filename="../TableBrowser.ui" line="989"/>
         <source>Find in cells</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="871"/>
+        <location filename="../TableBrowser.ui" line="992"/>
         <source>Open the find tool bar which allows you to search for values in the table view below.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="883"/>
-        <location filename="../TableBrowser.ui" line="886"/>
+        <location filename="../TableBrowser.ui" line="1004"/>
+        <location filename="../TableBrowser.ui" line="1007"/>
         <source>Bold</source>
         <translation type="unfinished">Жирний</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="889"/>
+        <location filename="../TableBrowser.ui" line="1010"/>
         <source>Ctrl+B</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="901"/>
-        <location filename="../TableBrowser.ui" line="904"/>
+        <location filename="../TableBrowser.ui" line="1022"/>
+        <location filename="../TableBrowser.ui" line="1025"/>
         <source>Italic</source>
         <translation type="unfinished">Курсив</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="916"/>
-        <location filename="../TableBrowser.ui" line="919"/>
+        <location filename="../TableBrowser.ui" line="1037"/>
+        <location filename="../TableBrowser.ui" line="1040"/>
         <source>Underline</source>
         <translation type="unfinished">Підкреслення</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="922"/>
+        <location filename="../TableBrowser.ui" line="1043"/>
         <source>Ctrl+U</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="934"/>
-        <location filename="../TableBrowser.ui" line="937"/>
+        <location filename="../TableBrowser.ui" line="1055"/>
+        <location filename="../TableBrowser.ui" line="1058"/>
         <source>Align Right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="949"/>
-        <location filename="../TableBrowser.ui" line="952"/>
+        <location filename="../TableBrowser.ui" line="1070"/>
+        <location filename="../TableBrowser.ui" line="1073"/>
         <source>Align Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="964"/>
-        <location filename="../TableBrowser.ui" line="967"/>
+        <location filename="../TableBrowser.ui" line="1085"/>
+        <location filename="../TableBrowser.ui" line="1088"/>
         <source>Center Horizontally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="979"/>
-        <location filename="../TableBrowser.ui" line="982"/>
+        <location filename="../TableBrowser.ui" line="1100"/>
+        <location filename="../TableBrowser.ui" line="1103"/>
         <source>Justify</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="991"/>
-        <location filename="../TableBrowser.ui" line="994"/>
+        <location filename="../TableBrowser.ui" line="1112"/>
+        <location filename="../TableBrowser.ui" line="1115"/>
         <source>Edit Conditional Formats...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="997"/>
+        <location filename="../TableBrowser.ui" line="1118"/>
         <source>Edit conditional formats for the current column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1006"/>
+        <location filename="../TableBrowser.ui" line="1127"/>
         <source>Clear Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1009"/>
+        <location filename="../TableBrowser.ui" line="1130"/>
         <source>Clear All Formats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1012"/>
-        <location filename="../TableBrowser.ui" line="1015"/>
+        <location filename="../TableBrowser.ui" line="1133"/>
+        <location filename="../TableBrowser.ui" line="1136"/>
         <source>Clear all cell formatting from selected cells and all conditional formats from selected columns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1024"/>
-        <location filename="../TableBrowser.ui" line="1027"/>
+        <location filename="../TableBrowser.ui" line="1145"/>
+        <location filename="../TableBrowser.ui" line="1148"/>
         <source>Font Color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1036"/>
-        <location filename="../TableBrowser.ui" line="1039"/>
+        <location filename="../TableBrowser.ui" line="1157"/>
+        <location filename="../TableBrowser.ui" line="1160"/>
         <source>Background Color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1051"/>
+        <location filename="../TableBrowser.ui" line="1172"/>
         <source>Toggle Format Toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1054"/>
+        <location filename="../TableBrowser.ui" line="1175"/>
         <source>Show/hide format toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1057"/>
-        <location filename="../TableBrowser.ui" line="1060"/>
+        <location filename="../TableBrowser.ui" line="1178"/>
+        <location filename="../TableBrowser.ui" line="1181"/>
         <source>This button shows or hides the formatting toolbar of the Data Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1065"/>
+        <location filename="../TableBrowser.ui" line="1186"/>
         <source>Select column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1068"/>
+        <location filename="../TableBrowser.ui" line="1189"/>
         <source>Ctrl+Space</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1083"/>
+        <location filename="../TableBrowser.ui" line="1204"/>
         <source>Replace text in cells</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1091"/>
+        <location filename="../TableBrowser.ui" line="1216"/>
+        <source>Find Column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1219"/>
+        <source>Search for column names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1227"/>
         <source>Freeze columns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1094"/>
+        <location filename="../TableBrowser.ui" line="1230"/>
         <source>Make all columns from the first column up to this column not move when scrolling horizontally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="43"/>
+        <location filename="../TableBrowser.cpp" line="45"/>
         <source>Filter in any column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="113"/>
+        <location filename="../TableBrowser.cpp" line="115"/>
         <source>Ctrl+R</source>
         <translation></translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="517"/>
+        <location filename="../TableBrowser.cpp" line="549"/>
         <source>%n row(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7821,7 +7461,7 @@ Hold %3Shift and click to jump there</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="519"/>
+        <location filename="../TableBrowser.cpp" line="551"/>
         <source>, %n column(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7830,101 +7470,101 @@ Hold %3Shift and click to jump there</source>
         </translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="532"/>
+        <location filename="../TableBrowser.cpp" line="564"/>
         <source>. Sum: %1; Average: %2; Min: %3; Max: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="683"/>
+        <location filename="../TableBrowser.cpp" line="718"/>
         <source>Conditional formats for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="766"/>
+        <location filename="../TableBrowser.cpp" line="802"/>
         <source>determining row count...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="769"/>
+        <location filename="../TableBrowser.cpp" line="805"/>
         <source>%L1 - %L2 of &gt;= %L3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="772"/>
+        <location filename="../TableBrowser.cpp" line="808"/>
         <source>%L1 - %L2 of %L3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="774"/>
+        <location filename="../TableBrowser.cpp" line="810"/>
         <source> (clipped at %L1 rows)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1026"/>
+        <location filename="../TableBrowser.cpp" line="1062"/>
         <source>Please enter a pseudo-primary key in order to enable editing on this view. This should be the name of a unique column in the view.</source>
         <translation type="unfinished">Будь ласка, введіть псевдо-первинний ключ для можливості редагування у цьому виді. Це має бути і&apos;мя унікального стовпця у виді</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1151"/>
+        <location filename="../TableBrowser.cpp" line="1187"/>
         <source>Delete Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate record</source>
         <translation type="unfinished"> Дублікат запису</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1293"/>
+        <location filename="../TableBrowser.cpp" line="1329"/>
         <source>Ctrl+&quot;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1312"/>
+        <location filename="../TableBrowser.cpp" line="1348"/>
         <source>Adjust rows to contents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1376"/>
+        <location filename="../TableBrowser.cpp" line="1412"/>
         <source>Error deleting record:
 %1</source>
         <translation type="unfinished">Помилка видалення запису:
 %1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1381"/>
+        <location filename="../TableBrowser.cpp" line="1417"/>
         <source>Please select a record first</source>
         <translation type="unfinished">Будь ласка, спочатку оберіть запис</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1502"/>
+        <location filename="../TableBrowser.cpp" line="1538"/>
         <source>Please choose a new encoding for all tables.</source>
         <translation type="unfinished">Оберіть нову систему кодування для всіх таблиць.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1504"/>
+        <location filename="../TableBrowser.cpp" line="1540"/>
         <source>Please choose a new encoding for this table.</source>
         <translation type="unfinished">Оберіть нову систему кодування для цієї таблиці.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1507"/>
+        <location filename="../TableBrowser.cpp" line="1543"/>
         <source>%1
 Leave the field empty for using the database encoding.</source>
         <translation type="unfinished">%1
 Залиште це поле порожнім якщо хочете, щоб використовувалося кодування за замовчуванням.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1519"/>
+        <location filename="../TableBrowser.cpp" line="1555"/>
         <source>This encoding is either not valid or not supported.</source>
         <translation type="unfinished">Кодування невірне або не підтримується.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1709"/>
+        <location filename="../TableBrowser.cpp" line="1745"/>
         <source>%1 replacement(s) made.</source>
         <translation type="unfinished"></translation>
     </message>

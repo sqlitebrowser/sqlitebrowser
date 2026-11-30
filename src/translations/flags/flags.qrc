@@ -23,5 +23,6 @@
         <file alias="id_ID">id.png</file>
         <file alias="pa_IN">in.png</file>
         <file alias="ro_RO">ro.png</file>
+        <file alias="fa_IR">ir.png</file>
     </qresource>
 </RCC>

@@ -289,32 +289,32 @@
         <translation>Opsi tidak valid/berkas tidak ada: %1</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="365"/>
+        <location filename="../Application.cpp" line="366"/>
         <source>SQLite Version </source>
         <translation>Versi SQLite </translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="367"/>
+        <location filename="../Application.cpp" line="368"/>
         <source>SQLCipher Version %1 (based on SQLite %2)</source>
         <translation>SQLCipher Versi %1 (berbasis SQLite %2)</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="370"/>
+        <location filename="../Application.cpp" line="371"/>
         <source>DB Browser for SQLite Version %1.</source>
         <translation>Peramban DB untuk SQLite Versi %1.</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="371"/>
+        <location filename="../Application.cpp" line="372"/>
         <source>Last commit hash when built: %1</source>
         <translation>Hash commit terakhir ketika dibangun: %1</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="372"/>
+        <location filename="../Application.cpp" line="373"/>
         <source>Built for %1, running on %2</source>
         <translation>Dibangun untuk %1, dijalankan pada %2</translation>
     </message>
     <message>
-        <location filename="../Application.cpp" line="373"/>
+        <location filename="../Application.cpp" line="374"/>
         <source>Qt Version %1</source>
         <translation>Qt Versi %1</translation>
     </message>
@@ -508,12 +508,17 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
         <translation>SpatiaLite Geometry ke SVG</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="147"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
+        <source>JSON</source>
+        <translation type="unfinished">JSON</translation>
+    </message>
+    <message>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="149"/>
         <source>Custom display format must contain a function call applied to %1</source>
         <translation>Format tampilan ubahan mesti memuat suatu pemanggilan fungsi yang diterapkan ke %1</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="159"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
         <source>Error in custom display format. Message from database engine:
 
 %1</source>
@@ -522,7 +527,7 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
 %1</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="161"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="163"/>
         <source>Custom display format must return only one column but it returned %1.</source>
         <translation>Format tampilan ubahan mesti mengembalikan hanya satu kolom tapi itu mengembalikan %1.</translation>
     </message>
@@ -552,7 +557,7 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
         <translation>DATE Windows ke tanggal</translation>
     </message>
     <message>
-        <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
+        <location filename="../ColumnDisplayFormatDialog.cpp" line="46"/>
         <source>Custom</source>
         <translation>Ubahan</translation>
     </message>
@@ -679,166 +684,171 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
 <context>
     <name>DBBrowserDB</name>
     <message>
-        <location filename="../sqlitedb.cpp" line="325"/>
+        <location filename="../sqlitedb.cpp" line="419"/>
         <source>Please specify the database name under which you want to access the attached database</source>
         <translation>Harap nyatakan nama basis data yang akan dipakai untuk mengakses basis data yang dicantol</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="401"/>
+        <location filename="../sqlitedb.cpp" line="495"/>
         <source>Invalid file format</source>
         <translation>Format berkas tidak valid</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="714"/>
+        <location filename="../sqlitedb.cpp" line="540"/>
+        <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="837"/>
         <source>Do you really want to close this temporary database? All data will be lost.</source>
         <translation>Anda yakin hendak menutup basis data temporer ini? Semua data akan hilang.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="719"/>
+        <location filename="../sqlitedb.cpp" line="842"/>
         <source>Do you want to save the changes made to the database file %1?</source>
         <translation>Apakah Anda ingin menyimpan perubahan yang dibuat ke berkas basis data %1?</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="735"/>
+        <location filename="../sqlitedb.cpp" line="858"/>
         <source>Database didn&apos;t close correctly, probably still busy</source>
         <translation>Basis data tidak ditutup secara benar, mungkin masih sibuk</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="760"/>
+        <location filename="../sqlitedb.cpp" line="883"/>
         <source>Cannot open destination file: &apos;%1&apos;</source>
         <translation>Tidak bisa membuka berkas tujuan: &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="777"/>
-        <location filename="../sqlitedb.cpp" line="795"/>
+        <location filename="../sqlitedb.cpp" line="900"/>
+        <location filename="../sqlitedb.cpp" line="918"/>
         <source>Cannot backup to file: &apos;%1&apos;. Message: %2</source>
         <translation>Tidak bisa mencadangkan ke berkas: &apos;%1&apos;. Pesan %2</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="835"/>
+        <location filename="../sqlitedb.cpp" line="958"/>
         <source>The database is currently busy: </source>
         <translation>Basis data saat ini sibuk: </translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="836"/>
+        <location filename="../sqlitedb.cpp" line="959"/>
         <source>Do you want to abort that other operation?</source>
         <translation>Apakah Anda ingin menggugurkan operasi lain itu?</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="883"/>
+        <location filename="../sqlitedb.cpp" line="1009"/>
         <source>Exporting database to SQL file...</source>
         <translation>Mengekspor basis data ke berkas SQL...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="884"/>
-        <location filename="../sqlitedb.cpp" line="1119"/>
+        <location filename="../sqlitedb.cpp" line="1010"/>
+        <location filename="../sqlitedb.cpp" line="1262"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1077"/>
-        <location filename="../sqlitedb.cpp" line="1109"/>
+        <location filename="../sqlitedb.cpp" line="1220"/>
+        <location filename="../sqlitedb.cpp" line="1252"/>
         <source>No database file opened</source>
         <translation>Tidak ada berkas basis data yang dibuka</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1118"/>
+        <location filename="../sqlitedb.cpp" line="1261"/>
         <source>Executing SQL...</source>
         <translation>Mengeksekusi SQL...</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1148"/>
+        <location filename="../sqlitedb.cpp" line="1291"/>
         <source>Action cancelled.</source>
         <translation>Aksi dibatalkan.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1218"/>
-        <location filename="../sqlitedb.cpp" line="1231"/>
+        <location filename="../sqlitedb.cpp" line="1361"/>
+        <location filename="../sqlitedb.cpp" line="1375"/>
         <source>Error in statement #%1: %2.
 Aborting execution%3.</source>
         <translation>Kesalahan dalam pernyataan #%1: %2.
 Menggugurkan eksekusi %3.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1221"/>
-        <location filename="../sqlitedb.cpp" line="1234"/>
+        <location filename="../sqlitedb.cpp" line="1364"/>
+        <location filename="../sqlitedb.cpp" line="1378"/>
         <source> and rolling back</source>
         <translation> dan me-roll back</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1280"/>
+        <location filename="../sqlitedb.cpp" line="1424"/>
         <source>didn&apos;t receive any output from %1</source>
         <translation>tak menerima keluaran apa pun dari %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1286"/>
+        <location filename="../sqlitedb.cpp" line="1430"/>
         <source>could not execute command: %1</source>
         <translation>tidak bisa mengeksekusi perintah: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1464"/>
+        <location filename="../sqlitedb.cpp" line="1608"/>
         <source>Cannot delete this object</source>
         <translation>Tidak bisa menghapus objek ini</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1507"/>
+        <location filename="../sqlitedb.cpp" line="1651"/>
         <source>Cannot set data on this object</source>
         <translation>Tidak bisa menata data pada objek ini</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1616"/>
-        <location filename="../sqlitedb.cpp" line="1623"/>
+        <location filename="../sqlitedb.cpp" line="1760"/>
+        <location filename="../sqlitedb.cpp" line="1767"/>
         <source>A table with the name &apos;%1&apos; already exists in schema &apos;%2&apos;.</source>
         <translation>Sebuah tabel dengan nama &apos;%1&apos; sudah ada dalam skema &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1632"/>
+        <location filename="../sqlitedb.cpp" line="1776"/>
         <source>No table with name &apos;%1&apos; exists in schema &apos;%2&apos;.</source>
         <translation>Tidak ada tabel dengan nama &apos;%1&apos; ada dalam skema &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1642"/>
-        <location filename="../sqlitedb.cpp" line="1663"/>
+        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1807"/>
         <source>Cannot find column %1.</source>
         <translation>Tidak bisa temukan kolom %1.</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1676"/>
+        <location filename="../sqlitedb.cpp" line="1820"/>
         <source>Creating savepoint failed. DB says: %1</source>
         <translation>Gagal membuat savepoint. Pesan DB: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1739"/>
+        <location filename="../sqlitedb.cpp" line="1883"/>
         <source>Renaming the column failed. DB says:
 %1</source>
         <translation>Gagal mengubah nama kolom. Pesan DB:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1767"/>
-        <location filename="../sqlitedb.cpp" line="1929"/>
+        <location filename="../sqlitedb.cpp" line="1911"/>
+        <location filename="../sqlitedb.cpp" line="2073"/>
         <source>Releasing savepoint failed. DB says: %1</source>
         <translation>Gagal melepas savepoint. Pesan DB: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1786"/>
+        <location filename="../sqlitedb.cpp" line="1930"/>
         <source>Creating new table failed. DB says: %1</source>
         <translation>Gagal membuat tabel baru. Pesan DB: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1823"/>
+        <location filename="../sqlitedb.cpp" line="1967"/>
         <source>Copying data to new table failed. DB says:
 %1</source>
         <translation>Gagal menyalin data ke tabel baru. Pesan DB:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1895"/>
+        <location filename="../sqlitedb.cpp" line="2039"/>
         <source>Deleting old table failed. DB says: %1</source>
         <translation>Gagal menghapus tabel lama. Pesan DB: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1920"/>
+        <location filename="../sqlitedb.cpp" line="2064"/>
         <source>Restoring some of the objects associated with this table failed. This is most likely because some column names changed. Here&apos;s the SQL statement which you might want to fix and execute manually:
 
 </source>
@@ -847,27 +857,27 @@ Menggugurkan eksekusi %3.</translation>
 </translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2067"/>
+        <location filename="../sqlitedb.cpp" line="2211"/>
         <source>could not get list of databases: %1</source>
         <translation>tidak bisa memperoleh daftar basis data: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2179"/>
+        <location filename="../sqlitedb.cpp" line="2323"/>
         <source>Error loading extension: %1</source>
         <translation>Kesalahan saat memuat ekstensi: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2188"/>
+        <location filename="../sqlitedb.cpp" line="2332"/>
         <source>Error loading built-in extension: %1</source>
         <translation>Kesalahan saat memuat ekstens bawaani: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2214"/>
+        <location filename="../sqlitedb.cpp" line="2358"/>
         <source>could not get column information</source>
         <translation>tidak bisa memperoleh informasi kolom</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="1965"/>
+        <location filename="../sqlitedb.cpp" line="2109"/>
         <source>Error renaming table &apos;%1&apos; to &apos;%2&apos;.
 Message from database engine:
 %3</source>
@@ -876,17 +886,22 @@ Pesan dari mesin basis data:
 %3</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2061"/>
+        <location filename="../sqlitedb.cpp" line="262"/>
+        <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sqlitedb.cpp" line="2205"/>
         <source>could not get list of db objects: %1</source>
         <translation>tidak bisa memperoleh daftar obyek db: %1</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2095"/>
+        <location filename="../sqlitedb.cpp" line="2239"/>
         <source>Error setting pragma %1 to %2: %3</source>
         <translation>Kesalahan saat mengatur pragma %1 ke %2: %3</translation>
     </message>
     <message>
-        <location filename="../sqlitedb.cpp" line="2141"/>
+        <location filename="../sqlitedb.cpp" line="2285"/>
         <source>File not found.</source>
         <translation>Berkas tidak ditemukan.</translation>
     </message>
@@ -894,62 +909,62 @@ Pesan dari mesin basis data:
 <context>
     <name>DbStructureModel</name>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Object</source>
         <translation>Objek</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Type</source>
         <translation>Tipe</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Schema</source>
         <translation>Skema</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="22"/>
+        <location filename="../DbStructureModel.cpp" line="27"/>
         <source>Database</source>
         <translation>Basis data</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="163"/>
+        <location filename="../DbStructureModel.cpp" line="173"/>
         <source>Browsables</source>
         <translation>Dapat diramban</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="168"/>
+        <location filename="../DbStructureModel.cpp" line="178"/>
         <source>All</source>
         <translation>Semua</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="178"/>
+        <location filename="../DbStructureModel.cpp" line="188"/>
         <source>Temporary</source>
         <translation>Sementara</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="352"/>
+        <location filename="../DbStructureModel.cpp" line="395"/>
         <source>Tables (%1)</source>
         <translation>Tabel (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="356"/>
+        <location filename="../DbStructureModel.cpp" line="399"/>
         <source>Indices (%1)</source>
         <translation>Indeks (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="361"/>
+        <location filename="../DbStructureModel.cpp" line="404"/>
         <source>Views (%1)</source>
         <translation>View (%1)</translation>
     </message>
     <message>
-        <location filename="../DbStructureModel.cpp" line="365"/>
+        <location filename="../DbStructureModel.cpp" line="408"/>
         <source>Triggers (%1)</source>
         <translation>Trigger (%1)</translation>
     </message>
@@ -968,27 +983,27 @@ Pesan dari mesin basis data:
     </message>
     <message>
         <location filename="../EditDialog.ui" line="81"/>
-        <location filename="../EditDialog.cpp" line="303"/>
+        <location filename="../EditDialog.cpp" line="298"/>
         <source>Image</source>
         <translation>Gambar</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="352"/>
+        <location filename="../EditDialog.ui" line="371"/>
         <source>Set as &amp;NULL</source>
         <translation>Atur sebagai &amp;NULL</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="246"/>
+        <location filename="../EditDialog.ui" line="247"/>
         <source>Apply data to cell</source>
         <translation>Terapkan data ke sel</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="249"/>
+        <location filename="../EditDialog.ui" line="250"/>
         <source>This button saves the changes performed in the cell editor to the database cell.</source>
         <translation>Tombol ini menyimpan perubahan yang dilakukan dalam penyunting sel ke sel basis data.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="252"/>
+        <location filename="../EditDialog.ui" line="253"/>
         <source>Apply</source>
         <translation>Terapkan</translation>
     </message>
@@ -1044,117 +1059,132 @@ Pesan dari mesin basis data:
         <translation>Berpindah otomatis</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="176"/>
+        <location filename="../EditDialog.ui" line="177"/>
         <source>This Qt editor is used for right-to-left scripts, which are not supported by the default Text editor. The presence of right-to-left characters is detected and this editor mode is automatically selected.</source>
         <translation>Penyunting Qt ini dipakai untuk skrip kanan ke kiri, yang tidak didukung oleh penyunting Teks baku. Keberadaan karakter kanan ke kiri terdeteksi dan mode penyunting ini dipilih secara otomatis.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="203"/>
+        <location filename="../EditDialog.ui" line="204"/>
         <source>Identification of the cell currently in the editor</source>
         <translation>Identifikasi dari sel yang saat ini dalam penyunting</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="225"/>
+        <location filename="../EditDialog.ui" line="226"/>
         <source>Type and size of data currently in table</source>
         <translation>Tipe dan ukuran data yang saat ini dalam tabel</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="274"/>
+        <location filename="../EditDialog.ui" line="275"/>
         <source>Open preview dialog for printing the data currently stored in the cell</source>
         <translation>Buka dialog pratinjau untuk mencetak data yang saat ini disimpan dalam sel</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="310"/>
+        <location filename="../EditDialog.ui" line="311"/>
         <source>Auto-format: pretty print on loading, compact on saving.</source>
         <translation>Format otomatis: cetak cantik saat memuat, padatkan saat menyimpan.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="313"/>
+        <location filename="../EditDialog.ui" line="314"/>
         <source>When enabled, the auto-format feature formats the data on loading, breaking the text in lines and indenting it for maximum readability. On data saving, the auto-format feature compacts the data removing end of lines, and unnecessary whitespace.</source>
         <translation>Ketika difungsikan, fitur format otomatis memformat data saat memuat, memecah teks dalam baris-baris, dan mengindentasi untuk keterbacaan maksimal. Saat menyimpan data, fitur format otomatis memampatkan data menghapus akhir baris, dan ruang spasi yang tak perlu.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="370"/>
+        <location filename="../EditDialog.ui" line="326"/>
+        <source>SortKeys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="329"/>
+        <source>Sort Keys: when pretty print is on, will sort the json keys alphabetically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="332"/>
+        <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditDialog.ui" line="389"/>
         <source>Word Wrap</source>
         <translation>Lipat Kata</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="373"/>
+        <location filename="../EditDialog.ui" line="392"/>
         <source>Wrap lines on word boundaries</source>
         <translation>Lipat baris pada perbatasan kata</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="382"/>
-        <location filename="../EditDialog.ui" line="388"/>
+        <location filename="../EditDialog.ui" line="401"/>
+        <location filename="../EditDialog.ui" line="407"/>
         <source>Open in default application or browser</source>
         <translation>Buka dalam aplikasi baku atau peramban</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="385"/>
+        <location filename="../EditDialog.ui" line="404"/>
         <source>Open in application</source>
         <translation>Buka dalam aplikasi</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="391"/>
+        <location filename="../EditDialog.ui" line="410"/>
         <source>The value is interpreted as a file or URL and opened in the default application or web browser.</source>
         <translation>Nilai diinterpretasi sebagai suatu berkas atau URL dan dibuka dalam aplikasi baku atau peramban web.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="400"/>
+        <location filename="../EditDialog.ui" line="419"/>
         <source>Save file reference...</source>
         <translation>Simpan acuan berkas...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="403"/>
+        <location filename="../EditDialog.ui" line="422"/>
         <source>Save reference to file</source>
         <translation>Simpan acuan ke berkas</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="427"/>
-        <location filename="../EditDialog.ui" line="430"/>
+        <location filename="../EditDialog.ui" line="446"/>
+        <location filename="../EditDialog.ui" line="449"/>
         <source>Open in external application</source>
         <translation>Buka dalam aplikasi eksternal</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="307"/>
+        <location filename="../EditDialog.ui" line="308"/>
         <source>Autoformat</source>
         <translation>Format otomatis</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="322"/>
+        <location filename="../EditDialog.ui" line="341"/>
         <source>&amp;Export...</source>
         <translation>&amp;Ekspor...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="337"/>
-        <location filename="../EditDialog.ui" line="412"/>
+        <location filename="../EditDialog.ui" line="356"/>
+        <location filename="../EditDialog.ui" line="431"/>
         <source>&amp;Import...</source>
         <translation>&amp;Impor...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="340"/>
-        <location filename="../EditDialog.ui" line="415"/>
+        <location filename="../EditDialog.ui" line="359"/>
+        <location filename="../EditDialog.ui" line="434"/>
         <source>Import from file</source>
         <translation>Impor dari berkas</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="343"/>
-        <location filename="../EditDialog.ui" line="418"/>
+        <location filename="../EditDialog.ui" line="362"/>
+        <location filename="../EditDialog.ui" line="437"/>
         <source>Opens a file dialog used to import any kind of data to this database cell.</source>
         <translation>Membuka sebuah dialog berkas yang dipakai untuk mengimpor sebarang jenis data ke sel basis data ini.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="325"/>
+        <location filename="../EditDialog.ui" line="344"/>
         <source>Export to file</source>
         <translation>Ekspor ke berkas</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="328"/>
+        <location filename="../EditDialog.ui" line="347"/>
         <source>Opens a file dialog used to export the contents of this database cell to a file.</source>
         <translation>Membuka sebuah dialog berkas yang dipakai untuk mengekspor ini sel basis data ini ke suatu berkas.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="355"/>
+        <location filename="../EditDialog.ui" line="374"/>
         <source>Erases the contents of the cell</source>
         <translation>Menghapus isi sel</translation>
     </message>
@@ -1164,125 +1194,125 @@ Pesan dari mesin basis data:
         <translation>Wilayah ini menampilkan informasi tentang data yang ada dalam sel basis data ini</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="268"/>
+        <location filename="../EditDialog.ui" line="269"/>
         <source>Print...</source>
         <translation>Cetak...</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="277"/>
+        <location filename="../EditDialog.ui" line="278"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="271"/>
+        <location filename="../EditDialog.ui" line="272"/>
         <source>Open preview dialog for printing displayed text</source>
         <translation>Membuka dialog pratinjau untuk mencetak teks yang ditampilkan</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="289"/>
+        <location filename="../EditDialog.ui" line="290"/>
         <source>Copy Hex and ASCII</source>
         <translation>Salin Heksa dan ASCII</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="292"/>
+        <location filename="../EditDialog.ui" line="293"/>
         <source>Copy selected hexadecimal and ASCII columns to the clipboard</source>
         <translation>Menyalin kolom-kolom ASCII dan heksadesimal yang dipilih ke papan klip</translation>
     </message>
     <message>
-        <location filename="../EditDialog.ui" line="295"/>
+        <location filename="../EditDialog.ui" line="296"/>
         <source>Ctrl+Shift+C</source>
         <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="515"/>
+        <location filename="../EditDialog.cpp" line="510"/>
         <source>Choose a filename to export data</source>
         <translation>Pilih suatu nama berkas untuk mengekspor data</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="301"/>
-        <location filename="../EditDialog.cpp" line="310"/>
+        <location filename="../EditDialog.cpp" line="296"/>
+        <location filename="../EditDialog.cpp" line="305"/>
         <source>Image data can&apos;t be viewed in this mode.</source>
         <translation>Data gambar tak bisa dilihat dalam mode ini.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="302"/>
-        <location filename="../EditDialog.cpp" line="311"/>
+        <location filename="../EditDialog.cpp" line="297"/>
+        <location filename="../EditDialog.cpp" line="306"/>
         <source>Try switching to Image or Binary mode.</source>
         <translation>Cobalah beralih ke mode Gambar atau Biner.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="369"/>
-        <location filename="../EditDialog.cpp" line="378"/>
+        <location filename="../EditDialog.cpp" line="364"/>
+        <location filename="../EditDialog.cpp" line="373"/>
         <source>Binary data can&apos;t be viewed in this mode.</source>
         <translation>Data biner tak dapat dilihat dalam mode ini.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="370"/>
-        <location filename="../EditDialog.cpp" line="379"/>
+        <location filename="../EditDialog.cpp" line="365"/>
+        <location filename="../EditDialog.cpp" line="374"/>
         <source>Try switching to Binary mode.</source>
         <translation>Cobalah beralih ke mode Biner.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="406"/>
-        <location filename="../EditDialog.cpp" line="426"/>
+        <location filename="../EditDialog.cpp" line="401"/>
+        <location filename="../EditDialog.cpp" line="421"/>
         <source>Image files (%1)</source>
         <translation>Berkas gambar (%1)</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="481"/>
+        <location filename="../EditDialog.cpp" line="476"/>
         <source>Binary files (*.bin)</source>
         <translation>Berkas biner (*.bin)</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="925"/>
-        <location filename="../EditDialog.cpp" line="1105"/>
+        <location filename="../EditDialog.cpp" line="930"/>
+        <location filename="../EditDialog.cpp" line="1125"/>
         <source>Type: NULL; Size: 0 bytes</source>
         <translation>Tipe: NULL; Ukuran: 0 byte</translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="927"/>
-        <location filename="../EditDialog.cpp" line="1117"/>
+        <location filename="../EditDialog.cpp" line="932"/>
+        <location filename="../EditDialog.cpp" line="1137"/>
         <source>Type: Text / Numeric; Size: %n character(s)</source>
         <translation>
             <numerusform>Tipe: Teks/Numerik; Ukuran: %n karakter</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1091"/>
+        <location filename="../EditDialog.cpp" line="1111"/>
         <source>Type: %1 Image; Size: %2x%3 pixel(s)</source>
         <translation>Tipe: Citra %1; Ukuran: %2x%3 piksel</translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1124"/>
+        <location filename="../EditDialog.cpp" line="1144"/>
         <source>Type: Valid JSON; Size: %n character(s)</source>
         <translation>
             <numerusform>Tipe: JSON yang Valid; Ukuran: %n karakter</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../EditDialog.cpp" line="1132"/>
+        <location filename="../EditDialog.cpp" line="1152"/>
         <source>Type: Binary; Size: %n byte(s)</source>
         <translation>
             <numerusform>Tipe: Biner; Ukuran: %n byte</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1275"/>
+        <location filename="../EditDialog.cpp" line="1306"/>
         <source>Couldn&apos;t save file: %1.</source>
         <translation>Tak bisa menyimpan berkas: %1.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="1300"/>
+        <location filename="../EditDialog.cpp" line="1331"/>
         <source>The data has been saved to a temporary file and has been opened with the default application. You can now edit the file and, when you are ready, apply the saved new data to the cell or cancel any changes.</source>
         <translation>Data telah disimpan ke suatu berkas temporer dan telah dibuka dengan aplikasi baku. Kini Anda dapat menyunting berkas, dan ketika Anda siap, menerapkan data baru yang disimpanke sel atau membatalkan perubahan apa pun.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="438"/>
+        <location filename="../EditDialog.cpp" line="433"/>
         <source>Choose a file to import</source>
         <translation>Pilih suatu berkas untuk diimpor</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="44"/>
+        <location filename="../EditDialog.cpp" line="45"/>
         <source>The text editor modes let you edit plain text, as well as JSON or XML data with syntax highlighting, automatic formatting and validation before saving.
 
 Errors are indicated with a red squiggle underline.
@@ -1295,39 +1325,39 @@ Kesalahan diindikasikan dengan garis bawah cacing merah.
 Dalam mode Evaluasi, ekspresi SQLite yang dimasukkan dievaluasi dan hasilnya diterapkan ke sel.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="122"/>
+        <location filename="../EditDialog.cpp" line="117"/>
         <source>Unsaved data in the cell editor</source>
         <translation>Data belum disimpan dalam penyunting sel</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="123"/>
+        <location filename="../EditDialog.cpp" line="118"/>
         <source>The cell editor contains data not yet applied to the database.
 Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation>Penyunting sel memuat data yang belum diterapkan ke basis data.
 Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="148"/>
+        <location filename="../EditDialog.cpp" line="143"/>
         <source>Editing row=%1, column=%2</source>
         <translation>Menyunting baris=%1, kolom=%2</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="151"/>
+        <location filename="../EditDialog.cpp" line="146"/>
         <source>No cell active.</source>
         <translation>Tidak ada sel yang aktif.</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="477"/>
+        <location filename="../EditDialog.cpp" line="472"/>
         <source>%1 Image</source>
         <translation>Gambar %1</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="581"/>
+        <location filename="../EditDialog.cpp" line="576"/>
         <source>Invalid data for this mode</source>
         <translation>Data tidak valid bagi mode ini</translation>
     </message>
     <message>
-        <location filename="../EditDialog.cpp" line="582"/>
+        <location filename="../EditDialog.cpp" line="577"/>
         <source>The cell contains invalid %1 data. Reason: %2. Do you really want to apply it to the cell?</source>
         <translation>Sel memuat data %1 yang tidak valid. Alasan: %2. Anda yakin ingin menerapkannya ke sel?</translation>
     </message>
@@ -1471,7 +1501,7 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
     <message>
         <location filename="../EditTableDialog.ui" line="192"/>
         <location filename="../EditTableDialog.ui" line="532"/>
-        <location filename="../EditTableDialog.ui" line="622"/>
+        <location filename="../EditTableDialog.ui" line="626"/>
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
@@ -1499,7 +1529,7 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
         <location filename="../EditTableDialog.ui" line="332"/>
         <location filename="../EditTableDialog.ui" line="487"/>
         <location filename="../EditTableDialog.ui" line="576"/>
-        <location filename="../EditTableDialog.ui" line="662"/>
+        <location filename="../EditTableDialog.ui" line="670"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
@@ -1546,7 +1576,7 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="369"/>
-        <location filename="../EditTableDialog.ui" line="717"/>
+        <location filename="../EditTableDialog.ui" line="725"/>
         <location filename="../EditTableDialog.cpp" line="288"/>
         <source>Unique</source>
         <translation>Unik</translation>
@@ -1563,7 +1593,7 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
     </message>
     <message>
         <location filename="../EditTableDialog.ui" line="382"/>
-        <location filename="../EditTableDialog.ui" line="657"/>
+        <location filename="../EditTableDialog.ui" line="665"/>
         <source>Check</source>
         <translation>Periksa</translation>
     </message>
@@ -1611,7 +1641,7 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
     <message>
         <location filename="../EditTableDialog.ui" line="492"/>
         <location filename="../EditTableDialog.ui" line="586"/>
-        <location filename="../EditTableDialog.ui" line="667"/>
+        <location filename="../EditTableDialog.ui" line="675"/>
         <source>SQL</source>
         <translation>SQL</translation>
     </message>
@@ -1631,23 +1661,23 @@ Apakah Anda hendak menerapkan data yang disunting ke baris=%1, kolom=%2?</transl
         <translation>Periksa Konstrain</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="685"/>
+        <location filename="../EditTableDialog.ui" line="693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;Warning: &lt;/span&gt;There is something with this table definition that our parser doesn&apos;t fully understand. Modifying and saving this table might result in problems.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;Peringatan: &lt;/span&gt;Ada sesuatu pada definisi tabel ini yang parser kami tidak sepenuhnya paham. Mengubah dan menyimpan tabel ini dapat menyebabkan masalah.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="709"/>
+        <location filename="../EditTableDialog.ui" line="717"/>
         <location filename="../EditTableDialog.cpp" line="287"/>
         <source>Primary Key</source>
         <translation>Kunci Primer</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="712"/>
+        <location filename="../EditTableDialog.ui" line="720"/>
         <source>Add a primary key constraint</source>
         <translation>Tambahkan konstrain kunci primer</translation>
     </message>
     <message>
-        <location filename="../EditTableDialog.ui" line="720"/>
+        <location filename="../EditTableDialog.ui" line="728"/>
         <source>Add a unique constraint</source>
         <translation>Tambahkan konstrain unik</translation>
     </message>
@@ -1984,129 +2014,129 @@ Semua data yang saat ini disimpan dalam ruas ini akan hilang.</translation>
 <context>
     <name>ExtendedTableWidget</name>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="278"/>
+        <location filename="../ExtendedTableWidget.cpp" line="208"/>
         <source>Use as Exact Filter</source>
         <translation>Gunakan sebagai Filter Eksak</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="279"/>
+        <location filename="../ExtendedTableWidget.cpp" line="209"/>
         <source>Containing</source>
         <translation>Memuat</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="280"/>
+        <location filename="../ExtendedTableWidget.cpp" line="210"/>
         <source>Not containing</source>
         <translation>Tidak memuat</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="281"/>
+        <location filename="../ExtendedTableWidget.cpp" line="211"/>
         <source>Not equal to</source>
         <translation>Tidak sama dengan</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="282"/>
+        <location filename="../ExtendedTableWidget.cpp" line="212"/>
         <source>Greater than</source>
         <translation>Lebih dari</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="283"/>
+        <location filename="../ExtendedTableWidget.cpp" line="213"/>
         <source>Less than</source>
         <translation>Kurang dari</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="284"/>
+        <location filename="../ExtendedTableWidget.cpp" line="214"/>
         <source>Greater or equal</source>
         <translation>Lebih dari atau sama dengan</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="285"/>
+        <location filename="../ExtendedTableWidget.cpp" line="215"/>
         <source>Less or equal</source>
         <translation>Kurang dari atau sama dengan</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="286"/>
+        <location filename="../ExtendedTableWidget.cpp" line="216"/>
         <source>Between this and...</source>
         <translation>Antara ini dan...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="287"/>
+        <location filename="../ExtendedTableWidget.cpp" line="217"/>
         <source>Regular expression</source>
         <translation>Ekspresi reguler</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="288"/>
+        <location filename="../ExtendedTableWidget.cpp" line="218"/>
         <source>Edit Conditional Formats...</source>
         <translation>Sunting Format Bersyarat...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="290"/>
+        <location filename="../ExtendedTableWidget.cpp" line="220"/>
         <source>Set to NULL</source>
         <translation>Atur ke NULL</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="291"/>
+        <location filename="../ExtendedTableWidget.cpp" line="221"/>
         <source>Cut</source>
         <translation>Potong</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="222"/>
         <source>Copy</source>
         <translation>Salin</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="293"/>
+        <location filename="../ExtendedTableWidget.cpp" line="223"/>
         <source>Copy with Headers</source>
         <translation>Salin dengan Header</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="294"/>
+        <location filename="../ExtendedTableWidget.cpp" line="224"/>
         <source>Copy as SQL</source>
         <translation>Salin sebagai SQL</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="295"/>
+        <location filename="../ExtendedTableWidget.cpp" line="225"/>
         <source>Paste</source>
         <translation>Tempel</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="296"/>
+        <location filename="../ExtendedTableWidget.cpp" line="226"/>
         <source>Print...</source>
         <translation>Cetak...</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="299"/>
+        <location filename="../ExtendedTableWidget.cpp" line="229"/>
         <source>Use in Filter Expression</source>
         <translation>Pakai dalam Ekspresi Filter</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="330"/>
+        <location filename="../ExtendedTableWidget.cpp" line="260"/>
         <source>Alt+Del</source>
         <translation>Alt+Del</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="333"/>
+        <location filename="../ExtendedTableWidget.cpp" line="263"/>
         <source>Ctrl+Shift+C</source>
         <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="334"/>
+        <location filename="../ExtendedTableWidget.cpp" line="264"/>
         <source>Ctrl+Alt+C</source>
         <translation>Ctrl+Alt+C</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="849"/>
+        <location filename="../ExtendedTableWidget.cpp" line="782"/>
         <source>The content of the clipboard is bigger than the range selected.
 Do you want to insert it anyway?</source>
         <translation>Konten papan klip lebih besar daripada rentang yang dipilih.
 Tetap disisipkan?</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1214"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1147"/>
         <source>&lt;p&gt;Not all data has been loaded. &lt;b&gt;Do you want to load all data before selecting all the rows?&lt;/b&gt;&lt;p&gt;&lt;p&gt;Answering &lt;b&gt;No&lt;/b&gt; means that no more data will be loaded and the selection will not be performed.&lt;br/&gt;Answering &lt;b&gt;Yes&lt;/b&gt; might take some time while the data is loaded but the selection will be complete.&lt;/p&gt;Warning: Loading all the data might require a great amount of memory for big tables.</source>
         <translation>&lt;p&gt;Belum semua data dimuat. &lt;b&gt;Apakah Anda ingin memuat semua data sebelum memilih semua baris?&lt;/b&gt;&lt;p&gt;&lt;p&gt;Menjawab &lt;b&gt;Tidak&lt;/b&gt; berarti tidak ada lagi data yang akan dimuat dan pemilihan tidak akan dilaksanakan.&lt;br/&gt;Menjawab &lt;b&gt;Ya&lt;/b&gt; mungkin akan makan waktu ketika data dimuat tapi pemilihan akan lengkap.&lt;/p&gt;Peringatan: Memuat semua data mungkin memerlukan sejumlah besar memori untuk tabel-tabel besar.</translation>
     </message>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="1292"/>
+        <location filename="../ExtendedTableWidget.cpp" line="1230"/>
         <source>Cannot set selection to NULL. Column %1 has a NOT NULL constraint.</source>
         <translatorcomment>Tidak bisa menata pilihan ke NULL. Kolom %1 memiliki konstrain NOT NULL.</translatorcomment>
         <translation>Cannot set selection to NULL. Column %1 has a NOT NULL constraint.</translation>
@@ -2499,7 +2529,7 @@ x~y	Rentang: nilai antara x dan y
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="78"/>
-        <location filename="../ImportCsvDialog.cpp" line="828"/>
+        <location filename="../ImportCsvDialog.cpp" line="844"/>
         <source>Tab</source>
         <translation>Tab</translation>
     </message>
@@ -2641,63 +2671,73 @@ x~y	Rentang: nilai antara x dan y
         <translation>Strategi konflik</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="446"/>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.ui" line="405"/>
+        <source>Replace non-alphanumeric characters in column name with an underscore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="412"/>
+        <source>Replace non-alphanumeric in column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ImportCsvDialog.ui" line="463"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Deselect All</source>
         <translation>Hapus Semua Pilihan</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.ui" line="462"/>
+        <location filename="../ImportCsvDialog.ui" line="479"/>
         <source>Match Similar</source>
         <translation>Cocok Serupa</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="357"/>
+        <location filename="../ImportCsvDialog.cpp" line="362"/>
         <source>Select All</source>
         <translation>Pilih Semua</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="524"/>
+        <location filename="../ImportCsvDialog.cpp" line="540"/>
         <source>There is already a table named &apos;%1&apos; and an import into an existing table is only possible if the number of columns match.</source>
         <translation>Sudah ada tabel bernama &apos;%1&apos; dan suatu impor ke tabel yang telah ada hanya mungkin bila cacah kolom cocok.</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="532"/>
+        <location filename="../ImportCsvDialog.cpp" line="548"/>
         <source>There is already a table named &apos;%1&apos;. Do you want to import the data into it?</source>
         <translation>Sudah ada tabel bernama &apos;%1&apos;. Apakah Anda ingin mengimpor data ke dalamnya?</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="566"/>
+        <location filename="../ImportCsvDialog.cpp" line="582"/>
         <source>Creating restore point failed: %1</source>
         <translation>Gagal membuat titik pemulihan: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="579"/>
+        <location filename="../ImportCsvDialog.cpp" line="595"/>
         <source>Creating the table failed: %1</source>
         <translation>Gagal membuat tabel: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="639"/>
+        <location filename="../ImportCsvDialog.cpp" line="655"/>
         <source>importing CSV</source>
         <translation>mengimpor CSV</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="642"/>
+        <location filename="../ImportCsvDialog.cpp" line="658"/>
         <source>Could not prepare INSERT statement: %1</source>
         <translation>Tidak bisa mempersiapkan pernyataan INSERT: %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="732"/>
+        <location filename="../ImportCsvDialog.cpp" line="748"/>
         <source>Unexpected end of file. Please make sure that you have configured the correct quote characters and the file is not malformed.</source>
         <translation>Akhir berkas yang tak diduga. Harap pastikan bahwa Anda telah mengonfigurasi karakter kutip yang benar dan berkas tidak salah bentuk.</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="746"/>
+        <location filename="../ImportCsvDialog.cpp" line="762"/>
         <source>Importing the file &apos;%1&apos; took %2ms. Of this %3ms were spent in the row function.</source>
         <translation>Mengimpor berkas &apos;%1&apos; makan waktu %2 ms. %3 ms dari total itu dihabiskan dalam fungsi baris.</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="730"/>
+        <location filename="../ImportCsvDialog.cpp" line="746"/>
         <source>Inserting row failed: %1</source>
         <translation>Gagal menyisipkan baris: %1</translation>
     </message>
@@ -2710,98 +2750,93 @@ x~y	Rentang: nilai antara x dan y
         <translation>Peramban DB untuk SQLite</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1246"/>
+        <location filename="../MainWindow.ui" line="1081"/>
         <source>toolBar1</source>
         <translation>bilahAlat1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2381"/>
+        <location filename="../MainWindow.ui" line="2208"/>
         <source>Opens the SQLCipher FAQ in a browser window</source>
         <translation>Membuka FAQ SQL Cipher dalam sebuah jendela peramban</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2389"/>
+        <location filename="../MainWindow.ui" line="2216"/>
         <source>Export one or more table(s) to a JSON file</source>
         <translation>Ekspor satu tabel atau lebih ke berkas JSON</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1295"/>
+        <location filename="../MainWindow.ui" line="1130"/>
         <source>&amp;File</source>
         <translation>&amp;Berkas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1299"/>
+        <location filename="../MainWindow.ui" line="1134"/>
         <source>&amp;Import</source>
         <translation>&amp;Impor</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1307"/>
+        <location filename="../MainWindow.ui" line="1142"/>
         <source>&amp;Export</source>
         <translation>&amp;Ekspor</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1345"/>
+        <location filename="../MainWindow.ui" line="1180"/>
         <source>&amp;Edit</source>
         <translation>&amp;Sunting</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1357"/>
+        <location filename="../MainWindow.ui" line="1192"/>
         <source>&amp;View</source>
         <translation>&amp;Tilik</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1366"/>
+        <location filename="../MainWindow.ui" line="1201"/>
         <source>&amp;Help</source>
         <translation>B&amp;antuan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1404"/>
+        <location filename="../MainWindow.ui" line="1240"/>
         <source>DB Toolbar</source>
         <translation>Bilah Alat DB</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1424"/>
+        <location filename="../MainWindow.ui" line="1260"/>
         <source>Edit Database &amp;Cell</source>
         <translation>&amp;Sunting Sel Basis Data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1585"/>
+        <location filename="../MainWindow.ui" line="1421"/>
         <source>DB Sche&amp;ma</source>
         <translation>Ske&amp;ma DB</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1649"/>
-        <source>&amp;Remote</source>
-        <translation>&amp;Remote</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2151"/>
-        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="1978"/>
+        <location filename="../MainWindow.ui" line="1984"/>
         <source>Execute current line</source>
         <translation>Eksekusi baris kini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2160"/>
+        <location filename="../MainWindow.ui" line="1987"/>
         <source>This button executes the SQL statement present in the current editor line</source>
         <translation>Tombol ini mengeksekusi pernyataan SQL yang ada dalam baris penyunting saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2163"/>
+        <location filename="../MainWindow.ui" line="1990"/>
         <source>Shift+F5</source>
         <translation>Shift+F5</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2246"/>
+        <location filename="../MainWindow.ui" line="2073"/>
         <source>Sa&amp;ve Project</source>
         <translation>Simpan Pro&amp;yek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2404"/>
+        <location filename="../MainWindow.ui" line="2231"/>
         <source>Open an existing database file in read only mode</source>
         <translation>Buka berkas basis data yang ada dalam mode hanya baca</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1480"/>
+        <location filename="../MainWindow.ui" line="1316"/>
         <source>User</source>
         <translation>Pengguna</translation>
     </message>
@@ -2815,82 +2850,82 @@ Anda dapat menyeret pernyataan SQL dari suatu baris objek dan menjatuhkan mereka
 </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2705"/>
+        <location filename="../MainWindow.ui" line="2578"/>
         <source>Un/comment block of SQL code</source>
         <translation>Jadikan komentar/bukan komentar blok kode SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2708"/>
+        <location filename="../MainWindow.ui" line="2581"/>
         <source>Un/comment block</source>
         <translation>Jadikan komentar/bukan komentar blok</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2711"/>
+        <location filename="../MainWindow.ui" line="2584"/>
         <source>Comment or uncomment current line or selected block of code</source>
         <translation>Jadikan komentar/bukan komentar baris saat ini atau blok kode yang dipilih</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2714"/>
+        <location filename="../MainWindow.ui" line="2587"/>
         <source>Comment or uncomment the selected lines or the current line, when there is no selection. All the block is toggled according to the first line.</source>
         <translation>Jadikan komentar/bukan komentar baris yang dipilih atau baris saat ini, bila tidak ada yang dipilih. Seluruh blok dijungkitkan menurut baris pertama.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2717"/>
+        <location filename="../MainWindow.ui" line="2590"/>
         <source>Ctrl+/</source>
         <translation>Ctrl+/</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2729"/>
+        <location filename="../MainWindow.ui" line="2602"/>
         <source>Stop SQL execution</source>
         <translation>Hentikan eksekusi SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2732"/>
+        <location filename="../MainWindow.ui" line="2605"/>
         <source>Stop execution</source>
         <translation>Hentikan eksekusi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2735"/>
+        <location filename="../MainWindow.ui" line="2608"/>
         <source>Stop the currently running SQL script</source>
         <translation>Hentikan skrip SQL yang saat ini sedang berjalan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1156"/>
+        <location filename="../MainWindow.ui" line="315"/>
         <source>Warning: this pragma is not readable and this value has been inferred. Writing the pragma might overwrite a redefined LIKE provided by an SQLite extension.</source>
         <translation>Peringatan: pragma ini tidak dapat dibaca dan nilai ini telah disimpulkan. Menulis pragma mungkin menimpa suatu LIKE yang didefinisikan ulang yang disediakan oleh sebuah ekstensi SQLite.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1382"/>
+        <location filename="../MainWindow.ui" line="1218"/>
         <source>Too&amp;ls</source>
         <translation>Pera&amp;latan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="1321"/>
         <source>Application</source>
         <translation>Aplikasi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1490"/>
+        <location filename="../MainWindow.ui" line="1326"/>
         <source>Error Log</source>
         <translation>Log Kesalahan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1517"/>
+        <location filename="../MainWindow.ui" line="1353"/>
         <source>This button clears the contents of the SQL logs</source>
         <translation>Tombol ini membersihkan isi log SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1520"/>
+        <location filename="../MainWindow.ui" line="1356"/>
         <source>&amp;Clear</source>
         <translation>&amp;Bersihkan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1529"/>
+        <location filename="../MainWindow.ui" line="1365"/>
         <source>This panel lets you examine a log of all SQL commands issued by the application or by yourself</source>
         <translation>Panel ini memungkinkan Anda memeriksa log dari semua perintah SQL yang diberikan oleh aplikasi atau oleh Anda sendiri</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1610"/>
+        <location filename="../MainWindow.ui" line="1446"/>
         <source>This is the structure of the opened database.
 You can drag multiple object names from the Name column and drop them into the SQL editor and you can adjust the properties of the dropped names using the context menu. This would help you in composing SQL statements.
 You can drag SQL statements from the Schema column and drop them into the SQL editor or into other applications.
@@ -2901,823 +2936,866 @@ Anda dapat menyeret pernyataan SQL dari kolom Skema dan menjatuhkan mereka ke da
 </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1658"/>
-        <location filename="../MainWindow.ui" line="2518"/>
+        <location filename="../MainWindow.ui" line="1485"/>
+        <location filename="../MainWindow.ui" line="2345"/>
         <source>Project Toolbar</source>
         <translation>Bilah Alat Proyek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1677"/>
+        <location filename="../MainWindow.ui" line="1504"/>
         <source>Extra DB toolbar</source>
         <translation>Bilah alat DB ekstra</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1680"/>
-        <location filename="../MainWindow.ui" line="1757"/>
-        <location filename="../MainWindow.ui" line="1760"/>
+        <location filename="../MainWindow.ui" line="1507"/>
+        <location filename="../MainWindow.ui" line="1584"/>
+        <location filename="../MainWindow.ui" line="1587"/>
         <source>Close the current database file</source>
         <translation>Tutup berkas basis data saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1700"/>
+        <location filename="../MainWindow.ui" line="1527"/>
         <source>&amp;New Database...</source>
         <translation>&amp;Basis Data Baru...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1706"/>
-        <location filename="../MainWindow.ui" line="1709"/>
+        <location filename="../MainWindow.ui" line="1533"/>
+        <location filename="../MainWindow.ui" line="1536"/>
         <source>Create a new database file</source>
         <translation>Buat suatu berkas basis data baru</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1712"/>
+        <location filename="../MainWindow.ui" line="1539"/>
         <source>This option is used to create a new database file.</source>
         <translation>Opsi ini dipakai untuk membuat sebuah berkas basis data baru.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1715"/>
+        <location filename="../MainWindow.ui" line="1542"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1727"/>
-        <location filename="../MainWindow.ui" line="2545"/>
+        <location filename="../MainWindow.ui" line="1554"/>
+        <location filename="../MainWindow.ui" line="2372"/>
         <source>&amp;Open Database...</source>
         <translation>Buk&amp;a Basis Data...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1730"/>
-        <location filename="../MainWindow.ui" line="1733"/>
-        <location filename="../MainWindow.ui" line="2407"/>
-        <location filename="../MainWindow.ui" line="2551"/>
-        <location filename="../MainWindow.ui" line="2554"/>
+        <location filename="../MainWindow.ui" line="1557"/>
+        <location filename="../MainWindow.ui" line="1560"/>
+        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2381"/>
         <source>Open an existing database file</source>
         <translation>Buka sebuah berkas basis data yang ada</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1736"/>
-        <location filename="../MainWindow.ui" line="2410"/>
-        <location filename="../MainWindow.ui" line="2557"/>
+        <location filename="../MainWindow.ui" line="1563"/>
+        <location filename="../MainWindow.ui" line="2237"/>
+        <location filename="../MainWindow.ui" line="2384"/>
         <source>This option is used to open an existing database file.</source>
         <translation>Opsi ini dipakai untuk membuka sebuah berkas basis data yang ada.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1739"/>
+        <location filename="../MainWindow.ui" line="1566"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1754"/>
+        <location filename="../MainWindow.ui" line="1581"/>
         <source>&amp;Close Database</source>
         <translation>&amp;Tutup Basis Data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1763"/>
+        <location filename="../MainWindow.ui" line="1590"/>
         <source>This button closes the connection to the currently open database file</source>
         <translation>Tombol ini menutup koneksi ke berkas basis data yang saat ini terbuka</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="197"/>
-        <location filename="../MainWindow.cpp" line="3809"/>
+        <location filename="../MainWindow.cpp" line="3997"/>
         <source>Ctrl+W</source>
         <translation>Ctrl+W</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1784"/>
-        <location filename="../MainWindow.ui" line="1787"/>
+        <location filename="../MainWindow.ui" line="1611"/>
+        <location filename="../MainWindow.ui" line="1614"/>
         <source>Revert database to last saved state</source>
         <translation>Pulihkan basis data ke keadaan tersimpan terakhir</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1790"/>
+        <location filename="../MainWindow.ui" line="1617"/>
         <source>This option is used to revert the current database file to its last saved state. All changes made since the last save operation are lost.</source>
         <translation>Opsi ini dipakai untuk memulihkan berkas basis data saat ini ke keadaan tersimpan terakhir. Semua perubahan yang dibuat sejak operasi simpan terakhir hilang.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1832"/>
-        <location filename="../MainWindow.ui" line="1835"/>
+        <location filename="../MainWindow.ui" line="1659"/>
+        <location filename="../MainWindow.ui" line="1662"/>
         <source>Write changes to the database file</source>
         <translation>Tulis perubahan ke berkas basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1838"/>
+        <location filename="../MainWindow.ui" line="1665"/>
         <source>This option is used to save changes to the database file.</source>
         <translation>Opsi ini dipakai untuk menyimpan perubahan ke berkas basis data.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1841"/>
+        <location filename="../MainWindow.ui" line="1668"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1852"/>
+        <location filename="../MainWindow.ui" line="1679"/>
         <source>Compact &amp;Database...</source>
         <translation>Mampatkan Basis &amp;Data...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1855"/>
+        <location filename="../MainWindow.ui" line="1682"/>
         <source>Compact the database file, removing space wasted by deleted records</source>
         <translation>Memampatkan berkas basis data, menghapus ruang yang terbuang oleh record yang dihapus</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1858"/>
-        <location filename="../MainWindow.ui" line="1861"/>
+        <location filename="../MainWindow.ui" line="1685"/>
+        <location filename="../MainWindow.ui" line="1688"/>
         <source>Compact the database file, removing space wasted by deleted records.</source>
         <translation>Memampatkan berkas basis data, menghapus ruang yang terbuang oleh record yang dihapus.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1869"/>
+        <location filename="../MainWindow.ui" line="1696"/>
         <source>E&amp;xit</source>
         <translation>&amp;Keluar</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1872"/>
+        <location filename="../MainWindow.ui" line="1699"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1883"/>
+        <location filename="../MainWindow.ui" line="1710"/>
         <source>Import data from an .sql dump text file into a new or existing database.</source>
         <translation>Impor data dari sebuah berkas teks dump sql ke dalam basis data baru atau yang ada.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1886"/>
+        <location filename="../MainWindow.ui" line="1713"/>
         <source>This option lets you import data from an .sql dump text file into a new or existing database. SQL dump files can be created on most database engines, including MySQL and PostgreSQL.</source>
         <translation>Opsi ini memungkinkan Anda mengimpor data dari berkas teks curah .sql ke dalam basis data baru atau yang ada. Berkas curah SQL dapat dibuat pada kebanyakan mesin basis data, termasuk MySQL dan PostgreSQL.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1897"/>
+        <location filename="../MainWindow.ui" line="1724"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table.</source>
         <translation>Membuka suatu wahana pandu yang mengizinkan Anda mengimpor data dari berkas teks dengan pemisah koma ke dalam tabel basis data.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1900"/>
+        <location filename="../MainWindow.ui" line="1727"/>
         <source>Open a wizard that lets you import data from a comma separated text file into a database table. CSV files can be created on most database and spreadsheet applications.</source>
         <translation>Opsi ini membuka suatu wahana pandu yang memungkinkan Anda mengimpor data dari berkas teks dipisah koma ke dalam tabel basis data. Berkas CSV dapat dibuat pada kebanyakan aplikasi basis data dan lembar kerja.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1911"/>
+        <location filename="../MainWindow.ui" line="1738"/>
         <source>Export a database to a .sql dump text file.</source>
         <translation>Ekspor suatu basis data ke sebuah berkas teks curah .sql.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1914"/>
+        <location filename="../MainWindow.ui" line="1741"/>
         <source>This option lets you export a database to a .sql dump text file. SQL dump files contain all data necessary to recreate the database on most database engines, including MySQL and PostgreSQL.</source>
         <translation>Opsi ini memungkinkan Anda mengekspor sebuah basis data ke suatu berkas teks curah .sql. Berkas curah SQL memuat semua data yang diperlukan untuk mencipta ulang basis data pada kebanyakan mesin basis data, termasuk MySQL dan PostgreSQL.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1925"/>
+        <location filename="../MainWindow.ui" line="1752"/>
         <source>Export a database table as a comma separated text file.</source>
         <translation>Ekspor suatu tabel basis data sebagai sebuah berkas teks yang dipisah koma.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1928"/>
+        <location filename="../MainWindow.ui" line="1755"/>
         <source>Export a database table as a comma separated text file, ready to be imported into other database or spreadsheet applications.</source>
         <translation>Ekspor suatu tabel basis data sebagai berkas teks yang dipisah koma, siap untuk diimpor ke dalam aplikasi lembar kerja atau basis data lain.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1946"/>
+        <location filename="../MainWindow.ui" line="1773"/>
         <source>Open the Create Table wizard, where it is possible to define the name and fields for a new table in the database</source>
         <translation>Membuka wahana pandu Buat Tabel, dimana mungkin untuk mendefinisikan nama dan ruas bagi suatu tabel baru dalam basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1964"/>
-        <location filename="../MainWindow.cpp" line="1685"/>
+        <location filename="../MainWindow.ui" line="1791"/>
+        <location filename="../MainWindow.cpp" line="1768"/>
         <source>Delete Table</source>
         <translation>Hapus Tabel</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1967"/>
+        <location filename="../MainWindow.ui" line="1794"/>
         <source>Open the Delete Table wizard, where you can select a database table to be dropped.</source>
         <translation>Membuka wahana pandu Hapus Tabel, dimana Anda dapat memilih sebuah tabel basis data yang akan di-drop.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2003"/>
+        <location filename="../MainWindow.ui" line="1830"/>
         <source>Open the Create Index wizard, where it is possible to define a new index on an existing database table.</source>
         <translation>Membuka wahana pandu Buat Indeks, dimana mungkin untuk mendefinisikan sebuah indeks baru pada tabel basis data yang ada.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2015"/>
+        <location filename="../MainWindow.ui" line="1842"/>
         <source>&amp;Preferences...</source>
         <translation>&amp;Preferensi...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2018"/>
-        <location filename="../MainWindow.ui" line="2021"/>
+        <location filename="../MainWindow.ui" line="1845"/>
+        <location filename="../MainWindow.ui" line="1848"/>
         <source>Open the preferences window.</source>
         <translation>Buka jendela preferensi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2036"/>
+        <location filename="../MainWindow.ui" line="1863"/>
         <source>&amp;DB Toolbar</source>
         <translation>Bilah Alat &amp;DB</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2039"/>
+        <location filename="../MainWindow.ui" line="1866"/>
         <source>Shows or hides the Database toolbar.</source>
         <translation>Menampilkan atau menyembunyikan bilah alat Basis Data.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2054"/>
+        <location filename="../MainWindow.ui" line="1881"/>
         <source>Shift+F1</source>
         <translation>Shift+F1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="1906"/>
         <source>New &amp;tab</source>
         <translation>&amp;Tab baru</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2112"/>
+        <location filename="../MainWindow.ui" line="1939"/>
         <source>Open SQL file(s)</source>
         <translation>Buka berkas SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2115"/>
+        <location filename="../MainWindow.ui" line="1942"/>
         <source>This button opens files containing SQL statements and loads them in new editor tabs</source>
         <translation>Tombol ini membuka berkas yang memuat pernyataan SQL dan memuat mereka dalam tab penyunting baru</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2154"/>
+        <location filename="../MainWindow.ui" line="1981"/>
         <source>Execute line</source>
         <translation>Eksekusi baris</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2183"/>
+        <location filename="../MainWindow.ui" line="2010"/>
         <source>&amp;Wiki</source>
         <translation>&amp;Wiki</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2186"/>
+        <location filename="../MainWindow.ui" line="2013"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2198"/>
+        <location filename="../MainWindow.ui" line="2025"/>
         <source>Bug &amp;Report...</source>
         <translation>Lapo&amp;ran Bug...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2210"/>
+        <location filename="../MainWindow.ui" line="2037"/>
         <source>Feature Re&amp;quest...</source>
         <translation>Per&amp;mintaan Fitur...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2222"/>
+        <location filename="../MainWindow.ui" line="2049"/>
         <source>Web&amp;site</source>
         <translation>&amp;Situs Web</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2234"/>
+        <location filename="../MainWindow.ui" line="2061"/>
         <source>&amp;Donate on Patreon...</source>
         <translation>&amp;Donasi di Patreon...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2249"/>
+        <location filename="../MainWindow.ui" line="2076"/>
         <source>&amp;Save Project</source>
         <translation>&amp;Simpan Proyek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2258"/>
+        <location filename="../MainWindow.ui" line="2085"/>
         <source>This button lets you save all the settings associated to the open DB to a DB Browser for SQLite project file</source>
         <translation>Tombol ini memungkinkan Anda menyimpan semua pengaturan terkait DB yang terbuka ke suatu berkas proyek Peramban DB untuk SQLite</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2273"/>
+        <location filename="../MainWindow.ui" line="2100"/>
         <source>Open &amp;Project</source>
         <translation>Buka &amp;Proyek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2282"/>
+        <location filename="../MainWindow.ui" line="2109"/>
         <source>This button lets you open a DB Browser for SQLite project file</source>
         <translation>Tombol ini memungkinkan Anda membuka suatu berkas proyek Peramban DB untuk SQLite</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2413"/>
+        <location filename="../MainWindow.ui" line="2240"/>
         <source>Ctrl+Shift+O</source>
         <translation>Ctrl+Shift+O</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2744"/>
+        <location filename="../MainWindow.ui" line="2400"/>
+        <source>SELECT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2414"/>
+        <source>INSERT Statement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2417"/>
+        <location filename="../MainWindow.ui" line="2420"/>
+        <source>When dragging fields from the same table or a single table, drop an INSERT statement into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2428"/>
+        <source>Just Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2434"/>
+        <source>When dragging fields or tables, drop just the names into the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2442"/>
+        <source>Qualified Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2456"/>
+        <source>Enquoted Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2467"/>
+        <source>Copy</source>
+        <translation type="unfinished">Salin</translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2474"/>
+        <source>Ctrl+C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2477"/>
+        <location filename="../MainWindow.ui" line="2480"/>
+        <source>Copies to the clipboard the selection according to the chosen Drag &amp; Drop/Clipboard options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="2617"/>
         <source>&amp;Save Project As...</source>
         <translation>&amp;Simpan Proyek Sebagai...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2747"/>
-        <location filename="../MainWindow.ui" line="2750"/>
-        <location filename="../MainWindow.ui" line="2753"/>
+        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2626"/>
         <source>Save the project in a file selected in a dialog</source>
         <translation>Simpan proyek dalam suatu berkas yang dipilih dalam sebuah dialog</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2762"/>
+        <location filename="../MainWindow.ui" line="2635"/>
         <source>Save A&amp;ll</source>
         <translation>Simpan Se&amp;mua</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2765"/>
-        <location filename="../MainWindow.ui" line="2768"/>
-        <location filename="../MainWindow.ui" line="2771"/>
+        <location filename="../MainWindow.ui" line="2638"/>
+        <location filename="../MainWindow.ui" line="2641"/>
+        <location filename="../MainWindow.ui" line="2644"/>
         <source>Save DB file, project file and opened SQL files</source>
         <translation>Simpan berkas DB, berkas proyek, dan berkas SQL yang dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2774"/>
+        <location filename="../MainWindow.ui" line="2647"/>
         <source>Ctrl+Shift+S</source>
         <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2783"/>
+        <location filename="../MainWindow.ui" line="2656"/>
         <source>Browse Table</source>
         <translation>Ramban Tabel</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2788"/>
+        <location filename="../MainWindow.ui" line="2661"/>
         <source>Close Pro&amp;ject</source>
         <translation>Tutup Pro&amp;yek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2791"/>
-        <location filename="../MainWindow.ui" line="2794"/>
+        <location filename="../MainWindow.ui" line="2664"/>
+        <location filename="../MainWindow.ui" line="2667"/>
         <source>Close project and database files and return to the initial state</source>
         <translation>Tutup berkas basis data dan proyek, dan kembali ke keadaan awal</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.ui" line="2742"/>
+        <source>Check for Updates...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+F4</source>
         <translation>Ctrl+Shift+F4</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2806"/>
-        <location filename="../MainWindow.ui" line="2818"/>
+        <location filename="../MainWindow.ui" line="2679"/>
+        <location filename="../MainWindow.ui" line="2691"/>
         <source>Detach Database</source>
         <translation>Lepas Cantolan Basis Data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2809"/>
-        <location filename="../MainWindow.ui" line="2821"/>
+        <location filename="../MainWindow.ui" line="2682"/>
+        <location filename="../MainWindow.ui" line="2694"/>
         <source>Detach database file attached to the current database connection</source>
         <translation>Lepas cantolan berkas basis data yang tercantol ke koneksi basis data saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2124"/>
         <source>&amp;Attach Database...</source>
         <translation>C&amp;antol Basis Data...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="206"/>
+        <location filename="../MainWindow.ui" line="636"/>
         <source>Temp Store</source>
         <translation>Penyimpanan Sementara</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="222"/>
+        <location filename="../MainWindow.ui" line="662"/>
         <source>Secure Delete</source>
         <translation>Penghapusan Aman</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="264"/>
+        <location filename="../MainWindow.ui" line="553"/>
         <source>Case Sensitive Like</source>
         <translation>Like Peka Huruf Besar Kecil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="358"/>
+        <location filename="../MainWindow.ui" line="926"/>
         <source>Journal Mode</source>
         <translation>Mode Jurnal</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="374"/>
+        <location filename="../MainWindow.ui" line="1003"/>
         <source>Journal Size Limit</source>
         <translation>Batas Ukuran Jurnal</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="390"/>
+        <location filename="../MainWindow.ui" line="208"/>
         <source>Recursive Triggers</source>
         <translation>Trigger Rekursif</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="492"/>
+        <location filename="../MainWindow.ui" line="751"/>
         <source>Page Size</source>
         <translation>Ukuran Halaman</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="541"/>
+        <location filename="../MainWindow.ui" line="675"/>
         <source>Foreign Keys</source>
         <translation>Foreign Key</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="791"/>
+        <location filename="../MainWindow.ui" line="221"/>
         <source>Auto Vacuum</source>
         <translation>Vacuum Otomatis</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="814"/>
+        <location filename="../MainWindow.ui" line="267"/>
         <source>Max Page Count</source>
         <translation>Cacah Halaman Maks</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="870"/>
+        <location filename="../MainWindow.ui" line="473"/>
         <source>Checkpoint Full FSYNC</source>
         <translation>FSYNC Penuh Checkpoint</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="429"/>
-        <location filename="../MainWindow.ui" line="910"/>
+        <location filename="../MainWindow.ui" line="535"/>
+        <location filename="../MainWindow.ui" line="564"/>
         <source>Off</source>
         <translation>Mati</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="854"/>
-        <location filename="../MainWindow.ui" line="915"/>
+        <location filename="../MainWindow.ui" line="569"/>
+        <location filename="../MainWindow.ui" line="814"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="920"/>
-        <location filename="../MainWindow.ui" line="1178"/>
+        <location filename="../MainWindow.ui" line="389"/>
+        <location filename="../MainWindow.ui" line="574"/>
         <source>Full</source>
         <translation>Penuh</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="929"/>
+        <location filename="../MainWindow.ui" line="705"/>
         <source>Default</source>
         <translation>Baku</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="934"/>
+        <location filename="../MainWindow.ui" line="710"/>
         <source>File</source>
         <translation>Berkas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="419"/>
-        <location filename="../MainWindow.ui" line="939"/>
+        <location filename="../MainWindow.ui" line="525"/>
+        <location filename="../MainWindow.ui" line="715"/>
         <source>Memory</source>
         <translation>Memori</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="404"/>
+        <location filename="../MainWindow.ui" line="510"/>
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="409"/>
+        <location filename="../MainWindow.ui" line="515"/>
         <source>Truncate</source>
         <translation>Truncate</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="414"/>
+        <location filename="../MainWindow.ui" line="520"/>
         <source>Persist</source>
         <translation>Persist</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="424"/>
+        <location filename="../MainWindow.ui" line="530"/>
         <source>WAL</source>
         <translation>WAL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="859"/>
+        <location filename="../MainWindow.ui" line="819"/>
         <source>Exclusive</source>
         <translation>Eksklusif</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="950"/>
+        <location filename="../MainWindow.ui" line="990"/>
         <source>Automatic Index</source>
         <translation>Indeks Otomatis</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1025"/>
+        <location filename="../MainWindow.ui" line="913"/>
         <source>Ignore Check Constraints</source>
         <translation>Abaikan Periksa Konstrain</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1041"/>
+        <location filename="../MainWindow.ui" line="849"/>
         <source>Full FSYNC</source>
         <translation>FSYNC Penuh</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="195"/>
         <source>WAL Auto Checkpoint</source>
         <translation>Checkpoint Otomatis WAL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1083"/>
+        <location filename="../MainWindow.ui" line="649"/>
         <source>User Version</source>
         <translation>Versi Pengguna</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1143"/>
+        <location filename="../MainWindow.ui" line="453"/>
         <source>Synchronous</source>
         <translation>Sinkron</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1173"/>
+        <location filename="../MainWindow.ui" line="384"/>
         <source>None</source>
         <translation>Nihil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1183"/>
+        <location filename="../MainWindow.ui" line="394"/>
         <source>Incremental</source>
         <translation>Inkremental</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1194"/>
+        <location filename="../MainWindow.ui" line="354"/>
         <source>Locking Mode</source>
         <translation>Mode Penguncian</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2300"/>
-        <location filename="../MainWindow.ui" line="2303"/>
+        <location filename="../MainWindow.ui" line="2127"/>
+        <location filename="../MainWindow.ui" line="2130"/>
         <source>Add another database file to the current database connection</source>
         <translation>Tambahkan berkas basis data lain ke koneksi basis data saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2306"/>
+        <location filename="../MainWindow.ui" line="2133"/>
         <source>This button lets you add another database file to the current database connection</source>
         <translation>Tombol ini memungkinkan Anda menambah berkas basis data lain ke koneksi basis data saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2318"/>
+        <location filename="../MainWindow.ui" line="2145"/>
         <source>&amp;Set Encryption...</source>
         <translation>Atur Enkrip&amp;si...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2378"/>
+        <location filename="../MainWindow.ui" line="2205"/>
         <source>SQLCipher &amp;FAQ</source>
         <translation>&amp;FAQ SQLCipher</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2386"/>
+        <location filename="../MainWindow.ui" line="2213"/>
         <source>Table(&amp;s) to JSON...</source>
         <translation>Tabel ke J&amp;SON...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2401"/>
+        <location filename="../MainWindow.ui" line="2228"/>
         <source>Open Data&amp;base Read Only...</source>
         <translation>&amp;Buka Basis Data Hanya-Baca...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2425"/>
+        <location filename="../MainWindow.ui" line="2252"/>
         <source>Save results</source>
         <translation>Simpan hasil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2428"/>
+        <location filename="../MainWindow.ui" line="2255"/>
         <source>Save the results view</source>
         <translation>Simpan view hasil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2431"/>
+        <location filename="../MainWindow.ui" line="2258"/>
         <source>This button lets you save the results of the last executed query</source>
         <translation>Tombol ini memungkinkan Anda menyimpan hasil dari query yang terakhir dieksekusi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2443"/>
-        <location filename="../MainWindow.ui" line="2449"/>
+        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2276"/>
         <source>Find text in SQL editor</source>
         <translation>Cari teks dalam penyunting SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2446"/>
+        <location filename="../MainWindow.ui" line="2273"/>
         <source>Find</source>
         <translation>Cari</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2452"/>
+        <location filename="../MainWindow.ui" line="2279"/>
         <source>This button opens the search bar of the editor</source>
         <translation>Tombol ini membuka bilah pencarian dari penyunting</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2455"/>
+        <location filename="../MainWindow.ui" line="2282"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2470"/>
-        <location filename="../MainWindow.ui" line="2476"/>
+        <location filename="../MainWindow.ui" line="2297"/>
+        <location filename="../MainWindow.ui" line="2303"/>
         <source>Find or replace text in SQL editor</source>
         <translation>Cari atau ganti teks dalam penyunting SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2473"/>
+        <location filename="../MainWindow.ui" line="2300"/>
         <source>Find or replace</source>
         <translation>Cari atau ganti</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2479"/>
+        <location filename="../MainWindow.ui" line="2306"/>
         <source>This button opens the find/replace dialog for the current editor tab</source>
         <translation>Tombol ini membuka dialog cari/ganti untuk tab penyunting saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2482"/>
+        <location filename="../MainWindow.ui" line="2309"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2490"/>
+        <location filename="../MainWindow.ui" line="2317"/>
         <source>Export to &amp;CSV</source>
         <translation>Ekspor ke &amp;CSV</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2495"/>
+        <location filename="../MainWindow.ui" line="2322"/>
         <source>Export to &amp;JSON</source>
         <translation>Ekspor ke &amp;JSON</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2500"/>
+        <location filename="../MainWindow.ui" line="2327"/>
         <source>Save as &amp;view</source>
         <translation>Simpan sebagai &amp;view</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2503"/>
+        <location filename="../MainWindow.ui" line="2330"/>
         <source>Save as view</source>
         <translation>Simpan sebagai view</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2521"/>
+        <location filename="../MainWindow.ui" line="2348"/>
         <source>Shows or hides the Project toolbar.</source>
         <translation>Menampilkan atau menyembunyikan bilah alat Proyek.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2536"/>
+        <location filename="../MainWindow.ui" line="2363"/>
         <source>Extra DB Toolbar</source>
         <translation>Bila Alat DB Ekstra</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2548"/>
+        <location filename="../MainWindow.ui" line="2375"/>
         <source>&amp;Open Database</source>
         <translation>Buk&amp;a Basis Data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2565"/>
+        <location filename="../MainWindow.ui" line="2392"/>
         <source>New In-&amp;Memory Database</source>
         <translation>Basis Data Dalam &amp;Memori Baru</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2573"/>
-        <source>Drag &amp;&amp; Drop SELECT Query</source>
-        <translation>Seret &amp;&amp; Jatuhkan Query SELECT</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2576"/>
-        <location filename="../MainWindow.ui" line="2579"/>
+        <location filename="../MainWindow.ui" line="2403"/>
+        <location filename="../MainWindow.ui" line="2406"/>
         <source>When dragging fields from the same table or a single table, drop a SELECT query into the editor</source>
         <translation>Ketika menyeret ruas dari tabel yang sama atau suatu tabel tunggal, menjatuhkan suatu query SELECT ke dalam penyunting</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2587"/>
-        <source>Drag &amp;&amp; Drop Qualified Names</source>
-        <translation>Seret &amp;&amp; Jatuhkan Qualified Name</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2590"/>
-        <location filename="../MainWindow.ui" line="2593"/>
+        <location filename="../MainWindow.ui" line="2445"/>
+        <location filename="../MainWindow.ui" line="2448"/>
         <source>Use qualified names (e.g. &quot;Table&quot;.&quot;Field&quot;) when dragging the objects and dropping them into the editor </source>
         <translation>Pakai qualified name (mis. &quot;Table&quot;.&quot;Field&quot;) ketika menyeret objek dan menjatuhkan mereka ke dalam penyunting </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2601"/>
-        <source>Drag &amp;&amp; Drop Enquoted Names</source>
-        <translation>Seret &amp;&amp; Jatuhkan Nama Berkutip</translation>
-    </message>
-    <message>
-        <location filename="../MainWindow.ui" line="2604"/>
-        <location filename="../MainWindow.ui" line="2607"/>
+        <location filename="../MainWindow.ui" line="2459"/>
+        <location filename="../MainWindow.ui" line="2462"/>
         <source>Use escaped identifiers (e.g. &quot;Table1&quot;) when dragging the objects and dropping them into the editor </source>
         <translation>Pakai identifier berkutip (mis. &quot;Table1&quot;) ketika menyeret objek dan menjatuhkan mereka ke dalam penyunting </translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2612"/>
+        <location filename="../MainWindow.ui" line="2485"/>
         <source>&amp;Integrity Check</source>
         <translation>Pemeriksaan &amp;Integritas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2615"/>
+        <location filename="../MainWindow.ui" line="2488"/>
         <source>Runs the integrity_check pragma over the opened database and returns the results in the Execute SQL tab. This pragma does an integrity check of the entire database.</source>
         <translation>Menjalankan pragma integrity_check atas basis data yang terbuka dan mengembalikan hasil dalam tab Jalankan SQL. Pragma ini melakukan pemeriksaan integritas dari seluruh basis data.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2620"/>
+        <location filename="../MainWindow.ui" line="2493"/>
         <source>&amp;Foreign-Key Check</source>
         <translation>Pemeriksaan &amp;Foreign-Key</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2623"/>
+        <location filename="../MainWindow.ui" line="2496"/>
         <source>Runs the foreign_key_check pragma over the opened database and returns the results in the Execute SQL tab</source>
         <translation>Menjalankan pragma foreign_key_check atas basis data yang terbuka dan mengembalikan hasil dalam tab Jalankan SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2628"/>
+        <location filename="../MainWindow.ui" line="2501"/>
         <source>&amp;Quick Integrity Check</source>
         <translation>Pemeri&amp;ksaan Cepat Integritas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2631"/>
+        <location filename="../MainWindow.ui" line="2504"/>
         <source>Run a quick integrity check over the open DB</source>
         <translation>Menjalankan pemeriksaan cepat atas integritas pada DB yang terbuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2634"/>
+        <location filename="../MainWindow.ui" line="2507"/>
         <source>Runs the quick_check pragma over the opened database and returns the results in the Execute SQL tab. This command does most of the checking of PRAGMA integrity_check but runs much faster.</source>
         <translation>Menjalankan pragma quick_check atas basis data yang terbuka dan mengembalikan hasil dalam tab Jalankan SQL. Perintah ini melakukan hampir seluruh pemeriksaan dari PRAGMA integrity_check tapi berjalan jauh lebih cepat.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2639"/>
+        <location filename="../MainWindow.ui" line="2512"/>
         <source>&amp;Optimize</source>
         <translation>&amp;Optimasikan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2642"/>
+        <location filename="../MainWindow.ui" line="2515"/>
         <source>Attempt to optimize the database</source>
         <translation>Mencoba mengoptimasi basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2645"/>
+        <location filename="../MainWindow.ui" line="2518"/>
         <source>Runs the optimize pragma over the opened database. This pragma might perform optimizations that will improve the performance of future queries.</source>
         <translation>Menjalankan pragma optimasi atas basis data yang dibuka. Pragma ini mungkin melakukan optimasi yang akan memperbaiki kinerja dari query di masa mendatang.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2654"/>
-        <location filename="../MainWindow.ui" line="2681"/>
+        <location filename="../MainWindow.ui" line="2527"/>
+        <location filename="../MainWindow.ui" line="2554"/>
         <source>Print</source>
         <translation>Cetak</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2657"/>
+        <location filename="../MainWindow.ui" line="2530"/>
         <source>Print text from current SQL editor tab</source>
         <translation>Cetak teks dari tab penyunting SQL saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2663"/>
+        <location filename="../MainWindow.ui" line="2536"/>
         <source>Open a dialog for printing the text in the current SQL editor tab</source>
         <translation>Membuka suatu dialog untuk mencetak teks dalam tab penyunting SQL saat ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2684"/>
+        <location filename="../MainWindow.ui" line="2557"/>
         <source>Print the structure of the opened database</source>
         <translation>Cetak struktur dari basis data yang dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2690"/>
+        <location filename="../MainWindow.ui" line="2563"/>
         <source>Open a dialog for printing the structure of the opened database</source>
         <translation>Membuka suatu dialog untuk mencetak struktur dari basis data yang dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2797"/>
-        <location filename="../MainWindow.cpp" line="483"/>
+        <location filename="../MainWindow.ui" line="2670"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+W</source>
         <translation>Ctrl+Shift+W</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2826"/>
+        <location filename="../MainWindow.ui" line="2699"/>
         <source>Table from CSV data in Clipboard...</source>
         <translation>Tabel dari data CSV dalam Papan Klip...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2829"/>
+        <location filename="../MainWindow.ui" line="2702"/>
         <source>This treats the current clipboard contents as a CSV file and opens the same import wizard that is used for importing CSV data from a file.</source>
         <translation>Ini memperlakukan konten papan klip saat ini sebagai suatu berkas CSV dan membuka wahana pandu impor yang sama dengan yang dipakai untuk mengimpor data CSV dari suatu berkas.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2834"/>
+        <location filename="../MainWindow.ui" line="2707"/>
         <source>Show &amp;Row Counts</source>
         <translation>Tampilkan Cacah Ba&amp;ris</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2837"/>
+        <location filename="../MainWindow.ui" line="2710"/>
         <source>This shows the number of rows for each table and view in the database.</source>
         <translation>Ini menampilkan cacah baris bagi setiap tabel dan view dalam basis data.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2849"/>
+        <location filename="../MainWindow.ui" line="2722"/>
         <source>Save Database &amp;As...</source>
         <translation>Simpan Basis Data Seb&amp;agai...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2852"/>
+        <location filename="../MainWindow.ui" line="2725"/>
         <source>Save the current database as a different file</source>
         <translation>Menyimpan basis data saat ini sebagai suatu berkas yang berbeda</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2861"/>
+        <location filename="../MainWindow.ui" line="2734"/>
         <source>Refresh</source>
         <translation>Segarkan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2864"/>
+        <location filename="../MainWindow.ui" line="2737"/>
         <source>Reload the database structure</source>
         <translation>Memuat ulang struktur basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2070"/>
+        <location filename="../MainWindow.ui" line="1897"/>
         <source>&amp;Recently opened</source>
         <translation>Ba&amp;ru-baru ini dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2085"/>
+        <location filename="../MainWindow.ui" line="1912"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1433"/>
+        <location filename="../MainWindow.ui" line="1269"/>
         <source>SQL &amp;Log</source>
         <translation>&amp;Log SQL</translation>
     </message>
@@ -3743,308 +3821,308 @@ Anda dapat menyeret pernyataan SQL dari kolom Skema dan menjatuhkan mereka ke da
         <translation>Sunting P&amp;ragma</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1222"/>
-        <location filename="../MainWindow.ui" line="1225"/>
+        <location filename="../MainWindow.ui" line="1057"/>
+        <location filename="../MainWindow.ui" line="1060"/>
         <source>E&amp;xecute SQL</source>
         <extracomment>This has to be equal to the tab title in all the main tabs</extracomment>
         <translation>Jalan&amp;kan SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1315"/>
+        <location filename="../MainWindow.ui" line="1150"/>
         <source>&amp;Recent Files</source>
         <translation>Be&amp;rkas Baru-baru Ini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1463"/>
+        <location filename="../MainWindow.ui" line="1299"/>
         <source>Show S&amp;QL submitted by</source>
         <translation>Tampilkan S&amp;QL yang dikirim oleh</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1574"/>
+        <location filename="../MainWindow.ui" line="1410"/>
         <source>&amp;Plot</source>
         <translation>&amp;Plot</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1703"/>
+        <location filename="../MainWindow.ui" line="1530"/>
         <source>&amp;New Database</source>
         <translation>&amp;Basis Data Baru</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1766"/>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.ui" line="1593"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Ctrl+F4</source>
         <translation>Ctrl+F4</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1781"/>
+        <location filename="../MainWindow.ui" line="1608"/>
         <source>&amp;Revert Changes</source>
         <translation>Balikkan Pe&amp;rubahan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1805"/>
+        <location filename="../MainWindow.ui" line="1632"/>
         <source>&amp;Undo</source>
         <translation>Tak Ja&amp;di</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1808"/>
-        <location filename="../MainWindow.ui" line="1811"/>
+        <location filename="../MainWindow.ui" line="1635"/>
+        <location filename="../MainWindow.ui" line="1638"/>
         <source>Undo last change to the database</source>
         <translation>Batalkan perubahan terakhir ke basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1814"/>
+        <location filename="../MainWindow.ui" line="1641"/>
         <source>This action undoes the last change performed to the database in the Database Browser or in Execute SQL. Redoing is not possible.</source>
         <translation>Aksi ini membatalkan perubahan terakhir yang dilakukan ke basis data dalam Peramban Basis Data atau dalam Jalankan SQL. Menjalankan ulang tidak mungkin.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1829"/>
+        <location filename="../MainWindow.ui" line="1656"/>
         <source>&amp;Write Changes</source>
         <translation>&amp;Tulis Perubahan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1880"/>
+        <location filename="../MainWindow.ui" line="1707"/>
         <source>&amp;Database from SQL file...</source>
         <translation>Basis &amp;data dari berkas SQL...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1894"/>
+        <location filename="../MainWindow.ui" line="1721"/>
         <source>&amp;Table from CSV file...</source>
         <translation>&amp;Tabel dari berkas CSV...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1908"/>
+        <location filename="../MainWindow.ui" line="1735"/>
         <source>&amp;Database to SQL file...</source>
         <translation>Basis &amp;data ke berkas SQL...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1922"/>
+        <location filename="../MainWindow.ui" line="1749"/>
         <source>&amp;Table(s) as CSV file...</source>
         <translation>&amp;Tabel sebagai berkas CSV...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1943"/>
+        <location filename="../MainWindow.ui" line="1770"/>
         <source>&amp;Create Table...</source>
         <translation>&amp;Buat Tabel...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1961"/>
+        <location filename="../MainWindow.ui" line="1788"/>
         <source>&amp;Delete Table...</source>
         <translation>&amp;Hapus Tabel...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1982"/>
+        <location filename="../MainWindow.ui" line="1809"/>
         <source>&amp;Modify Table...</source>
         <translation>&amp;Ubah Tabel...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="1985"/>
+        <location filename="../MainWindow.ui" line="1812"/>
         <source>Open the Modify Table wizard, where it is possible to rename an existing table. It is also possible to add or delete fields from a table, as well as modify field names and types.</source>
         <translation>Membuka wahana pandu Ubah Tabel, dimana dimungkinkan mengubah nama suatu tabel yang ada. Juga mungkin untuk menambah atau menghapus ruas dari suatu tabel, maupun mengubah nama dan tipe ruas.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2000"/>
+        <location filename="../MainWindow.ui" line="1827"/>
         <source>Create &amp;Index...</source>
         <translation>Buat &amp;Indeks...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2051"/>
+        <location filename="../MainWindow.ui" line="1878"/>
         <source>W&amp;hat&apos;s This?</source>
         <translation>Apa &amp;Ini?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2062"/>
+        <location filename="../MainWindow.ui" line="1889"/>
         <source>&amp;About</source>
         <translation>Perih&amp;al</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2082"/>
+        <location filename="../MainWindow.ui" line="1909"/>
         <source>This button opens a new tab for the SQL editor</source>
         <translation>Tombol ini membuka suatu tab baru bagi penyunting SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2094"/>
+        <location filename="../MainWindow.ui" line="1921"/>
         <source>&amp;Execute SQL</source>
         <translation>&amp;Eksekusi SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2097"/>
+        <location filename="../MainWindow.ui" line="1924"/>
         <source>Execute all/selected SQL</source>
         <translation>Eksekusi semua/SQL yang dipilih</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2100"/>
+        <location filename="../MainWindow.ui" line="1927"/>
         <source>This button executes the currently selected SQL statements. If no text is selected, all SQL statements are executed.</source>
         <translation>Tombol ini mengeksekusi pernyataan SQL yang saat ini dipilih. Bila tidak ada teks yang dipilih, semua pernyataan dieksekusi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2118"/>
+        <location filename="../MainWindow.ui" line="1945"/>
         <source>Ctrl+Shift+T</source>
         <translation>Ctrl+Shift+T</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2127"/>
-        <location filename="../MainWindow.ui" line="2342"/>
-        <location filename="../MainWindow.ui" line="2345"/>
+        <location filename="../MainWindow.ui" line="1954"/>
+        <location filename="../MainWindow.ui" line="2169"/>
+        <location filename="../MainWindow.ui" line="2172"/>
         <source>Save SQL file</source>
         <translation>Simpan berkas SQL</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2139"/>
+        <location filename="../MainWindow.ui" line="1966"/>
         <source>&amp;Load Extension...</source>
         <translation>&amp;Muat Ekstensi...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="297"/>
+        <location filename="../MainWindow.cpp" line="320"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2171"/>
+        <location filename="../MainWindow.ui" line="1998"/>
         <source>Export as CSV file</source>
         <translation>Ekspor sebagai berkas CSV</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2174"/>
+        <location filename="../MainWindow.ui" line="2001"/>
         <source>Export table as comma separated values file</source>
         <translation>Ekspor tabel sebagai berkas nilai yang dipisah koma</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2252"/>
-        <location filename="../MainWindow.ui" line="2255"/>
+        <location filename="../MainWindow.ui" line="2079"/>
+        <location filename="../MainWindow.ui" line="2082"/>
         <source>Save the current session to a file</source>
         <translation>Simpan sesi saat ini ke suatu berkas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2270"/>
+        <location filename="../MainWindow.ui" line="2097"/>
         <source>Open &amp;Project...</source>
         <translation>Buka &amp;Proyek...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2276"/>
-        <location filename="../MainWindow.ui" line="2279"/>
+        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="2106"/>
         <source>Load a working session from a file</source>
         <translation>Muat suatu sesi kerja dari sebuah berkas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2330"/>
-        <location filename="../MainWindow.ui" line="2333"/>
+        <location filename="../MainWindow.ui" line="2157"/>
+        <location filename="../MainWindow.ui" line="2160"/>
         <source>Save SQL file as</source>
         <translation>Simpan berkas SQL sebagai</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2348"/>
+        <location filename="../MainWindow.ui" line="2175"/>
         <source>This button saves the content of the current SQL editor tab to a file</source>
         <translation>Tombol ini menyimpan isi dari tab penyunting SQL saat ini ke sebuah berkas</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2357"/>
+        <location filename="../MainWindow.ui" line="2184"/>
         <source>&amp;Browse Table</source>
         <translation>Ram&amp;ban Tabel</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2366"/>
+        <location filename="../MainWindow.ui" line="2193"/>
         <source>Copy Create statement</source>
         <translation>Salin pernyataan Create</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2369"/>
+        <location filename="../MainWindow.ui" line="2196"/>
         <source>Copy the CREATE statement of the item to the clipboard</source>
         <translation>Salin pernyataan CREATE dari butir ke papan klip</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2103"/>
+        <location filename="../MainWindow.ui" line="1930"/>
         <source>Ctrl+Return</source>
         <translation>Ctrl+Return</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="282"/>
+        <location filename="../MainWindow.cpp" line="305"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="2666"/>
-        <location filename="../MainWindow.ui" line="2693"/>
+        <location filename="../MainWindow.ui" line="2539"/>
+        <location filename="../MainWindow.ui" line="2566"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="287"/>
+        <location filename="../MainWindow.cpp" line="310"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="292"/>
+        <location filename="../MainWindow.cpp" line="315"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="392"/>
+        <location filename="../MainWindow.cpp" line="410"/>
         <source>Encrypted</source>
         <translation>Terenkripsi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="399"/>
+        <location filename="../MainWindow.cpp" line="417"/>
         <source>Read only</source>
         <translation>Hanya baca</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="400"/>
+        <location filename="../MainWindow.cpp" line="418"/>
         <source>Database file is read only. Editing the database is disabled.</source>
         <translation>Berkas basis data hanya baca. Menyunting basis data dinonaktifkan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="406"/>
+        <location filename="../MainWindow.cpp" line="424"/>
         <source>Database encoding</source>
         <translation>Pengkodean basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="393"/>
+        <location filename="../MainWindow.cpp" line="411"/>
         <source>Database is encrypted using SQLCipher</source>
         <translation>Basis data terenkripsi memakai SQLCipher</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="517"/>
-        <location filename="../MainWindow.cpp" line="3283"/>
+        <location filename="../MainWindow.cpp" line="535"/>
+        <location filename="../MainWindow.cpp" line="3461"/>
         <source>Choose a database file</source>
         <translation>Pilh suatu berkas basis data</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="595"/>
-        <location filename="../MainWindow.cpp" line="1559"/>
-        <location filename="../MainWindow.cpp" line="3109"/>
+        <location filename="../MainWindow.cpp" line="617"/>
+        <location filename="../MainWindow.cpp" line="1638"/>
+        <location filename="../MainWindow.cpp" line="3275"/>
         <source>Choose a filename to save under</source>
         <translation>Pilih suatu nama berkas untuk tempat menyimpan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="978"/>
+        <location filename="../MainWindow.cpp" line="1030"/>
         <source>Error checking foreign keys after table modification. The changes will be reverted.</source>
         <translation>Kesalahan saat memeriksa foreign key setelah modifikasi tabel. Perubahan akan dibalikkan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="981"/>
+        <location filename="../MainWindow.cpp" line="1033"/>
         <source>This table did not pass a foreign-key check.&lt;br/&gt;You should run &apos;Tools | Foreign-Key Check&apos; and fix the reported issues.</source>
         <translation>Tabel ini tidak lolos pemeriksaan foreign key.&lt;br/&gt;Anda mesti menjalankan &apos;Alat | Pemeriksaan Foreign Key&apos; dan memperbaiki masalah-masalah yang dilaporkan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>At line %1:</source>
         <translation>Pada baris %1:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1238"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>Result: %2</source>
         <translation>Hasil: %2</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1303"/>
+        <location filename="../MainWindow.cpp" line="1386"/>
         <source>Setting PRAGMA values or vacuuming will commit your current transaction.
 Are you sure?</source>
         <translation>Menata nilai PRAGMA atau mem-vacuum akan meng-commit transaksi Anda saat ini.
 Anda yakin?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1493"/>
+        <location filename="../MainWindow.cpp" line="1568"/>
         <source>Error while saving the database file. This means that not all changes to the database were saved. You need to resolve the following error first.
 
 %1</source>
@@ -4053,22 +4131,22 @@ Anda yakin?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1502"/>
+        <location filename="../MainWindow.cpp" line="1577"/>
         <source>Are you sure you want to undo all changes made to the database file &apos;%1&apos; since the last save?</source>
         <translation>Anda yakin ingin membatalkan semua perubahan yang dibuat ke berkas basis data &apos;%1&apos; sejak penyimpanan terakhir?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1540"/>
+        <location filename="../MainWindow.cpp" line="1615"/>
         <source>Choose a file to import</source>
         <translation>Pilih suatu berkas yang akan diimpor</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2222"/>
+        <location filename="../MainWindow.cpp" line="2368"/>
         <source>Text files(*.sql *.txt);;All files(*)</source>
         <translation>Berkas teks(*.sql *.txt);;Semua berkas(*)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1552"/>
+        <location filename="../MainWindow.cpp" line="1627"/>
         <source>Do you want to create a new database file to hold the imported data?
 If you answer no we will attempt to import the data in the SQL file to the current database.</source>
         <translation>Apakah Anda ingin membuat suatu berkas basis data baru untuk menampung data yang diimpor?
@@ -4080,370 +4158,441 @@ Bila Anda menjawab tidak kami akan mencoba mengimpor data dalam berkas SQL ke ba
         <translation>Secara otomatis muat berkas DB yang terakhir dibuka saat awal mula</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="727"/>
+        <location filename="../MainWindow.cpp" line="752"/>
         <source>You are still executing SQL statements. Closing the database now will stop their execution, possibly leaving the database in an inconsistent state. Are you sure you want to close the database?</source>
         <translation>Anda masih mengeksekusi pernyataan SQL. Menutup basis data sekarang akan menghentikan eksekusi mereka, kemungkinkan meninggalkan basis data dalam keadaan tidak konsisten. Anda yakin hendak menutup basis data?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="823"/>
+        <location filename="../MainWindow.cpp" line="848"/>
         <source>Do you want to save the changes made to the project file &apos;%1&apos;?</source>
         <translation>Apakah Anda ingin menyimpan perubahan yang dibuat ke berkas proyek &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1563"/>
+        <location filename="../MainWindow.cpp" line="1645"/>
         <source>File %1 already exists. Please choose a different name.</source>
         <translation>Berkas %1 sudah ada. Harap pilih nama lain.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1590"/>
+        <location filename="../MainWindow.cpp" line="1671"/>
         <source>Error importing data: %1</source>
         <translation>Kesalahan saat mengimpor data: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1594"/>
+        <location filename="../MainWindow.cpp" line="1675"/>
         <source>Import completed.</source>
         <translation>Impor selesai.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1676"/>
+        <location filename="../MainWindow.cpp" line="1759"/>
         <source>Delete View</source>
         <translation>Hapus View</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1677"/>
+        <location filename="../MainWindow.cpp" line="1760"/>
         <source>Modify View</source>
         <translation>Ubah View</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1679"/>
+        <location filename="../MainWindow.cpp" line="1762"/>
         <source>Delete Trigger</source>
         <translation>Hapus Trigger</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1680"/>
+        <location filename="../MainWindow.cpp" line="1763"/>
         <source>Modify Trigger</source>
         <translation>Ubah Trigger</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1682"/>
+        <location filename="../MainWindow.cpp" line="1765"/>
         <source>Delete Index</source>
         <translation>Hapus Indeks</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1683"/>
+        <location filename="../MainWindow.cpp" line="1766"/>
         <source>Modify Index</source>
         <translation>Ubah Indeks</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1686"/>
+        <location filename="../MainWindow.cpp" line="1769"/>
         <source>Modify Table</source>
         <translation>Ubah Tabel</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2062"/>
+        <location filename="../MainWindow.cpp" line="2204"/>
         <source>Do you want to save the changes made to SQL tabs in a new project file?</source>
         <translation>Apakah Anda ingin menyimpan perubahan yang dibuat ke tab SQL dalam suatu berkas proyek baru?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2083"/>
+        <location filename="../MainWindow.cpp" line="2225"/>
         <source>Do you want to save the changes made to the SQL file %1?</source>
         <translation>Apakah Anda ingin menyimpan perubahan yang dibuat ke berkas SQL %1?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2378"/>
+        <location filename="../MainWindow.cpp" line="2526"/>
         <source>Could not find resource file: %1</source>
         <translation>Tidak bisa menemukan berkas sumber daya: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2708"/>
+        <location filename="../MainWindow.cpp" line="2877"/>
         <source>Choose a project file to open</source>
         <translation>Pilih sebuah berkas proyek untuk dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3125"/>
+        <location filename="../MainWindow.cpp" line="3291"/>
         <source>Could not open project file for writing.
 Reason: %1</source>
         <translation>Tidak bisa membuka berkas proyek untuk ditulisi.
 Alasan: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3688"/>
+        <location filename="../MainWindow.cpp" line="3876"/>
         <source>Busy (%1)</source>
         <translation>Sibuk (%1)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2000"/>
+        <location filename="../MainWindow.cpp" line="2136"/>
         <source>Setting PRAGMA values will commit your current transaction.
 Are you sure?</source>
         <translation>Menata nilai PRAGMA akan meng-commit transaksi Anda saat ini.
 Anda yakin?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="337"/>
+        <location filename="../MainWindow.cpp" line="262"/>
+        <source>Clipboard/Drop Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="263"/>
+        <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="356"/>
         <source>Reset Window Layout</source>
         <translation>Reset Tata Letak Jendela</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="378"/>
+        <location filename="../MainWindow.cpp" line="396"/>
         <source>The database is currently busy.</source>
         <translation>Basis data saat ini sibuk.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="384"/>
+        <location filename="../MainWindow.cpp" line="402"/>
         <source>Click here to interrupt the currently running query.</source>
         <translation>Klik di sini untuk mengiterupsi query yang sedang berjalan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="482"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Alt+Shift+W</source>
         <translation>Alt+Shift+W</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="582"/>
+        <location filename="../MainWindow.cpp" line="604"/>
         <source>Could not open database file.
 Reason: %1</source>
         <translation>Tidak bisa membuka berkas basis data.
 Alasan: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="620"/>
+        <location filename="../MainWindow.cpp" line="642"/>
         <source>In-Memory database</source>
         <translation>Basis data dalam memori</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="702"/>
+        <location filename="../MainWindow.cpp" line="727"/>
         <source>Choose a database file to save under</source>
         <translation>Pilih suatu berkas basis data tempat menyimpan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="713"/>
+        <location filename="../MainWindow.cpp" line="738"/>
         <source>Error while saving the database to the new file.</source>
         <translation>Kesalahan saat menyimpan basis data ke berkas baru.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="906"/>
+        <location filename="../MainWindow.cpp" line="932"/>
         <source>Are you sure you want to delete the table &apos;%1&apos;?
 All data associated with the table will be lost.</source>
         <translation>Anda yakin ingin menghapus tabel &apos;%1&apos;?
 Semua data terkait dengan tabel akan hilang.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="908"/>
+        <location filename="../MainWindow.cpp" line="934"/>
         <source>Are you sure you want to delete the view &apos;%1&apos;?</source>
         <translation>Anda yakin ingin menghapus view &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="910"/>
+        <location filename="../MainWindow.cpp" line="936"/>
         <source>Are you sure you want to delete the trigger &apos;%1&apos;?</source>
         <translation>Anda yakin ingin menghapus trigger &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="912"/>
+        <location filename="../MainWindow.cpp" line="938"/>
         <source>Are you sure you want to delete the index &apos;%1&apos;?</source>
         <translation>Anda yakin ingin menghapus indeks &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="923"/>
+        <location filename="../MainWindow.cpp" line="949"/>
         <source>Error: could not delete the table.</source>
         <translation>Kesalahan: tidak bisa menghapus tabel.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="925"/>
+        <location filename="../MainWindow.cpp" line="951"/>
         <source>Error: could not delete the view.</source>
         <translation>Kesalahan: tidak bisa menghapus view.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="927"/>
+        <location filename="../MainWindow.cpp" line="953"/>
         <source>Error: could not delete the trigger.</source>
         <translation>Kesalahan: tidak bisa menghapus trigger.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="929"/>
+        <location filename="../MainWindow.cpp" line="955"/>
         <source>Error: could not delete the index.</source>
         <translation>Kesalahan: tidak bisa menghapus indeks.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="931"/>
+        <location filename="../MainWindow.cpp" line="957"/>
         <source>Message from database engine:
 %1</source>
         <translation>Pesan dari mesin basis data:
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="959"/>
+        <location filename="../MainWindow.cpp" line="1011"/>
         <source>Editing the table requires to save all pending changes now.
 Are you sure you want to save the database?</source>
         <translation>Menyunting tabel memerlukan menyimpan semua perubahan tertunda sekarang.
 Anda yakin ingin menyimpan basis data?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1005"/>
+        <location filename="../MainWindow.cpp" line="1057"/>
         <source>Edit View %1</source>
         <translation>Sunting View %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1011"/>
+        <location filename="../MainWindow.cpp" line="1063"/>
         <source>Edit Trigger %1</source>
         <translation>Sunting Trigger %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1117"/>
+        <location filename="../MainWindow.cpp" line="1170"/>
         <source>You are already executing SQL statements. Do you want to stop them in order to execute the current statements instead? Note that this might leave the database in an inconsistent state.</source>
         <translation>Anda telah sedang mengeksekusi pernyataan SQL. Apakah Anda ingin menghentikan mereka untuk mengeksekusi pernyataan saat ini sebagai pengganti? Perhatikan bahwa ini mungkin meninggalkan basis data dalam keadaan yang tidak konsisten.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1166"/>
+        <location filename="../MainWindow.cpp" line="1219"/>
         <source>-- EXECUTING SELECTION IN &apos;%1&apos;
 --</source>
         <translation>-- MENGEKSEKUSI PILIHAN DALAM &apos;%1&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1191"/>
+        <location filename="../MainWindow.cpp" line="1244"/>
         <source>-- EXECUTING LINE IN &apos;%1&apos;
 --</source>
         <translation>-- MENGEKSEKUSI BARIS DALAM &apos;%1&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1199"/>
+        <location filename="../MainWindow.cpp" line="1252"/>
         <source>-- EXECUTING ALL IN &apos;%1&apos;
 --</source>
         <translation>-- MENGEKSEKUSI SEMUA DALAM &apos;%1&apos;
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1234"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
         <source>Result: %1</source>
         <translation>Hasil: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1297"/>
+        <location filename="../MainWindow.cpp" line="1379"/>
         <source>%1 rows returned in %2ms</source>
         <translation>%1 baris dikembalikan dalam %2 ms</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1411"/>
+        <location filename="../MainWindow.cpp" line="1494"/>
         <source>Choose text files</source>
         <translation>Pilih berkas teks</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1592"/>
+        <location filename="../MainWindow.cpp" line="1673"/>
         <source>Import completed. Some foreign key constraints are violated. Please fix them before saving.</source>
         <translation>Impor selesai. Beberapa konstrain foreign key dilanggar. Harap perbaiki mereka sebelum menyimpan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1737"/>
+        <location filename="../MainWindow.cpp" line="1820"/>
         <source>Opened &apos;%1&apos; in read-only mode from recent file list</source>
         <translation>Membuka &apos;%1&apos; dalam mode hanya baca dari daftar berkas terkini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1739"/>
+        <location filename="../MainWindow.cpp" line="1822"/>
         <source>Opened &apos;%1&apos; from recent file list</source>
         <translation>Membuka &apos;%1&apos; dari daftar berkas terkini</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1850"/>
+        <location filename="../MainWindow.cpp" line="4042"/>
+        <source>Recent Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1868"/>
         <source>&amp;%1 %2%3</source>
         <translation>&amp;%1 %2%3</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1778"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
+        <location filename="../WindowsJumpList.cpp" line="67"/>
+        <location filename="../WindowsJumpList.cpp" line="83"/>
         <source> (read only)</source>
         <translation> (hanya baca)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1865"/>
+        <location filename="../MainWindow.cpp" line="1948"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1950"/>
+        <source>To open it, change its journal mode inside WSL first, for example by running:
+sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1963"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1965"/>
+        <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="1968"/>
+        <source>Don&apos;t open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2003"/>
         <source>Open Database or Project</source>
         <translation>Buka Basis Data atau Proyek</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1866"/>
+        <location filename="../MainWindow.cpp" line="2004"/>
         <source>Attach Database...</source>
         <translation>Cantol Basis Data...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1867"/>
+        <location filename="../MainWindow.cpp" line="2005"/>
         <source>Import CSV file(s)...</source>
         <translation>Impor berkas CSV...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2063"/>
+        <location filename="../MainWindow.cpp" line="2200"/>
+        <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2201"/>
+        <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2205"/>
         <source>Do you want to save the changes made to SQL tabs in the project file &apos;%1&apos;?</source>
         <translation>Apakah Anda ingin menyimpan perubahan yang dibuat ke tab SQL dalam berkas proyek &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2106"/>
+        <location filename="../MainWindow.cpp" line="2248"/>
         <source>The statements in the tab &apos;%1&apos; are still executing. Closing the tab will stop the execution. This might leave the database in an inconsistent state. Are you sure you want to close the tab?</source>
         <translation>Pernyataan dalam tab &apos;%1&apos; masih sedang dieksekusi. Menutup tab akan menghentikan eksekusi. Ini mungkin membuat basis data dalam keadaan tidak konsisten. Anda yakin ingin menutup tab?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2221"/>
+        <location filename="../MainWindow.cpp" line="2367"/>
         <source>Select SQL file to open</source>
         <translation>Pilih berkas SQL yang akan dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2755"/>
+        <location filename="../MainWindow.cpp" line="2667"/>
+        <source>You are using the latest version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="2924"/>
         <source>DB file &apos;%1&apos; could not be opened</source>
         <translation>Berkas DB &apos;%1&apos; tidak dapat dibuka</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2890"/>
+        <location filename="../MainWindow.cpp" line="3059"/>
         <source>This project file is using an old file format because it was created using DB Browser for SQLite version 3.10 or lower. Loading this file format is no longer fully supported. If you want to load it completely, please use DB Browser for SQLite version 3.12 to convert it to the new file format.</source>
         <translation>Berkas proyek ini memakai format berkas lama karena itu dibuat memakai Peramban DB untuk SQLite versi 3.10 atau sebelumnya. Memuat format berkas ini tidak lagi didukung sepenuhnya. Bila Anda ingin memuatnya secara lengkap, harap gunakan Peramban DB untuk SQLite versi 3.12 untuk mengubahnya ke format berkas baru.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2909"/>
+        <location filename="../MainWindow.cpp" line="3078"/>
         <source>Table &apos;%1&apos; not found; settings ignored</source>
         <translation>Tabel &apos;%1&apos; tidak ditemukan, pengaturan diabaikan</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3243"/>
+        <location filename="../MainWindow.cpp" line="3408"/>
         <source>-- Reference to file &quot;%1&quot; (not supported by this version) --</source>
         <translation>-- Referensi ke berkas &quot;%1&quot; (tidak didukung oleh versi ini) --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3461"/>
+        <location filename="../MainWindow.cpp" line="3421"/>
+        <source>Failed to save project file &apos;%1&apos;!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3480"/>
+        <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
+
+To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.cpp" line="3647"/>
         <source>Yes. Don&apos;t ask again</source>
         <translation>Ya. Jangan tanyakan lagi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3566"/>
+        <location filename="../MainWindow.cpp" line="3754"/>
         <source>This action will open a new SQL tab with the following statements for you to edit and run:</source>
         <translation>Aksi ini akan membuka sebuah tab SQL baru dengan pernyataan berikut untuk Anda sunting dan jalankan:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3772"/>
+        <location filename="../MainWindow.cpp" line="3960"/>
         <source>Rename Tab</source>
         <translation>Ubah Nama Tab</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3778"/>
+        <location filename="../MainWindow.cpp" line="3966"/>
         <source>Duplicate Tab</source>
         <translation>Duplikatkan Tab</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3808"/>
+        <location filename="../MainWindow.cpp" line="3996"/>
         <source>Close Tab</source>
         <translation>Tutup Tab</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3827"/>
+        <location filename="../MainWindow.cpp" line="4015"/>
         <source>Opening &apos;%1&apos;...</source>
         <translation>Membuka &apos;%1&apos;...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3829"/>
+        <location filename="../MainWindow.cpp" line="4017"/>
         <source>There was an error opening &apos;%1&apos;...</source>
         <translation>Ada kesalahan saat membuka &apos;%1&apos;...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3832"/>
+        <location filename="../MainWindow.cpp" line="4020"/>
         <source>Value is not a valid URL or filename: %1</source>
         <translation>Nilai bukanlah URL atau nama berkas yang valid: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2274"/>
+        <location filename="../MainWindow.cpp" line="2420"/>
         <source>Select file name</source>
         <translation>Pilih nama berkas</translation>
     </message>
@@ -4463,42 +4612,42 @@ Anda yakin ingin menyimpan basis data?</translation>
         <translation>Bersihkan Daftar</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="334"/>
+        <location filename="../MainWindow.cpp" line="353"/>
         <source>Window Layout</source>
         <translation>Tata Letak Jendela</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="338"/>
+        <location filename="../MainWindow.cpp" line="357"/>
         <source>Ctrl+0</source>
         <translation>Ctrl+0</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="346"/>
+        <location filename="../MainWindow.cpp" line="365"/>
         <source>Simplify Window Layout</source>
         <translation>Sederhanakan Tata Letak Jendela</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="347"/>
+        <location filename="../MainWindow.cpp" line="366"/>
         <source>Alt+Shift+0</source>
         <translation>Alt+Shift+0</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="356"/>
+        <location filename="../MainWindow.cpp" line="374"/>
         <source>Dock Windows at Bottom</source>
         <translation>Tambatkan Jendela ke Bawah</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="360"/>
+        <location filename="../MainWindow.cpp" line="378"/>
         <source>Dock Windows at Left Side</source>
         <translation>Tambatkan Jendela ke Sisi Kiri</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="364"/>
+        <location filename="../MainWindow.cpp" line="382"/>
         <source>Dock Windows at Top</source>
         <translation>Tambatkan Jendela ke Atas</translation>
     </message>
     <message numerus="yes">
-        <location filename="../MainWindow.cpp" line="1870"/>
+        <location filename="../MainWindow.cpp" line="2008"/>
         <source>Select the action to apply to the dropped file(s). &lt;br/&gt;Note: only &apos;Import&apos; will process more than one file.</source>
         <comment>Note for translation: Although there is no %n in the original, you can use the numerus-form to adjust &apos;files(s)&apos; and remove the note when n = 1. Including %n in the translation will also work.</comment>
         <translation>
@@ -4506,48 +4655,49 @@ Anda yakin ingin menyimpan basis data?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2311"/>
+        <location filename="../MainWindow.cpp" line="2457"/>
         <source>Select extension file</source>
         <translation>Pilih berkas ekstensi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2318"/>
+        <location filename="../MainWindow.cpp" line="2464"/>
         <source>Extension successfully loaded.</source>
         <translation>Ekstensi sukses dimuat.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2320"/>
+        <location filename="../MainWindow.cpp" line="2466"/>
         <source>Error loading extension: %1</source>
         <translation>Kesalahan saat memuat ekstensi: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2474"/>
-        <location filename="../MainWindow.cpp" line="2886"/>
+        <location filename="../MainWindow.cpp" line="1967"/>
+        <location filename="../MainWindow.cpp" line="2646"/>
+        <location filename="../MainWindow.cpp" line="3055"/>
         <source>Don&apos;t show again</source>
         <translation>Jangan tampilkan lagi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2477"/>
+        <location filename="../MainWindow.cpp" line="2649"/>
         <source>New version available.</source>
         <translation>Tersedia versi baru.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2478"/>
+        <location filename="../MainWindow.cpp" line="2650"/>
         <source>A new DB Browser for SQLite version is available (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Please download at &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</source>
         <translation>Tersedia sebuah versi baru Peramban DB bagi SQLite (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Harap unduh di &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3259"/>
+        <location filename="../MainWindow.cpp" line="3437"/>
         <source>Project saved to file &apos;%1&apos;</source>
         <translation>Proyek disimpan ke berkas &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3465"/>
+        <location filename="../MainWindow.cpp" line="3651"/>
         <source>Collation needed! Proceed?</source>
         <translation>Perlu kolasi! Lanjutkan?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3466"/>
+        <location filename="../MainWindow.cpp" line="3652"/>
         <source>A table in this database requires a special collation function &apos;%1&apos; that this application can&apos;t provide without further knowledge.
 If you choose to proceed, be aware bad things can happen to your database.
 Create a backup!</source>
@@ -4556,57 +4706,57 @@ Bila Anda memilih melanjutkan, sadari bahwa hal-hal buruk dapat terjadi ke basis
 Buat suatu cadangan!</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3483"/>
+        <location filename="../MainWindow.cpp" line="3669"/>
         <source>creating collation</source>
         <translation>membuat kolasi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3491"/>
+        <location filename="../MainWindow.cpp" line="3677"/>
         <source>Set a new name for the SQL tab. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
         <translation>Menata sebuah nama baru bagi tab SQL. Gunakan karakter &apos;&amp;&amp;&apos; untuk mengizinkan memakai karakter berikut sebagai suatu pintasan papan ketik.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3543"/>
+        <location filename="../MainWindow.cpp" line="3731"/>
         <source>Please specify the view name</source>
         <translation>Harap tentukan nama view</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3547"/>
+        <location filename="../MainWindow.cpp" line="3735"/>
         <source>There is already an object with that name. Please choose a different name.</source>
         <translation>Sudah ada objek dengan nama itu. Harap pilih nama lain.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3554"/>
+        <location filename="../MainWindow.cpp" line="3742"/>
         <source>View successfully created.</source>
         <translation>View sukses dibuat.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3556"/>
+        <location filename="../MainWindow.cpp" line="3744"/>
         <source>Error creating view: %1</source>
         <translation>Kesalahan saat membuat view: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3564"/>
+        <location filename="../MainWindow.cpp" line="3752"/>
         <source>This action will open a new SQL tab for running:</source>
         <translation>Aksi ini akan membuka sebuah tab SQL baru untuk menjalankan:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3570"/>
+        <location filename="../MainWindow.cpp" line="3758"/>
         <source>Press Help for opening the corresponding SQLite reference page.</source>
         <translation>Tekan Bantuan untuk membuka halaman referensi SQLite yang terkait.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2709"/>
+        <location filename="../MainWindow.cpp" line="2878"/>
         <source>DB Browser for SQLite project file (*.sqbpro)</source>
         <translation>Berkas proyek Peramban DB bagi SQLite (*.sqbpro)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1331"/>
+        <location filename="../MainWindow.cpp" line="1414"/>
         <source>Execution finished with errors.</source>
         <translation>Eksekusi selesai dengan kesalahan.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1333"/>
+        <location filename="../MainWindow.cpp" line="1416"/>
         <source>Execution finished without errors.</source>
         <translation>Eksekusi selesai tanpa kesalahan.</translation>
     </message>
@@ -4801,107 +4951,117 @@ Pilih sumbu atau label sumbu untuk menyeret dan memperbesar hanya dalam orientas
     </message>
     <message>
         <location filename="../PlotDock.ui" line="326"/>
-        <location filename="../PlotDock.cpp" line="581"/>
+        <location filename="../PlotDock.cpp" line="604"/>
         <source>Load all data and redraw plot</source>
         <translation>Muat semua data dan gambar ulang plot</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="260"/>
-        <location filename="../PlotDock.cpp" line="538"/>
-        <location filename="../PlotDock.cpp" line="553"/>
+        <location filename="../PlotDock.cpp" line="282"/>
+        <location filename="../PlotDock.cpp" line="560"/>
+        <location filename="../PlotDock.cpp" line="576"/>
         <source>Row #</source>
         <translation>Baris #</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="83"/>
+        <location filename="../PlotDock.cpp" line="85"/>
         <source>Copy</source>
         <translation>Salin</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="90"/>
+        <location filename="../PlotDock.cpp" line="92"/>
         <source>Print...</source>
         <translation>Cetak...</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="97"/>
+        <location filename="../PlotDock.cpp" line="99"/>
         <source>Help</source>
         <translation>Bantuan</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="103"/>
+        <location filename="../PlotDock.cpp" line="105"/>
         <source>Show legend</source>
         <translation>Tampilkan legenda</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="109"/>
+        <location filename="../PlotDock.cpp" line="111"/>
         <source>Stacked bars</source>
         <translation>Batang bertumpuk</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="115"/>
+        <location filename="../PlotDock.cpp" line="117"/>
         <source>Fixed number format</source>
         <translation>Format bilangan tetap</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="206"/>
+        <location filename="../PlotDock.cpp" line="128"/>
+        <source>Logarithmic scale (X)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="138"/>
+        <source>Logarithmic scale (Y)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PlotDock.cpp" line="228"/>
         <source>Date/Time</source>
         <translation>Tanggal/Waktu</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="209"/>
+        <location filename="../PlotDock.cpp" line="231"/>
         <source>Date</source>
         <translation>Tanggal</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="212"/>
+        <location filename="../PlotDock.cpp" line="234"/>
         <source>Time</source>
         <translation>Waktu</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="215"/>
-        <location filename="../PlotDock.cpp" line="262"/>
+        <location filename="../PlotDock.cpp" line="237"/>
+        <location filename="../PlotDock.cpp" line="284"/>
         <source>Numeric</source>
         <translation>Numerik</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="218"/>
+        <location filename="../PlotDock.cpp" line="240"/>
         <source>Label</source>
         <translation>Label</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="222"/>
+        <location filename="../PlotDock.cpp" line="244"/>
         <source>Invalid</source>
         <translation>Tidak valid</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="576"/>
+        <location filename="../PlotDock.cpp" line="599"/>
         <source>Load all data and redraw plot.
 Warning: not all data has been fetched from the table yet due to the partial fetch mechanism.</source>
         <translation>Muat semua data dan gambar ulang plot.
 Peringatan: belum semua data diambil dari tabel karena mekanisme pengambilan parsial.</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="671"/>
+        <location filename="../PlotDock.cpp" line="694"/>
         <source>Choose an axis color</source>
         <translation>Pilih suatu warna sumbu</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="706"/>
+        <location filename="../PlotDock.cpp" line="729"/>
         <source>Choose a filename to save under</source>
         <translation>Pilih suatu nama berkas untuk tempat menyimpan</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="707"/>
+        <location filename="../PlotDock.cpp" line="730"/>
         <source>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;All Files(*)</source>
         <translation>PNG(*.png);;JPG(*.jpg);;PDF(*.pdf);;BMP(*.bmp);;Semua Berkas(*)</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="743"/>
+        <location filename="../PlotDock.cpp" line="766"/>
         <source>There are curves in this plot and the selected line style can only be applied to graphs sorted by X. Either sort the table or query by X to remove curves or select one of the styles supported by curves: None or Line.</source>
         <translation>Ada kurva dalam plot ini dan gaya garis yang dipilih hanya bisa diterapkan ke grafik yang diurut berdasarkan X. Urutkan tabel atau query berdasarkan X untuk menghapus kurva atau pilih satu dari gaya yang didukung oleh kurva: Nihil atau Garis.</translation>
     </message>
     <message>
-        <location filename="../PlotDock.cpp" line="861"/>
+        <location filename="../PlotDock.cpp" line="884"/>
         <source>Loading all remaining data for this table took %1ms.</source>
         <translation>Memuat semua sisa data dari tabel ini makan waktu %1 ms.</translation>
     </message>
@@ -4935,8 +5095,6 @@ Peringatan: belum semua data diambil dari tabel karena mekanisme pengambilan par
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="85"/>
-        <location filename="../PreferencesDialog.ui" line="1971"/>
-        <location filename="../PreferencesDialog.ui" line="2094"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -4951,389 +5109,386 @@ Peringatan: belum semua data diambil dari tabel karena mekanisme pengambilan par
         <translation>&amp;Bahasa</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="358"/>
+        <location filename="../PreferencesDialog.ui" line="597"/>
         <source>Automatic &amp;updates</source>
         <translation>Pembar&amp;uan otomatis</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="348"/>
-        <location filename="../PreferencesDialog.ui" line="368"/>
-        <location filename="../PreferencesDialog.ui" line="610"/>
-        <location filename="../PreferencesDialog.ui" line="701"/>
-        <location filename="../PreferencesDialog.ui" line="708"/>
-        <location filename="../PreferencesDialog.ui" line="1607"/>
-        <location filename="../PreferencesDialog.ui" line="1693"/>
+        <location filename="../PreferencesDialog.ui" line="238"/>
+        <location filename="../PreferencesDialog.ui" line="587"/>
+        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="732"/>
+        <location filename="../PreferencesDialog.ui" line="739"/>
+        <location filename="../PreferencesDialog.ui" line="786"/>
+        <location filename="../PreferencesDialog.ui" line="809"/>
         <location filename="../PreferencesDialog.ui" line="1713"/>
-        <location filename="../PreferencesDialog.ui" line="1733"/>
-        <location filename="../PreferencesDialog.ui" line="1753"/>
-        <location filename="../PreferencesDialog.ui" line="1773"/>
+        <location filename="../PreferencesDialog.ui" line="1799"/>
+        <location filename="../PreferencesDialog.ui" line="1819"/>
+        <location filename="../PreferencesDialog.ui" line="1839"/>
+        <location filename="../PreferencesDialog.ui" line="1859"/>
+        <location filename="../PreferencesDialog.ui" line="1879"/>
         <source>enabled</source>
         <translation>difungsikan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="338"/>
-        <source>Show remote options</source>
-        <translation>Tampilkan opsi remote</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="621"/>
+        <location filename="../PreferencesDialog.ui" line="649"/>
         <source>&amp;Database</source>
         <translation>Basis &amp;data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="632"/>
+        <location filename="../PreferencesDialog.ui" line="660"/>
         <source>Database &amp;encoding</source>
         <translation>P&amp;engodean basis data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="642"/>
+        <location filename="../PreferencesDialog.ui" line="670"/>
         <source>Open databases with foreign keys enabled.</source>
         <translation>Membuka basis data dengan foreign key difungsikan.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="645"/>
+        <location filename="../PreferencesDialog.ui" line="673"/>
         <source>&amp;Foreign keys</source>
         <translation>&amp;Foreign key</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="746"/>
+        <location filename="../PreferencesDialog.ui" line="820"/>
         <source>SQ&amp;L to execute after opening database</source>
         <translation>SQ&amp;L yang akan dieksekusi setelah membuka basis data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="775"/>
+        <location filename="../PreferencesDialog.ui" line="849"/>
         <source>Data &amp;Browser</source>
         <translation>Peram&amp;ban Data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="655"/>
+        <location filename="../PreferencesDialog.ui" line="683"/>
         <source>Remove line breaks in schema &amp;view</source>
         <translation>Buang putus baris dalam &amp;tampilan skema</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="665"/>
+        <location filename="../PreferencesDialog.ui" line="693"/>
         <source>Prefetch block si&amp;ze</source>
         <translation>&amp;Ukuran blok prefetch</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="675"/>
+        <location filename="../PreferencesDialog.ui" line="703"/>
         <source>Default field type</source>
         <translation>Tipe ruas baku</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="789"/>
+        <location filename="../PreferencesDialog.ui" line="863"/>
         <source>Font</source>
         <translation>Fonta</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="798"/>
+        <location filename="../PreferencesDialog.ui" line="872"/>
         <source>&amp;Font</source>
         <translation>&amp;Fonta</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1179"/>
+        <location filename="../PreferencesDialog.ui" line="1253"/>
         <source>Content</source>
         <translation>Isi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1185"/>
+        <location filename="../PreferencesDialog.ui" line="1259"/>
         <source>Symbol limit in cell</source>
         <translation>Batas simbol dalam sel</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="865"/>
+        <location filename="../PreferencesDialog.ui" line="939"/>
         <source>NULL</source>
         <translation>NULL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="895"/>
+        <location filename="../PreferencesDialog.ui" line="969"/>
         <source>Regular</source>
         <translation>Biasa</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="875"/>
+        <location filename="../PreferencesDialog.ui" line="949"/>
         <source>Binary</source>
         <translation>Biner</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1475"/>
+        <location filename="../PreferencesDialog.ui" line="1572"/>
         <source>Background</source>
         <translation>Latar belakang</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1261"/>
+        <location filename="../PreferencesDialog.ui" line="1358"/>
         <source>Filters</source>
         <translation>Filter</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1195"/>
+        <location filename="../PreferencesDialog.ui" line="1269"/>
         <source>Threshold for completion and calculation on selection</source>
         <translation>Ambang batas bagi penyelesaian dan kalkulasi saat dipilih</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1290"/>
+        <location filename="../PreferencesDialog.ui" line="1387"/>
         <source>Escape character</source>
         <translation>Karakter escape</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1270"/>
+        <location filename="../PreferencesDialog.ui" line="1367"/>
         <source>Delay time (&amp;ms)</source>
         <translation>Waktu tunda (&amp;ms)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1280"/>
+        <location filename="../PreferencesDialog.ui" line="1377"/>
         <source>Set the waiting time before a new filter value is applied. Can be set to 0 for disabling waiting.</source>
         <translation>Mengatur waktu tunggu sebelum suatu nilai filter baru diterapkan. Dapat diatur ke 0 untuk menonaktifkan menunggu.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1313"/>
+        <location filename="../PreferencesDialog.ui" line="1410"/>
         <source>&amp;SQL</source>
         <translation>&amp;SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1331"/>
+        <location filename="../PreferencesDialog.ui" line="1428"/>
         <source>Context</source>
         <translation>Konteks</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1336"/>
+        <location filename="../PreferencesDialog.ui" line="1433"/>
         <source>Colour</source>
         <translation>Warna</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1341"/>
+        <location filename="../PreferencesDialog.ui" line="1438"/>
         <source>Bold</source>
         <translation>Tebal</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1346"/>
+        <location filename="../PreferencesDialog.ui" line="1443"/>
         <source>Italic</source>
         <translation>Miring</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1351"/>
+        <location filename="../PreferencesDialog.ui" line="1448"/>
         <source>Underline</source>
         <translation>Garis bawah</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1359"/>
+        <location filename="../PreferencesDialog.ui" line="1456"/>
         <source>Keyword</source>
         <translation>Kata kunci</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1379"/>
+        <location filename="../PreferencesDialog.ui" line="1476"/>
         <source>Function</source>
         <translation>Fungsi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1387"/>
+        <location filename="../PreferencesDialog.ui" line="1484"/>
         <source>Table</source>
         <translation>Tabel</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1407"/>
+        <location filename="../PreferencesDialog.ui" line="1504"/>
         <source>Comment</source>
         <translation>Komentar</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1427"/>
+        <location filename="../PreferencesDialog.ui" line="1524"/>
         <source>Identifier</source>
         <translation>Identifier</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1447"/>
+        <location filename="../PreferencesDialog.ui" line="1544"/>
         <source>String</source>
         <translation>String</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1467"/>
+        <location filename="../PreferencesDialog.ui" line="1564"/>
         <source>Current line</source>
         <translation>Baris saat ini</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1532"/>
+        <location filename="../PreferencesDialog.ui" line="1629"/>
         <source>SQL &amp;editor font size</source>
         <translation>Ukuran fonta p&amp;enyunting SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1571"/>
+        <location filename="../PreferencesDialog.ui" line="1674"/>
         <source>Tab size</source>
         <translation>Ukuran tab</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1517"/>
+        <location filename="../PreferencesDialog.ui" line="1614"/>
         <source>SQL editor &amp;font</source>
         <translation>&amp;Fonta penyunting SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1720"/>
+        <location filename="../PreferencesDialog.ui" line="1826"/>
         <source>Error indicators</source>
         <translation>Indikator kesalahan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1740"/>
+        <location filename="../PreferencesDialog.ui" line="1846"/>
         <source>Hori&amp;zontal tiling</source>
         <translation>Pengubinan hori&amp;zontal</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1750"/>
+        <location filename="../PreferencesDialog.ui" line="1856"/>
         <source>If enabled the SQL code editor and the result table view are shown side by side instead of one over the other.</source>
         <translation>Bila difungsikan penyunting kode SQL dan view tabel hasilnya ditampilkan bersisian sebagai ganti satu di atas yang lain.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1683"/>
+        <location filename="../PreferencesDialog.ui" line="1789"/>
         <source>Code co&amp;mpletion</source>
         <translation>Pele&amp;ngkapan kode</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="128"/>
+        <location filename="../PreferencesDialog.ui" line="248"/>
         <source>Toolbar style</source>
         <translation>Gaya bilah alat</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="160"/>
-        <location filename="../PreferencesDialog.ui" line="210"/>
-        <location filename="../PreferencesDialog.ui" line="260"/>
-        <location filename="../PreferencesDialog.ui" line="310"/>
-        <location filename="../PreferencesDialog.ui" line="466"/>
+        <location filename="../PreferencesDialog.ui" line="293"/>
+        <location filename="../PreferencesDialog.ui" line="356"/>
+        <location filename="../PreferencesDialog.ui" line="419"/>
+        <location filename="../PreferencesDialog.ui" line="482"/>
+        <location filename="../PreferencesDialog.ui" line="545"/>
         <source>Only display the icon</source>
         <translation>Hanya tampilkan ikon</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="165"/>
-        <location filename="../PreferencesDialog.ui" line="215"/>
-        <location filename="../PreferencesDialog.ui" line="265"/>
-        <location filename="../PreferencesDialog.ui" line="315"/>
-        <location filename="../PreferencesDialog.ui" line="471"/>
+        <location filename="../PreferencesDialog.ui" line="298"/>
+        <location filename="../PreferencesDialog.ui" line="361"/>
+        <location filename="../PreferencesDialog.ui" line="424"/>
+        <location filename="../PreferencesDialog.ui" line="487"/>
+        <location filename="../PreferencesDialog.ui" line="550"/>
         <source>Only display the text</source>
         <translation>Hanya tampilkan teks</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="170"/>
-        <location filename="../PreferencesDialog.ui" line="220"/>
-        <location filename="../PreferencesDialog.ui" line="270"/>
-        <location filename="../PreferencesDialog.ui" line="320"/>
-        <location filename="../PreferencesDialog.ui" line="476"/>
+        <location filename="../PreferencesDialog.ui" line="303"/>
+        <location filename="../PreferencesDialog.ui" line="366"/>
+        <location filename="../PreferencesDialog.ui" line="429"/>
+        <location filename="../PreferencesDialog.ui" line="492"/>
+        <location filename="../PreferencesDialog.ui" line="555"/>
         <source>The text appears beside the icon</source>
         <translation>Teks muncul di sebelah ikon</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="175"/>
-        <location filename="../PreferencesDialog.ui" line="225"/>
-        <location filename="../PreferencesDialog.ui" line="275"/>
-        <location filename="../PreferencesDialog.ui" line="325"/>
-        <location filename="../PreferencesDialog.ui" line="481"/>
+        <location filename="../PreferencesDialog.ui" line="308"/>
+        <location filename="../PreferencesDialog.ui" line="371"/>
+        <location filename="../PreferencesDialog.ui" line="434"/>
+        <location filename="../PreferencesDialog.ui" line="497"/>
+        <location filename="../PreferencesDialog.ui" line="560"/>
         <source>The text appears under the icon</source>
         <translation>Teks muncul di bawah ikon</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="180"/>
-        <location filename="../PreferencesDialog.ui" line="230"/>
-        <location filename="../PreferencesDialog.ui" line="280"/>
-        <location filename="../PreferencesDialog.ui" line="330"/>
-        <location filename="../PreferencesDialog.ui" line="486"/>
+        <location filename="../PreferencesDialog.ui" line="313"/>
+        <location filename="../PreferencesDialog.ui" line="376"/>
+        <location filename="../PreferencesDialog.ui" line="439"/>
+        <location filename="../PreferencesDialog.ui" line="502"/>
+        <location filename="../PreferencesDialog.ui" line="565"/>
         <source>Follow the style</source>
         <translation>Ikuti gaya</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="375"/>
+        <location filename="../PreferencesDialog.ui" line="631"/>
         <source>DB file extensions</source>
         <translation>Ekstensi berkas DB</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="385"/>
+        <location filename="../PreferencesDialog.ui" line="641"/>
         <source>Manage</source>
         <translation>Kelola</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="392"/>
+        <location filename="../PreferencesDialog.ui" line="258"/>
         <source>Main Window</source>
         <translation>Jendela Utama</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="405"/>
+        <location filename="../PreferencesDialog.ui" line="321"/>
         <source>Database Structure</source>
         <translation>Struktur Basis Data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="418"/>
+        <location filename="../PreferencesDialog.ui" line="384"/>
         <source>Browse Data</source>
         <translation>Ramban Data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="431"/>
+        <location filename="../PreferencesDialog.ui" line="447"/>
         <source>Execute SQL</source>
         <translation>Jalankan SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="494"/>
+        <location filename="../PreferencesDialog.ui" line="510"/>
         <source>Edit Database Cell</source>
         <translation>Sunting Sel Basis Data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="513"/>
+        <location filename="../PreferencesDialog.ui" line="144"/>
         <source>When this value is changed, all the other color preferences are also set to matching colors.</source>
         <translation>Saat nilai ini diubah, semua preferensi warna lain juga diatur ke warna yang cocok.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="532"/>
+        <location filename="../PreferencesDialog.ui" line="163"/>
         <source>Follow the desktop style</source>
         <translation>Ikuti gaya desktop</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="537"/>
+        <location filename="../PreferencesDialog.ui" line="168"/>
         <source>Dark style</source>
         <translation>Gaya gelap</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="550"/>
+        <location filename="../PreferencesDialog.ui" line="128"/>
         <source>Application style</source>
         <translation>Gaya aplikasi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="560"/>
+        <location filename="../PreferencesDialog.ui" line="181"/>
         <source>This sets the font size for all UI elements which do not have their own font size option.</source>
         <translation>Ini menata ukuran fonta bagi semua elemen UI yang tidak punya opsi ukuran fonta sendiri.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="563"/>
+        <location filename="../PreferencesDialog.ui" line="184"/>
         <source>Font size</source>
         <translation>Ukuran fonta</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="576"/>
+        <location filename="../PreferencesDialog.ui" line="197"/>
         <source>Max Recent Files</source>
         <translation>Maks Berkas Baru-baru Ini</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="596"/>
+        <location filename="../PreferencesDialog.ui" line="573"/>
         <source>Prompt to save SQL tabs
 in new project file</source>
         <translation>Tanyakan untuk menyimpan tab SQL
 dalam berkas proyek baru</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="607"/>
+        <location filename="../PreferencesDialog.ui" line="584"/>
         <source>If this is turned on, then changes to the SQL editor generate a save a project confirmation dialog when closing the SQL editor tab.</source>
         <translation>Bila ini dinyalakan, maka perubahan ke penyunting SQL membangkitkan sebuah dialog konfirmasi simpan proyek ketika menutup tab penyunting SQL.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="698"/>
+        <location filename="../PreferencesDialog.ui" line="729"/>
         <source>When enabled, the line breaks in the Schema column of the DB Structure tab, dock and printed output are removed.</source>
         <translation>Ketika difungsikan, putus baris dalam kolom Skema dari tab Struktur DB, dok, dan keluaran tercetak dihapus.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="729"/>
+        <location filename="../PreferencesDialog.ui" line="760"/>
         <source>Database structure font size</source>
         <translation>Ukuran fonta struktur basis data</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="821"/>
+        <location filename="../PreferencesDialog.ui" line="895"/>
         <source>Font si&amp;ze</source>
         <translation>&amp;Ukuran fonta</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1225"/>
+        <location filename="../PreferencesDialog.ui" line="1312"/>
         <source>This is the maximum number of items allowed for some computationally expensive functionalities to be enabled:
 Maximum number of rows in a table for enabling the value completion based on current values in the column.
 Maximum number of indexes in a selection for calculating sum and average.
@@ -5344,398 +5499,344 @@ Banyaknya indeks maksimum dalam suatu seleksi untuk menghitung jumlah dan rerata
 Dapat diatur ke 0 untuk menonaktifkan fungsionalitas.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1231"/>
+        <location filename="../PreferencesDialog.ui" line="1318"/>
         <source>This is the maximum number of rows in a table for enabling the value completion based on current values in the column.
 Can be set to 0 for disabling completion.</source>
         <translation>Ini adalah cacah baris maksimum dalam suatu tabel untuk memfungsikan pelengkapan nilai berbasis nilai saat ini dalam kolom.
 Dapat diatur ke 0 untuk menonaktifkan pelengkapan.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1205"/>
+        <location filename="../PreferencesDialog.ui" line="1279"/>
         <source>Show images in cell</source>
         <translation>Tampilkan gambar dalam sel</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1245"/>
+        <location filename="../PreferencesDialog.ui" line="1335"/>
         <source>Enable this option to show a preview of BLOBs containing image data in the cells. This can affect the performance of the data browser, however.</source>
         <translation>Fungsikan opsi ini untuk menampilkan suatu pratinjau dari BLOB yang memuat data citra dalam sel. Namun ini dapat mempengaruhi kinerja peramban data.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="840"/>
+        <location filename="../PreferencesDialog.ui" line="914"/>
         <source>Field display</source>
         <translation>Tampilan ruas</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="542"/>
+        <location filename="../PreferencesDialog.ui" line="173"/>
         <source>Light style</source>
         <translation>Gaya terang</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="852"/>
+        <location filename="../PreferencesDialog.ui" line="224"/>
+        <source>Read-only Recent File
+Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="235"/>
+        <source>Enable the keyboard shortcuts for opening recent files toggling the read-only mode. Turn this off if Ctrl+Shift+number is ambiguous with your keyboard layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="773"/>
+        <source>When the database is open in readonly mode, watch the database file and refresh when it is updated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="776"/>
+        <source>&amp;When readonly, refresh on changed file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="796"/>
+        <source>When enabled, DB4S searches parent folders for .db4s.env files, which can slow down opening encrypted databases.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="799"/>
+        <source>Search parent folders for .db4s.env SQLCipher passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="926"/>
         <source>Displayed &amp;text</source>
         <translation>&amp;Teks yang ditampilkan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="885"/>
+        <location filename="../PreferencesDialog.ui" line="959"/>
         <source>Formatted</source>
         <translation>Diformat</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="908"/>
-        <location filename="../PreferencesDialog.ui" line="927"/>
-        <location filename="../PreferencesDialog.ui" line="962"/>
-        <location filename="../PreferencesDialog.ui" line="997"/>
-        <location filename="../PreferencesDialog.ui" line="1016"/>
-        <location filename="../PreferencesDialog.ui" line="1035"/>
-        <location filename="../PreferencesDialog.ui" line="1054"/>
-        <location filename="../PreferencesDialog.ui" line="1073"/>
+        <location filename="../PreferencesDialog.ui" line="982"/>
+        <location filename="../PreferencesDialog.ui" line="1001"/>
+        <location filename="../PreferencesDialog.ui" line="1036"/>
+        <location filename="../PreferencesDialog.ui" line="1071"/>
+        <location filename="../PreferencesDialog.ui" line="1090"/>
+        <location filename="../PreferencesDialog.ui" line="1109"/>
+        <location filename="../PreferencesDialog.ui" line="1128"/>
+        <location filename="../PreferencesDialog.ui" line="1147"/>
         <source>Click to set this color</source>
         <translation>Klik untuk menata warna ini</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="949"/>
+        <location filename="../PreferencesDialog.ui" line="1023"/>
         <source>Text color</source>
         <translation>Warna teks</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="984"/>
+        <location filename="../PreferencesDialog.ui" line="1058"/>
         <source>Background color</source>
         <translation>Warna latar belakang</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1118"/>
-        <location filename="../PreferencesDialog.ui" line="1139"/>
+        <location filename="../PreferencesDialog.ui" line="1192"/>
+        <location filename="../PreferencesDialog.ui" line="1213"/>
         <source>Preview only (N/A)</source>
         <translation>Hanya pratinjau (T/T)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1483"/>
+        <location filename="../PreferencesDialog.ui" line="1289"/>
+        <source>Enable word wrap in cell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1342"/>
+        <source>Enable this option to turn on word wrap in the cells.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../PreferencesDialog.ui" line="1580"/>
         <source>Foreground</source>
         <translation>Latar depan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1491"/>
+        <location filename="../PreferencesDialog.ui" line="1588"/>
         <source>Selection background</source>
         <translation>Latar belakang pilihan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1499"/>
+        <location filename="../PreferencesDialog.ui" line="1596"/>
         <source>Selection foreground</source>
         <translation>Latar depan pilihan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1507"/>
+        <location filename="../PreferencesDialog.ui" line="1604"/>
         <source>Highlight</source>
         <translation>Penyorotan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1554"/>
+        <location filename="../PreferencesDialog.ui" line="1654"/>
         <source>SQL &amp;results font size</source>
         <translation>Ukuran fonta &amp;hasil SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1594"/>
+        <location filename="../PreferencesDialog.ui" line="1700"/>
         <source>Use tabs for indentation</source>
         <translation>Gunakan tab untuk indentasi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1604"/>
+        <location filename="../PreferencesDialog.ui" line="1710"/>
         <source>When set, the Tab key will insert tab and space characters for indentation. Otherwise, just spaces will be used.</source>
         <translation>Ketika ditata, tombol Tab akan menyisipkan karakter tab dan spasi untuk indentasi. Bila tidak, hanya spasi yang akan dipakai.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1614"/>
+        <location filename="../PreferencesDialog.ui" line="1720"/>
         <source>&amp;Wrap lines</source>
         <translation>&amp;Lipat baris</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1625"/>
+        <location filename="../PreferencesDialog.ui" line="1731"/>
         <source>Never</source>
         <translation>Tak Pernah</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1630"/>
+        <location filename="../PreferencesDialog.ui" line="1736"/>
         <source>At word boundaries</source>
         <translation>Di perbatasan kata</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1635"/>
+        <location filename="../PreferencesDialog.ui" line="1741"/>
         <source>At character boundaries</source>
         <translation>Di perbatasan karakter</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1640"/>
+        <location filename="../PreferencesDialog.ui" line="1746"/>
         <source>At whitespace boundaries</source>
         <translation>Di perbatasan ruang putih</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1648"/>
+        <location filename="../PreferencesDialog.ui" line="1754"/>
         <source>&amp;Quotes for identifiers</source>
         <translation>&amp;Kutip untuk identifier</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1658"/>
+        <location filename="../PreferencesDialog.ui" line="1764"/>
         <source>Choose the quoting mechanism used by the application for identifiers in SQL code.</source>
         <translation>Pilih mekanisme pengutipan yang dipakai oleh aplikasi bagi identifier dalam kode SQL.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1665"/>
+        <location filename="../PreferencesDialog.ui" line="1771"/>
         <source>&quot;Double quotes&quot; - Standard SQL (recommended)</source>
         <translation>&quot;Kutip ganda&quot; - SQL Standar (disarankan)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1670"/>
+        <location filename="../PreferencesDialog.ui" line="1776"/>
         <source>`Grave accents` - Traditional MySQL quotes</source>
         <translation>`Aksen grave` - Kutip tradisional MySQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1675"/>
+        <location filename="../PreferencesDialog.ui" line="1781"/>
         <source>[Square brackets] - Traditional MS SQL Server quotes</source>
         <translation>[Kurung siku] - Kutip tradisional MS SQL Server</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1700"/>
+        <location filename="../PreferencesDialog.ui" line="1806"/>
         <source>Keywords in &amp;UPPER CASE</source>
         <translation>Kata kunci dalam H&amp;URUF BESAR</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1710"/>
+        <location filename="../PreferencesDialog.ui" line="1816"/>
         <source>When set, the SQL keywords are completed in UPPER CASE letters.</source>
         <translation>Saat ditata, kata kunci SQL dilengkapkan dalam HURUF BESAR.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1730"/>
+        <location filename="../PreferencesDialog.ui" line="1836"/>
         <source>When set, the SQL code lines that caused errors during the last execution are highlighted and the results frame indicates the error in the background</source>
         <translation>Ketika ditata, baris kode SQL yang menyebabkan kesalahan saat eksekusi terakhir disorot dan bingkai hasil mengindikasikan kesalahan dalam latar belakang</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1760"/>
+        <location filename="../PreferencesDialog.ui" line="1866"/>
         <source>Close button on tabs</source>
         <translation>Tutup tombol pada tab</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1770"/>
+        <location filename="../PreferencesDialog.ui" line="1876"/>
         <source>If enabled, SQL editor tabs will have a close button. In any case, you can use the contextual menu or the keyboard shortcut to close them.</source>
         <translation>Bila difungsikan, tab penyunting SQL akan memiliki tombol tutup. Apapun keadaannya, Anda dapat memakai menu kontekstual atau pintasan papan ketik untuk menutup mereka.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1783"/>
+        <location filename="../PreferencesDialog.ui" line="1889"/>
         <source>&amp;Extensions</source>
         <translation>&amp;Ekstensi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1789"/>
+        <location filename="../PreferencesDialog.ui" line="1895"/>
         <source>Select extensions to load for every database:</source>
         <translation>Pilih ekstensi yang akan dimuat untuk setiap basis data:</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1813"/>
+        <location filename="../PreferencesDialog.ui" line="1919"/>
         <source>Add extension</source>
         <translation>Tambah ekstensi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1824"/>
+        <location filename="../PreferencesDialog.ui" line="1930"/>
         <source>Remove extension</source>
         <translation>Hapus ekstensi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1852"/>
+        <location filename="../PreferencesDialog.ui" line="1958"/>
         <source>Select built-in extensions to load for every database:</source>
         <translation>Pilih ekstensi bawaan yang akan dimuat untuk setiap basis data:</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1866"/>
+        <location filename="../PreferencesDialog.ui" line="1972"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;While supporting the REGEXP operator SQLite doesn&apos;t implement any regular expression&lt;br/&gt;algorithm but calls back the running application. DB Browser for SQLite implements this&lt;br/&gt;algorithm for you to let you use REGEXP out of the box. However, as there are multiple possible&lt;br/&gt;implementations of this and you might want to use another one, you&apos;re free to disable the&lt;br/&gt;application&apos;s implementation and load your own by using an extension. Requires restart of the application.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Walaupun mendukung operator REGEXP SQLite tidak mengimplementasikan algoritma&lt;br/&gt;ekspresi reguler apa pun tapi memanggil balik aplikasi yang berjalan. Peramban DB bagi SQLite&lt;br/&gt;mengimplementasi algoritma ini bagi Anda agar memungkinkan Anda langsung memakai REGEXP.&lt;br/&gt;Namun, karena ada beberapa implementasi yang mungkin&lt;br/&gt; dan Anda mungkin ingin memakai yang lain,&lt;br/&gt;Anda bebas untuk menonaktifkan implementasi aplikasi dan memuat milik Anda sendiri memakai ekstensi.&lt;br/&gt;Memerlukan memulai ulang aplikasi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1869"/>
+        <location filename="../PreferencesDialog.ui" line="1975"/>
         <source>Disable Regular Expression extension</source>
         <translation>Nonaktifkan ekstensi Ekspresi Reguler</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1876"/>
+        <location filename="../PreferencesDialog.ui" line="1982"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite provides an SQL function for loading extensions from a shared library file. Activate this if you want to use the &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; function from SQL code.&lt;/p&gt;&lt;p&gt;For security reasons, extension loading is turned off by default and must be enabled through this setting. You can always load extensions through the GUI, even though this option is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite menyediakan sebuah fungsi SQL untul memuat ekstensi dari suatu berkas pustaka bersama. Aktifkan ini bila Anda ingin memakai fungsi &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; dari kode SQL.&lt;/p&gt;&lt;p&gt;Untuk alasan keamanan, pemuatan ekstensi dimatikan secara baku dan harus difungsikan melalui pengaturan ini. Anda selalu dapat memuat ekstensi melalui GUI, walaupun opsi ini dinonaktifkan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1879"/>
+        <location filename="../PreferencesDialog.ui" line="1985"/>
         <source>Allow loading extensions from SQL code</source>
         <translation>Izinkan memuat ekstensi dari kode SQL</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1887"/>
-        <source>Remote</source>
-        <translation>Remote</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1998"/>
-        <source>CA certificates</source>
-        <translation>Sertifikat CA</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2103"/>
+        <location filename="../PreferencesDialog.ui" line="614"/>
         <source>Proxy</source>
         <translation>Proksi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2113"/>
+        <location filename="../PreferencesDialog.ui" line="624"/>
         <source>Configure</source>
         <translation>Konfigurasikan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2128"/>
+        <location filename="../PreferencesDialog.ui" line="1998"/>
         <source>Export Settings</source>
         <translation>Ekspor Pengaturan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="2135"/>
+        <location filename="../PreferencesDialog.ui" line="2005"/>
         <source>Import Settings</source>
         <translation>Impor Pengaturan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.ui" line="1927"/>
-        <location filename="../PreferencesDialog.ui" line="2023"/>
-        <source>Subject CN</source>
-        <translation>CN Subjek</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2026"/>
-        <source>Common Name</source>
-        <translation>Common Name</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2031"/>
-        <source>Subject O</source>
-        <translation>O Subjek</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2034"/>
-        <source>Organization</source>
-        <translation>Organisasi</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1943"/>
-        <location filename="../PreferencesDialog.ui" line="2039"/>
-        <source>Valid from</source>
-        <translation>Valid sejak</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1948"/>
-        <location filename="../PreferencesDialog.ui" line="2044"/>
-        <source>Valid to</source>
-        <translation>Valid sampai</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1953"/>
-        <location filename="../PreferencesDialog.ui" line="2049"/>
-        <source>Serial number</source>
-        <translation>Nomor seri</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1897"/>
-        <source>Your certificates</source>
-        <translation>Sertifikat Anda</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1922"/>
-        <source>File</source>
-        <translation>Berkas</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1930"/>
-        <source>Subject Common Name</source>
-        <translation>Common Name Subjek</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1935"/>
-        <source>Issuer CN</source>
-        <translation>CN Penerbit</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="1938"/>
-        <source>Issuer Common Name</source>
-        <translation>Common Name Penerbit</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.ui" line="2063"/>
-        <source>Clone databases into</source>
-        <translation>Klon basis data ke</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="76"/>
-        <location filename="../PreferencesDialog.cpp" line="740"/>
+        <location filename="../PreferencesDialog.cpp" line="73"/>
         <source>Choose a directory</source>
         <translation>Pilih suatu direktori</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="356"/>
-        <location filename="../PreferencesDialog.cpp" line="815"/>
+        <location filename="../PreferencesDialog.cpp" line="264"/>
+        <location filename="../PreferencesDialog.cpp" line="634"/>
         <source>The language will change after you restart the application.</source>
         <translation>Bahasa akan berubah setelah Anda menjalankan ulang aplikasi.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="437"/>
+        <location filename="../PreferencesDialog.cpp" line="346"/>
         <source>Select extension file</source>
         <translation>Pilih berkas ekstensi</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="438"/>
+        <location filename="../PreferencesDialog.cpp" line="347"/>
         <source>Extensions(*.so *.dylib *.dll);;All files(*)</source>
         <translation>Ekstensi(*.so *.dylib *.dll);;Semua berkas(*)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="666"/>
-        <source>Import certificate file</source>
-        <translation>Impor berkas sertifikat</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="674"/>
-        <source>No certificates found in this file.</source>
-        <translation>Tidak ditemukan sertifikat dalam berkas ini.</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="691"/>
-        <source>Are you sure you want do remove this certificate? All certificate data will be deleted from the application settings!</source>
-        <translation>Anda yakin hendak menghapus sertifikat ini? Semua data sertifikat akan dihapus dari pengaturan aplikasi!</translation>
-    </message>
-    <message>
-        <location filename="../PreferencesDialog.cpp" line="777"/>
+        <location filename="../PreferencesDialog.cpp" line="596"/>
         <source>Are you sure you want to clear all the saved settings?
 All your preferences will be lost and default values will be used.</source>
         <translation>Anda yakin hendak membersihkan semua pengaturan yang disimpan?
 Semua preferensi Anda akan hilang dan nilai-nilai baku akan dipakai.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
         <source>Save Settings File</source>
         <translation>Simpan Berkas Pengaturan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="795"/>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="614"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Initialization File (*.ini)</source>
         <translation>Berkas Inisialisasi (*.ini)</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="799"/>
+        <location filename="../PreferencesDialog.cpp" line="618"/>
         <source>The settings file has been saved in location :
 </source>
         <translation>Berkas pengaturan telah disimpan di lokasi :
 </translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="805"/>
+        <location filename="../PreferencesDialog.cpp" line="624"/>
         <source>Open Settings File</source>
         <translation>Buka Berkas Pengaturan</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="812"/>
+        <location filename="../PreferencesDialog.cpp" line="631"/>
         <source>The settings file was loaded properly.</source>
         <translation>Berkas pengaturan dimuat secara benar.</translation>
     </message>
     <message>
-        <location filename="../PreferencesDialog.cpp" line="819"/>
+        <location filename="../PreferencesDialog.cpp" line="638"/>
         <source>The selected settings file is not a normal settings file.
 Please check again.</source>
         <translation>Berkas pengaturan yang dipilih bukanlah berkas pengaturan yang normal.
@@ -5803,39 +5904,39 @@ Harap periksa lagi.</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="132"/>
+        <location filename="../ImportCsvDialog.cpp" line="136"/>
         <source>Error importing data</source>
         <translation>Kesalahan saat mengimpor data</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="134"/>
+        <location filename="../ImportCsvDialog.cpp" line="138"/>
         <source> from record number %1</source>
         <translation> dari record nomor %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="135"/>
+        <location filename="../ImportCsvDialog.cpp" line="139"/>
         <source>.
 %1</source>
         <translation>.
 %1</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="147"/>
+        <location filename="../ImportCsvDialog.cpp" line="151"/>
         <source>Importing CSV file...</source>
         <translation>Mengimpor berkas CSV...</translation>
     </message>
     <message>
-        <location filename="../ImportCsvDialog.cpp" line="148"/>
+        <location filename="../ImportCsvDialog.cpp" line="152"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../FileDialog.cpp" line="82"/>
+        <location filename="../FileDialog.cpp" line="87"/>
         <source>All files (*)</source>
         <translation>Semua berkas (*)</translation>
     </message>
     <message>
-        <location filename="../Settings.cpp" line="267"/>
+        <location filename="../Settings.cpp" line="283"/>
         <source>SQLite database files (*.db *.sqlite *.sqlite3 *.db3)</source>
         <translation>Berkas basis data SQLite (*.db *.sqlite *.sqlite3 *.db3)</translation>
     </message>
@@ -5941,591 +6042,34 @@ Harap periksa lagi.</translation>
     </message>
 </context>
 <context>
-    <name>QsciCommand</name>
-    <message>
-        <source>Paste</source>
-        <translation type="obsolete">Tempel</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">Batal</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerCPP</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Baku</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Kata kunci</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Identifier</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJSON</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Baku</translation>
-    </message>
-    <message>
-        <source>String</source>
-        <translation type="obsolete">String</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJavaScript</name>
-    <message>
-        <source>Regular expression</source>
-        <translation type="obsolete">Ekspresi reguler</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerPython</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Baku</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Komentar</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Kata kunci</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Identifier</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerSQL</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Baku</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Komentar</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Kata kunci</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Identifier</translation>
-    </message>
-</context>
-<context>
-    <name>QsciScintilla</name>
-    <message>
-        <source>&amp;Undo</source>
-        <translation type="obsolete">Tak Ja&amp;di</translation>
-    </message>
-    <message>
-        <source>Select All</source>
-        <translation type="obsolete">Pilih Semua</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteCommitsModel</name>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Commit ID</source>
-        <translation>ID Commit</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Message</source>
-        <translation>Pesan</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Date</source>
-        <translation>Tanggal</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Author</source>
-        <translation>Penulis</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="13"/>
-        <source>Size</source>
-        <translation>Ukuran</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="65"/>
-        <source>Authored and committed by %1</source>
-        <translation>Dibuat dan di-commit oleh %1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteCommitsModel.cpp" line="67"/>
-        <source>Authored by %1, committed by %2</source>
-        <translation>Dibuat oleh %1, di-commit oleh %2</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDatabase</name>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="56"/>
-        <source>Error opening local databases list.
-%1</source>
-        <translation>Kesalahan saat membuka daftar basis data lokal.
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDatabase.cpp" line="74"/>
-        <source>Error creating local databases list.
-%1</source>
-        <translation>Kesalahan saat membuat daftar basis data lokal.
-%1</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDock</name>
-    <message>
-        <location filename="../RemoteDock.ui" line="14"/>
-        <source>Remote</source>
-        <translation>Remote</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="53"/>
-        <source>Identity</source>
-        <translation>Identitas</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="83"/>
-        <source>Push currently opened database to server</source>
-        <translation>Push basis data yang saat ini dibuka ke server</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="86"/>
-        <source>Upload</source>
-        <translation>Unggah</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="106"/>
-        <source>DBHub.io</source>
-        <translation>DBHub.io</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="139"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In this pane, remote databases from dbhub.io website can be added to DB Browser for SQLite. First you need an identity:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Login to the dbhub.io website (use your GitHub credentials or whatever you want)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click the button to &amp;quot;Generate client certificate&amp;quot; (that&apos;s your identity). That&apos;ll give you a certificate file (save it to your local disk).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Go to the Remote tab in DB Browser for SQLite Preferences. Click the button to add a new certificate to DB Browser for SQLite and choose the just downloaded certificate file.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Now the Remote panel shows your identity and you can add remote databases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dalam panel ini, basis data remote dari situs web dbhub.io dapat ditambahkan ke Peramban DB untuk SQLite. Pertama Anda perlu suatu identitas:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Log masuk ke situs web dbhub.io (gunakan kredensial GitHub Anda atau apa pun yang Anda inginkan)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Klik tombol untuk &amp;quot;Membuat sertifikat klien&amp;quot; (itu adalah identitas Anda). Itu Akan memberi Anda suatu berkas sertifikat (simpan itu ke disk lokal Anda).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Pergi ke tab Remote dalam Preferensi Peramban DB untuk SQLite. Klik tombol untuk menambahkan sertifikat baru ke Peramban DB untuk SQLite dan pilih berkas sertifikat yang baru saja diunduh.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Kini panel Remote menampilkan identitas Anda dan Anda dapat menambah basis data remote.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="147"/>
-        <source>Local</source>
-        <translation>Lokal</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="173"/>
-        <source>Current Database</source>
-        <translation>Basis Data Saat Ini</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="231"/>
-        <source>Clone</source>
-        <translation>Klon</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="240"/>
-        <source>&amp;User</source>
-        <translation>Pengg&amp;una</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="257"/>
-        <source>&amp;Database</source>
-        <translation>Basis &amp;data</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="274"/>
-        <source>Branch</source>
-        <translation>Branch</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="294"/>
-        <source>Commits</source>
-        <translation>Commit</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="314"/>
-        <source>Commits for</source>
-        <translation>Commit untuk</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="390"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You are currently using a built-in, read-only identity. For uploading your database, you need to configure and use your DBHub.io account.&lt;/p&gt;&lt;p&gt;No DBHub.io account yet? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;Create one now&lt;/span&gt;&lt;/a&gt; and import your certificate &lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt; to share your databases.&lt;/p&gt;&lt;p&gt;For online help visit &lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Anda kini sedang memakai identitas bawaan, hanya-baca. Untuk mengunggah basis data Anda, Anda perlu mengonfigurasi dan memakai akun DBHub.io milik Anda.&lt;/p&gt;&lt;p&gt;Belum punya akun DBHub.io? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;Buat baru sekarang&lt;/span&gt;&lt;/a&gt; dan impor sertifikat Anda &lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;di sini&lt;/span&gt;&lt;/a&gt; untuk berbagi basis data Anda.&lt;/p&gt;&lt;p&gt;Untuk bantuan daring kunjungi &lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;ini&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="400"/>
-        <source>Back</source>
-        <translation>Mundur</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="445"/>
-        <source>Delete Database</source>
-        <translation>Hapus Basis Data</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="448"/>
-        <source>Delete the local clone of this database</source>
-        <translation>Menghapus klon lokal dari basis data ini</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="457"/>
-        <source>Open in Web Browser</source>
-        <translation>Buka dalam Peramban Web</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="460"/>
-        <source>Open the web page for the current database in your browser</source>
-        <translation>Membuka halaman web bagi basis data saat ini dalam peramban Anda</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="469"/>
-        <source>Clone from Link</source>
-        <translation>Klon dari Tautan</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="472"/>
-        <source>Use this to download a remote database for local editing using a URL as provided on the web page of the database.</source>
-        <translation>Gunakan ini untuk mengunduh suatu basis data remote untuk penyuntingan lokal memakai suatu URL yang diberikan pada halaman web dari basis data.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="481"/>
-        <source>Refresh</source>
-        <translation>Segarkan</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="484"/>
-        <source>Reload all data and update the views</source>
-        <translation>Muat ulang semua data dan perbarui view</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="493"/>
-        <source>Clone Database</source>
-        <translation>Klon Basis Data</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="508"/>
-        <source>Open Database</source>
-        <translation>Buka Basis Data</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="511"/>
-        <source>Open the local copy of this database</source>
-        <translation>Membuka salinan lokal dari basis data ini</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="522"/>
-        <source>Check out Commit</source>
-        <translation>Check out Commit</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="525"/>
-        <source>Download and open this specific commit</source>
-        <translation>Unduh dan buka commit spesifik ini</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="540"/>
-        <source>Check out Latest Commit</source>
-        <translation>Check out Commit Terakhir</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="543"/>
-        <source>Check out the latest commit of the current branch</source>
-        <translation>Check out commit terakhir dari branch saat ini</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="548"/>
-        <source>Save Revision to File</source>
-        <translation>Simpan Revisi ke Berkas</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="551"/>
-        <source>Saves the selected revision of the database to another file</source>
-        <translation>Menyimpan revisi basis data yang dipilih ke berkas lain</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="560"/>
-        <source>Upload Database</source>
-        <translation>Unggah Basis Data</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.ui" line="563"/>
-        <source>Upload this database as a new commit</source>
-        <translation>Unggah basis data ini sebagi suatu commit baru</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="151"/>
-        <source>Select an identity to connect</source>
-        <translation>Pilih sebuah identitas untuk menyambung</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="163"/>
-        <source>Public</source>
-        <translation>Publik</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="216"/>
-        <source>This downloads a database from a remote server for local editing.
-Please enter the URL to clone from. You can generate this URL by
-clicking the &apos;Clone Database in DB4S&apos; button on the web page
-of the database.</source>
-        <translation>Ini mengunduh sebuah basis data dari suatu server remote untuk
-penyuntingan lokal. Harap masukkan URL sumber klon. Anda
-dapat membangkitkan URL ini dengan mengklik tombol
-&apos;Klon Basis Data dalam DB4S&apos; pada halaman web dari basis data.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="231"/>
-        <source>Invalid URL: The host name does not match the host name of the current identity.</source>
-        <translation>URL tidak valid: Nama host tidak cocok dengan nama host dari identitas saat ini.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="236"/>
-        <source>Invalid URL: No branch name specified.</source>
-        <translation>URL tidak valid: Tidak ada nama branch yang dinyatakan.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="241"/>
-        <source>Invalid URL: No commit ID specified.</source>
-        <translation>URL tidak valid: Tidak ada ID commit yang dinyatakan.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="289"/>
-        <source>You have modified the local clone of the database. Fetching this commit overrides these local changes.
-Are you sure you want to proceed?</source>
-        <translation>Anda telah mengubah klon lokal dari basis data. Mengambil commit ini menimpa perubahan lokal ini.
-Anda yakin ingin melanjutkan?</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="333"/>
-        <source>The database has unsaved changes. Are you sure you want to push it before saving?</source>
-        <translation>Basis data memiliki perubahan yang belum disimpan. Anda yakin ingin mem-push itu sebelum menyimpan?</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="543"/>
-        <source>The database you are trying to delete is currently opened. Please close it before deleting.</source>
-        <translation>Basis data yang Anda coba hapus saat ini sedang dibuka. Harap tutup itu sebelum menghapus.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteDock.cpp" line="549"/>
-        <source>This deletes the local version of this database with all the changes you have not committed yet. Are you sure you want to delete this database?</source>
-        <translation>Ini menghapus versi lokal dari basis data ini dengan semua perubahan yang belum Anda commit. Anda yakin ingin menghapus basis data ini?</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteLocalFilesModel</name>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Name</source>
-        <translation>Nama</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Branch</source>
-        <translation>Branch</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Last modified</source>
-        <translation>Terakhir diubah</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Size</source>
-        <translation>Ukuran</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>Commit</source>
-        <translation>Commit</translation>
-    </message>
-    <message>
-        <location filename="../RemoteLocalFilesModel.cpp" line="20"/>
-        <source>File</source>
-        <translation>Berkas</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteModel</name>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Name</source>
-        <translation>Nama</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Commit</source>
-        <translation>Commit</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Last modified</source>
-        <translation>Terakhir diubah</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="109"/>
-        <source>Size</source>
-        <translation>Ukuran</translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="231"/>
-        <source>Size: </source>
-        <translation>Ukuran: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="232"/>
-        <source>Last Modified: </source>
-        <translation>Terakhir Diubah: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="233"/>
-        <source>Licence: </source>
-        <translation>Lisensi: </translation>
-    </message>
-    <message>
-        <location filename="../RemoteModel.cpp" line="234"/>
-        <source>Default Branch: </source>
-        <translation>Branch Baku: </translation>
-    </message>
-</context>
-<context>
     <name>RemoteNetwork</name>
     <message>
-        <location filename="../RemoteNetwork.cpp" line="210"/>
-        <source>Choose a location to save the file</source>
-        <translation>Pilih suatu lokasi untuk menyimpan berkas</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="244"/>
+        <location filename="../RemoteNetwork.cpp" line="143"/>
         <source>Error opening remote file at %1.
 %2</source>
         <translation>Kesalahan saat membuka berkas remote pada %1.
 %2</translation>
     </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="323"/>
-        <source>Error: Invalid client certificate specified.</source>
-        <translation>Kesalahan: Sertifikat klien yang ditentukan tidak valid.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="335"/>
-        <source>Please enter the passphrase for this client certificate in order to authenticate.</source>
-        <translation>Harap masukkan frasa sandi bagi sertifikat klien ini untuk mengautentikasi.</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="362"/>
-        <source>Cancel</source>
-        <translation>Batal</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="367"/>
-        <source>Uploading remote database to
-%1</source>
-        <translation>Mengunggah basis data remote ke
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="369"/>
-        <source>Downloading remote database from
-%1</source>
-        <translation>Mengunduh basis data remote dari
-%1</translation>
-    </message>
-    <message>
-        <location filename="../RemoteNetwork.cpp" line="450"/>
-        <source>Error: Cannot open the file for sending.</source>
-        <translation>Kesalahan: Tidak bisa membuka berkas untuk pengiriman.</translation>
-    </message>
-</context>
-<context>
-    <name>RemotePushDialog</name>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="14"/>
-        <source>Push database</source>
-        <translation>Push basis data</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="22"/>
-        <source>Database na&amp;me to push to</source>
-        <translation>Na&amp;ma basis data tujuan push</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="39"/>
-        <source>Commit message</source>
-        <translation>Pesan commit</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="63"/>
-        <source>Database licence</source>
-        <translation>Lisensi basis data</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="83"/>
-        <source>Public</source>
-        <translation>Publik</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="96"/>
-        <source>Branch</source>
-        <translation>Branch</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="116"/>
-        <source>Force push</source>
-        <translation>Paksa push</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.ui" line="129"/>
-        <source>Username</source>
-        <translation>Nama pengguna</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="73"/>
-        <source>Database will be public. Everyone has read access to it.</source>
-        <translation>Basis data akan menjadi publik. Semua orang punya akses baca ke sana.</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="75"/>
-        <source>Database will be private. Only you have access to it.</source>
-        <translation>Basis data akan menjadi privat. Hanya Anda yang punya akses ke sana.</translation>
-    </message>
-    <message>
-        <location filename="../RemotePushDialog.cpp" line="79"/>
-        <source>Use with care. This can cause remote commits to be deleted.</source>
-        <translation>Gunakan dengan hati-hati. Ini bisa menyebabkan commit remote terhapus.</translation>
-    </message>
 </context>
 <context>
     <name>RunSql</name>
     <message>
-        <location filename="../RunSql.cpp" line="139"/>
+        <location filename="../RunSql.cpp" line="160"/>
         <source>Execution aborted by user</source>
         <translation>Eksekusi digugurkan oleh pengguna</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="220"/>
+        <location filename="../RunSql.cpp" line="243"/>
         <source>, %1 rows affected</source>
         <translation>, %1 baris tedampak</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="234"/>
+        <location filename="../RunSql.cpp" line="257"/>
         <source>query executed successfully. Took %1ms%2</source>
         <translation>query sukses dieksekusi. Makan waktu %1ms%2</translation>
     </message>
     <message>
-        <location filename="../RunSql.cpp" line="320"/>
+        <location filename="../RunSql.cpp" line="347"/>
         <source>executing query</source>
         <translation>mengeksekusi query</translation>
     </message>
@@ -6725,443 +6269,493 @@ Anda yakin ingin melanjutkan?</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="83"/>
+        <source>(X,...) The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <source>(SEP,X,...) The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <source>(FORMAT,...) The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="86"/>
         <source>(X,Y) The glob(X,Y) function is equivalent to the expression &quot;Y GLOB X&quot;.</source>
         <translation>(X,Y) Fungsi glob(X,Y) ekuivalen dengan ekspresi &quot;Y GLOB X&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="84"/>
+        <location filename="../SqlUiLexer.cpp" line="87"/>
         <source>(X,Y) The ifnull() function returns a copy of its first non-NULL argument, or NULL if both arguments are NULL.</source>
         <translation>(X,Y) Fungsi ifnull() mengembalikan suatu salinan dari argumen bukan NULL pertama, atau NULL bila kedua argumen adalah NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="85"/>
+        <location filename="../SqlUiLexer.cpp" line="88"/>
         <source>(X,Y) The instr(X,Y) function finds the first occurrence of string Y within string X and returns the number of prior characters plus 1, or 0 if Y is nowhere found within X.</source>
         <translation>(X,Y) Fungsi instr(X,Y) mencari kemunculan pertama dari string Y di dalam string X dan mengembalikan banyaknya karakter sebelumnya tambah 1, atau 0 bila Y tidak ditemukan dalam X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="86"/>
+        <location filename="../SqlUiLexer.cpp" line="89"/>
         <source>(X) The hex() function interprets its argument as a BLOB and returns a string which is the upper-case hexadecimal rendering of the content of that blob.</source>
         <translation>(X) Fungsi hex() menginterpretasi argumennya sebagai sebuah BLOB dan mengembalikan suatu string yang merupakan perenderan heksadesimal huruf besar dari konten blob tersebut.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="87"/>
+        <location filename="../SqlUiLexer.cpp" line="90"/>
         <source>(X,Y,Z) The iif(X,Y,Z) function returns the value Y if X is true, and Z otherwise.</source>
         <translation>(X,Y,Z) Fungsi iif(X,Y,Z) mengembalikan nilai Y bila X benar, dan Z bila tidak.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="88"/>
+        <location filename="../SqlUiLexer.cpp" line="91"/>
         <source>() The last_insert_rowid() function returns the ROWID of the last row insert from the database connection which invoked the function.</source>
         <translation>() Fungsi last_insert_rowid() mengembalikan ROWID dari baris terakhir sisip dari koneksi basis data yang memanggil fungsi.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="89"/>
+        <location filename="../SqlUiLexer.cpp" line="92"/>
         <source>(X) For a string value X, the length(X) function returns the number of characters (not bytes) in X prior to the first NUL character.</source>
         <translation>(X) Untuk suatu nilai string X, fungsi length(X) mengembalikan banyaknya karakter (bukan byte) dalam X sebelum karakter NUL pertama.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="90"/>
+        <location filename="../SqlUiLexer.cpp" line="93"/>
         <source>(X,Y) The like() function is used to implement the &quot;Y LIKE X&quot; expression.</source>
         <translation>(X,Y) Fungsi like() dipakai untuk mengimplementasikan ekspresi &quot;Y LIKE X&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="91"/>
+        <location filename="../SqlUiLexer.cpp" line="94"/>
         <source>(X,Y,Z) The like() function is used to implement the &quot;Y LIKE X ESCAPE Z&quot; expression.</source>
         <translation>(X,Y,Z) Fungsi like() dipakai untuk mengimplementasikan ekspresi &quot;Y LIKE X ESCAPE Z&quot;.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="92"/>
+        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <source>(X,Y) The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <source>(X) The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="97"/>
         <source>(X) The load_extension(X) function loads SQLite extensions out of the shared library file named X.
 Use of this function must be authorized from Preferences.</source>
         <translation>(X) Fungsi load_extension(X) memuat ekstensi SQLite dari berkas pustaka bersama bernama X.
 Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="93"/>
+        <location filename="../SqlUiLexer.cpp" line="98"/>
         <source>(X,Y) The load_extension(X) function loads SQLite extensions out of the shared library file named X using the entry point Y.
 Use of this function must be authorized from Preferences.</source>
         <translation>(X,Y) Fungsi load_extension(X) memuat ekstensi SQLite dari berkas pustaka bersama bernama X memakai titik masuk Y.
 Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="94"/>
+        <location filename="../SqlUiLexer.cpp" line="99"/>
         <source>(X) The lower(X) function returns a copy of string X with all ASCII characters converted to lower case.</source>
         <translation>(X) Fungsi lower(X) mengembalikan suatu salinan dari string X dengan semua karakter ASCII dikonversi ke huruf kecil.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="95"/>
+        <location filename="../SqlUiLexer.cpp" line="100"/>
         <source>(X) ltrim(X) removes spaces from the left side of X.</source>
         <translation>(X) ltrim(X) menghapus spasi dari sisi kiri X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="96"/>
+        <location filename="../SqlUiLexer.cpp" line="101"/>
         <source>(X,Y) The ltrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the left side of X.</source>
         <translation>(X,Y) Fungsi ltrim(X,Y) mengembalikan suatu string yang dibentuk dengan menghapus sebarang dan semua karakter yang muncul dalam Y di sisi kiri X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="97"/>
+        <location filename="../SqlUiLexer.cpp" line="102"/>
         <source>(X,Y,...) The multi-argument max() function returns the argument with the maximum value, or return NULL if any argument is NULL.</source>
         <translation>(X,Y,...) Fungsi multi-argumen max() mengembalikan argumen dengan nilai maksimum, atau mengembalikan NULL bila sebarang argumen adalah NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="98"/>
+        <location filename="../SqlUiLexer.cpp" line="103"/>
         <source>(X,Y,...) The multi-argument min() function returns the argument with the minimum value.</source>
         <translation>(X,Y,...) Fungsi multi-argumen min() mengembalikan argumen dengan nilai minimum.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="99"/>
+        <location filename="../SqlUiLexer.cpp" line="104"/>
         <source>(X,Y) The nullif(X,Y) function returns its first argument if the arguments are different and NULL if the arguments are the same.</source>
         <translation>(X,Y) Fungsi nullif(X,Y) mengembalikan argumen pertamanya bila argumen-argumen berbeda dan NULL bila argumen-argumen adalah sama.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="100"/>
+        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <source>(X) The octet_length(X) function returns the number of bytes in the encoding of X.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="106"/>
         <source>(FORMAT,...) The printf(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
         <translation>(FORMAT,...) Fungsi SQL printf(FORMAT,...) bekerja seperti fungsi bahasa C sqlite3_mprintf() dan fungsi printf() dari pustaka standar C.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="101"/>
+        <location filename="../SqlUiLexer.cpp" line="107"/>
         <source>(X) The quote(X) function returns the text of an SQL literal which is the value of its argument suitable for inclusion into an SQL statement.</source>
         <translation>(X) Fungsi quote(X) mengembalikan teks dari suatu literal SQL yang merupakan nilai dari argumennya, cocok untuk disertakan ke dalam suatu pernyataan SQL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="102"/>
+        <location filename="../SqlUiLexer.cpp" line="108"/>
         <source>() The random() function returns a pseudo-random integer between -9223372036854775808 and +9223372036854775807.</source>
         <translation>() Fungsi random() mengembalikan suatu bilang bulat pseudo-random antara -9223372036854775808 dan +9223372036854775807.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="103"/>
+        <location filename="../SqlUiLexer.cpp" line="109"/>
         <source>(N) The randomblob(N) function return an N-byte blob containing pseudo-random bytes.</source>
         <translation>(N) Fungsi randomblob(N) mengembalikan suatu blob N byte yang memuat byte pseudo random.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="104"/>
+        <location filename="../SqlUiLexer.cpp" line="110"/>
         <source>(X,Y,Z) The replace(X,Y,Z) function returns a string formed by substituting string Z for every occurrence of string Y in string X.</source>
         <translation>(X,Y,Z) Fungsi replace(X,Y,Z) mengembalikan sebuah string yang dibentuk dengan memasang pengganti string Z bagi setiap kemunculan string Y dalam string X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="105"/>
+        <location filename="../SqlUiLexer.cpp" line="111"/>
         <source>(X) The round(X) function returns a floating-point value X rounded to zero digits to the right of the decimal point.</source>
         <translation>(X) Fungsi round(X) mengembalikan suatu nilai floating point X yang dibulatkan ke nol digit di sisi kanan titik desimal.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="106"/>
+        <location filename="../SqlUiLexer.cpp" line="112"/>
         <source>(X,Y) The round(X,Y) function returns a floating-point value X rounded to Y digits to the right of the decimal point.</source>
         <translation>(X,Y) Fungsi round(X,Y) mengembalikan suatu nilai floating point X yang dibulatkan ke Y digit di sisi kanan titik desimal.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="107"/>
+        <location filename="../SqlUiLexer.cpp" line="113"/>
         <source>(X) rtrim(X) removes spaces from the right side of X.</source>
         <translation>(X) rtrim(X) menghapus spasi dari sisi kanan X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="108"/>
+        <location filename="../SqlUiLexer.cpp" line="114"/>
         <source>(X,Y) The rtrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the right side of X.</source>
         <translation>(X,Y) Fungsi rtrim(X,Y) mengembalikan suatu string yang dibentuk dengan menghapus sebarang dan semua karakter yang muncul dalam Y di sisi kanan X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="109"/>
+        <location filename="../SqlUiLexer.cpp" line="115"/>
         <source>(X) The soundex(X) function returns a string that is the soundex encoding of the string X.</source>
         <translation>(X) Fungsi soundex(X) mengembalikan suatu string yang berupa enkoding soundex dari string X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="110"/>
+        <location filename="../SqlUiLexer.cpp" line="116"/>
         <source>(X,Y) substr(X,Y) returns all characters through the end of the string X beginning with the Y-th.</source>
         <translation>(X,Y) substr(X,Y) mengembalikan semua karakter sampai di akhir string X dimulai dari yang ke Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="111"/>
+        <location filename="../SqlUiLexer.cpp" line="117"/>
         <source>(X,Y,Z) The substr(X,Y,Z) function returns a substring of input string X that begins with the Y-th character and which is Z characters long.</source>
         <translation>(X,Y,Z) Fungsi substr(X,Y,Z) mengembalikan sebuah sub string dari string masukan X yang dimulai dengan karakter ke-Y sepanjang Z karakter.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="112"/>
+        <location filename="../SqlUiLexer.cpp" line="118"/>
         <source>() The total_changes() function returns the number of row changes caused by INSERT, UPDATE or DELETE statements since the current database connection was opened.</source>
         <translation>() Fungsi total_changes() mengembalikan banyaknya baris yang berubah karena pernyataan INSERT, UPDATE, atau DELETE sejak koneksi basis data saat ini dibuka.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="113"/>
+        <location filename="../SqlUiLexer.cpp" line="119"/>
         <source>(X) trim(X) removes spaces from both ends of X.</source>
         <translation>(X) trim(X) menghapus spasi di kedua ujung X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="114"/>
+        <location filename="../SqlUiLexer.cpp" line="120"/>
         <source>(X,Y) The trim(X,Y) function returns a string formed by removing any and all characters that appear in Y from both ends of X.</source>
         <translation>(X,Y) Fungsi trim(X,Y) mengembalikan suatu string yang dibentuk dengan menghapus sebarang dan semua karakter yang muncul dalam Y di kedua ujung X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="115"/>
+        <location filename="../SqlUiLexer.cpp" line="121"/>
         <source>(X) The typeof(X) function returns a string that indicates the datatype of the expression X.</source>
         <translation>(X) Fungsi typeof(X) mengembalikan sebuah string yang mengindikasikan tipe data dari ekspresi X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="116"/>
+        <location filename="../SqlUiLexer.cpp" line="122"/>
+        <source>(X) The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="123"/>
+        <source>(X,Y) The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="124"/>
         <source>(X) The unicode(X) function returns the numeric unicode code point corresponding to the first character of the string X.</source>
         <translation>(X) Fungsi unicode(X) mengembalikan titik kode unicode numerik yang bersesuaian dengan karakter pertama dari string X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="117"/>
+        <location filename="../SqlUiLexer.cpp" line="125"/>
+        <source>(X) The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="126"/>
         <source>(X) The upper(X) function returns a copy of input string X in which all lower-case ASCII characters are converted to their upper-case equivalent.</source>
         <translation>(X) Fungsi upper(X) mengembalikan suatu salinan dari string masukan X dimana semua karakter ASCII huruf kecil dikonversi ke ekuivalen huruf besar mereka.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="118"/>
+        <location filename="../SqlUiLexer.cpp" line="127"/>
         <source>(N) The zeroblob(N) function returns a BLOB consisting of N bytes of 0x00.</source>
         <translation>(N) Fungsi zeroblob(N) mengembalikan suatu BLOB yang terdiri dari N byte 0x00.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="120"/>
-        <location filename="../SqlUiLexer.cpp" line="121"/>
-        <location filename="../SqlUiLexer.cpp" line="122"/>
-        <location filename="../SqlUiLexer.cpp" line="123"/>
+        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="132"/>
         <source>(timestring,modifier,modifier,...)</source>
         <translation>(timestring,modifier,modifier,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="124"/>
+        <location filename="../SqlUiLexer.cpp" line="133"/>
         <source>(format,timestring,modifier,modifier,...)</source>
         <translation>(format,timestring,modifier,modifier,...)</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="126"/>
+        <location filename="../SqlUiLexer.cpp" line="135"/>
         <source>(X) The avg() function returns the average value of all non-NULL X within a group.</source>
         <translation>(X) Fungsi avg() mengembalikan nilai rerata dari semua X bukan NULL dalam suatu grup.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="127"/>
+        <location filename="../SqlUiLexer.cpp" line="136"/>
         <source>(X) The count(X) function returns a count of the number of times that X is not NULL in a group.</source>
         <translation>(X) Fungsi count(X) mengembalikan suatu cacah dari banyaknya X adalah bukan NULL dalam sebuah grup.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="128"/>
+        <location filename="../SqlUiLexer.cpp" line="137"/>
         <source>(X) The group_concat() function returns a string which is the concatenation of all non-NULL values of X.</source>
         <translation>(X) Fungsi group_concat() mengembalikan suatu string yang merupakan konkatenasi dari semua nilai bukan NULL dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="129"/>
+        <location filename="../SqlUiLexer.cpp" line="138"/>
         <source>(X,Y) The group_concat() function returns a string which is the concatenation of all non-NULL values of X. If parameter Y is present then it is used as the separator between instances of X.</source>
         <translation>(X,Y) Fungsi group_concat() mengembalikan suatu string yang merupakan konkatenasi dari semua nilai bukan NULL dari X. Bila parameter Y ada maka itu dipakai sebagai pemisah antara instansi-instansi X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="130"/>
+        <location filename="../SqlUiLexer.cpp" line="139"/>
+        <source>(X,Y) string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../SqlUiLexer.cpp" line="140"/>
         <source>(X) The max() aggregate function returns the maximum value of all values in the group.</source>
         <translation>(X) Fungsi agregasi max() mengembalikan nilai maksimum dari semua nilai dalam grup.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="131"/>
+        <location filename="../SqlUiLexer.cpp" line="141"/>
         <source>(X) The min() aggregate function returns the minimum non-NULL value of all values in the group.</source>
         <translation>(X) Fungsi agregasi min() mengembalikan nilai bukan NULL minimum dari semua nilai dalam grup.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="132"/>
-        <location filename="../SqlUiLexer.cpp" line="133"/>
+        <location filename="../SqlUiLexer.cpp" line="142"/>
+        <location filename="../SqlUiLexer.cpp" line="143"/>
         <source>(X) The sum() and total() aggregate functions return sum of all non-NULL values in the group.</source>
         <translation>(X) Fungsi agregat sum() dan total() mengembalikan jumlah dari semua nilai bukan NULL dalam grup.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="135"/>
+        <location filename="../SqlUiLexer.cpp" line="145"/>
         <source>() The number of the row within the current partition. Rows are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition, or in arbitrary order otherwise.</source>
         <translation>() Banyaknya baris di dalam partisi saat ini. Baris dinomori mulai dari 1 dalam urutan yang ditentukan oleh klausul ORDER BY dalam definisi jendela, atau dalam urutan sebarang bila tidak.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="136"/>
+        <location filename="../SqlUiLexer.cpp" line="146"/>
         <source>() The row_number() of the first peer in each group - the rank of the current row with gaps. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1.</source>
         <translation>() row_number() dari peer pertama dalam setiap grup - ranking dari baris saat ini dengan celah. Bila tidak ada klausul ORDER BY, maka semua baris dianggap peer dan fungsi ini selalu mengembalikan 1.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="137"/>
+        <location filename="../SqlUiLexer.cpp" line="147"/>
         <source>() The number of the current row&apos;s peer group within its partition - the rank of the current row without gaps. Partitions are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1. </source>
         <translation>() Banyaknya grup peer dari baris saat ini di dalam partisinya - ranking dari baris saat ini tanpa celah. Partisi dinomori mulai dari 1 dalam urutan yang ditentukan oleh klausul ORDER BY dalam definisi jendela. Bila tidak ada klausul ORDER BY, maka semua baris dianggap peer dan fungsi ini selalu mengembalikan 1. </translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="138"/>
+        <location filename="../SqlUiLexer.cpp" line="148"/>
         <source>() Despite the name, this function always returns a value between 0.0 and 1.0 equal to (rank - 1)/(partition-rows - 1), where rank is the value returned by built-in window function rank() and partition-rows is the total number of rows in the partition. If the partition contains only one row, this function returns 0.0. </source>
         <translation>() Walaupaun namanya begitu, fungsi ini selalu mengembalikan suatu nilai antara 0,0 dan 1,0 sama dengan (ranking - 1)/(baris partisi - 1), dimana ranking adalah nilai yang dikembalikan oleh fungsi jendela bawaan rank() dan baris-partisi adalah cacah total baris dalam partisi. Bila partisi hanya memuat satu baris, fungsi ini mengembalikan 0,0. </translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="139"/>
+        <location filename="../SqlUiLexer.cpp" line="149"/>
         <source>() The cumulative distribution. Calculated as row-number/partition-rows, where row-number is the value returned by row_number() for the last peer in the group and partition-rows the number of rows in the partition.</source>
         <translation>() Distribusi kumulatif. Dihitung sebagai nomor-baris/baris-partisi, dimana nomor-baris adalah nilai yang dikembalikan oleh row_number() bagi peer terakhir dalam grup dan baris-partisi adalah banyaknya baris dalam partisi.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="140"/>
+        <location filename="../SqlUiLexer.cpp" line="150"/>
         <source>(N) Argument N is handled as an integer. This function divides the partition into N groups as evenly as possible and assigns an integer between 1 and N to each group, in the order defined by the ORDER BY clause, or in arbitrary order otherwise. If necessary, larger groups occur first. This function returns the integer value assigned to the group that the current row is a part of.</source>
         <translation>(N) Argumen N ditangani sebagai sebuah bilangan bulat. Fungsi ini membagi partisi ke dalam N grup serata mungkin dan menugaskan suatu bilangan bulat antara 1 dan N ke setiap grup, dalam urutan yang ditentukan oleh klausul ORDER BY, atau dalam urutan sebarang bila tidak. Kalau perlu, grup-grup yang lebih besar muncul pertama. Fungsi ini mengembalikan nilai bilangan bulat yang ditugaskan ke ke grup dimana baris saat ini adalah bagian darinya.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="141"/>
+        <location filename="../SqlUiLexer.cpp" line="151"/>
         <source>(expr) Returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL.</source>
         <translation>(expr) Mengembalikan hasil mengevaluasi ekspresi expr terhadap baris sebelumnya dalam partisi. Atau bila tidak ada baris sebelumnya (karena baris saat ini adalah yg pertama), NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="142"/>
+        <location filename="../SqlUiLexer.cpp" line="152"/>
         <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows before the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows before the current row, NULL is returned.</source>
         <translation>(expr,offset) Bila argumen offset diberikan, maka itu mesti berupa bilangan bulat tidak negatif. Dalam kasus ini nilai yang dikembalikan adalah hasil dari mengevaluasi expr terhadap baris-baris ofset baris sebelum baris saat ini dalam partisi. Bila offset adalah 0, maka expr dievaluasi terhadap baris saat ini. Bila tidak ada baris-baris ofset baris sebelum baris saat ini, dikembalikan NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="143"/>
-        <location filename="../SqlUiLexer.cpp" line="146"/>
+        <location filename="../SqlUiLexer.cpp" line="153"/>
+        <location filename="../SqlUiLexer.cpp" line="156"/>
         <source>(expr,offset,default) If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist.</source>
         <translation>(expr,offset,default) Bila default juga diberikan, maka itu dikembalikan sebagai pengganti dari NULL bila baris yang diidentifikasi oleh offset tidak ada.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="144"/>
+        <location filename="../SqlUiLexer.cpp" line="154"/>
         <source>(expr) Returns the result of evaluating expression expr against the next row in the partition. Or, if there is no next row (because the current row is the last), NULL.</source>
         <translation>(expr) Mengembalikan hasil dari mengevaluasi ekspresi expr terhadap baris selanjutnya dalam partisi. Atau bila tidak ada baris selanjutnya (karena baris saat ini adalah terakhir), NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="145"/>
+        <location filename="../SqlUiLexer.cpp" line="155"/>
         <source>(expr,offset) If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows after the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows after the current row, NULL is returned.</source>
         <translation>(expr,offset) Bila argumen offset diberikan, maka itu mesti berupa bilangan bulat tidak negatif. Dalam kasus ini nilai yang dikembalikan adalah hasil dari mengevaluasi expr terhadap baris-baris ofset baris setelah baris saat ini dalam partisi. Bila offset adalah 0, maka expr dievaluasi terhadap baris saat ini. Bila tidak ada baris-baris ofset baris setelah baris saat ini, dikembalikan NULL.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="147"/>
+        <location filename="../SqlUiLexer.cpp" line="157"/>
         <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the first row in the window frame for each row.</source>
         <translation>(expr) Fungsi jendela bawaan ini menghitung kerangka jendela bagi setiap baris dengan cara yang sama dengan fungsi jendela agregasi. Itu mengembalikan nilai expr yang dievaluasi terhadap baris pertama dalam kerangka jendela bagi setiap baris.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="148"/>
+        <location filename="../SqlUiLexer.cpp" line="158"/>
         <source>(expr) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the last row in the window frame for each row.</source>
         <translation>(expr) Fungsi jendela bawaan ini menghitung kerangka jendela bagi setiap baris dengan cara yang sama dengan fungsi jendela agregasi. Itu mengembalikan nilai expr yang dievaluasi terhadap baris terakhir dalam kerangka jendela bagi setiap baris.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="149"/>
+        <location filename="../SqlUiLexer.cpp" line="159"/>
         <source>(expr,N) This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the row N of the window frame. Rows are numbered within the window frame starting from 1 in the order defined by the ORDER BY clause if one is present, or in arbitrary order otherwise. If there is no Nth row in the partition, then NULL is returned.</source>
         <translation>(expr,N) Fungsi jendela bawaan ini menghitung kerangka jendela bagi setiap baris dengan cara yang sama dengan fungsi jendela agregasi. Itu mengembalikan nilai expr yang dievaluasi terhadap baris N dari kerangka jendela. Baris-baris dinomori dalam kerangka jendela dimulai dari 1 dalam urutan yang ditentukan oleh klausul ORDER BY bila ada, atau dalam urutan sebarang bila tidak. Bila tidak adan baris ke N dalam partisi, maka NULL dikembalikan.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="155"/>
+        <location filename="../SqlUiLexer.cpp" line="165"/>
         <source>(X) Return the arccosine of X. The result is in radians.</source>
         <translation>(X) Mengembalikan arckosinus dari X. Hasil dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="156"/>
+        <location filename="../SqlUiLexer.cpp" line="166"/>
         <source>(X) Return the hyperbolic arccosine of X.</source>
         <translation>(X) Mengembalikan arckosinus hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="157"/>
+        <location filename="../SqlUiLexer.cpp" line="167"/>
         <source>(X) Return the arcsine of X. The result is in radians.</source>
         <translation>(X) Mengembalikan arcsinus dari X. Hasil dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="158"/>
+        <location filename="../SqlUiLexer.cpp" line="168"/>
         <source>(X) Return the hyperbolic arcsine of X.</source>
         <translation>(X) Mengembalikan arcsinus hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="159"/>
+        <location filename="../SqlUiLexer.cpp" line="169"/>
         <source>(X) Return the arctangent of X. The result is in radians.</source>
         <translation>(X) Mengembalikan arctangen dari X. Hasil dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="160"/>
+        <location filename="../SqlUiLexer.cpp" line="170"/>
         <source>(X,Y) Return the arctangent of Y/X. The result is in radians. The result is placed into correct quadrant depending on the signs of X and Y.</source>
         <translation>(X, Y) Mengembalikan arctangen dari Y/X. Hasil dalam radian. Hasil ditempatkan ke dalam kuadran yang benar bergantung pada tanda dari X dan Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="161"/>
+        <location filename="../SqlUiLexer.cpp" line="171"/>
         <source>(X) Return the hyperbolic arctangent of X.</source>
         <translation>(X) Mengembalikan arctangen hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="162"/>
-        <location filename="../SqlUiLexer.cpp" line="163"/>
+        <location filename="../SqlUiLexer.cpp" line="172"/>
+        <location filename="../SqlUiLexer.cpp" line="173"/>
         <source>(X) Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero.</source>
         <translation>(X) Mengembalikan nilai bilangan bulat pertama yang dapat direpresentasikan yang lebih dari atau sama dengan X. Untuk nilai X positif, rutin ini membulatkan menjauh dari nol. Untuk nilai negatif X, rutin ini membulatkan menuju nol.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="164"/>
+        <location filename="../SqlUiLexer.cpp" line="174"/>
         <source>(X) Return the cosine of X. X is in radians.</source>
         <translation>(X) Mengembalikan kosinus dari X. X dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="165"/>
+        <location filename="../SqlUiLexer.cpp" line="175"/>
         <source>(X) Return the hyperbolic cosine of X.</source>
         <translation>(X) Mengembalikan kosinus hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="166"/>
+        <location filename="../SqlUiLexer.cpp" line="176"/>
         <source>(X) Convert value X from radians into degrees.</source>
         <translation>(X) Mengonversi nilai X dari radian ke derajat.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="167"/>
+        <location filename="../SqlUiLexer.cpp" line="177"/>
         <source>(X) Compute e (Euler&apos;s number, approximately 2.71828182845905) raised to the power X.</source>
         <translation>(X) Menghitung e (bilangan Euler, kurang lebih 2.71828182845905) pangkat X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="168"/>
+        <location filename="../SqlUiLexer.cpp" line="178"/>
         <source>(X) Return the first representable integer value less than or equal to X. For positive numbers, this function rounds toward zero. For negative numbers, this function rounds away from zero.</source>
         <translation>(X) Mengembalikan nilai bilangan bulat pertama yang dapat direpresentasikan yang kurang dari atau sama dengan X. Untuk nilai X positif, rutin ini membulatkan menuju nol. Untuk nilai negatif X, rutin ini membulatkan menjauhi nol.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="169"/>
+        <location filename="../SqlUiLexer.cpp" line="179"/>
         <source>(X) Return the natural logarithm of X.</source>
         <translation>(X) Mengembalikan logaritma alami dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="170"/>
+        <location filename="../SqlUiLexer.cpp" line="180"/>
         <source>(B,X) Return the base-B logarithm of X.</source>
         <translation>(B, X) Mengembalikan logaritma basis-B dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="171"/>
-        <location filename="../SqlUiLexer.cpp" line="172"/>
+        <location filename="../SqlUiLexer.cpp" line="181"/>
+        <location filename="../SqlUiLexer.cpp" line="182"/>
         <source>(X) Return the base-10 logarithm for X.</source>
         <translation>(X) Mengembalikan logaritma basis-10 untuk X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="173"/>
+        <location filename="../SqlUiLexer.cpp" line="183"/>
         <source>(X) Return the logarithm base-2 for the number X.</source>
         <translation>(X) Mengembalikan logaritma basis-2 untuk bilangan X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="174"/>
+        <location filename="../SqlUiLexer.cpp" line="184"/>
         <source>(X,Y) Return the remainder after dividing X by Y.</source>
         <translation>(X, Y) Mengembalikan sisa setelah X dibagi Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="175"/>
+        <location filename="../SqlUiLexer.cpp" line="185"/>
         <source>() Return an approximation for π.</source>
         <translation>() Mengembalikan suatu aproksimasi untuk π.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="176"/>
-        <location filename="../SqlUiLexer.cpp" line="177"/>
+        <location filename="../SqlUiLexer.cpp" line="186"/>
+        <location filename="../SqlUiLexer.cpp" line="187"/>
         <source>(X,Y) Compute X raised to the power Y.</source>
         <translation>(X,Y) Menghitung X pangkat Y.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="178"/>
+        <location filename="../SqlUiLexer.cpp" line="188"/>
         <source>(X) Convert X from degrees into radians.</source>
         <translation>(X) Mengonversi X dari derajat ke radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="179"/>
+        <location filename="../SqlUiLexer.cpp" line="189"/>
         <source>(X) Return the sine of X. X is in radians.</source>
         <translation>(X) Mengembalikan sinus X. X dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="180"/>
+        <location filename="../SqlUiLexer.cpp" line="190"/>
         <source>(X) Return the hyperbolic sine of X.</source>
         <translation>(X) Mengembalikan sinus hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="181"/>
+        <location filename="../SqlUiLexer.cpp" line="191"/>
         <source>(X) Return the square root of X. NULL is returned if X is negative.</source>
         <translation>(X) Mengembalikan akar kuadrat dari X. NULL dikembalikan bila X negatif.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="182"/>
+        <location filename="../SqlUiLexer.cpp" line="192"/>
         <source>(X) Return the tangent of X. X is in radians.</source>
         <translation>(X) Mengembalikan tangen dari X. X dalam radian.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="183"/>
+        <location filename="../SqlUiLexer.cpp" line="193"/>
         <source>(X) Return the hyperbolic tangent of X.</source>
         <translation>(X) Mengembalikan tangen hiperbolik dari X.</translation>
     </message>
     <message>
-        <location filename="../SqlUiLexer.cpp" line="184"/>
+        <location filename="../SqlUiLexer.cpp" line="194"/>
         <source>(X) Return the representable integer in between X and 0 (inclusive) that is furthest away from zero. Or, in other words, return the integer part of X, rounding toward zero.</source>
         <translation>(X) Mengembalikan bilangan bulat yang dapat direpresentasikan antara X dan 0 (inklusif) yang paling jauh dari nol. Atau, dengan perkataan lain, mengembalikan bagian bilangan bulat dari X, membulatkan menuju nol.</translation>
     </message>
@@ -7174,37 +6768,37 @@ Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
         <translation>membaca baris</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="349"/>
+        <location filename="../sqlitetablemodel.cpp" line="359"/>
         <source>loading...</source>
         <translation>memuat...</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="427"/>
+        <location filename="../sqlitetablemodel.cpp" line="439"/>
         <source>References %1(%2)
 Hold %3Shift and click to jump there</source>
         <translation>Mengacu %1(%2)
 Tahan Shift%3 dan klik untuk melompat ke sana</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="579"/>
+        <location filename="../sqlitetablemodel.cpp" line="591"/>
         <source>Error changing data:
 %1</source>
         <translation>Kesalahan saat mengubah data:
 %1</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="771"/>
+        <location filename="../sqlitetablemodel.cpp" line="783"/>
         <source>retrieving list of columns</source>
         <translation>mengambil daftar kolom</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="998"/>
+        <location filename="../sqlitetablemodel.cpp" line="1010"/>
         <source>Fetching data...</source>
         <translation>Mengambil data...</translation>
     </message>
     <message>
-        <location filename="../sqlitetablemodel.cpp" line="999"/>
-        <location filename="../sqlitetablemodel.cpp" line="1001"/>
+        <location filename="../sqlitetablemodel.cpp" line="1011"/>
+        <location filename="../sqlitetablemodel.cpp" line="1013"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
@@ -7232,7 +6826,7 @@ Tahan Shift%3 dan klik untuk melompat ke sana</translation>
         <translation>Gunakan daftar ini untuk memilih suatu tabel yang akan ditampilkan dalam view basis data</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="178"/>
+        <location filename="../TableBrowser.ui" line="179"/>
         <source>This is the database table view. You can do the following actions:
  - Start writing for editing inline the value.
  - Double-click any record to edit its contents in the cell editor window.
@@ -7249,758 +6843,789 @@ Tahan Shift%3 dan klik untuk melompat ke sana</translation>
  - Operasi salin/tempel dan pemilihan standar.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="254"/>
+        <location filename="../TableBrowser.ui" line="255"/>
         <source>Text pattern to find considering the checks in this frame</source>
         <translation>Pola teks yang akan dicari dengan mempertimbangkan pemeriksaan dalam bingkai ini</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="257"/>
+        <location filename="../TableBrowser.ui" line="258"/>
         <source>Find in table</source>
         <translation>Cari dalam tabel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="267"/>
+        <location filename="../TableBrowser.ui" line="268"/>
         <source>Find previous match [Shift+F3]</source>
         <translation>Cari kecocokan sebelumnya [Shift+F3]</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="270"/>
+        <location filename="../TableBrowser.ui" line="271"/>
         <source>Find previous match with wrapping</source>
         <translation>Cari kecocokan sebelumnya dan teruskan dari akhir setelah mencapai awal</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="277"/>
+        <location filename="../TableBrowser.ui" line="278"/>
         <source>Shift+F3</source>
         <translation>Shift+F3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="284"/>
+        <location filename="../TableBrowser.ui" line="285"/>
         <source>Find next match [Enter, F3]</source>
         <translation>Cari kecocokan selanjutnya [Enter, F3]</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="287"/>
+        <location filename="../TableBrowser.ui" line="288"/>
         <source>Find next match with wrapping</source>
         <translation>Cari kecocokan selanjutnya dan teruskan dari awal setelah mencapai akhir</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="294"/>
+        <location filename="../TableBrowser.ui" line="295"/>
         <source>F3</source>
         <translation>F3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="301"/>
+        <location filename="../TableBrowser.ui" line="302"/>
         <source>The found pattern must match in letter case</source>
         <translation>Pola yang ditemukan mesti cocok besar kecil hurufnya</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="304"/>
+        <location filename="../TableBrowser.ui" line="305"/>
+        <location filename="../TableBrowser.ui" line="521"/>
         <source>Case Sensitive</source>
         <translation>Peka Huruf Besar Kecil</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="311"/>
+        <location filename="../TableBrowser.ui" line="312"/>
         <source>The found pattern must be a whole word</source>
         <translation>Pola yang ditemukan mesti berupa kata utuh</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="314"/>
+        <location filename="../TableBrowser.ui" line="315"/>
         <source>Whole Cell</source>
         <translation>Seluruh Sel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="321"/>
+        <location filename="../TableBrowser.ui" line="322"/>
         <source>Interpret search pattern as a regular expression</source>
         <translation>Interpretasikan pola pencarian sebagai suatu ekspresi reguler</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="324"/>
+        <location filename="../TableBrowser.ui" line="325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saat dicentang, pola yang akan dicari diinterpretasikan sebagai suatu ekspresi reguler UNIX. Lihat &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Ekspresi Reguler dalam Wikibook&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="327"/>
+        <location filename="../TableBrowser.ui" line="328"/>
         <source>Regular Expression</source>
         <translation>Ekspresi Reguler</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="347"/>
-        <location filename="../TableBrowser.ui" line="350"/>
+        <location filename="../TableBrowser.ui" line="348"/>
+        <location filename="../TableBrowser.ui" line="351"/>
         <source>Close Find Bar</source>
         <translation>Tutup Bilah Pencarian</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="388"/>
+        <location filename="../TableBrowser.ui" line="389"/>
         <source>Text to replace with</source>
         <translation>Teks pengganti</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="391"/>
+        <location filename="../TableBrowser.ui" line="392"/>
         <source>Replace with</source>
         <translation>Ganti dengan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="401"/>
+        <location filename="../TableBrowser.ui" line="402"/>
         <source>Replace next match</source>
         <translation>Gantikan kecocokan selanjutnya</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="404"/>
-        <location filename="../TableBrowser.ui" line="1080"/>
+        <location filename="../TableBrowser.ui" line="405"/>
+        <location filename="../TableBrowser.ui" line="1201"/>
         <source>Replace</source>
         <translation>Ganti</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="411"/>
+        <location filename="../TableBrowser.ui" line="412"/>
         <source>Replace all matches</source>
         <translation>Ganti semua yang cocok</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="414"/>
+        <location filename="../TableBrowser.ui" line="415"/>
         <source>Replace all</source>
         <translation>Ganti semua</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="676"/>
+        <location filename="../TableBrowser.ui" line="797"/>
         <source>Export to &amp;JSON</source>
         <translation>Ekspor ke &amp;JSON</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="679"/>
-        <location filename="../TableBrowser.ui" line="682"/>
+        <location filename="../TableBrowser.ui" line="800"/>
+        <location filename="../TableBrowser.ui" line="803"/>
         <source>Export the filtered data to JSON</source>
         <translation>Mengekspor data yang difilter ke JSON</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="685"/>
+        <location filename="../TableBrowser.ui" line="806"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a JSON file.</source>
         <translation>Tombol ini mengekspor data dari tabel yang diramban sebagaimana saat ini ditampilkan (setelah filter, format tampilan, dan kolom pengurutan) sebagai suatu berkas JSON.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="754"/>
+        <location filename="../TableBrowser.ui" line="875"/>
         <source>Copy column name</source>
         <translation>Salin nama kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="757"/>
+        <location filename="../TableBrowser.ui" line="878"/>
         <source>Copy the database table column name to your clipboard</source>
         <translation>Menyalin nama kolom tabel basis data ke papan klip Anda</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="826"/>
+        <location filename="../TableBrowser.ui" line="947"/>
         <source>New Data Browser</source>
         <translation>Peramban Data Baru</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="829"/>
-        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="950"/>
+        <location filename="../TableBrowser.ui" line="953"/>
         <source>Add a new docked Data Browser</source>
         <translation>Menambahkan sebuah Peramban Data tertambat yang baru</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="835"/>
+        <location filename="../TableBrowser.ui" line="956"/>
         <source>This button adds a new docked Data Browser, which you can detach and arrange in different layouts.</source>
         <translation>Tombol ini menambahkan suatu Peramban Data tertambat yang baru, yang dapat Anda copot dan atur dalam tata letak yang berbeda-beda.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="454"/>
+        <location filename="../TableBrowser.ui" line="575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scroll to the beginning&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Menggulir ke awal&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="457"/>
+        <location filename="../TableBrowser.ui" line="489"/>
+        <source>Enter column name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="499"/>
+        <source>Find previous column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="510"/>
+        <source>Find next column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="541"/>
+        <source>Close column search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="578"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates to the beginning in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengklik tombol ini menavigasi ke awal dalam view tabel di atas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="460"/>
+        <location filename="../TableBrowser.ui" line="581"/>
         <source>|&lt;</source>
         <translation>|&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="471"/>
+        <location filename="../TableBrowser.ui" line="592"/>
         <source>Scroll one page upwards</source>
         <translation>Gulir satu halaman naik</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="474"/>
+        <location filename="../TableBrowser.ui" line="595"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records upwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengklik tombol ini menavigasi naik satu halaman record dalam view tabel di atas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="477"/>
+        <location filename="../TableBrowser.ui" line="598"/>
         <source>&lt;</source>
         <translation>&lt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="488"/>
+        <location filename="../TableBrowser.ui" line="609"/>
         <source>0 - 0 of 0</source>
         <translation>0 - 0 dari 0</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="495"/>
+        <location filename="../TableBrowser.ui" line="616"/>
         <source>Scroll one page downwards</source>
         <translation>Gulir satu halaman turun</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="498"/>
+        <location filename="../TableBrowser.ui" line="619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates one page of records downwards in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengklik tombol ini menavigasi turun satu halaman record dalam view tabel di atas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="501"/>
+        <location filename="../TableBrowser.ui" line="622"/>
         <source>&gt;</source>
         <translation>&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="512"/>
+        <location filename="../TableBrowser.ui" line="633"/>
         <source>Scroll to the end</source>
         <translation>Gulir ke akhir</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="515"/>
+        <location filename="../TableBrowser.ui" line="636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicking this button navigates up to the end in the table view above.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengklik tombol ini menavigasi ke akhir dalam view tabel di atas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="518"/>
+        <location filename="../TableBrowser.ui" line="639"/>
         <source>&gt;|</source>
         <translation>&gt;|</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="542"/>
+        <location filename="../TableBrowser.ui" line="663"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click here to jump to the specified record&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klik di sini untuk melompat ke record tertentu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="545"/>
+        <location filename="../TableBrowser.ui" line="666"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button is used to navigate to the record number specified in the Go to area.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tombol ini dipakai untuk menavigasi ke nomor record yang dinyatakan dalam area Ke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="548"/>
+        <location filename="../TableBrowser.ui" line="669"/>
         <source>Go to:</source>
         <translation>Ke:</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="555"/>
+        <location filename="../TableBrowser.ui" line="676"/>
         <source>Enter record number to browse</source>
         <translation>Masukkan nomor record yang akan diramban</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="558"/>
+        <location filename="../TableBrowser.ui" line="679"/>
         <source>Type a record number in this area and click the Go to: button to display the record in the database view</source>
         <translation>Ketikkan suatu nomor record dalam area ini klik tombol Ke: untuk menampilkan record dalam view basis data</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="561"/>
+        <location filename="../TableBrowser.ui" line="682"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="573"/>
+        <location filename="../TableBrowser.ui" line="694"/>
         <source>Show rowid column</source>
         <translation>Tampilkan kolom rowid</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="576"/>
+        <location filename="../TableBrowser.ui" line="697"/>
         <source>Toggle the visibility of the rowid column</source>
         <translation>Jungkitkan kenampakan kolom rowid</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="584"/>
+        <location filename="../TableBrowser.ui" line="705"/>
         <source>Unlock view editing</source>
         <translation>Buka kunci penyuntingan view</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="587"/>
+        <location filename="../TableBrowser.ui" line="708"/>
         <source>This unlocks the current view for editing. However, you will need appropriate triggers for editing.</source>
         <translation>Ini membuka view saat ini untuk disunting. Namun Anda akan perlu trigger yang sesuai untuk penyuntingan.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="592"/>
+        <location filename="../TableBrowser.ui" line="713"/>
         <source>Edit display format</source>
         <translation>Sunting format tampilan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="595"/>
+        <location filename="../TableBrowser.ui" line="716"/>
         <source>Edit the display format of the data in this column</source>
         <translation>Sunting format tampilan data dalam kolom ini</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="604"/>
-        <location filename="../TableBrowser.ui" line="640"/>
+        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="761"/>
         <source>New Record</source>
         <translation>Record Baru</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="607"/>
-        <location filename="../TableBrowser.ui" line="610"/>
+        <location filename="../TableBrowser.ui" line="728"/>
+        <location filename="../TableBrowser.ui" line="731"/>
         <source>Insert a new record in the current table</source>
         <translation>Sisipkan suatu record baru dalam tabel saat ini</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="613"/>
+        <location filename="../TableBrowser.ui" line="734"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button creates a new record in the database. Hold the mouse button to open a pop-up menu of different options:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt;: insert a new record with default values in the database.&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Insert Values...&lt;/span&gt;: open a dialog for entering values before they are inserted in the database. This allows to enter values accomplishing the different constraints. This dialog is also open if the &lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt; option fails due to these constraints.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tombol ini membuat sebuah record baru dalam basis data. Tahan tombol tetikus untuk membuka sebuah menu pop-up dengan opsi-opsi berbeda:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Record Baru&lt;/span&gt;: menyisipkan sebuah record baru dengan nilai-nilai baku dalam basis data.&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Sisipkan Nilai...&lt;/span&gt;: membuka suatu dialog untuk memasukkan nilai-nilai sebelum mereka disisipkan dalam basis data. Ini memungkinkan memasukkan nilai-nilai yang memenuhi konstrain lain. Dialog ini juga dibuka bila opsi &lt;span style=&quot; font-weight:600;&quot;&gt;Record Baru&lt;/span&gt; gagal karena konstrain ini.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="622"/>
-        <location filename="../TableBrowser.cpp" line="1153"/>
+        <location filename="../TableBrowser.ui" line="743"/>
+        <location filename="../TableBrowser.cpp" line="1189"/>
         <source>Delete Record</source>
         <translation>Hapus Record</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="625"/>
+        <location filename="../TableBrowser.ui" line="746"/>
         <source>Delete the current record</source>
         <translation>Hapus record saat ini</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="628"/>
-        <location filename="../TableBrowser.ui" line="631"/>
+        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="752"/>
         <source>This button deletes the record or records currently selected in the table</source>
         <translation>Tombol ini menghapus record atau record yang saat ini dipilih dalam tabel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="643"/>
-        <location filename="../TableBrowser.ui" line="646"/>
+        <location filename="../TableBrowser.ui" line="764"/>
+        <location filename="../TableBrowser.ui" line="767"/>
         <source>Insert new record using default values in browsed table</source>
         <translation>Sisipkan record baru memakai nilai-nilai baku dalam tabel yang diramban</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="651"/>
+        <location filename="../TableBrowser.ui" line="772"/>
         <source>Insert Values...</source>
         <translation>Sisipkan Nilai...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="654"/>
-        <location filename="../TableBrowser.ui" line="657"/>
+        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="778"/>
         <source>Open a dialog for inserting values in a new record</source>
         <translation>Membuka suatu dialog untuk menyisipkan nilai-nilai dalam sebuah record baru</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="662"/>
+        <location filename="../TableBrowser.ui" line="783"/>
         <source>Export to &amp;CSV</source>
         <translation>Ekspor ke &amp;CSV</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="665"/>
-        <location filename="../TableBrowser.ui" line="668"/>
+        <location filename="../TableBrowser.ui" line="786"/>
+        <location filename="../TableBrowser.ui" line="789"/>
         <source>Export the filtered data to CSV</source>
         <translation>Ekspor data yang difilter ke CSV</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="671"/>
+        <location filename="../TableBrowser.ui" line="792"/>
         <source>This button exports the data of the browsed table as currently displayed (after filters, display formats and order column) as a CSV file.</source>
         <translation>Tombol ini mengekspor data dari tabel yang diramban yang saat ini ditampilkan (setelah filter, format tampilan, dan kolom urutan) sebagai suatu berkas CSV.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="690"/>
+        <location filename="../TableBrowser.ui" line="811"/>
         <source>Save as &amp;view</source>
         <translation>Simpan sebagai &amp;view</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="693"/>
-        <location filename="../TableBrowser.ui" line="696"/>
+        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="817"/>
         <source>Save the current filter, sort column and display formats as a view</source>
         <translation>Simpan filter saat ini, kolom pengurutan, dan format tampilan sebagai suatu view</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="699"/>
+        <location filename="../TableBrowser.ui" line="820"/>
         <source>This button saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.</source>
         <translation>Tombol ini menyimpan pengaturan saat ini dari tabel yang diramban (filter, format tampilan, dan kolom pengurutan) sebagai suatu view SQL yang nanti Anda dapat ramban atau pakai dalam pernyataan SQL.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="708"/>
+        <location filename="../TableBrowser.ui" line="829"/>
         <source>Save Table As...</source>
         <translation>Simpan Tabel Sebagai...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="711"/>
-        <location filename="../TableBrowser.ui" line="714"/>
+        <location filename="../TableBrowser.ui" line="832"/>
+        <location filename="../TableBrowser.ui" line="835"/>
         <source>Save the table as currently displayed</source>
         <translation>Menyimpan tabel sebagai yang saat ini ditampilkan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="717"/>
+        <location filename="../TableBrowser.ui" line="838"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This pop-up menu provides the following options applying to the currently browsed and filtered table:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Export to CSV: this option exports the data of the browsed table as currently displayed (after filters, display formats and order column) to a CSV file.&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Save as view: this option saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Menu pop-up ini menyediakan opsi-opsi berikut yang diterapkan ke tabel yang saat ini diramban dan disaring:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ekspor ke CSV: opsi ini mengekspor data dari tabel yang diramban sebagaimana saat ini ditampilkan (setelah penyaring, format tampilan, dan urutan kolom) ke sebuah berkas CSV.&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Simpan sebagai view: opsi ini menyimpan pengaturan saat ini dari tabel yang diramban (penyaring, format tampilan, dan urutan kolom) sebagai sebuah view SQL yang nanti akan dapat Anda ramban atau pakai dalam pernyataan SQL.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="722"/>
+        <location filename="../TableBrowser.ui" line="843"/>
         <source>Hide column(s)</source>
         <translation>Sembunyikan kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="725"/>
+        <location filename="../TableBrowser.ui" line="846"/>
         <source>Hide selected column(s)</source>
         <translation>Sembunyikan kolom yang dipilih</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="730"/>
+        <location filename="../TableBrowser.ui" line="851"/>
         <source>Show all columns</source>
         <translation>Tampilkan semua kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="733"/>
+        <location filename="../TableBrowser.ui" line="854"/>
         <source>Show all columns that were hidden</source>
         <translation>Tampilkan semua kolom yang disembunyikan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="738"/>
-        <location filename="../TableBrowser.cpp" line="1506"/>
+        <location filename="../TableBrowser.ui" line="859"/>
+        <location filename="../TableBrowser.cpp" line="1542"/>
         <source>Set encoding</source>
         <translation>Atur pengkodean</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="741"/>
+        <location filename="../TableBrowser.ui" line="862"/>
         <source>Change the encoding of the text in the table cells</source>
         <translation>Ubah pengkodean teks dalam sel tabel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="746"/>
+        <location filename="../TableBrowser.ui" line="867"/>
         <source>Set encoding for all tables</source>
         <translation>Atur pengkodean untuk semua tabel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="749"/>
+        <location filename="../TableBrowser.ui" line="870"/>
         <source>Change the default encoding assumed for all tables in the database</source>
         <translation>Ubah pengkodean baku yang diasumsikan bagi semua tabel dalam basis data</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="766"/>
+        <location filename="../TableBrowser.ui" line="887"/>
         <source>Clear Filters</source>
         <translation>Bersihkan Filter</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="769"/>
+        <location filename="../TableBrowser.ui" line="890"/>
         <source>Clear all filters</source>
         <translation>Bersihkan semua filter</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="772"/>
-        <location filename="../TableBrowser.ui" line="775"/>
+        <location filename="../TableBrowser.ui" line="893"/>
+        <location filename="../TableBrowser.ui" line="896"/>
         <source>This button clears all the filters set in the header input fields for the currently browsed table.</source>
         <translation>Tombol ini membersihkan semua filter yang diatur dalam ruas masukan header bagi tabel yang saat ini diramban.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="784"/>
+        <location filename="../TableBrowser.ui" line="905"/>
         <source>Clear Sorting</source>
         <translation>Bersihkan Pengurutan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="787"/>
+        <location filename="../TableBrowser.ui" line="908"/>
         <source>Reset the order of rows to the default</source>
         <translation>Reset urutan baris ke baku</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="790"/>
-        <location filename="../TableBrowser.ui" line="793"/>
+        <location filename="../TableBrowser.ui" line="911"/>
+        <location filename="../TableBrowser.ui" line="914"/>
         <source>This button clears the sorting columns specified for the currently browsed table and returns to the default order.</source>
         <translation>Tombol ini membersihkan kolom pengurutan yang dinyatakan bagi tabel yang saat ini diramban dan mengembalikan ke urutan baku.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="802"/>
+        <location filename="../TableBrowser.ui" line="923"/>
         <source>Print</source>
         <translation>Cetak</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="805"/>
+        <location filename="../TableBrowser.ui" line="926"/>
         <source>Print currently browsed table data</source>
         <translation>Cetak data tabel yang saat ini diramban</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="811"/>
+        <location filename="../TableBrowser.ui" line="932"/>
         <source>Print currently browsed table data. Print selection if more than one cell is selected.</source>
         <translation>Mencetak data tabel yang saat ini diramban. Mencetak pilihan bila lebih dari satu sel yang dipilih.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="814"/>
+        <location filename="../TableBrowser.ui" line="935"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="844"/>
+        <location filename="../TableBrowser.ui" line="965"/>
         <source>Refresh</source>
         <translation>Segarkan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="847"/>
+        <location filename="../TableBrowser.ui" line="968"/>
         <source>Refresh the data in the selected table</source>
         <translation>Segarkan data dalam tabel yang dipilih</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="850"/>
+        <location filename="../TableBrowser.ui" line="971"/>
         <source>This button refreshes the data in the currently selected table.</source>
         <translation>Tombol ini menyegarkan data dalam tabel yang saat ini dipilih.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="853"/>
+        <location filename="../TableBrowser.ui" line="974"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="868"/>
+        <location filename="../TableBrowser.ui" line="989"/>
         <source>Find in cells</source>
         <translation>Cari dalam sel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="871"/>
+        <location filename="../TableBrowser.ui" line="992"/>
         <source>Open the find tool bar which allows you to search for values in the table view below.</source>
         <translation>Membuka bilah alat pencarian yang memungkinkan Anda mencari nilai dalam view tabel di bawah.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="883"/>
-        <location filename="../TableBrowser.ui" line="886"/>
+        <location filename="../TableBrowser.ui" line="1004"/>
+        <location filename="../TableBrowser.ui" line="1007"/>
         <source>Bold</source>
         <translation>Tebal</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="889"/>
+        <location filename="../TableBrowser.ui" line="1010"/>
         <source>Ctrl+B</source>
         <translation>Ctrl+B</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="901"/>
-        <location filename="../TableBrowser.ui" line="904"/>
+        <location filename="../TableBrowser.ui" line="1022"/>
+        <location filename="../TableBrowser.ui" line="1025"/>
         <source>Italic</source>
         <translation>Miring</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="916"/>
-        <location filename="../TableBrowser.ui" line="919"/>
+        <location filename="../TableBrowser.ui" line="1037"/>
+        <location filename="../TableBrowser.ui" line="1040"/>
         <source>Underline</source>
         <translation>Garis bawah</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="922"/>
+        <location filename="../TableBrowser.ui" line="1043"/>
         <source>Ctrl+U</source>
         <translation>Ctrl+U</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="934"/>
-        <location filename="../TableBrowser.ui" line="937"/>
+        <location filename="../TableBrowser.ui" line="1055"/>
+        <location filename="../TableBrowser.ui" line="1058"/>
         <source>Align Right</source>
         <translation>Rata Kanan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="949"/>
-        <location filename="../TableBrowser.ui" line="952"/>
+        <location filename="../TableBrowser.ui" line="1070"/>
+        <location filename="../TableBrowser.ui" line="1073"/>
         <source>Align Left</source>
         <translation>Rata Kiri</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="964"/>
-        <location filename="../TableBrowser.ui" line="967"/>
+        <location filename="../TableBrowser.ui" line="1085"/>
+        <location filename="../TableBrowser.ui" line="1088"/>
         <source>Center Horizontally</source>
         <translation>Tengahkan Arah Horizontal</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="979"/>
-        <location filename="../TableBrowser.ui" line="982"/>
+        <location filename="../TableBrowser.ui" line="1100"/>
+        <location filename="../TableBrowser.ui" line="1103"/>
         <source>Justify</source>
         <translation>Rata Kiri Kanan</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="991"/>
-        <location filename="../TableBrowser.ui" line="994"/>
+        <location filename="../TableBrowser.ui" line="1112"/>
+        <location filename="../TableBrowser.ui" line="1115"/>
         <source>Edit Conditional Formats...</source>
         <translation>Sunting Format Bersyarat...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="997"/>
+        <location filename="../TableBrowser.ui" line="1118"/>
         <source>Edit conditional formats for the current column</source>
         <translation>Sunting format bersyarat bagi kolom saat ini</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1006"/>
+        <location filename="../TableBrowser.ui" line="1127"/>
         <source>Clear Format</source>
         <translation>Bersihkan Format</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1009"/>
+        <location filename="../TableBrowser.ui" line="1130"/>
         <source>Clear All Formats</source>
         <translation>Bersihkan Semua Format</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1012"/>
-        <location filename="../TableBrowser.ui" line="1015"/>
+        <location filename="../TableBrowser.ui" line="1133"/>
+        <location filename="../TableBrowser.ui" line="1136"/>
         <source>Clear all cell formatting from selected cells and all conditional formats from selected columns</source>
         <translation>Membersihkan semua pemformatan sel dari sel yang dipilih dan semua format bersyarat dari kolom-kolom yang dipilih</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1024"/>
-        <location filename="../TableBrowser.ui" line="1027"/>
+        <location filename="../TableBrowser.ui" line="1145"/>
+        <location filename="../TableBrowser.ui" line="1148"/>
         <source>Font Color</source>
         <translation>Warna Fonta</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1036"/>
-        <location filename="../TableBrowser.ui" line="1039"/>
+        <location filename="../TableBrowser.ui" line="1157"/>
+        <location filename="../TableBrowser.ui" line="1160"/>
         <source>Background Color</source>
         <translation>Warna Latar</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1051"/>
+        <location filename="../TableBrowser.ui" line="1172"/>
         <source>Toggle Format Toolbar</source>
         <translation>Jungkitkan Bilah Alat Format</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1054"/>
+        <location filename="../TableBrowser.ui" line="1175"/>
         <source>Show/hide format toolbar</source>
         <translation>Tampilkan/sembunyikan bilah alat format</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1057"/>
-        <location filename="../TableBrowser.ui" line="1060"/>
+        <location filename="../TableBrowser.ui" line="1178"/>
+        <location filename="../TableBrowser.ui" line="1181"/>
         <source>This button shows or hides the formatting toolbar of the Data Browser</source>
         <translation>Tombol ini menampilkan atau menyembunyikan bilah alat pemformatan dari Peramban Data</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1065"/>
+        <location filename="../TableBrowser.ui" line="1186"/>
         <source>Select column</source>
         <translation>Pilih kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1068"/>
+        <location filename="../TableBrowser.ui" line="1189"/>
         <source>Ctrl+Space</source>
         <translation>Ctrl+Space</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1083"/>
+        <location filename="../TableBrowser.ui" line="1204"/>
         <source>Replace text in cells</source>
         <translation>Gantikan teks dalam sel</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1091"/>
+        <location filename="../TableBrowser.ui" line="1216"/>
+        <source>Find Column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1219"/>
+        <source>Search for column names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../TableBrowser.ui" line="1227"/>
         <source>Freeze columns</source>
         <translation>Bekukan kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.ui" line="1094"/>
+        <location filename="../TableBrowser.ui" line="1230"/>
         <source>Make all columns from the first column up to this column not move when scrolling horizontally</source>
         <translation>Buat semua kolom dari kolom pertama sampai dengan kolom ini tidak bergerak ketika menggulir ke arah horizontal</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="43"/>
+        <location filename="../TableBrowser.cpp" line="45"/>
         <source>Filter in any column</source>
         <translation>Filter dalam sebarang kolom</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="113"/>
+        <location filename="../TableBrowser.cpp" line="115"/>
         <source>Ctrl+R</source>
         <translation>Ctrl+R</translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="517"/>
+        <location filename="../TableBrowser.cpp" line="549"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n baris</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../TableBrowser.cpp" line="519"/>
+        <location filename="../TableBrowser.cpp" line="551"/>
         <source>, %n column(s)</source>
         <translation>
             <numerusform>, %n kolom</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="532"/>
+        <location filename="../TableBrowser.cpp" line="564"/>
         <source>. Sum: %1; Average: %2; Min: %3; Max: %4</source>
         <translation>. Jumlah: %1; Rerata: %2; Min: %3; Maks: %4</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="683"/>
+        <location filename="../TableBrowser.cpp" line="718"/>
         <source>Conditional formats for &quot;%1&quot;</source>
         <translation>Format bersyarat bagi &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="766"/>
+        <location filename="../TableBrowser.cpp" line="802"/>
         <source>determining row count...</source>
         <translation>menentukan cacah baris...</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="769"/>
+        <location filename="../TableBrowser.cpp" line="805"/>
         <source>%L1 - %L2 of &gt;= %L3</source>
         <translation>%L1 - %L2 dari &gt;= %L3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="772"/>
+        <location filename="../TableBrowser.cpp" line="808"/>
         <source>%L1 - %L2 of %L3</source>
         <translation>%L1 - %L2 dari %L3</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="774"/>
+        <location filename="../TableBrowser.cpp" line="810"/>
         <source> (clipped at %L1 rows)</source>
         <translation> (dipangkas pada %L1 baris)</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1026"/>
+        <location filename="../TableBrowser.cpp" line="1062"/>
         <source>Please enter a pseudo-primary key in order to enable editing on this view. This should be the name of a unique column in the view.</source>
         <translation>Harap masukkan suatu kunci primer pseudo agar memungkinkan penyuntingan pada view ini. Ini mesti berupa nama dari sebuah kolom unik dalam view.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1151"/>
+        <location filename="../TableBrowser.cpp" line="1187"/>
         <source>Delete Records</source>
         <translation>Hapus Record</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate records</source>
         <translation>Duplikatkan record</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1289"/>
+        <location filename="../TableBrowser.cpp" line="1325"/>
         <source>Duplicate record</source>
         <translation>Duplikatkan record</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1293"/>
+        <location filename="../TableBrowser.cpp" line="1329"/>
         <source>Ctrl+&quot;</source>
         <translation>Ctrl+&quot;</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1312"/>
+        <location filename="../TableBrowser.cpp" line="1348"/>
         <source>Adjust rows to contents</source>
         <translation>Setel baris ke isi</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1376"/>
+        <location filename="../TableBrowser.cpp" line="1412"/>
         <source>Error deleting record:
 %1</source>
         <translation>Kesalahan saat menghapus record:
 %1</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1381"/>
+        <location filename="../TableBrowser.cpp" line="1417"/>
         <source>Please select a record first</source>
         <translation>Harap pilih suatu record terlebih dahulu</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1502"/>
+        <location filename="../TableBrowser.cpp" line="1538"/>
         <source>Please choose a new encoding for all tables.</source>
         <translation>Harap pilih suatu enkoding baru bagi semua tabel.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1504"/>
+        <location filename="../TableBrowser.cpp" line="1540"/>
         <source>Please choose a new encoding for this table.</source>
         <translation>Harap pilih suatu enkoding baru bagi tabel ini.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1507"/>
+        <location filename="../TableBrowser.cpp" line="1543"/>
         <source>%1
 Leave the field empty for using the database encoding.</source>
         <translation>%1
 Biarkan ruas kosong untuk memakai enkoding basis data.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1519"/>
+        <location filename="../TableBrowser.cpp" line="1555"/>
         <source>This encoding is either not valid or not supported.</source>
         <translation>Enkoding ini tidak valid atau tidak didukung.</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="1709"/>
+        <location filename="../TableBrowser.cpp" line="1745"/>
         <source>%1 replacement(s) made.</source>
         <translation>%1 penggantian dibuat.</translation>
     </message>
