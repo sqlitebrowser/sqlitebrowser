@@ -4499,7 +4499,7 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</translation>
         <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
 
 To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
-        <translation>Das Ändern der Verschlüsselung ist für Datenbankdatei im WSL (Windows Subsystem for Linux) nicht möglich.
+        <translation>Das Ändern der Verschlüsselung ist für Datenbankdateien im WSL (Windows Subsystem for Linux) nicht möglich.
 
 Um diese zu ändern, bitte die Datenbank in ein Windows-Verzeichnis kopieren, von dort die Verschlüsselung ändern und dann zurück kopieren.</translation>
     </message>
