@@ -2811,10 +2811,6 @@ x~y	Aralık: değerler x ve y arasında
         <translation>Veritabanı Şe&amp;ması</translation>
     </message>
     <message>
-        <source>&amp;Remote</source>
-        <translation type="vanished">&amp;Uzak Bilgisayar</translation>
-    </message>
-    <message>
         <location filename="../MainWindow.ui" line="1978"/>
         <location filename="../MainWindow.ui" line="1984"/>
         <source>Execute current line</source>
@@ -2904,8 +2900,8 @@ x~y	Aralık: değerler x ve y arasında
         <translation>Veritabanı &amp;Kapat</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="194"/>
-        <location filename="../MainWindow.cpp" line="3994"/>
+        <location filename="../MainWindow.cpp" line="197"/>
+        <location filename="../MainWindow.cpp" line="3997"/>
         <source>Ctrl+W</source>
         <translation></translation>
     </message>
@@ -3004,7 +3000,7 @@ x~y	Aralık: değerler x ve y arasında
     </message>
     <message>
         <location filename="../MainWindow.ui" line="1791"/>
-        <location filename="../MainWindow.cpp" line="1765"/>
+        <location filename="../MainWindow.cpp" line="1768"/>
         <source>Delete Table</source>
         <translation>Tabloyu Sil</translation>
     </message>
@@ -3179,7 +3175,7 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
     </message>
     <message>
         <location filename="../MainWindow.ui" line="1593"/>
-        <location filename="../MainWindow.cpp" line="498"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Ctrl+F4</source>
         <translation></translation>
     </message>
@@ -3333,7 +3329,7 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
         <translation>Güncellemeleri Denetle...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="499"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+F4</source>
         <translation>Ctrl+Shift+F4</translation>
     </message>
@@ -3741,28 +3737,16 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
         <translation>&amp;Yeni Bellek İçi Veritabanı</translation>
     </message>
     <message>
-        <source>Drag &amp;&amp; Drop SELECT Query</source>
-        <translation type="vanished">Sürükle &amp;&amp; Bırak SEÇ Sorgusu</translation>
-    </message>
-    <message>
         <location filename="../MainWindow.ui" line="2403"/>
         <location filename="../MainWindow.ui" line="2406"/>
         <source>When dragging fields from the same table or a single table, drop a SELECT query into the editor</source>
         <translation>Aynı tablodan veya tek bir tablodan alanları sürüklerken, düzenleyiciye bir SEÇ sorgusu bırakın</translation>
     </message>
     <message>
-        <source>Drag &amp;&amp; Drop Qualified Names</source>
-        <translation type="vanished">Nitelikli İsimleri Sürükle &amp;&amp; Bırak</translation>
-    </message>
-    <message>
         <location filename="../MainWindow.ui" line="2445"/>
         <location filename="../MainWindow.ui" line="2448"/>
         <source>Use qualified names (e.g. &quot;Table&quot;.&quot;Field&quot;) when dragging the objects and dropping them into the editor </source>
         <translation>Nesneleri sürükleyip düzenleyiciye bırakırken özel isimleri kullanın (örn. &quot;Tablo&quot;. &quot;Alan&quot;) </translation>
-    </message>
-    <message>
-        <source>Drag &amp;&amp; Drop Enquoted Names</source>
-        <translation type="vanished">İsimleri Sürükle &amp;&amp; Bırak</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2459"/>
@@ -3877,7 +3861,7 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2670"/>
-        <location filename="../MainWindow.cpp" line="499"/>
+        <location filename="../MainWindow.cpp" line="502"/>
         <source>Ctrl+Shift+W</source>
         <translation>Ctrl+Shift+W</translation>
     </message>
@@ -3989,7 +3973,7 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
         <translation>SQL dosyasını kaydet</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="317"/>
+        <location filename="../MainWindow.cpp" line="320"/>
         <source>Ctrl+E</source>
         <translation></translation>
     </message>
@@ -4047,7 +4031,7 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="302"/>
+        <location filename="../MainWindow.cpp" line="305"/>
         <source>Ctrl+L</source>
         <translation></translation>
     </message>
@@ -4058,55 +4042,55 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="307"/>
+        <location filename="../MainWindow.cpp" line="310"/>
         <source>Ctrl+D</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="312"/>
+        <location filename="../MainWindow.cpp" line="315"/>
         <source>Ctrl+I</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="407"/>
+        <location filename="../MainWindow.cpp" line="410"/>
         <source>Encrypted</source>
         <translation>Şifrelenmiş</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="414"/>
+        <location filename="../MainWindow.cpp" line="417"/>
         <source>Read only</source>
         <translation>Salt okunur</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="415"/>
+        <location filename="../MainWindow.cpp" line="418"/>
         <source>Database file is read only. Editing the database is disabled.</source>
         <translation>Veritabanı salt okunur. Veritabanı düzenleme devre dışı.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="421"/>
+        <location filename="../MainWindow.cpp" line="424"/>
         <source>Database encoding</source>
         <translation>Veritabanı kodlaması</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="408"/>
+        <location filename="../MainWindow.cpp" line="411"/>
         <source>Database is encrypted using SQLCipher</source>
         <translation>Veritabanı SQLCipher kullanılırak şifrelendi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="532"/>
-        <location filename="../MainWindow.cpp" line="3458"/>
+        <location filename="../MainWindow.cpp" line="535"/>
+        <location filename="../MainWindow.cpp" line="3461"/>
         <source>Choose a database file</source>
         <translation>Veritabanı dosyasını seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="614"/>
-        <location filename="../MainWindow.cpp" line="1635"/>
-        <location filename="../MainWindow.cpp" line="3272"/>
+        <location filename="../MainWindow.cpp" line="617"/>
+        <location filename="../MainWindow.cpp" line="1638"/>
+        <location filename="../MainWindow.cpp" line="3275"/>
         <source>Choose a filename to save under</source>
         <translation>Kaydetmek için dosya ismi seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1565"/>
+        <location filename="../MainWindow.cpp" line="1568"/>
         <source>Error while saving the database file. This means that not all changes to the database were saved. You need to resolve the following error first.
 
 %1</source>
@@ -4115,415 +4099,415 @@ SQL deyimlerini Şema sütunundan sürükleyip SQL editörüne veya diğer uygul
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1574"/>
+        <location filename="../MainWindow.cpp" line="1577"/>
         <source>Are you sure you want to undo all changes made to the database file &apos;%1&apos; since the last save?</source>
         <translation>Son kayıttan itibaren &apos;%1&apos; dosyasına yaptığınız değişiklikleri geri almak istediğinize emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1612"/>
+        <location filename="../MainWindow.cpp" line="1615"/>
         <source>Choose a file to import</source>
         <translation>İçe aktarmak için dosya seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1865"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
         <source>&amp;%1 %2%3</source>
         <translation>&amp;%1 %2%3</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1865"/>
+        <location filename="../MainWindow.cpp" line="1868"/>
         <location filename="../WindowsJumpList.cpp" line="67"/>
         <location filename="../WindowsJumpList.cpp" line="83"/>
         <source> (read only)</source>
         <translation> (salt okunur)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2000"/>
+        <location filename="../MainWindow.cpp" line="2003"/>
         <source>Open Database or Project</source>
         <translation>Veritabanı veya Proje Açın</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2001"/>
+        <location filename="../MainWindow.cpp" line="2004"/>
         <source>Attach Database...</source>
         <translation>Veritabanı Ekle...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2002"/>
+        <location filename="../MainWindow.cpp" line="2005"/>
         <source>Import CSV file(s)...</source>
         <translation>CSV dosyalarını içe aktarın...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2202"/>
+        <location filename="../MainWindow.cpp" line="2205"/>
         <source>Do you want to save the changes made to SQL tabs in the project file &apos;%1&apos;?</source>
         <translation>SQL sekmelerinde yapılan değişiklikleri &apos;%1&apos;  proje dosyasına kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2365"/>
+        <location filename="../MainWindow.cpp" line="2368"/>
         <source>Text files(*.sql *.txt);;All files(*)</source>
         <translation>Metin dosyaları(*.sql *.txt);;Tüm dosyalar(*)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1624"/>
+        <location filename="../MainWindow.cpp" line="1627"/>
         <source>Do you want to create a new database file to hold the imported data?
 If you answer no we will attempt to import the data in the SQL file to the current database.</source>
         <translation>İçeri aktarılan verileri tutmak için yeni bir veritabanı dosyası oluşturmak istiyor musunuz?
 Eğer cevabınız hayır ise biz SQL dosyasındaki verileri geçerli veritabanına aktarmaya başlayacağız.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="749"/>
+        <location filename="../MainWindow.cpp" line="752"/>
         <source>You are still executing SQL statements. Closing the database now will stop their execution, possibly leaving the database in an inconsistent state. Are you sure you want to close the database?</source>
         <translation>Şu anda SQL sorgularını yürütüyorsunuz. Veritabanının şimdi kapatılması, muhtemelen veritabanını tutarsız bir durumda bırakarak yürütmeyi durduracaktır. Veritabanını kapatmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="845"/>
+        <location filename="../MainWindow.cpp" line="848"/>
         <source>Do you want to save the changes made to the project file &apos;%1&apos;?</source>
         <translation>&apos;%1&apos; proje dosyasında yapılan değişiklikleri kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1642"/>
+        <location filename="../MainWindow.cpp" line="1645"/>
         <source>File %1 already exists. Please choose a different name.</source>
         <translation>%1 dosyası zaten mevcut. Lütfen farklı bir isim seçiniz.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1668"/>
+        <location filename="../MainWindow.cpp" line="1671"/>
         <source>Error importing data: %1</source>
         <translation>Dosya içeri aktarılırken hata oluştu: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1672"/>
+        <location filename="../MainWindow.cpp" line="1675"/>
         <source>Import completed.</source>
         <translation>İçeri aktarma tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1756"/>
+        <location filename="../MainWindow.cpp" line="1759"/>
         <source>Delete View</source>
         <translation>Görünümü Sil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1757"/>
+        <location filename="../MainWindow.cpp" line="1760"/>
         <source>Modify View</source>
         <translation>Görünümü Düzenle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1759"/>
+        <location filename="../MainWindow.cpp" line="1762"/>
         <source>Delete Trigger</source>
         <translation>Tetikleyiciyi Sil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1760"/>
+        <location filename="../MainWindow.cpp" line="1763"/>
         <source>Modify Trigger</source>
         <translation>Tetikleyiciyi Düzenle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1762"/>
+        <location filename="../MainWindow.cpp" line="1765"/>
         <source>Delete Index</source>
         <translation>İndeksi Sil</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1763"/>
+        <location filename="../MainWindow.cpp" line="1766"/>
         <source>Modify Index</source>
         <translation>İndeksi Düzenle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1766"/>
+        <location filename="../MainWindow.cpp" line="1769"/>
         <source>Modify Table</source>
         <translation>Tabloyu Düzenle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2201"/>
+        <location filename="../MainWindow.cpp" line="2204"/>
         <source>Do you want to save the changes made to SQL tabs in a new project file?</source>
         <translation>SQL sekmelerinde yapılan değişiklikleri yeni bir proje dosyasına kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2222"/>
+        <location filename="../MainWindow.cpp" line="2225"/>
         <source>Do you want to save the changes made to the SQL file %1?</source>
         <translation>%1 SQL dosyasında yapılan değişiklikleri kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2523"/>
+        <location filename="../MainWindow.cpp" line="2526"/>
         <source>Could not find resource file: %1</source>
         <translation>Kaynak dosya bulunamadı: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2874"/>
+        <location filename="../MainWindow.cpp" line="2877"/>
         <source>Choose a project file to open</source>
         <translation>Açmak için bir proje dosyası seçin</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3288"/>
+        <location filename="../MainWindow.cpp" line="3291"/>
         <source>Could not open project file for writing.
 Reason: %1</source>
         <translation>Proje dosyası yazmaya açılamadı.
 Nedeni: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3873"/>
+        <location filename="../MainWindow.cpp" line="3876"/>
         <source>Busy (%1)</source>
         <translation>Meşgul (%1)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2133"/>
+        <location filename="../MainWindow.cpp" line="2136"/>
         <source>Setting PRAGMA values will commit your current transaction.
 Are you sure?</source>
         <translation>PRAGMA değerlerini ayarlamak geçerli işleminizi yürütmeye alacaktır.
 Bunu yapmak istediğinize emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="202"/>
+        <location filename="../MainWindow.cpp" line="205"/>
         <source>Ctrl+Tab</source>
         <translation>Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="211"/>
+        <location filename="../MainWindow.cpp" line="214"/>
         <source>Ctrl+Shift+Tab</source>
         <translation>Ctrl+Shift+Tab</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="237"/>
+        <location filename="../MainWindow.cpp" line="240"/>
         <source>Clear List</source>
         <translation>Listeyi Temizle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="259"/>
+        <location filename="../MainWindow.cpp" line="262"/>
         <source>Clipboard/Drop Options</source>
         <translation>Pano/Bırakma Seçenekleri</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="260"/>
+        <location filename="../MainWindow.cpp" line="263"/>
         <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
         <translation>Sürükle &amp;&amp; Bırak ve Panoya Kopyala işlemleri için seçenekler.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="350"/>
+        <location filename="../MainWindow.cpp" line="353"/>
         <source>Window Layout</source>
         <translation>Pencere Düzeni</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="353"/>
+        <location filename="../MainWindow.cpp" line="356"/>
         <source>Reset Window Layout</source>
         <translation>Pencere Düzenini Sıfırla</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="362"/>
+        <location filename="../MainWindow.cpp" line="365"/>
         <source>Simplify Window Layout</source>
         <translation>Pencere Düzenini Basitleştirin</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="363"/>
+        <location filename="../MainWindow.cpp" line="366"/>
         <source>Alt+Shift+0</source>
         <translation>Alt+Shift+0</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="371"/>
+        <location filename="../MainWindow.cpp" line="374"/>
         <source>Dock Windows at Bottom</source>
         <translation>Pencereleri Altta Sabitle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="375"/>
+        <location filename="../MainWindow.cpp" line="378"/>
         <source>Dock Windows at Left Side</source>
         <translation>Pencereleri Sol Tarafa Yerleştir</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="379"/>
+        <location filename="../MainWindow.cpp" line="382"/>
         <source>Dock Windows at Top</source>
         <translation>Pencereleri Üstte Sabitle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="393"/>
+        <location filename="../MainWindow.cpp" line="396"/>
         <source>The database is currently busy.</source>
         <translation>Veritabanı şu anda meşgul.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="399"/>
+        <location filename="../MainWindow.cpp" line="402"/>
         <source>Click here to interrupt the currently running query.</source>
         <translation>Çalışmakta olan sorguyu kesmek için burayı tıklayın.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="498"/>
+        <location filename="../MainWindow.cpp" line="501"/>
         <source>Alt+Shift+W</source>
         <translation>Alt+Shift+W</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="601"/>
+        <location filename="../MainWindow.cpp" line="604"/>
         <source>Could not open database file.
 Reason: %1</source>
         <translation>Veritabanı dosyası açılamadı.
 Nedeni: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="639"/>
+        <location filename="../MainWindow.cpp" line="642"/>
         <source>In-Memory database</source>
         <translation>Bellek İçi Veritabanı</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="724"/>
+        <location filename="../MainWindow.cpp" line="727"/>
         <source>Choose a database file to save under</source>
         <translation>Kaydedilecek bir veritabanı dosyası seçin</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="735"/>
+        <location filename="../MainWindow.cpp" line="738"/>
         <source>Error while saving the database to the new file.</source>
         <translation>Veritabanını yeni dosyaya kaydederken hata oluştu.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="929"/>
+        <location filename="../MainWindow.cpp" line="932"/>
         <source>Are you sure you want to delete the table &apos;%1&apos;?
 All data associated with the table will be lost.</source>
         <translation>&apos;%1&apos; tablosunu silmek istediğinizden emin misiniz?
 Tabloyla ilişkili tüm veriler kaybedilecektir.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="931"/>
+        <location filename="../MainWindow.cpp" line="934"/>
         <source>Are you sure you want to delete the view &apos;%1&apos;?</source>
         <translation>&apos;%1&apos; görünümünü silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="933"/>
+        <location filename="../MainWindow.cpp" line="936"/>
         <source>Are you sure you want to delete the trigger &apos;%1&apos;?</source>
         <translation>&apos;%1&apos; tetikleyicisini silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="935"/>
+        <location filename="../MainWindow.cpp" line="938"/>
         <source>Are you sure you want to delete the index &apos;%1&apos;?</source>
         <translation>&apos;%1&apos; indeksini silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="946"/>
+        <location filename="../MainWindow.cpp" line="949"/>
         <source>Error: could not delete the table.</source>
         <translation>Hata: tablo silinemedi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="948"/>
+        <location filename="../MainWindow.cpp" line="951"/>
         <source>Error: could not delete the view.</source>
         <translation>Hata: görünüm silinemedi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="950"/>
+        <location filename="../MainWindow.cpp" line="953"/>
         <source>Error: could not delete the trigger.</source>
         <translation>Hata: tetikleyici silinemedi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="952"/>
+        <location filename="../MainWindow.cpp" line="955"/>
         <source>Error: could not delete the index.</source>
         <translation>Hata: indeks silinemedi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="954"/>
+        <location filename="../MainWindow.cpp" line="957"/>
         <source>Message from database engine:
 %1</source>
         <translation>Veritabanı motorundan mesaj:
 %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1008"/>
+        <location filename="../MainWindow.cpp" line="1011"/>
         <source>Editing the table requires to save all pending changes now.
 Are you sure you want to save the database?</source>
         <translation>Tabloyu düzenlemek için bekleyen tüm değişikliklerin şimdi kaydedilmesi gerekir.
 Veritabanını kaydetmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1054"/>
+        <location filename="../MainWindow.cpp" line="1057"/>
         <source>Edit View %1</source>
         <translation>Görünümü Düzenle %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1060"/>
+        <location filename="../MainWindow.cpp" line="1063"/>
         <source>Edit Trigger %1</source>
         <translation>Tetikleyiciyi Düzenle %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1167"/>
+        <location filename="../MainWindow.cpp" line="1170"/>
         <source>You are already executing SQL statements. Do you want to stop them in order to execute the current statements instead? Note that this might leave the database in an inconsistent state.</source>
         <translation>Şu anda zaten yürütülen SQL sorguları var. Bunun yerine, şimdiki sorguları çalıştırmak için şu anda yürütülen sorguyu durdurmak istiyor musunuz? Bunun veritabanını tutarsız bir durumda bırakabileceğini unutmayın.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1216"/>
+        <location filename="../MainWindow.cpp" line="1219"/>
         <source>-- EXECUTING SELECTION IN &apos;%1&apos;
 --</source>
         <translation>-- SEÇİM &apos;%1&apos; İÇERİSİNDE YÜRÜTÜLÜYOR
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1241"/>
+        <location filename="../MainWindow.cpp" line="1244"/>
         <source>-- EXECUTING LINE IN &apos;%1&apos;
 --</source>
         <translation>-- SATIR &apos;%1&apos; İÇERİSİNDE YÜRÜTÜLÜYOR
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1249"/>
+        <location filename="../MainWindow.cpp" line="1252"/>
         <source>-- EXECUTING ALL IN &apos;%1&apos;
 --</source>
         <translation>-- TÜMÜ &apos;%1&apos; İÇERİSİNDE YÜRÜTÜLÜYOR
 --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1310"/>
-        <location filename="../MainWindow.cpp" line="1314"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>At line %1:</source>
         <translation>%1. satırda:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1310"/>
+        <location filename="../MainWindow.cpp" line="1313"/>
         <source>Result: %1</source>
         <translation>Sonuç: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1314"/>
+        <location filename="../MainWindow.cpp" line="1317"/>
         <source>Result: %2</source>
         <translation>Sonuç: %2</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1383"/>
+        <location filename="../MainWindow.cpp" line="1386"/>
         <source>Setting PRAGMA values or vacuuming will commit your current transaction.
 Are you sure?</source>
         <translation>PRAGMA değerlerini ayarlamak veya vakumlamak mevcut işleminizi kaydeder.
 Emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1817"/>
+        <location filename="../MainWindow.cpp" line="1820"/>
         <source>Opened &apos;%1&apos; in read-only mode from recent file list</source>
         <translation>Son dosya listesinden &apos;%1&apos; salt okunur modunda açıldı</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1819"/>
+        <location filename="../MainWindow.cpp" line="1822"/>
         <source>Opened &apos;%1&apos; from recent file list</source>
         <translation>Son dosya listesinden &apos;%1&apos; açıldı</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1847"/>
-        <location filename="../MainWindow.cpp" line="4039"/>
+        <location filename="../MainWindow.cpp" line="1850"/>
+        <location filename="../MainWindow.cpp" line="4042"/>
         <source>Recent Files</source>
         <translation>Son Dosyalar</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1945"/>
+        <location filename="../MainWindow.cpp" line="1948"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
         <translation>Bu veritabanı dosyası WSL (Linux için Windows Alt Sistemi) içinde bulunuyor ve WAL günlük modunu kullanıyor. WSL içindeki WAL modundaki veritabanlarının açılması desteklenmediğinden dosya açılmayacak.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1947"/>
+        <location filename="../MainWindow.cpp" line="1950"/>
         <source>To open it, change its journal mode inside WSL first, for example by running:
 sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
         <translation>Açmak için önce WSL içinde günlük modunu değiştirin. Örneğin şu komutu çalıştırın:
 sqlite3 &lt;dosya&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1960"/>
+        <location filename="../MainWindow.cpp" line="1963"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
         <translation>Bu veritabanı dosyası, dosya kilitlemeyi desteklemeyen WSL (Linux için Windows Alt Sistemi) içinde bulunuyor. Kilitlenmeden açılacak.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1962"/>
+        <location filename="../MainWindow.cpp" line="1965"/>
         <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
         <translation>Bu veritabanı burada açıkken başka programlardan, örneğin WSL içinden, veritabanını değiştirmeyin. Aksi takdirde veritabanı dosyası BOZULABİLİR.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1965"/>
+        <location filename="../MainWindow.cpp" line="1968"/>
         <source>Don&apos;t open</source>
         <translation>Açmayın</translation>
     </message>
     <message numerus="yes">
-        <location filename="../MainWindow.cpp" line="2005"/>
+        <location filename="../MainWindow.cpp" line="2008"/>
         <source>Select the action to apply to the dropped file(s). &lt;br/&gt;Note: only &apos;Import&apos; will process more than one file.</source>
         <comment>Note for translation: Although there is no %n in the original, you can use the numerus-form to adjust &apos;files(s)&apos; and remove the note when n = 1. Including %n in the translation will also work.</comment>
         <translation>
@@ -4531,52 +4515,52 @@ sqlite3 &lt;dosya&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</translation>
         </translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2197"/>
+        <location filename="../MainWindow.cpp" line="2200"/>
         <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
         <translation>Bu SQL sekmesinde yapılan değişiklikleri yeni bir proje dosyasına kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2198"/>
+        <location filename="../MainWindow.cpp" line="2201"/>
         <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
         <translation>Bu SQL sekmesinde yapılan değişiklikleri &apos;%1&apos; proje dosyasına kaydetmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2245"/>
+        <location filename="../MainWindow.cpp" line="2248"/>
         <source>The statements in the tab &apos;%1&apos; are still executing. Closing the tab will stop the execution. This might leave the database in an inconsistent state. Are you sure you want to close the tab?</source>
         <translation>&apos;%1&apos; sekmesindeki ifadeler hâlâ yürütülüyor. Sekmeyi kapatmak yürütmeyi durduracaktır. Bu, veritabanını tutarsız bir durumda bırakabilir. Sekmeyi kapatmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2664"/>
+        <location filename="../MainWindow.cpp" line="2667"/>
         <source>You are using the latest version.</source>
         <translation>En son sürümü kullanıyorsunuz.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2921"/>
+        <location filename="../MainWindow.cpp" line="2924"/>
         <source>DB file &apos;%1&apos; could not be opened</source>
         <translation>Veritabanı dosyası &apos;%1&apos; açılamadı</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3056"/>
+        <location filename="../MainWindow.cpp" line="3059"/>
         <source>This project file is using an old file format because it was created using DB Browser for SQLite version 3.10 or lower. Loading this file format is no longer fully supported. If you want to load it completely, please use DB Browser for SQLite version 3.12 to convert it to the new file format.</source>
         <translation>Bu proje dosyası, DB Browser for SQLite sürüm 3.10 veya daha eski bir sürüm kullanılarak oluşturulduğu için eski bir dosya biçimi kullanıyor. Bu dosya biçiminin yüklenmesi artık tam olarak desteklenmiyor. Dosyayı tamamen yüklemek istiyorsanız lütfen DB Browser for SQLite sürüm 3.12&apos;yi kullanarak yeni dosya biçimine dönüştürün.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3075"/>
+        <location filename="../MainWindow.cpp" line="3078"/>
         <source>Table &apos;%1&apos; not found; settings ignored</source>
         <translation>&apos;%1&apos; tablosu bulunamadı; ayarlar göz ardı edildi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3405"/>
+        <location filename="../MainWindow.cpp" line="3408"/>
         <source>-- Reference to file &quot;%1&quot; (not supported by this version) --</source>
         <translation>-- &quot;%1&quot; dosyasına başvuru (bu sürüm tarafından desteklenmiyor) --</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3418"/>
+        <location filename="../MainWindow.cpp" line="3421"/>
         <source>Failed to save project file &apos;%1&apos;!</source>
         <translation>&apos;%1&apos; proje dosyası kaydedilemedi!</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3477"/>
+        <location filename="../MainWindow.cpp" line="3480"/>
         <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
 
 To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
@@ -4585,124 +4569,124 @@ To change it, copy the database file to a Windows folder, change the encryption 
 Şifrelemeyi değiştirmek için veritabanı dosyasını bir Windows klasörüne kopyalayın, şifrelemeyi orada değiştirip dosyayı geri kopyalayın.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3644"/>
+        <location filename="../MainWindow.cpp" line="3647"/>
         <source>Yes. Don&apos;t ask again</source>
         <translation>Evet. Bir daha sorma</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3751"/>
+        <location filename="../MainWindow.cpp" line="3754"/>
         <source>This action will open a new SQL tab with the following statements for you to edit and run:</source>
         <translation>Bu eylem, düzenlemeniz ve çalıştırmanız için aşağıdaki ifadeleri içeren yeni bir SQL sekmesi açacaktır:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3957"/>
+        <location filename="../MainWindow.cpp" line="3960"/>
         <source>Rename Tab</source>
         <translation>Sekmeyi Yeniden Adlandır</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3963"/>
+        <location filename="../MainWindow.cpp" line="3966"/>
         <source>Duplicate Tab</source>
         <translation>Sekmeyi Klonla</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3993"/>
+        <location filename="../MainWindow.cpp" line="3996"/>
         <source>Close Tab</source>
         <translation>Sekmeyi Kapat</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="4012"/>
+        <location filename="../MainWindow.cpp" line="4015"/>
         <source>Opening &apos;%1&apos;...</source>
         <translation>&apos;%1&apos; açılıyor...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="4014"/>
+        <location filename="../MainWindow.cpp" line="4017"/>
         <source>There was an error opening &apos;%1&apos;...</source>
         <translation>&apos;%1&apos; açılırken hata oluştu...</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="4017"/>
+        <location filename="../MainWindow.cpp" line="4020"/>
         <source>Value is not a valid URL or filename: %1</source>
         <translation>Geçersiz bir URL veya dosya adı: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1376"/>
+        <location filename="../MainWindow.cpp" line="1379"/>
         <source>%1 rows returned in %2ms</source>
         <translation>%2ms içerisinde %1 tane satır döndürüldü</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="234"/>
+        <location filename="../MainWindow.cpp" line="237"/>
         <source>Automatically load the last opened DB file at startup</source>
         <translation>Başlangıçta son açılan DB dosyasını otomatik olarak yükle</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="354"/>
+        <location filename="../MainWindow.cpp" line="357"/>
         <source>Ctrl+0</source>
         <translation>Ctrl+0</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1491"/>
+        <location filename="../MainWindow.cpp" line="1494"/>
         <source>Choose text files</source>
         <translation>Metin dosyaları seçin</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1670"/>
+        <location filename="../MainWindow.cpp" line="1673"/>
         <source>Import completed. Some foreign key constraints are violated. Please fix them before saving.</source>
         <translation>İçe aktarma tamamlandı. Bazı yabancı anahtar kısıtları ihlal edildi. Lütfen kaydetmeden önce bunları çözün.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2364"/>
+        <location filename="../MainWindow.cpp" line="2367"/>
         <source>Select SQL file to open</source>
         <translation>Açmak için SQL dosyasını seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2417"/>
+        <location filename="../MainWindow.cpp" line="2420"/>
         <source>Select file name</source>
         <translation>Dosya ismi seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2454"/>
+        <location filename="../MainWindow.cpp" line="2457"/>
         <source>Select extension file</source>
         <translation>Eklenti dosyasını seçiniz</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2461"/>
+        <location filename="../MainWindow.cpp" line="2464"/>
         <source>Extension successfully loaded.</source>
         <translation>Eklenti başarıyla yüklendi.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2463"/>
+        <location filename="../MainWindow.cpp" line="2466"/>
         <source>Error loading extension: %1</source>
         <translation>Eklenti yüklenirken hata oluştu: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1964"/>
-        <location filename="../MainWindow.cpp" line="2643"/>
-        <location filename="../MainWindow.cpp" line="3052"/>
+        <location filename="../MainWindow.cpp" line="1967"/>
+        <location filename="../MainWindow.cpp" line="2646"/>
+        <location filename="../MainWindow.cpp" line="3055"/>
         <source>Don&apos;t show again</source>
         <translation>Bir daha gösterme</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2646"/>
+        <location filename="../MainWindow.cpp" line="2649"/>
         <source>New version available.</source>
         <translation>Yeni sürüm  mevcut.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2647"/>
+        <location filename="../MainWindow.cpp" line="2650"/>
         <source>A new DB Browser for SQLite version is available (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Please download at &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</source>
         <translation>Yeni bir SQLite DB Browser sürümü mevcut (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Lütfen buradan indiriniz: &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3434"/>
+        <location filename="../MainWindow.cpp" line="3437"/>
         <source>Project saved to file &apos;%1&apos;</source>
         <translation>Proje &apos;%1&apos; dosyasına kaydedildi</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3648"/>
+        <location filename="../MainWindow.cpp" line="3651"/>
         <source>Collation needed! Proceed?</source>
         <translation>Harmanlama gerekli! Devam edilsin mi?</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3649"/>
+        <location filename="../MainWindow.cpp" line="3652"/>
         <source>A table in this database requires a special collation function &apos;%1&apos; that this application can&apos;t provide without further knowledge.
 If you choose to proceed, be aware bad things can happen to your database.
 Create a backup!</source>
@@ -4711,67 +4695,67 @@ Daha fazla bilgi olmadan program bunu sağlayamaz. Eğer bu şekilde devam edece
 Bir yedek oluşturun!</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3666"/>
+        <location filename="../MainWindow.cpp" line="3669"/>
         <source>creating collation</source>
         <translation>harmanlama oluşturuluyor</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3674"/>
+        <location filename="../MainWindow.cpp" line="3677"/>
         <source>Set a new name for the SQL tab. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
         <translation>SQL sekmesi için yeni bir ad belirleyin. Aşağıdaki karakteri klavye kısayolu olarak kullanmak için &apos;&amp;&amp;&apos; karakterini kullanın.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3728"/>
+        <location filename="../MainWindow.cpp" line="3731"/>
         <source>Please specify the view name</source>
         <translation>Lütfen görünüm ismini belirtin</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3732"/>
+        <location filename="../MainWindow.cpp" line="3735"/>
         <source>There is already an object with that name. Please choose a different name.</source>
         <translation>Bu isme sahip obje zaten mevcut. Lütfen farklı bir isim seçiniz.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3739"/>
+        <location filename="../MainWindow.cpp" line="3742"/>
         <source>View successfully created.</source>
         <translation>Görünüm başarıyla oluşturuldu.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3741"/>
+        <location filename="../MainWindow.cpp" line="3744"/>
         <source>Error creating view: %1</source>
         <translation>Görünüm oluşturma hatası: %1</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3749"/>
+        <location filename="../MainWindow.cpp" line="3752"/>
         <source>This action will open a new SQL tab for running:</source>
         <translation>Bu işlem, çalıştırmak için yeni bir SQL sekmesi açar:</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="3755"/>
+        <location filename="../MainWindow.cpp" line="3758"/>
         <source>Press Help for opening the corresponding SQLite reference page.</source>
         <translation>İlgili SQLite referans sayfasını açmak için Yardım&apos;a basın.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="2875"/>
+        <location filename="../MainWindow.cpp" line="2878"/>
         <source>DB Browser for SQLite project file (*.sqbpro)</source>
         <translation>SQLite DB Browser proje dosyası (*.sqbpro)</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1027"/>
+        <location filename="../MainWindow.cpp" line="1030"/>
         <source>Error checking foreign keys after table modification. The changes will be reverted.</source>
         <translation>Tablo değişikliğinden sonra yabancı anahtarlar kontrol edilirken hata oluştu. Değişiklikler geri alınacak.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1030"/>
+        <location filename="../MainWindow.cpp" line="1033"/>
         <source>This table did not pass a foreign-key check.&lt;br/&gt;You should run &apos;Tools | Foreign-Key Check&apos; and fix the reported issues.</source>
         <translation>Bu tablo birincil anahtar kontrolünden geçmedi.&lt;br/&gt;&apos;Araçlar | Birinci Anahat Kontrolü&apos; komutunu çalıştırın ve raporlanan sorunları düzeltin.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1411"/>
+        <location filename="../MainWindow.cpp" line="1414"/>
         <source>Execution finished with errors.</source>
         <translation>Yürütme hatalarla tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../MainWindow.cpp" line="1413"/>
+        <location filename="../MainWindow.cpp" line="1416"/>
         <source>Execution finished without errors.</source>
         <translation>Yürütme hatasız tamamlandı.</translation>
     </message>
@@ -5144,10 +5128,6 @@ Uyarı: Kısmi yükleme mekanizması nedeniyle tüm veriler tablodan henüz alı
         <location filename="../PreferencesDialog.ui" line="1879"/>
         <source>enabled</source>
         <translation>etkin</translation>
-    </message>
-    <message>
-        <source>Show remote options</source>
-        <translation type="vanished">Uzak bilgisayar opsiyonlarını göster</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="649"/>
@@ -5735,66 +5715,6 @@ Kısayolları</translation>
         <translation>SQL kodundan eklenti yüklemeye izin ver</translation>
     </message>
     <message>
-        <source>Remote</source>
-        <translation type="vanished">Uzak Bilgisayar</translation>
-    </message>
-    <message>
-        <source>CA certificates</source>
-        <translation type="vanished">CA sertifikaları</translation>
-    </message>
-    <message>
-        <source>Subject CN</source>
-        <translation type="vanished">CN Konusu</translation>
-    </message>
-    <message>
-        <source>Common Name</source>
-        <translation type="vanished">Yaygın İsim</translation>
-    </message>
-    <message>
-        <source>Subject O</source>
-        <translation type="vanished">O Konusu</translation>
-    </message>
-    <message>
-        <source>Organization</source>
-        <translation type="vanished">Organizasyon</translation>
-    </message>
-    <message>
-        <source>Valid from</source>
-        <translation type="vanished">Şu tarihten itibaren geçerli</translation>
-    </message>
-    <message>
-        <source>Valid to</source>
-        <translation type="vanished">Şu tarihe kadar geçerli</translation>
-    </message>
-    <message>
-        <source>Serial number</source>
-        <translation type="vanished">Seri numarası</translation>
-    </message>
-    <message>
-        <source>Your certificates</source>
-        <translation type="vanished">Sertifikalarınız</translation>
-    </message>
-    <message>
-        <source>File</source>
-        <translation type="vanished">Dosya</translation>
-    </message>
-    <message>
-        <source>Subject Common Name</source>
-        <translation type="vanished">Ortak Konu Adı</translation>
-    </message>
-    <message>
-        <source>Issuer CN</source>
-        <translation type="vanished">CN Sağlayıcısı</translation>
-    </message>
-    <message>
-        <source>Issuer Common Name</source>
-        <translation type="vanished">Ortak Sağlayıcı Adı</translation>
-    </message>
-    <message>
-        <source>Clone databases into</source>
-        <translation type="vanished">Veritabanını şuraya kopyala</translation>
-    </message>
-    <message>
         <location filename="../PreferencesDialog.ui" line="1614"/>
         <source>SQL editor &amp;font</source>
         <translation>SQL editör &amp;yazı tipi</translation>
@@ -5879,18 +5799,6 @@ Kısayolları</translation>
         <location filename="../PreferencesDialog.cpp" line="347"/>
         <source>Extensions(*.so *.dylib *.dll);;All files(*)</source>
         <translation>Eklentiler(*.so *.dylib *.dll);;Tüm dosyalar(*)</translation>
-    </message>
-    <message>
-        <source>Import certificate file</source>
-        <translation type="vanished">Sertifika dosyası içe aktar</translation>
-    </message>
-    <message>
-        <source>No certificates found in this file.</source>
-        <translation type="vanished">Bu dosyada sertifika bulunamadı.</translation>
-    </message>
-    <message>
-        <source>Are you sure you want do remove this certificate? All certificate data will be deleted from the application settings!</source>
-        <translation type="vanished">Bu sertifikayı kaldırmak istediğinizden emin misiniz? Tüm sertifika verileri uygulama ayarlarından silinecektir!</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.cpp" line="596"/>
@@ -6133,480 +6041,13 @@ Please check again.</source>
     </message>
 </context>
 <context>
-    <name>QsciCommand</name>
-    <message>
-        <source>Paste</source>
-        <translation type="obsolete">Yapıştır</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">İptal</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerCPP</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Varsayılan</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Anahtar Kelime</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Kimlik</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJSON</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Varsayılan</translation>
-    </message>
-    <message>
-        <source>String</source>
-        <translation type="obsolete">String</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerJavaScript</name>
-    <message>
-        <source>Regular expression</source>
-        <translation type="obsolete">Düzenli ifadeler (RegEx)</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerPython</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Varsayılan</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Yorum</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Anahtar Kelime</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Kimlik</translation>
-    </message>
-</context>
-<context>
-    <name>QsciLexerSQL</name>
-    <message>
-        <source>Default</source>
-        <translation type="obsolete">Varsayılan</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation type="obsolete">Yorum</translation>
-    </message>
-    <message>
-        <source>Keyword</source>
-        <translation type="obsolete">Anahtar Kelime</translation>
-    </message>
-    <message>
-        <source>Identifier</source>
-        <translation type="obsolete">Kimlik</translation>
-    </message>
-</context>
-<context>
-    <name>QsciScintilla</name>
-    <message>
-        <source>Select All</source>
-        <translation type="obsolete">Tümünü Seç</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteCommitsModel</name>
-    <message>
-        <source>Commit ID</source>
-        <translation type="vanished">Commit ID</translation>
-    </message>
-    <message>
-        <source>Message</source>
-        <translation type="vanished">Mesaj</translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="vanished">Tarih</translation>
-    </message>
-    <message>
-        <source>Author</source>
-        <translation type="vanished">Yazar</translation>
-    </message>
-    <message>
-        <source>Size</source>
-        <translation type="vanished">Boyut</translation>
-    </message>
-    <message>
-        <source>Authored and committed by %1</source>
-        <translation type="vanished">%1 tarafından yazıldı ve işlendi</translation>
-    </message>
-    <message>
-        <source>Authored by %1, committed by %2</source>
-        <translation type="vanished">%1 tarafından yazıldı, %2 tarafından işlendi</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDatabase</name>
-    <message>
-        <source>Error opening local databases list.
-%1</source>
-        <translation type="vanished">Yerel veritabanı listesi açılamadı.
-%1</translation>
-    </message>
-    <message>
-        <source>Error creating local databases list.
-%1</source>
-        <translation type="vanished">Yerel veritabanı listesi oluşturulamadı.
-%1</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteDock</name>
-    <message>
-        <source>Remote</source>
-        <translation type="vanished">Uzak Bilgisayar</translation>
-    </message>
-    <message>
-        <source>Identity</source>
-        <translation type="vanished">Kmlik</translation>
-    </message>
-    <message>
-        <source>Push currently opened database to server</source>
-        <translation type="vanished">Şu anda açık olan veritabanını sunucuya aktar</translation>
-    </message>
-    <message>
-        <source>Upload</source>
-        <translation type="vanished">Yükle</translation>
-    </message>
-    <message>
-        <source>DBHub.io</source>
-        <translation type="vanished">DBHub.io</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In this pane, remote databases from dbhub.io website can be added to DB Browser for SQLite. First you need an identity:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Login to the dbhub.io website (use your GitHub credentials or whatever you want)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click the button to &amp;quot;Generate client certificate&amp;quot; (that&apos;s your identity). That&apos;ll give you a certificate file (save it to your local disk).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Go to the Remote tab in DB Browser for SQLite Preferences. Click the button to add a new certificate to DB Browser for SQLite and choose the just downloaded certificate file.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Now the Remote panel shows your identity and you can add remote databases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bu bölmede, dbhub.io web sitesinden uzak veritabanları SQLite için DB Tarayıcısına eklenebilir. Öncelikle bir kimliğe ihtiyacınız var:&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;dbhub.io web sitesine giriş yapın (GitHub kimlik bilgilerinizi veya istediğiniz herhangi bir şeyi kullanın)&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&quot;İstemci sertifikası oluştur&quot; düğmesine tıklayın (bu sizin kimliğinizdir). Bu size bir sertifika dosyası verecektir (bunu yerel diskinize kaydedin).&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;SQLite için Veritabanı Tarayıcısı Tercihleri&apos;ndeki Uzak sekmesine gidin. SQLite için Veritabanı Tarayıcısı&apos;na yeni bir sertifika eklemek için düğmeye tıklayın ve az önce indirdiğiniz sertifika dosyasını seçin.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Artık Uzak paneli kimliğinizi gösterecek ve uzak veritabanları ekleyebilirsiniz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Local</source>
-        <translation type="vanished">Yerel</translation>
-    </message>
-    <message>
-        <source>Current Database</source>
-        <translation type="vanished">Güncel Veritabanı</translation>
-    </message>
-    <message>
-        <source>Clone</source>
-        <translation type="vanished">Klonla</translation>
-    </message>
-    <message>
-        <source>Branch</source>
-        <translation type="vanished">Dal</translation>
-    </message>
-    <message>
-        <source>Commits</source>
-        <translation type="vanished">Commitler</translation>
-    </message>
-    <message>
-        <source>Commits for</source>
-        <translation type="vanished">Commitler için</translation>
-    </message>
-    <message>
-        <source>Delete Database</source>
-        <translation type="vanished">Veritabanını Sil</translation>
-    </message>
-    <message>
-        <source>Delete the local clone of this database</source>
-        <translation type="vanished">Bu veritabanının yerel klonunu silin</translation>
-    </message>
-    <message>
-        <source>Open in Web Browser</source>
-        <translation type="vanished">Web Tarayıcısında Aç</translation>
-    </message>
-    <message>
-        <source>Open the web page for the current database in your browser</source>
-        <translation type="vanished">Tarayıcınızda geçerli veritabanının web sayfasını açın</translation>
-    </message>
-    <message>
-        <source>Clone from Link</source>
-        <translation type="vanished">Bağlantıdan Klonla</translation>
-    </message>
-    <message>
-        <source>Use this to download a remote database for local editing using a URL as provided on the web page of the database.</source>
-        <translation type="vanished">Bunu, veritabanının web sayfasında sağlanan bir URL&apos;yi kullanarak yerel düzenleme için uzak bir veritabanını indirmek için kullanın.</translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="vanished">Yenile</translation>
-    </message>
-    <message>
-        <source>Reload all data and update the views</source>
-        <translation type="vanished">Tüm verileri yeniden yükle ve görünümleri güncelle</translation>
-    </message>
-    <message>
-        <source>Clone Database</source>
-        <translation type="vanished">Veritabanını Klonla</translation>
-    </message>
-    <message>
-        <source>Open Database</source>
-        <translation type="vanished">Veritabanını Aç</translation>
-    </message>
-    <message>
-        <source>Open the local copy of this database</source>
-        <translation type="vanished">Bu veritabanının yerel kopyasını açın</translation>
-    </message>
-    <message>
-        <source>Check out Commit</source>
-        <translation type="vanished">Commit&apos;i Kontrol Edin</translation>
-    </message>
-    <message>
-        <source>Download and open this specific commit</source>
-        <translation type="vanished">Bu özel commiti indirin ve açın</translation>
-    </message>
-    <message>
-        <source>Check out Latest Commit</source>
-        <translation type="vanished">En Son Commiti Kontrol Edin</translation>
-    </message>
-    <message>
-        <source>Check out the latest commit of the current branch</source>
-        <translation type="vanished">Mevcut dalın en son commitini kontrol edin</translation>
-    </message>
-    <message>
-        <source>Save Revision to File</source>
-        <translation type="vanished">Revizyonu Dosyaya Kaydet</translation>
-    </message>
-    <message>
-        <source>Saves the selected revision of the database to another file</source>
-        <translation type="vanished">Veritabanının seçili revizyonunu başka bir dosyaya kaydeder</translation>
-    </message>
-    <message>
-        <source>Upload Database</source>
-        <translation type="vanished">Veritabanını Yükle</translation>
-    </message>
-    <message>
-        <source>Upload this database as a new commit</source>
-        <translation type="vanished">Bu veritabanını yeni bir commit olarak yükleyin</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You are currently using a built-in, read-only identity. For uploading your database, you need to configure and use your DBHub.io account.&lt;/p&gt;&lt;p&gt;No DBHub.io account yet? &lt;a href=&quot;https://dbhub.io/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;Create one now&lt;/span&gt;&lt;/a&gt; and import your certificate &lt;a href=&quot;#preferences&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt; to share your databases.&lt;/p&gt;&lt;p&gt;For online help visit &lt;a href=&quot;https://dbhub.io/about&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot;&gt;here&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt; &lt;head /&gt; &lt;body&gt; &lt;p&gt; Şu anda dahili, salt okunur kimlik kullanıyorsunuz. Kendi veritabanınızı yüklemek için DBHub.io hesabı kullanıp konfigure etmeniz gerekiyor. &lt;/p&gt; &lt;p&gt; Henüz DBHub.io hesabınız yok mu? &lt;a href=&quot;https://dbhub.io/&quot; &gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot; &gt;Şimdi bir tane oluşturun&lt;/span &gt;&lt;/a &gt; ve veritabanınızı paylaşmak için &lt;a href=&quot;#preferences&quot; &gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot; &gt;buradan&lt;/span &gt;&lt;/a &gt; sertifikanızı içe aktarın. &lt;/p&gt; &lt;p&gt; Çevrimiçi yardım için &lt;a href=&quot;https://dbhub.io/about&quot; &gt;&lt;span style=&quot; text-decoration: underline; color:#007af4;&quot; &gt;burayı&lt;/span &gt;&lt;/a &gt; ziyaret edin. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&amp;User</source>
-        <translation type="vanished">&amp;Kullanıcı</translation>
-    </message>
-    <message>
-        <source>&amp;Database</source>
-        <translation type="vanished">&amp;Veritabanı</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <translation type="vanished">Geri</translation>
-    </message>
-    <message>
-        <source>Select an identity to connect</source>
-        <translation type="vanished">Bağlanmak için bir kimlik seçin</translation>
-    </message>
-    <message>
-        <source>Public</source>
-        <translation type="vanished">Genel</translation>
-    </message>
-    <message>
-        <source>This downloads a database from a remote server for local editing.
-Please enter the URL to clone from. You can generate this URL by
-clicking the &apos;Clone Database in DB4S&apos; button on the web page
-of the database.</source>
-        <translation type="vanished">Bu, yerel düzenleme için uzak bir sunucudan bir veritabanı indirir.
-Lütfen klonlanacak URL&apos;yi girin. Bu URL&apos;yi, veritabanının web 
-sayfasındaki &apos;DB4S&apos;de Veritabanını Klonla&apos; düğmesine 
-tıklayarak oluşturabilirsiniz.</translation>
-    </message>
-    <message>
-        <source>Invalid URL: The host name does not match the host name of the current identity.</source>
-        <translation type="vanished">Geçersiz URL: Ana bilgisayar adı, geçerli kimliğin ana bilgisayar adıyla eşleşmiyor.</translation>
-    </message>
-    <message>
-        <source>Invalid URL: No branch name specified.</source>
-        <translation type="vanished">Geçersiz URL: Herhangi bir dal adı belirtilmedi.</translation>
-    </message>
-    <message>
-        <source>Invalid URL: No commit ID specified.</source>
-        <translation type="vanished">Geçersiz URL: Belirtilen bir commit kimliği yok.</translation>
-    </message>
-    <message>
-        <source>You have modified the local clone of the database. Fetching this commit overrides these local changes.
-Are you sure you want to proceed?</source>
-        <translation type="vanished">Veritabanının yerel klonunu değiştirdiniz. Bu commit&apos;i almak, bu yerel değişiklikleri geçersiz kılar.
-Devam etmek istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>The database has unsaved changes. Are you sure you want to push it before saving?</source>
-        <translation type="vanished">Veritabanında kaydedilmemiş değişiklikler var. Kaydetmeden önce göndermek istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>The database you are trying to delete is currently opened. Please close it before deleting.</source>
-        <translation type="vanished">Silmeye çalıştığınız veritabanı şu anda açık. Lütfen silmeden önce kapatın.</translation>
-    </message>
-    <message>
-        <source>This deletes the local version of this database with all the changes you have not committed yet. Are you sure you want to delete this database?</source>
-        <translation type="vanished">Bu, henüz kaydetmediğiniz tüm değişikliklerle birlikte bu veritabanının yerel sürümünü siler. Bu veritabanını silmek istediğinizden emin misiniz?</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteLocalFilesModel</name>
-    <message>
-        <source>Name</source>
-        <translation type="vanished">İsim</translation>
-    </message>
-    <message>
-        <source>Branch</source>
-        <translation type="vanished">Dal</translation>
-    </message>
-    <message>
-        <source>Last modified</source>
-        <translation type="vanished">Son değiştirilme</translation>
-    </message>
-    <message>
-        <source>Size</source>
-        <translation type="vanished">Boyut</translation>
-    </message>
-    <message>
-        <source>Commit</source>
-        <translation type="vanished">Commit</translation>
-    </message>
-    <message>
-        <source>File</source>
-        <translation type="vanished">Dosya</translation>
-    </message>
-</context>
-<context>
-    <name>RemoteModel</name>
-    <message>
-        <source>Name</source>
-        <translation type="vanished">İsim</translation>
-    </message>
-    <message>
-        <source>Commit</source>
-        <translation type="vanished">Commit</translation>
-    </message>
-    <message>
-        <source>Last modified</source>
-        <translation type="vanished">Son değiştirilme</translation>
-    </message>
-    <message>
-        <source>Size</source>
-        <translation type="vanished">Boyut</translation>
-    </message>
-    <message>
-        <source>Size: </source>
-        <translation type="vanished">Boyut: </translation>
-    </message>
-    <message>
-        <source>Last Modified: </source>
-        <translation type="vanished">Son Değiştirilme: </translation>
-    </message>
-    <message>
-        <source>Licence: </source>
-        <translation type="vanished">Lisans: </translation>
-    </message>
-    <message>
-        <source>Default Branch: </source>
-        <translation type="vanished">Varsayılan Dal: </translation>
-    </message>
-</context>
-<context>
     <name>RemoteNetwork</name>
-    <message>
-        <source>Choose a location to save the file</source>
-        <translation type="vanished">Dosyayı kaydetmek için bir konum seçin</translation>
-    </message>
     <message>
         <location filename="../RemoteNetwork.cpp" line="143"/>
         <source>Error opening remote file at %1.
 %2</source>
         <translation>%1 adresinde bulunan dosya açılamadı. 
 %2</translation>
-    </message>
-    <message>
-        <source>Error: Invalid client certificate specified.</source>
-        <translation type="vanished">Hata: Geçersiz istemci sertifikası belirtildi.</translation>
-    </message>
-    <message>
-        <source>Please enter the passphrase for this client certificate in order to authenticate.</source>
-        <translation type="vanished">Kimlik doğrulaması için lütfen  istemci sertifikasının parolasını girin.</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="vanished">İptal</translation>
-    </message>
-    <message>
-        <source>Uploading remote database to
-%1</source>
-        <translation type="vanished">Uzak veritabanı karşıya yükleniyor
-%1</translation>
-    </message>
-    <message>
-        <source>Downloading remote database from
-%1</source>
-        <translation type="vanished">Uzaktaki sunucu indiriliyor:
-%1</translation>
-    </message>
-    <message>
-        <source>Error: Cannot open the file for sending.</source>
-        <translation type="vanished">Hata: Dosya gönderim için açılamadı.</translation>
-    </message>
-</context>
-<context>
-    <name>RemotePushDialog</name>
-    <message>
-        <source>Push database</source>
-        <translation type="vanished">Veritabanını zorla</translation>
-    </message>
-    <message>
-        <source>Database na&amp;me to push to</source>
-        <translation type="vanished">Gönderilecek veritaba&amp;nı adı</translation>
-    </message>
-    <message>
-        <source>Commit message</source>
-        <translation type="vanished">Commit mesajı</translation>
-    </message>
-    <message>
-        <source>Database licence</source>
-        <translation type="vanished">Veritabanı lisansı</translation>
-    </message>
-    <message>
-        <source>Public</source>
-        <translation type="vanished">Genel</translation>
-    </message>
-    <message>
-        <source>Branch</source>
-        <translation type="vanished">Dal</translation>
-    </message>
-    <message>
-        <source>Force push</source>
-        <translation type="vanished">Zorla itme</translation>
-    </message>
-    <message>
-        <source>Username</source>
-        <translation type="vanished">Kullanıcı adı</translation>
-    </message>
-    <message>
-        <source>Database will be public. Everyone has read access to it.</source>
-        <translation type="vanished">Veritabanı halka açık olacak. Herkes okuma iznine sahip olacak.</translation>
-    </message>
-    <message>
-        <source>Database will be private. Only you have access to it.</source>
-        <translation type="vanished">Veritabanı özel olacak. Sadece sizin erişiminiz olacak.</translation>
-    </message>
-    <message>
-        <source>Use with care. This can cause remote commits to be deleted.</source>
-        <translation type="vanished">Dikkatlice kullanın. Bu, uzaktaki değişikliklerin silinmesine sebep olabilir.</translation>
     </message>
 </context>
 <context>

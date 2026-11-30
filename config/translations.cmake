@@ -5,6 +5,7 @@ set(SQLB_TSS
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_de.ts"
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_en_GB.ts"
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_es_ES.ts"
+    "${CMAKE_SOURCE_DIR}/src/translations/sqlb_fa.ts"
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_fr.ts"
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_id.ts"
     "${CMAKE_SOURCE_DIR}/src/translations/sqlb_it.ts"

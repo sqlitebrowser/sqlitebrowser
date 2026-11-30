@@ -16,7 +16,7 @@
     <message>
         <location line="+61"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DB Browser for SQLite is an open source, freeware visual tool used to create, design and edit SQLite database files.&lt;/p&gt;&lt;p&gt;It is bi-licensed under the Mozilla Public License Version 2, as well as the GNU General Public License Version 3 or later. You can modify or redistribute it under the conditions of these licenses.&lt;/p&gt;&lt;p&gt;See &lt;a href=&quot;https://www.gnu.org/licenses/gpl.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://www.gnu.org/licenses/gpl.html&lt;/span&gt;&lt;/a&gt; and &lt;a href=&quot;https://www.mozilla.org/MPL/2.0/index.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://www.mozilla.org/MPL/2.0/index.txt&lt;/span&gt;&lt;/a&gt; for details.&lt;/p&gt;&lt;p&gt;For more information on this program please visit our website at: &lt;a href=&quot;https://sqlitebrowser.org&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://sqlitebrowser.org&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:small;&quot;&gt;This software uses the GPL/LGPL Qt Toolkit from &lt;/span&gt;&lt;a href=&quot;https://qt-project.org/&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://qt-project.org/&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt;&lt;br/&gt;See &lt;/span&gt;&lt;a href=&quot;https://doc.qt.io/qt-5/licensing.html&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://doc.qt.io/qt-5/licensing.html&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt; for licensing terms and information.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:8pt;&quot;&gt;We use the nalgeon/sqlean library for SQLite extensions support.&lt;br/&gt;This library is licensed under the MIT license, see the following for more information:&lt;br/&gt;&lt;/span&gt;&lt;a href=&quot;https://github.com/nalgeon/sqlean&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;https://github.com/nalgeon/sqlean&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:small;&quot;&gt;It also uses the Pastel SVG icon set by Michael Buckley under a Creative Commons Attribution Share Alike 4.0 license.&lt;br/&gt;See &lt;/span&gt;&lt;a href=&quot;https://codefisher.org/pastel-svg/&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://codefisher.org/pastel-svg/&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt; for details.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DB Browser for SQLite ਇੱਕ ਓਪਨ ਸੋਰਸ, ਮੁਫ਼ਤ ਵਿਜ਼ੂਅਲ ਟੂਲ ਹੈ ਜੋ SQLite ਡੇਟਾਬੇਸ ਫ਼ਾਈਲਾਂ ਬਣਾਉਣ, ਡਿਜ਼ਾਈਨ ਕਰਨ ਅਤੇ ਸੋਧਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।&lt;/p&gt;&lt;p&gt;ਇਹ Mozilla Public License ਵਰਜਨ 2 ਅਤੇ GNU General Public License ਵਰਜਨ 3 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦੇ ਦੋਵਾਂ ਅਧੀਨ ਲਾਇਸੰਸਸ਼ੁਦਾ ਹੈ। ਤੁਸੀਂ ਇਹਨਾਂ ਲਾਇਸੰਸਾਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਇਸ ਨੂੰ ਸੋਧ ਜਾਂ ਮੁੜ ਵੰਡ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;p&gt;ਵੇਖੋ &lt;a href="https://www.gnu.org/licenses/gpl.html"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;https://www.gnu.org/licenses/gpl.html&lt;/span&gt;&lt;/a&gt; ਅਤੇ &lt;a href="https://www.mozilla.org/MPL/2.0/index.txt"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;https://www.mozilla.org/MPL/2.0/index.txt&lt;/span&gt;&lt;/a&gt; ਵਿਸਤਾਰ ਲਈ।&lt;/p&gt;&lt;p&gt;ਇਸ ਪ੍ਰੋਗਰਾਮ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਵੇਖੋ: &lt;a href="https://sqlitebrowser.org"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;https://sqlitebrowser.org&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:small;"&gt;ਇਹ ਸੌਫ਼ਟਵੇਅਰ GPL/LGPL Qt Toolkit ਵਰਤਦਾ ਹੈ, ਇੱਥੋਂ: &lt;/span&gt;&lt;a href="https://qt-project.org/"&gt;&lt;span style=" font-size:small; text-decoration: underline; color:#0000ff;"&gt;https://qt-project.org/&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-size:small;"&gt;&lt;br/&gt;ਵੇਖੋ &lt;/span&gt;&lt;a href="https://doc.qt.io/qt-5/licensing.html"&gt;&lt;span style=" font-size:small; text-decoration: underline; color:#0000ff;"&gt;https://doc.qt.io/qt-5/licensing.html&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-size:small;"&gt; ਲਾਇਸੰਸ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਲਈ।&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:8pt;"&gt;ਅਸੀਂ SQLite ਐਕਸਟੈਂਸ਼ਨਾਂ ਦੇ ਸਮਰਥਨ ਲਈ nalgeon/sqlean ਲਾਇਬ੍ਰੇਰੀ ਵਰਤਦੇ ਹਾਂ।&lt;br/&gt;ਇਹ ਲਾਇਬ੍ਰੇਰੀ MIT ਲਾਇਸੰਸ ਅਧੀਨ ਹੈ, ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਹੇਠ ਵੇਖੋ:&lt;br/&gt;&lt;/span&gt;&lt;a href="https://github.com/nalgeon/sqlean"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;https://github.com/nalgeon/sqlean&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=" font-size:small;"&gt;ਇਹ Michael Buckley ਦਾ Pastel SVG ਆਈਕਨ ਸੈੱਟ ਵੀ Creative Commons Attribution Share Alike 4.0 ਲਾਇਸੰਸ ਅਧੀਨ ਵਰਤਦਾ ਹੈ।&lt;br/&gt;ਵੇਖੋ &lt;/span&gt;&lt;a href="https://codefisher.org/pastel-svg/"&gt;&lt;span style=" font-size:small; text-decoration: underline; color:#0000ff;"&gt;https://codefisher.org/pastel-svg/&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-size:small;"&gt; ਵਿਸਤਾਰ ਲਈ।&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DB Browser for SQLite ਇੱਕ ਓਪਨ ਸੋਰਸ, ਮੁਫ਼ਤ ਵਿਜ਼ੂਅਲ ਟੂਲ ਹੈ ਜੋ SQLite ਡੇਟਾਬੇਸ ਫ਼ਾਈਲਾਂ ਬਣਾਉਣ, ਡਿਜ਼ਾਈਨ ਕਰਨ ਅਤੇ ਸੋਧਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।&lt;/p&gt;&lt;p&gt;ਇਹ Mozilla Public License ਵਰਜਨ 2 ਅਤੇ GNU General Public License ਵਰਜਨ 3 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦੇ ਦੋਵਾਂ ਅਧੀਨ ਲਾਇਸੰਸਸ਼ੁਦਾ ਹੈ। ਤੁਸੀਂ ਇਹਨਾਂ ਲਾਇਸੰਸਾਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਇਸ ਨੂੰ ਸੋਧ ਜਾਂ ਮੁੜ ਵੰਡ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;p&gt;ਵੇਖੋ &lt;a href=&quot;https://www.gnu.org/licenses/gpl.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://www.gnu.org/licenses/gpl.html&lt;/span&gt;&lt;/a&gt; ਅਤੇ &lt;a href=&quot;https://www.mozilla.org/MPL/2.0/index.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://www.mozilla.org/MPL/2.0/index.txt&lt;/span&gt;&lt;/a&gt; ਵਿਸਤਾਰ ਲਈ।&lt;/p&gt;&lt;p&gt;ਇਸ ਪ੍ਰੋਗਰਾਮ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਵੇਖੋ: &lt;a href=&quot;https://sqlitebrowser.org&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://sqlitebrowser.org&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:small;&quot;&gt;ਇਹ ਸੌਫ਼ਟਵੇਅਰ GPL/LGPL Qt Toolkit ਵਰਤਦਾ ਹੈ, ਇੱਥੋਂ: &lt;/span&gt;&lt;a href=&quot;https://qt-project.org/&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://qt-project.org/&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt;&lt;br/&gt;ਵੇਖੋ &lt;/span&gt;&lt;a href=&quot;https://doc.qt.io/qt-5/licensing.html&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://doc.qt.io/qt-5/licensing.html&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt; ਲਾਇਸੰਸ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਲਈ।&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:8pt;&quot;&gt;ਅਸੀਂ SQLite ਐਕਸਟੈਂਸ਼ਨਾਂ ਦੇ ਸਮਰਥਨ ਲਈ nalgeon/sqlean ਲਾਇਬ੍ਰੇਰੀ ਵਰਤਦੇ ਹਾਂ।&lt;br/&gt;ਇਹ ਲਾਇਬ੍ਰੇਰੀ MIT ਲਾਇਸੰਸ ਅਧੀਨ ਹੈ, ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਹੇਠ ਵੇਖੋ:&lt;br/&gt;&lt;/span&gt;&lt;a href=&quot;https://github.com/nalgeon/sqlean&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;https://github.com/nalgeon/sqlean&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-size:small;&quot;&gt;ਇਹ Michael Buckley ਦਾ Pastel SVG ਆਈਕਨ ਸੈੱਟ ਵੀ Creative Commons Attribution Share Alike 4.0 ਲਾਇਸੰਸ ਅਧੀਨ ਵਰਤਦਾ ਹੈ।&lt;br/&gt;ਵੇਖੋ &lt;/span&gt;&lt;a href=&quot;https://codefisher.org/pastel-svg/&quot;&gt;&lt;span style=&quot; font-size:small; text-decoration: underline; color:#0000ff;&quot;&gt;https://codefisher.org/pastel-svg/&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-size:small;&quot;&gt; ਵਿਸਤਾਰ ਲਈ।&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -64,7 +64,7 @@
     <message>
         <location line="+17"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Save&lt;/span&gt; will submit the shown SQL statement to the database for inserting the new record.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Restore Defaults&lt;/span&gt; will restore the initial values in the &lt;span style=&quot; font-weight:600;&quot;&gt;Value&lt;/span&gt; column.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Cancel&lt;/span&gt; will close this dialog without executing the query.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ਸੰਭਾਲੋ&lt;/span&gt; ਦਿਖਾਏ ਗਏ SQL ਸਟੇਟਮੈਂਟ ਨੂੰ ਨਵਾਂ ਰਿਕਾਰਡ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਡੇਟਾਬੇਸ ਨੂੰ ਭੇਜ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ਮੂਲ ਮੁੜ-ਬਹਾਲ ਕਰੋ&lt;/span&gt; &lt;span style=" font-weight:600;"&gt;ਮੁੱਲ&lt;/span&gt; ਕਾਲਮ ਦੇ ਸ਼ੁਰੂਆਤੀ ਮੁੱਲ ਮੁੜ-ਬਹਾਲ ਕਰ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ਰੱਦ ਕਰੋ&lt;/span&gt; ਕਵੇਰੀ ਚਲਾਏ ਬਿਨਾਂ ਇਸ ਡਾਇਲਾਗ ਨੂੰ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਸੰਭਾਲੋ&lt;/span&gt; ਦਿਖਾਏ ਗਏ SQL ਸਟੇਟਮੈਂਟ ਨੂੰ ਨਵਾਂ ਰਿਕਾਰਡ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਡੇਟਾਬੇਸ ਨੂੰ ਭੇਜ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਮੂਲ ਮੁੜ-ਬਹਾਲ ਕਰੋ&lt;/span&gt; &lt;span style=&quot; font-weight:600;&quot;&gt;ਮੁੱਲ&lt;/span&gt; ਕਾਲਮ ਦੇ ਸ਼ੁਰੂਆਤੀ ਮੁੱਲ ਮੁੜ-ਬਹਾਲ ਕਰ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਰੱਦ ਕਰੋ&lt;/span&gt; ਕਵੇਰੀ ਚਲਾਏ ਬਿਨਾਂ ਇਸ ਡਾਇਲਾਗ ਨੂੰ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../AddRecordDialog.cpp" line="+239"/>
@@ -113,7 +113,7 @@
     <message>
         <location line="+81"/>
         <source>Are you sure you want to restore all the entered values to their defaults?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਦਰਜ ਕੀਤੇ ਸਾਰੇ ਮੁੱਲਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਮੂਲ ਮੁੱਲਾਂ 'ਤੇ ਮੁੜ-ਬਹਾਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ &apos;ਤੇ ਦਰਜ ਕੀਤੇ ਸਾਰੇ ਮੁੱਲਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਮੂਲ ਮੁੱਲਾਂ &apos;ਤੇ ਮੁੜ-ਬਹਾਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
 </context>
 <context>
@@ -210,7 +210,7 @@
     <message>
         <location line="+1"/>
         <source>Run application based on this settings file</source>
-        <translation>ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਇਸ ਸੈਟਿੰਗਜ਼ ਫ਼ਾਈਲ ਦੇ ਆਧਾਰ 'ਤੇ ਚਲਾਓ</translation>
+        <translation>ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਇਸ ਸੈਟਿੰਗਜ਼ ਫ਼ਾਈਲ ਦੇ ਆਧਾਰ &apos;ਤੇ ਚਲਾਓ</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -233,7 +233,7 @@
     <message>
         <location line="-1"/>
         <source>Run application with this setting temporarily set to value</source>
-        <translation>ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਇਸ ਸੈਟਿੰਗ ਦੇ ਮੁੱਲ ਨੂੰ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਸੈੱਟ ਕਰ ਕੇ ਚਲਾਓ</translation>
+        <translation>ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਇਸ ਸੈਟਿੰਗ ਦੇ ਮੁੱਲ ਨੂੰ ਅਸਥਾਈ ਤੌਰ &apos;ਤੇ ਸੈੱਟ ਕਰ ਕੇ ਚਲਾਓ</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -296,7 +296,7 @@
     <message>
         <location line="+2"/>
         <source>SQLCipher Version %1 (based on SQLite %2)</source>
-        <translation>SQLCipher ਵਰਜਨ %1 (SQLite %2 'ਤੇ ਆਧਾਰਿਤ)</translation>
+        <translation>SQLCipher ਵਰਜਨ %1 (SQLite %2 &apos;ਤੇ ਆਧਾਰਿਤ)</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -311,7 +311,7 @@
     <message>
         <location line="+1"/>
         <source>Built for %1, running on %2</source>
-        <translation>%1 ਲਈ ਬਣਾਇਆ ਗਿਆ, %2 'ਤੇ ਚੱਲ ਰਿਹਾ</translation>
+        <translation>%1 ਲਈ ਬਣਾਇਆ ਗਿਆ, %2 &apos;ਤੇ ਚੱਲ ਰਿਹਾ</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -425,7 +425,7 @@ If any of the other settings were altered for this database file you need to pro
     <message>
         <location line="+6"/>
         <source>Choose a display format for the column &apos;%1&apos; which is applied to each value prior to showing it.</source>
-        <translation>ਕਾਲਮ '%1' ਲਈ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਚੁਣੋ, ਜੋ ਹਰੇਕ ਮੁੱਲ ਨੂੰ ਦਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਸ 'ਤੇ ਲਾਗੂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</translation>
+        <translation>ਕਾਲਮ &apos;%1&apos; ਲਈ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਚੁਣੋ, ਜੋ ਹਰੇਕ ਮੁੱਲ ਨੂੰ ਦਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਸ &apos;ਤੇ ਲਾਗੂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="+19"/>
@@ -545,7 +545,7 @@ If any of the other settings were altered for this database file you need to pro
     <message>
         <location line="+103"/>
         <source>Custom display format must contain a function call applied to %1</source>
-        <translation>ਕਸਟਮ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਵਿੱਚ %1 'ਤੇ ਲਾਗੂ ਕੀਤੀ ਫੰਕਸ਼ਨ ਕਾਲ ਹੋਣੀ ਲਾਜ਼ਮੀ ਹੈ</translation>
+        <translation>ਕਸਟਮ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਵਿੱਚ %1 &apos;ਤੇ ਲਾਗੂ ਕੀਤੀ ਫੰਕਸ਼ਨ ਕਾਲ ਹੋਣੀ ਲਾਜ਼ਮੀ ਹੈ</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -572,7 +572,7 @@ If any of the other settings were altered for this database file you need to pro
     <message>
         <location line="+6"/>
         <source>This dialog allows creating and editing conditional formats. Each cell style will be selected by the first accomplished condition for that cell data. Conditional formats can be moved up and down, where those at higher rows take precedence over those at lower. Syntax for conditions is the same as for filters and an empty condition applies to all values.</source>
-        <translation>ਇਹ ਡਾਇਲਾਗ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਬਣਾਉਣ ਅਤੇ ਸੋਧਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ। ਹਰੇਕ ਸੈੱਲ ਦੀ ਸ਼ੈਲੀ ਉਸ ਸੈੱਲ ਦੇ ਡੇਟਾ ਲਈ ਪਹਿਲੀ ਪੂਰੀ ਹੋਣ ਵਾਲੀ ਸ਼ਰਤ ਅਨੁਸਾਰ ਚੁਣੀ ਜਾਵੇਗੀ। ਸ਼ਰਤੀਆ ਫਾਰਮੈਟਾਂ ਨੂੰ ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਲਿਜਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਜਿੱਥੇ ਉੱਚੀਆਂ ਕਤਾਰਾਂ ਵਾਲੇ ਨੀਵੀਆਂ ਨਾਲੋਂ ਪਹਿਲ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ। ਸ਼ਰਤਾਂ ਦਾ ਸੰਟੈਕਸ ਫਿਲਟਰਾਂ ਵਾਲਾ ਹੀ ਹੈ ਅਤੇ ਖਾਲੀ ਸ਼ਰਤ ਸਾਰੇ ਮੁੱਲਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</translation>
+        <translation>ਇਹ ਡਾਇਲਾਗ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਬਣਾਉਣ ਅਤੇ ਸੋਧਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ। ਹਰੇਕ ਸੈੱਲ ਦੀ ਸ਼ੈਲੀ ਉਸ ਸੈੱਲ ਦੇ ਡੇਟਾ ਲਈ ਪਹਿਲੀ ਪੂਰੀ ਹੋਣ ਵਾਲੀ ਸ਼ਰਤ ਅਨੁਸਾਰ ਚੁਣੀ ਜਾਵੇਗੀ। ਸ਼ਰਤੀਆ ਫਾਰਮੈਟਾਂ ਨੂੰ ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਲਿਜਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਜਿੱਥੇ ਉੱਚੀਆਂ ਕਤਾਰਾਂ ਵਾਲੇ ਨੀਵੀਆਂ ਨਾਲੋਂ ਪਹਿਲ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ। ਸ਼ਰਤਾਂ ਦਾ ਸੰਟੈਕਸ ਫਿਲਟਰਾਂ ਵਾਲਾ ਹੀ ਹੈ ਅਤੇ ਖਾਲੀ ਸ਼ਰਤ ਸਾਰੇ ਮੁੱਲਾਂ &apos;ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -678,13 +678,18 @@ If any of the other settings were altered for this database file you need to pro
     <message>
         <location line="+148"/>
         <source>Are you sure you want to clear all the conditional formats of this field?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਇਸ ਖੇਤਰ ਦੇ ਸਾਰੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ &apos;ਤੇ ਇਸ ਖੇਤਰ ਦੇ ਸਾਰੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
 </context>
 <context>
     <name>DBBrowserDB</name>
     <message>
-        <location filename="../sqlitedb.cpp" line="+352"/>
+        <location filename="../sqlitedb.cpp" line="+262"/>
+        <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+157"/>
         <source>Please specify the database name under which you want to access the attached database</source>
         <translation>ਕਿਰਪਾ ਕਰਕੇ ਡੇਟਾਬੇਸ ਦਾ ਨਾਮ ਦੱਸੋ ਜਿਸ ਹੇਠ ਤੁਸੀਂ ਜੋੜੇ ਗਏ ਡੇਟਾਬੇਸ ਨੂੰ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ</translation>
     </message>
@@ -694,7 +699,12 @@ If any of the other settings were altered for this database file you need to pro
         <translation>ਅਵੈਧ ਫ਼ਾਈਲ ਫਾਰਮੈਟ</translation>
     </message>
     <message>
-        <location line="+341"/>
+        <location line="+45"/>
+        <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Do you really want to close this temporary database? All data will be lost.</source>
         <translation>ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਇਸ ਅਸਥਾਈ ਡੇਟਾਬੇਸ ਨੂੰ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਸਾਰਾ ਡੇਟਾ ਗੁਆਚ ਜਾਵੇਗਾ।</translation>
     </message>
@@ -711,13 +721,13 @@ If any of the other settings were altered for this database file you need to pro
     <message>
         <location line="+25"/>
         <source>Cannot open destination file: &apos;%1&apos;</source>
-        <translation>ਮੰਜ਼ਿਲ ਫ਼ਾਈਲ ਨਹੀਂ ਖੋਲ੍ਹੀ ਜਾ ਸਕਦੀ: '%1'</translation>
+        <translation>ਮੰਜ਼ਿਲ ਫ਼ਾਈਲ ਨਹੀਂ ਖੋਲ੍ਹੀ ਜਾ ਸਕਦੀ: &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+17"/>
         <location line="+18"/>
         <source>Cannot backup to file: &apos;%1&apos;. Message: %2</source>
-        <translation>ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਬੈਕਅੱਪ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ। ਸੁਨੇਹਾ: %2</translation>
+        <translation>ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਬੈਕਅੱਪ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ। ਸੁਨੇਹਾ: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -788,18 +798,18 @@ Aborting execution%3.</source>
     <message>
         <location line="+43"/>
         <source>Cannot set data on this object</source>
-        <translation>ਇਸ ਆਬਜੈਕਟ 'ਤੇ ਡੇਟਾ ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ</translation>
+        <translation>ਇਸ ਆਬਜੈਕਟ &apos;ਤੇ ਡੇਟਾ ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ</translation>
     </message>
     <message>
         <location line="+109"/>
         <location line="+7"/>
         <source>A table with the name &apos;%1&apos; already exists in schema &apos;%2&apos;.</source>
-        <translation>'%1' ਨਾਮ ਵਾਲੀ ਸਾਰਣੀ ਸਕੀਮਾ '%2' ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।</translation>
+        <translation>&apos;%1&apos; ਨਾਮ ਵਾਲੀ ਸਾਰਣੀ ਸਕੀਮਾ &apos;%2&apos; ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>No table with name &apos;%1&apos; exists in schema &apos;%2&apos;.</source>
-        <translation>ਸਕੀਮਾ '%2' ਵਿੱਚ '%1' ਨਾਮ ਵਾਲੀ ਕੋਈ ਸਾਰਣੀ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</translation>
+        <translation>ਸਕੀਮਾ &apos;%2&apos; ਵਿੱਚ &apos;%1&apos; ਨਾਮ ਵਾਲੀ ਕੋਈ ਸਾਰਣੀ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -856,7 +866,7 @@ Aborting execution%3.</source>
         <source>Error renaming table &apos;%1&apos; to &apos;%2&apos;.
 Message from database engine:
 %3</source>
-        <translation>ਸਾਰਣੀ '%1' ਦਾ ਨਾਮ '%2' ਕਰਨ ਵਿੱਚ ਗਲਤੀ।
+        <translation>ਸਾਰਣੀ &apos;%1&apos; ਦਾ ਨਾਮ &apos;%2&apos; ਕਰਨ ਵਿੱਚ ਗਲਤੀ।
 ਡੇਟਾਬੇਸ ਇੰਜਣ ਤੋਂ ਸੁਨੇਹਾ:
 %3</translation>
     </message>
@@ -873,7 +883,7 @@ Message from database engine:
     <message>
         <location line="+28"/>
         <source>Error setting pragma %1 to %2: %3</source>
-        <translation>pragma %1 ਨੂੰ %2 'ਤੇ ਸੈੱਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: %3</translation>
+        <translation>pragma %1 ਨੂੰ %2 &apos;ਤੇ ਸੈੱਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: %3</translation>
     </message>
     <message>
         <location line="+46"/>
@@ -899,7 +909,7 @@ Message from database engine:
 <context>
     <name>DbStructureModel</name>
     <message>
-        <location filename="../DbStructureModel.cpp" line="+26"/>
+        <location filename="../DbStructureModel.cpp" line="+27"/>
         <source>Name</source>
         <translation>ਨਾਮ</translation>
     </message>
@@ -924,7 +934,7 @@ Message from database engine:
         <translation>ਡੇਟਾਬੇਸ</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+146"/>
         <source>Browsables</source>
         <translation>ਬ੍ਰਾਊਜ਼ ਕਰਨ ਯੋਗ</translation>
     </message>
@@ -1111,7 +1121,7 @@ Message from database engine:
     <message>
         <location line="+3"/>
         <source>When enabled, the auto-format feature formats the data on loading, breaking the text in lines and indenting it for maximum readability. On data saving, the auto-format feature compacts the data removing end of lines, and unnecessary whitespace.</source>
-        <translation>ਚਾਲੂ ਹੋਣ 'ਤੇ, ਆਟੋ-ਫਾਰਮੈਟ ਵਿਸ਼ੇਸ਼ਤਾ ਲੋਡ ਕਰਨ ਸਮੇਂ ਡੇਟਾ ਨੂੰ ਫਾਰਮੈਟ ਕਰਦੀ ਹੈ, ਟੈਕਸਟ ਨੂੰ ਸਤਰਾਂ ਵਿੱਚ ਤੋੜ ਕੇ ਅਤੇ ਇੰਡੈਂਟ ਕਰਕੇ ਤਾਂ ਜੋ ਪੜ੍ਹਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਆਸਾਨੀ ਹੋਵੇ। ਡੇਟਾ ਸੰਭਾਲਣ ਸਮੇਂ, ਆਟੋ-ਫਾਰਮੈਟ ਵਿਸ਼ੇਸ਼ਤਾ ਸਤਰਾਂ ਦੇ ਅੰਤ ਅਤੇ ਬੇਲੋੜੀ ਖਾਲੀ ਥਾਂ ਹਟਾ ਕੇ ਡੇਟਾ ਨੂੰ ਸੰਖੇਪ ਕਰ ਦਿੰਦੀ ਹੈ।</translation>
+        <translation>ਚਾਲੂ ਹੋਣ &apos;ਤੇ, ਆਟੋ-ਫਾਰਮੈਟ ਵਿਸ਼ੇਸ਼ਤਾ ਲੋਡ ਕਰਨ ਸਮੇਂ ਡੇਟਾ ਨੂੰ ਫਾਰਮੈਟ ਕਰਦੀ ਹੈ, ਟੈਕਸਟ ਨੂੰ ਸਤਰਾਂ ਵਿੱਚ ਤੋੜ ਕੇ ਅਤੇ ਇੰਡੈਂਟ ਕਰਕੇ ਤਾਂ ਜੋ ਪੜ੍ਹਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਆਸਾਨੀ ਹੋਵੇ। ਡੇਟਾ ਸੰਭਾਲਣ ਸਮੇਂ, ਆਟੋ-ਫਾਰਮੈਟ ਵਿਸ਼ੇਸ਼ਤਾ ਸਤਰਾਂ ਦੇ ਅੰਤ ਅਤੇ ਬੇਲੋੜੀ ਖਾਲੀ ਥਾਂ ਹਟਾ ਕੇ ਡੇਟਾ ਨੂੰ ਸੰਖੇਪ ਕਰ ਦਿੰਦੀ ਹੈ।</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -1126,7 +1136,7 @@ Message from database engine:
     <message>
         <location line="+3"/>
         <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
-        <translation>ਪ੍ਰਿਟੀ ਪ੍ਰਿੰਟ ਦੇ ਨਾਲ ਚਾਲੂ ਹੋਣ 'ਤੇ, json ਕੀਆਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਨਾਂ ਅਨੁਸਾਰ ਵਰਨਮਾਲਾ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖਿਆ ਜਾਵੇਗਾ</translation>
+        <translation>ਪ੍ਰਿਟੀ ਪ੍ਰਿੰਟ ਦੇ ਨਾਲ ਚਾਲੂ ਹੋਣ &apos;ਤੇ, json ਕੀਆਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਨਾਂ ਅਨੁਸਾਰ ਵਰਨਮਾਲਾ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖਿਆ ਜਾਵੇਗਾ</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -1179,7 +1189,7 @@ Message from database engine:
     <message>
         <location line="+3"/>
         <source>Wrap lines on word boundaries</source>
-        <translation>ਸਤਰਾਂ ਨੂੰ ਸ਼ਬਦ ਦੀਆਂ ਹੱਦਾਂ 'ਤੇ ਲਪੇਟੋ</translation>
+        <translation>ਸਤਰਾਂ ਨੂੰ ਸ਼ਬਦ ਦੀਆਂ ਹੱਦਾਂ &apos;ਤੇ ਲਪੇਟੋ</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -1309,7 +1319,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <translation>ਸੈੱਲ ਵਿੱਚ ਅਯੋਗ %1 ਡੇਟਾ ਹੈ। ਕਾਰਨ: %2। ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਇਸਨੂੰ ਸੈੱਲ ਵਿੱਚ ਲਾਗੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location line="+351"/>
+        <location line="+353"/>
         <location line="+195"/>
         <source>Type: NULL; Size: 0 bytes</source>
         <translation>ਕਿਸਮ: NULL; ਆਕਾਰ: 0 ਬਾਈਟ</translation>
@@ -1352,7 +1362,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location line="+25"/>
         <source>The data has been saved to a temporary file and has been opened with the default application. You can now edit the file and, when you are ready, apply the saved new data to the cell or cancel any changes.</source>
-        <translation>ਡੇਟਾ ਇੱਕ ਆਰਜ਼ੀ ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ ਅਤੇ ਮੂਲ ਐਪਲੀਕੇਸ਼ਨ ਨਾਲ ਖੋਲ੍ਹਿਆ ਗਿਆ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ, ਤਿਆਰ ਹੋਣ 'ਤੇ, ਸੰਭਾਲਿਆ ਨਵਾਂ ਡੇਟਾ ਸੈੱਲ ਵਿੱਚ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਕੋਈ ਵੀ ਤਬਦੀਲੀ ਰੱਦ ਕਰ ਸਕਦੇ ਹੋ।</translation>
+        <translation>ਡੇਟਾ ਇੱਕ ਆਰਜ਼ੀ ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ ਅਤੇ ਮੂਲ ਐਪਲੀਕੇਸ਼ਨ ਨਾਲ ਖੋਲ੍ਹਿਆ ਗਿਆ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ, ਤਿਆਰ ਹੋਣ &apos;ਤੇ, ਸੰਭਾਲਿਆ ਨਵਾਂ ਡੇਟਾ ਸੈੱਲ ਵਿੱਚ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਕੋਈ ਵੀ ਤਬਦੀਲੀ ਰੱਦ ਕਰ ਸਕਦੇ ਹੋ।</translation>
     </message>
 </context>
 <context>
@@ -1462,7 +1472,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location line="+10"/>
         <source>Make this a &apos;WITHOUT ROWID&apos; table. Setting this flag requires specifying a PRIMARY KEY (which can be of any type, and can be composite), and forbids the AUTOINCREMENT flag.</source>
-        <translation>ਇਸ ਨੂੰ 'WITHOUT ROWID' ਟੇਬਲ ਬਣਾਓ। ਇਹ ਫਲੈਗ ਸੈੱਟ ਕਰਨ ਲਈ PRIMARY KEY ਦੱਸਣੀ ਜ਼ਰੂਰੀ ਹੈ (ਜੋ ਕਿਸੇ ਵੀ ਕਿਸਮ ਦੀ ਹੋ ਸਕਦੀ ਹੈ, ਅਤੇ ਸੰਯੁਕਤ ਵੀ ਹੋ ਸਕਦੀ ਹੈ), ਅਤੇ ਇਹ AUTOINCREMENT ਫਲੈਗ ਦੀ ਮਨਾਹੀ ਕਰਦਾ ਹੈ।</translation>
+        <translation>ਇਸ ਨੂੰ &apos;WITHOUT ROWID&apos; ਟੇਬਲ ਬਣਾਓ। ਇਹ ਫਲੈਗ ਸੈੱਟ ਕਰਨ ਲਈ PRIMARY KEY ਦੱਸਣੀ ਜ਼ਰੂਰੀ ਹੈ (ਜੋ ਕਿਸੇ ਵੀ ਕਿਸਮ ਦੀ ਹੋ ਸਕਦੀ ਹੈ, ਅਤੇ ਸੰਯੁਕਤ ਵੀ ਹੋ ਸਕਦੀ ਹੈ), ਅਤੇ ਇਹ AUTOINCREMENT ਫਲੈਗ ਦੀ ਮਨਾਹੀ ਕਰਦਾ ਹੈ।</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1550,7 +1560,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/icons/field_key&quot;/&gt; Primary key&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=":/icons/field_key"/&gt; ਪ੍ਰਾਇਮਰੀ ਕੀ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/icons/field_key&quot;/&gt; ਪ੍ਰਾਇਮਰੀ ਕੀ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -1608,7 +1618,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/icons/field_fk&quot;/&gt; Foreign Key&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=":/icons/field_fk"/&gt; Foreign Key&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/icons/field_fk&quot;/&gt; Foreign Key&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -1656,7 +1666,7 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
     <message>
         <location line="+98"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;Warning: &lt;/span&gt;There is something with this table definition that our parser doesn&apos;t fully understand. Modifying and saving this table might result in problems.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600; color:#ff0000;"&gt;ਚੇਤਾਵਨੀ: &lt;/span&gt;ਇਸ ਟੇਬਲ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਕੁਝ ਅਜਿਹਾ ਹੈ ਜਿਸਨੂੰ ਸਾਡਾ ਪਾਰਸਰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਸਮਝਦਾ। ਇਸ ਟੇਬਲ ਨੂੰ ਬਦਲਣ ਅਤੇ ਸੰਭਾਲਣ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਆ ਸਕਦੀਆਂ ਹਨ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;ਚੇਤਾਵਨੀ: &lt;/span&gt;ਇਸ ਟੇਬਲ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਕੁਝ ਅਜਿਹਾ ਹੈ ਜਿਸਨੂੰ ਸਾਡਾ ਪਾਰਸਰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਸਮਝਦਾ। ਇਸ ਟੇਬਲ ਨੂੰ ਬਦਲਣ ਅਤੇ ਸੰਭਾਲਣ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਆ ਸਕਦੀਆਂ ਹਨ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+24"/>
@@ -1711,19 +1721,19 @@ Do you want to apply the edited data to row=%1, column=%2?</source>
         <location line="+58"/>
         <source>Column &apos;%1&apos; has duplicate data.
 </source>
-        <translation>ਕਾਲਮ '%1' ਵਿੱਚ ਦੁਹਰਾਇਆ ਡੇਟਾ ਹੈ।
+        <translation>ਕਾਲਮ &apos;%1&apos; ਵਿੱਚ ਦੁਹਰਾਇਆ ਡੇਟਾ ਹੈ।
 </translation>
     </message>
     <message>
         <location line="+1"/>
         <source>This makes it impossible to enable the &apos;Unique&apos; flag. Please remove the duplicate data, which will allow the &apos;Unique&apos; flag to then be enabled.</source>
-        <translation>ਇਸ ਕਰਕੇ 'Unique' ਫਲੈਗ ਚਾਲੂ ਕਰਨਾ ਸੰਭਵ ਨਹੀਂ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਹਰਾਇਆ ਡੇਟਾ ਹਟਾਓ, ਤਾਂ ਜੋ 'Unique' ਫਲੈਗ ਚਾਲੂ ਕੀਤਾ ਜਾ ਸਕੇ।</translation>
+        <translation>ਇਸ ਕਰਕੇ &apos;Unique&apos; ਫਲੈਗ ਚਾਲੂ ਕਰਨਾ ਸੰਭਵ ਨਹੀਂ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਹਰਾਇਆ ਡੇਟਾ ਹਟਾਓ, ਤਾਂ ਜੋ &apos;Unique&apos; ਫਲੈਗ ਚਾਲੂ ਕੀਤਾ ਜਾ ਸਕੇ।</translation>
     </message>
     <message>
         <location line="+262"/>
         <source>Are you sure you want to delete the field &apos;%1&apos;?
 All data currently stored in this field will be lost.</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਖੇਤਰ '%1' ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਖੇਤਰ &apos;%1&apos; ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
 ਇਸ ਖੇਤਰ ਵਿੱਚ ਮੌਜੂਦਾ ਸਾਰਾ ਡੇਟਾ ਗੁਆਚ ਜਾਵੇਗਾ।</translation>
     </message>
     <message>
@@ -1800,12 +1810,12 @@ All data currently stored in this field will be lost.</source>
     <message>
         <location line="+25"/>
         <source>&quot;</source>
-        <translation>"</translation>
+        <translation>&quot;</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>&apos;</source>
-        <translation>'</translation>
+        <translation>&apos;</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -1841,7 +1851,7 @@ All data currently stored in this field will be lost.</source>
         <location line="+77"/>
         <location line="+105"/>
         <source>Error while writing the file &apos;%1&apos;: %2</source>
-        <translation>ਫਾਈਲ '%1' ਲਿਖਣ ਸਮੇਂ ਗਲਤੀ: %2</translation>
+        <translation>ਫਾਈਲ &apos;%1&apos; ਲਿਖਣ ਸਮੇਂ ਗਲਤੀ: %2</translation>
     </message>
     <message>
         <location line="-98"/>
@@ -2007,7 +2017,7 @@ All data currently stored in this field will be lost.</source>
 <context>
     <name>ExtendedTableWidget</name>
     <message>
-        <location filename="../ExtendedTableWidget.cpp" line="+283"/>
+        <location filename="../ExtendedTableWidget.cpp" line="+208"/>
         <source>Use as Exact Filter</source>
         <translation>ਪੱਕੇ ਫਿਲਟਰ ਵਜੋਂ ਵਰਤੋ</translation>
     </message>
@@ -2363,7 +2373,7 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
     <message>
         <location line="+7"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ, ਲੱਭਿਆ ਜਾਣ ਵਾਲਾ ਪੈਟਰਨ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href="https://en.wikibooks.org/wiki/Regular_Expressions"&gt;ਵਿਕੀਬੁੱਕਸ ਵਿੱਚ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ, ਲੱਭਿਆ ਜਾਣ ਵਾਲਾ ਪੈਟਰਨ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;ਵਿਕੀਬੁੱਕਸ ਵਿੱਚ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2373,7 +2383,7 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
     <message>
         <location line="+20"/>
         <source>Find the next occurrence from the cursor position and in the direction set by &quot;Search backwards&quot;</source>
-        <translation>ਕਰਸਰ ਦੀ ਥਾਂ ਤੋਂ ਅਤੇ "ਪਿੱਛੇ ਵੱਲ ਲੱਭੋ" ਦੁਆਰਾ ਸੈੱਟ ਕੀਤੀ ਦਿਸ਼ਾ ਵਿੱਚ ਅਗਲਾ ਮੇਲ ਲੱਭੋ</translation>
+        <translation>ਕਰਸਰ ਦੀ ਥਾਂ ਤੋਂ ਅਤੇ &quot;ਪਿੱਛੇ ਵੱਲ ਲੱਭੋ&quot; ਦੁਆਰਾ ਸੈੱਟ ਕੀਤੀ ਦਿਸ਼ਾ ਵਿੱਚ ਅਗਲਾ ਮੇਲ ਲੱਭੋ</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2550,12 +2560,12 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
     <message>
         <location line="+13"/>
         <source>&quot;</source>
-        <translation>"</translation>
+        <translation>&quot;</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>&apos;</source>
-        <translation>'</translation>
+        <translation>&apos;</translation>
     </message>
     <message>
         <location line="+52"/>
@@ -2691,12 +2701,12 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
     <message>
         <location line="+178"/>
         <source>There is already a table named &apos;%1&apos; and an import into an existing table is only possible if the number of columns match.</source>
-        <translation>'%1' ਨਾਂ ਦੀ ਟੇਬਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ ਅਤੇ ਮੌਜੂਦਾ ਟੇਬਲ ਵਿੱਚ ਇੰਪੋਰਟ ਤਾਂ ਹੀ ਸੰਭਵ ਹੈ ਜੇ ਕਾਲਮਾਂ ਦੀ ਗਿਣਤੀ ਮੇਲ ਖਾਂਦੀ ਹੋਵੇ।</translation>
+        <translation>&apos;%1&apos; ਨਾਂ ਦੀ ਟੇਬਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ ਅਤੇ ਮੌਜੂਦਾ ਟੇਬਲ ਵਿੱਚ ਇੰਪੋਰਟ ਤਾਂ ਹੀ ਸੰਭਵ ਹੈ ਜੇ ਕਾਲਮਾਂ ਦੀ ਗਿਣਤੀ ਮੇਲ ਖਾਂਦੀ ਹੋਵੇ।</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>There is already a table named &apos;%1&apos;. Do you want to import the data into it?</source>
-        <translation>'%1' ਨਾਂ ਦੀ ਟੇਬਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕੀ ਤੁਸੀਂ ਡਾਟਾ ਉਸ ਵਿੱਚ ਇੰਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>&apos;%1&apos; ਨਾਂ ਦੀ ਟੇਬਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕੀ ਤੁਸੀਂ ਡਾਟਾ ਉਸ ਵਿੱਚ ਇੰਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+34"/>
@@ -2731,7 +2741,7 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
     <message>
         <location line="+14"/>
         <source>Importing the file &apos;%1&apos; took %2ms. Of this %3ms were spent in the row function.</source>
-        <translation>ਫ਼ਾਈਲ '%1' ਇੰਪੋਰਟ ਕਰਨ ਵਿੱਚ %2ms ਲੱਗੇ। ਇਸ ਵਿੱਚੋਂ %3ms ਰੋ ਫੰਕਸ਼ਨ ਵਿੱਚ ਲੱਗੇ।</translation>
+        <translation>ਫ਼ਾਈਲ &apos;%1&apos; ਇੰਪੋਰਟ ਕਰਨ ਵਿੱਚ %2ms ਲੱਗੇ। ਇਸ ਵਿੱਚੋਂ %3ms ਰੋ ਫੰਕਸ਼ਨ ਵਿੱਚ ਲੱਗੇ।</translation>
     </message>
 </context>
 <context>
@@ -2754,7 +2764,7 @@ x~y	ਰੇਂਜ: x ਅਤੇ y ਦੇ ਵਿਚਕਾਰਲੇ ਮੁੱਲ
 You can drag SQL statements from an object row and drop them into other applications or into another instance of &apos;DB Browser for SQLite&apos;.
 </source>
         <translation>ਇਹ ਖੁੱਲ੍ਹੇ ਡਾਟਾਬੇਸ ਦੀ ਬਣਤਰ ਹੈ।
-ਤੁਸੀਂ ਕਿਸੇ ਆਬਜੈਕਟ ਕਤਾਰ ਤੋਂ SQL ਸਟੇਟਮੈਂਟਾਂ ਨੂੰ ਖਿੱਚ ਕੇ ਹੋਰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜਾਂ 'DB Browser for SQLite' ਦੇ ਕਿਸੇ ਹੋਰ ਇੰਸਟੈਂਸ ਵਿੱਚ ਛੱਡ ਸਕਦੇ ਹੋ।
+ਤੁਸੀਂ ਕਿਸੇ ਆਬਜੈਕਟ ਕਤਾਰ ਤੋਂ SQL ਸਟੇਟਮੈਂਟਾਂ ਨੂੰ ਖਿੱਚ ਕੇ ਹੋਰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਜਾਂ &apos;DB Browser for SQLite&apos; ਦੇ ਕਿਸੇ ਹੋਰ ਇੰਸਟੈਂਸ ਵਿੱਚ ਛੱਡ ਸਕਦੇ ਹੋ।
 </translation>
     </message>
     <message>
@@ -3141,7 +3151,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../MainWindow.cpp" line="+493"/>
+        <location filename="../MainWindow.cpp" line="+501"/>
         <source>Ctrl+F4</source>
         <translation>Ctrl+F4</translation>
     </message>
@@ -3301,7 +3311,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../MainWindow.cpp" line="+1258"/>
+        <location filename="../MainWindow.cpp" line="+1267"/>
         <source>Delete Table</source>
         <translation>ਟੇਬਲ ਮਿਟਾਓ</translation>
     </message>
@@ -3757,7 +3767,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
         <location line="+3"/>
         <location line="+3"/>
         <source>Use qualified names (e.g. &quot;Table&quot;.&quot;Field&quot;) when dragging the objects and dropping them into the editor </source>
-        <translation>ਆਬਜੈਕਟ ਖਿੱਚ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਛੱਡਣ ਵੇਲੇ ਯੋਗਤਾ-ਪ੍ਰਾਪਤ ਨਾਂ (ਜਿਵੇਂ "Table"."Field") ਵਰਤੋ </translation>
+        <translation>ਆਬਜੈਕਟ ਖਿੱਚ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਛੱਡਣ ਵੇਲੇ ਯੋਗਤਾ-ਪ੍ਰਾਪਤ ਨਾਂ (ਜਿਵੇਂ &quot;Table&quot;.&quot;Field&quot;) ਵਰਤੋ </translation>
     </message>
     <message>
         <location line="+8"/>
@@ -3768,7 +3778,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
         <location line="+3"/>
         <location line="+3"/>
         <source>Use escaped identifiers (e.g. &quot;Table1&quot;) when dragging the objects and dropping them into the editor </source>
-        <translation>ਆਬਜੈਕਟ ਖਿੱਚ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਛੱਡਣ ਵੇਲੇ escaped identifiers (ਜਿਵੇਂ "Table1") ਵਰਤੋ </translation>
+        <translation>ਆਬਜੈਕਟ ਖਿੱਚ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਛੱਡਣ ਵੇਲੇ escaped identifiers (ਜਿਵੇਂ &quot;Table1&quot;) ਵਰਤੋ </translation>
     </message>
     <message>
         <location line="+5"/>
@@ -3886,7 +3896,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     <message>
         <location line="+3"/>
         <source>Comment or uncomment the selected lines or the current line, when there is no selection. All the block is toggled according to the first line.</source>
-        <translation>ਚੁਣੀਆਂ ਹੋਈਆਂ ਲਾਈਨਾਂ ਨੂੰ, ਜਾਂ ਕੋਈ ਚੋਣ ਨਾ ਹੋਣ 'ਤੇ ਮੌਜੂਦਾ ਲਾਈਨ ਨੂੰ ਕਮੈਂਟ ਜਾਂ ਅਣਕਮੈਂਟ ਕਰੋ। ਪੂਰੇ ਬਲਾਕ ਨੂੰ ਪਹਿਲੀ ਲਾਈਨ ਦੇ ਅਨੁਸਾਰ ਟੌਗਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</translation>
+        <translation>ਚੁਣੀਆਂ ਹੋਈਆਂ ਲਾਈਨਾਂ ਨੂੰ, ਜਾਂ ਕੋਈ ਚੋਣ ਨਾ ਹੋਣ &apos;ਤੇ ਮੌਜੂਦਾ ਲਾਈਨ ਨੂੰ ਕਮੈਂਟ ਜਾਂ ਅਣਕਮੈਂਟ ਕਰੋ। ਪੂਰੇ ਬਲਾਕ ਨੂੰ ਪਹਿਲੀ ਲਾਈਨ ਦੇ ਅਨੁਸਾਰ ਟੌਗਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3955,7 +3965,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../MainWindow.cpp" line="-1257"/>
+        <location filename="../MainWindow.cpp" line="-1266"/>
         <source>Ctrl+Shift+W</source>
         <translation>Ctrl+Shift+W</translation>
     </message>
@@ -4018,12 +4028,12 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="-305"/>
-        <location line="+3734"/>
+        <location line="+3800"/>
         <source>Ctrl+W</source>
         <translation>Ctrl+W</translation>
     </message>
     <message>
-        <location line="-3726"/>
+        <location line="-3792"/>
         <source>Ctrl+Tab</source>
         <translation>Ctrl+Tab</translation>
     </message>
@@ -4035,7 +4045,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     <message>
         <location line="+23"/>
         <source>Automatically load the last opened DB file at startup</source>
-        <translation>ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਆਖ਼ਰੀ ਵਾਰ ਖੋਲ੍ਹੀ ਗਈ DB ਫ਼ਾਈਲ ਆਪਣੇ-ਆਪ ਲੋਡ ਕਰੋ</translation>
+        <translation>ਸ਼ੁਰੂ ਹੋਣ &apos;ਤੇ ਆਖ਼ਰੀ ਵਾਰ ਖੋਲ੍ਹੀ ਗਈ DB ਫ਼ਾਈਲ ਆਪਣੇ-ਆਪ ਲੋਡ ਕਰੋ</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -4050,7 +4060,7 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     <message>
         <location line="+1"/>
         <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
-        <translation>ਡਰੈਗ &amp;&amp; ਡਰਾਪ ਅਤੇ ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਾਰਵਾਈਆਂ ਲਈ ਵਿਕਲਪ।</translation>
+        <translation>ਡਰੈਗ &amp;&amp; ਡਰਾਪ ਅਤੇ ਕਲਿੱਪਬੋਰਡ &apos;ਤੇ ਕਾਪੀ ਕਾਰਵਾਈਆਂ ਲਈ ਵਿਕਲਪ।</translation>
     </message>
     <message>
         <location line="+42"/>
@@ -4159,12 +4169,12 @@ You can drag SQL statements from the Schema column and drop them into the SQL ed
     </message>
     <message>
         <location line="+33"/>
-        <location line="+2868"/>
+        <location line="+2926"/>
         <source>Choose a database file</source>
         <translation>ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location line="-2802"/>
+        <location line="-2857"/>
         <source>Could not open database file.
 Reason: %1</source>
         <translation>ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਨਹੀਂ ਖੋਲ੍ਹੀ ਜਾ ਸਕੀ।
@@ -4172,13 +4182,13 @@ Reason: %1</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+1017"/>
-        <location line="+1598"/>
+        <location line="+1021"/>
+        <location line="+1637"/>
         <source>Choose a filename to save under</source>
         <translation>ਸੰਭਾਲਣ ਲਈ ਫ਼ਾਈਲ ਦਾ ਨਾਂ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location line="-2590"/>
+        <location line="-2633"/>
         <source>In-Memory database</source>
         <translation>In-Memory ਡਾਟਾਬੇਸ</translation>
     </message>
@@ -4200,29 +4210,29 @@ Reason: %1</source>
     <message>
         <location line="+96"/>
         <source>Do you want to save the changes made to the project file &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+84"/>
         <source>Are you sure you want to delete the table &apos;%1&apos;?
 All data associated with the table will be lost.</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟੇਬਲ '%1' ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟੇਬਲ &apos;%1&apos; ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
 ਇਸ ਟੇਬਲ ਨਾਲ ਜੁੜਿਆ ਸਾਰਾ ਡਾਟਾ ਗੁਆਚ ਜਾਵੇਗਾ।</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Are you sure you want to delete the view &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਵਿਊ '%1' ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਵਿਊ &apos;%1&apos; ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Are you sure you want to delete the trigger &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟ੍ਰਿਗਰ '%1' ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟ੍ਰਿਗਰ &apos;%1&apos; ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Are you sure you want to delete the index &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ index '%1' ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ index &apos;%1&apos; ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -4266,7 +4276,7 @@ Are you sure you want to save the database?</source>
     <message>
         <location line="+3"/>
         <source>This table did not pass a foreign-key check.&lt;br/&gt;You should run &apos;Tools | Foreign-Key Check&apos; and fix the reported issues.</source>
-        <translation>ਇਹ ਟੇਬਲ foreign-key ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਹੀਂ ਹੋਇਆ।&lt;br/&gt;ਤੁਹਾਨੂੰ 'Tools | Foreign-Key Check' ਚਲਾ ਕੇ ਦੱਸੀਆਂ ਗਈਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰਨੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।</translation>
+        <translation>ਇਹ ਟੇਬਲ foreign-key ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਹੀਂ ਹੋਇਆ।&lt;br/&gt;ਤੁਹਾਨੂੰ &apos;Tools | Foreign-Key Check&apos; ਚਲਾ ਕੇ ਦੱਸੀਆਂ ਗਈਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰਨੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।</translation>
     </message>
     <message>
         <location line="+24"/>
@@ -4287,28 +4297,28 @@ Are you sure you want to save the database?</source>
         <location line="+49"/>
         <source>-- EXECUTING SELECTION IN &apos;%1&apos;
 --</source>
-        <translation>-- '%1' ਵਿੱਚ ਚੋਣ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ
+        <translation>-- &apos;%1&apos; ਵਿੱਚ ਚੋਣ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ
 --</translation>
     </message>
     <message>
         <location line="+25"/>
         <source>-- EXECUTING LINE IN &apos;%1&apos;
 --</source>
-        <translation>-- '%1' ਵਿੱਚ ਲਾਈਨ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ
+        <translation>-- &apos;%1&apos; ਵਿੱਚ ਲਾਈਨ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ
 --</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>-- EXECUTING ALL IN &apos;%1&apos;
 --</source>
-        <translation>-- '%1' ਵਿੱਚ ਸਭ ਕੁਝ ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ
+        <translation>-- &apos;%1&apos; ਵਿੱਚ ਸਭ ਕੁਝ ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ
 --</translation>
     </message>
     <message>
         <location line="+61"/>
         <location line="+4"/>
         <source>At line %1:</source>
-        <translation>ਲਾਈਨ %1 'ਤੇ:</translation>
+        <translation>ਲਾਈਨ %1 &apos;ਤੇ:</translation>
     </message>
     <message>
         <location line="-4"/>
@@ -4359,7 +4369,7 @@ Are you sure?</source>
     <message>
         <location line="+9"/>
         <source>Are you sure you want to undo all changes made to the database file &apos;%1&apos; since the last save?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਪਿਛਲੀ ਵਾਰ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ ਵਾਪਸ ਲੈਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਪਿਛਲੀ ਵਾਰ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ ਵਾਪਸ ਲੈਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+38"/>
@@ -4374,12 +4384,12 @@ If you answer no we will attempt to import the data in the SQL file to the curre
 ਜੇ ਤੁਸੀਂ ਨਹੀਂ ਚੁਣਦੇ ਤਾਂ ਅਸੀਂ SQL ਫ਼ਾਈਲ ਦਾ ਡਾਟਾ ਮੌਜੂਦਾ ਡਾਟਾਬੇਸ ਵਿੱਚ ਇੰਪੋਰਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੇ।</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+18"/>
         <source>File %1 already exists. Please choose a different name.</source>
         <translation>ਫ਼ਾਈਲ %1 ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਨਾਂ ਚੁਣੋ।</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+26"/>
         <source>Error importing data: %1</source>
         <translation>ਡਾਟਾ ਇੰਪੋਰਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: %1</translation>
     </message>
@@ -4431,25 +4441,59 @@ If you answer no we will attempt to import the data in the SQL file to the curre
     <message>
         <location line="+51"/>
         <source>Opened &apos;%1&apos; in read-only mode from recent file list</source>
-        <translation>ਹਾਲੀਆ ਫ਼ਾਈਲ ਸੂਚੀ ਵਿੱਚੋਂ '%1' ਨੂੰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਮੋਡ ਵਿੱਚ ਖੋਲ੍ਹਿਆ ਗਿਆ</translation>
+        <translation>ਹਾਲੀਆ ਫ਼ਾਈਲ ਸੂਚੀ ਵਿੱਚੋਂ &apos;%1&apos; ਨੂੰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਮੋਡ ਵਿੱਚ ਖੋਲ੍ਹਿਆ ਗਿਆ</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Opened &apos;%1&apos; from recent file list</source>
-        <translation>ਹਾਲੀਆ ਫ਼ਾਈਲ ਸੂਚੀ ਵਿੱਚੋਂ '%1' ਖੋਲ੍ਹਿਆ ਗਿਆ</translation>
+        <translation>ਹਾਲੀਆ ਫ਼ਾਈਲ ਸੂਚੀ ਵਿੱਚੋਂ &apos;%1&apos; ਖੋਲ੍ਹਿਆ ਗਿਆ</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+28"/>
+        <location line="+2192"/>
+        <source>Recent Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-2174"/>
         <source>&amp;%1 %2%3</source>
         <translation>&amp;%1 %2%3</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../WindowsJumpList.cpp" line="+67"/>
+        <location line="+16"/>
         <source> (read only)</source>
         <translation> (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+80"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>To open it, change its journal mode inside WSL first, for example by running:
+sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Don&apos;t open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+35"/>
         <source>Open Database or Project</source>
         <translation>ਡਾਟਾਬੇਸ ਜਾਂ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ</translation>
     </message>
@@ -4468,8 +4512,8 @@ If you answer no we will attempt to import the data in the SQL file to the curre
         <source>Select the action to apply to the dropped file(s). &lt;br/&gt;Note: only &apos;Import&apos; will process more than one file.</source>
         <comment>Note for translation: Although there is no %n in the original, you can use the numerus-form to adjust &apos;files(s)&apos; and remove the note when n = 1. Including %n in the translation will also work.</comment>
         <translation>
-            <numerusform>ਡਰਾਪ ਕੀਤੀ ਗਈ ਫ਼ਾਈਲ 'ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੁਣੋ। &lt;br/&gt;ਨੋਟ: ਸਿਰਫ਼ 'Import' ਹੀ ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰੇਗਾ।</numerusform>
-            <numerusform>ਡਰਾਪ ਕੀਤੀਆਂ ਗਈਆਂ ਫ਼ਾਈਲਾਂ 'ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੁਣੋ। &lt;br/&gt;ਨੋਟ: ਸਿਰਫ਼ 'Import' ਹੀ ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰੇਗਾ।</numerusform>
+            <numerusform>ਡਰਾਪ ਕੀਤੀ ਗਈ ਫ਼ਾਈਲ &apos;ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੁਣੋ। &lt;br/&gt;ਨੋਟ: ਸਿਰਫ਼ &apos;Import&apos; ਹੀ ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰੇਗਾ।</numerusform>
+            <numerusform>ਡਰਾਪ ਕੀਤੀਆਂ ਗਈਆਂ ਫ਼ਾਈਲਾਂ &apos;ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੁਣੋ। &lt;br/&gt;ਨੋਟ: ਸਿਰਫ਼ &apos;Import&apos; ਹੀ ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ ਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰੇਗਾ।</numerusform>
         </translation>
     </message>
     <message>
@@ -4487,7 +4531,7 @@ Are you sure?</source>
     <message>
         <location line="+1"/>
         <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ ਇਸ SQL ਟੈਬ ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ ਇਸ SQL ਟੈਬ ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -4497,7 +4541,7 @@ Are you sure?</source>
     <message>
         <location line="+1"/>
         <source>Do you want to save the changes made to SQL tabs in the project file &apos;%1&apos;?</source>
-        <translation>ਕੀ ਤੁਸੀਂ SQL ਟੈਬਾਂ ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਕੀ ਤੁਸੀਂ SQL ਟੈਬਾਂ ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -4507,7 +4551,7 @@ Are you sure?</source>
     <message>
         <location line="+23"/>
         <source>The statements in the tab &apos;%1&apos; are still executing. Closing the tab will stop the execution. This might leave the database in an inconsistent state. Are you sure you want to close the tab?</source>
-        <translation>ਟੈਬ '%1' ਵਿਚਲੀਆਂ ਸਟੇਟਮੈਂਟਾਂ ਅਜੇ ਵੀ ਚੱਲ ਰਹੀਆਂ ਹਨ। ਟੈਬ ਬੰਦ ਕਰਨ ਨਾਲ ਉਹਨਾਂ ਦਾ ਚੱਲਣਾ ਰੁਕ ਜਾਵੇਗਾ। ਇਸ ਨਾਲ ਡਾਟਾਬੇਸ ਅਸੰਗਤ ਹਾਲਤ ਵਿੱਚ ਰਹਿ ਸਕਦਾ ਹੈ। ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟੈਬ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
+        <translation>ਟੈਬ &apos;%1&apos; ਵਿਚਲੀਆਂ ਸਟੇਟਮੈਂਟਾਂ ਅਜੇ ਵੀ ਚੱਲ ਰਹੀਆਂ ਹਨ। ਟੈਬ ਬੰਦ ਕਰਨ ਨਾਲ ਉਹਨਾਂ ਦਾ ਚੱਲਣਾ ਰੁਕ ਜਾਵੇਗਾ। ਇਸ ਨਾਲ ਡਾਟਾਬੇਸ ਅਸੰਗਤ ਹਾਲਤ ਵਿੱਚ ਰਹਿ ਸਕਦਾ ਹੈ। ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਟੈਬ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location line="+119"/>
@@ -4545,20 +4589,21 @@ Are you sure?</source>
         <translation>ਰਿਸੋਰਸ ਫ਼ਾਈਲ ਨਹੀਂ ਲੱਭੀ: %1</translation>
     </message>
     <message>
-        <location line="+120"/>
-        <location line="+417"/>
+        <location line="-559"/>
+        <location line="+679"/>
+        <location line="+409"/>
         <source>Don&apos;t show again</source>
         <translation>ਮੁੜ ਨਾ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location line="-414"/>
+        <location line="-406"/>
         <source>New version available.</source>
         <translation>ਨਵਾਂ ਵਰਜਨ ਉਪਲਬਧ ਹੈ।</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>A new DB Browser for SQLite version is available (%1.%2.%3).&lt;br/&gt;&lt;br/&gt;Please download at &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt;.</source>
-        <translation>DB Browser for SQLite ਦਾ ਨਵਾਂ ਵਰਜਨ ਉਪਲਬਧ ਹੈ (%1.%2.%3)।&lt;br/&gt;&lt;br/&gt;ਕਿਰਪਾ ਕਰਕੇ &lt;a href='%4'&gt;%4&lt;/a&gt; ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ।</translation>
+        <translation>DB Browser for SQLite ਦਾ ਨਵਾਂ ਵਰਜਨ ਉਪਲਬਧ ਹੈ (%1.%2.%3)।&lt;br/&gt;&lt;br/&gt;ਕਿਰਪਾ ਕਰਕੇ &lt;a href=&apos;%4&apos;&gt;%4&lt;/a&gt; ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ।</translation>
     </message>
     <message>
         <location line="+17"/>
@@ -4566,7 +4611,7 @@ Are you sure?</source>
         <translation>ਤੁਸੀਂ ਨਵੀਨਤਮ ਵਰਜਨ ਵਰਤ ਰਹੇ ਹੋ।</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+210"/>
         <source>Choose a project file to open</source>
         <translation>ਖੋਲ੍ਹਣ ਲਈ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਚੁਣੋ</translation>
     </message>
@@ -4578,7 +4623,7 @@ Are you sure?</source>
     <message>
         <location line="+46"/>
         <source>DB file &apos;%1&apos; could not be opened</source>
-        <translation>DB ਫ਼ਾਈਲ '%1' ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ</translation>
+        <translation>DB ਫ਼ਾਈਲ &apos;%1&apos; ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ</translation>
     </message>
     <message>
         <location line="+135"/>
@@ -4588,27 +4633,39 @@ Are you sure?</source>
     <message>
         <location line="+19"/>
         <source>Table &apos;%1&apos; not found; settings ignored</source>
-        <translation>ਟੇਬਲ '%1' ਨਹੀਂ ਲੱਭਿਆ; ਸੈਟਿੰਗਾਂ ਅਣਡਿੱਠੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ</translation>
+        <translation>ਟੇਬਲ &apos;%1&apos; ਨਹੀਂ ਲੱਭਿਆ; ਸੈਟਿੰਗਾਂ ਅਣਡਿੱਠੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location line="+213"/>
         <source>Could not open project file for writing.
 Reason: %1</source>
         <translation>ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਲਿਖਣ ਲਈ ਨਹੀਂ ਖੋਲ੍ਹੀ ਜਾ ਸਕੀ।
 ਕਾਰਨ: %1</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+117"/>
         <source>-- Reference to file &quot;%1&quot; (not supported by this version) --</source>
-        <translation>-- ਫ਼ਾਈਲ "%1" ਦਾ ਹਵਾਲਾ (ਇਸ ਵਰਜਨ ਵੱਲੋਂ ਸਮਰਥਿਤ ਨਹੀਂ) --</translation>
+        <translation>-- ਫ਼ਾਈਲ &quot;%1&quot; ਦਾ ਹਵਾਲਾ (ਇਸ ਵਰਜਨ ਵੱਲੋਂ ਸਮਰਥਿਤ ਨਹੀਂ) --</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Failed to save project file &apos;%1&apos;!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+16"/>
         <source>Project saved to file &apos;%1&apos;</source>
-        <translation>ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ '%1' ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ</translation>
+        <translation>ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ &apos;%1&apos; ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+43"/>
+        <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
+
+To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+167"/>
         <source>Yes. Don&apos;t ask again</source>
         <translation>ਹਾਂ। ਮੁੜ ਨਾ ਪੁੱਛੋ</translation>
     </message>
@@ -4622,7 +4679,7 @@ Reason: %1</source>
         <source>A table in this database requires a special collation function &apos;%1&apos; that this application can&apos;t provide without further knowledge.
 If you choose to proceed, be aware bad things can happen to your database.
 Create a backup!</source>
-        <translation>ਇਸ ਡਾਟਾਬੇਸ ਦੇ ਇੱਕ ਟੇਬਲ ਨੂੰ ਇੱਕ ਖ਼ਾਸ collation ਫੰਕਸ਼ਨ '%1' ਦੀ ਲੋੜ ਹੈ ਜੋ ਇਹ ਐਪਲੀਕੇਸ਼ਨ ਹੋਰ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਮੁਹੱਈਆ ਨਹੀਂ ਕਰ ਸਕਦੀ।
+        <translation>ਇਸ ਡਾਟਾਬੇਸ ਦੇ ਇੱਕ ਟੇਬਲ ਨੂੰ ਇੱਕ ਖ਼ਾਸ collation ਫੰਕਸ਼ਨ &apos;%1&apos; ਦੀ ਲੋੜ ਹੈ ਜੋ ਇਹ ਐਪਲੀਕੇਸ਼ਨ ਹੋਰ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਮੁਹੱਈਆ ਨਹੀਂ ਕਰ ਸਕਦੀ।
 ਜੇ ਤੁਸੀਂ ਅੱਗੇ ਵਧਣ ਦੀ ਚੋਣ ਕਰਦੇ ਹੋ, ਤਾਂ ਧਿਆਨ ਰੱਖੋ ਕਿ ਤੁਹਾਡੇ ਡਾਟਾਬੇਸ ਨਾਲ ਬੁਰਾ ਹੋ ਸਕਦਾ ਹੈ।
 ਬੈਕਅੱਪ ਬਣਾਓ!</translation>
     </message>
@@ -4634,7 +4691,7 @@ Create a backup!</source>
     <message>
         <location line="+8"/>
         <source>Set a new name for the SQL tab. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
-        <translation>SQL ਟੈਬ ਲਈ ਨਵਾਂ ਨਾਂ ਸੈੱਟ ਕਰੋ। ਅਗਲੇ ਅੱਖਰ ਨੂੰ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਜੋਂ ਵਰਤਣ ਲਈ '&amp;&amp;' ਅੱਖਰ ਵਰਤੋ।</translation>
+        <translation>SQL ਟੈਬ ਲਈ ਨਵਾਂ ਨਾਂ ਸੈੱਟ ਕਰੋ। ਅਗਲੇ ਅੱਖਰ ਨੂੰ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਜੋਂ ਵਰਤਣ ਲਈ &apos;&amp;&amp;&apos; ਅੱਖਰ ਵਰਤੋ।</translation>
     </message>
     <message>
         <location line="+54"/>
@@ -4694,12 +4751,12 @@ Create a backup!</source>
     <message>
         <location line="+19"/>
         <source>Opening &apos;%1&apos;...</source>
-        <translation>'%1' ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ...</translation>
+        <translation>&apos;%1&apos; ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ...</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>There was an error opening &apos;%1&apos;...</source>
-        <translation>'%1' ਖੋਲ੍ਹਣ ਵਿੱਚ ਗਲਤੀ ਆਈ...</translation>
+        <translation>&apos;%1&apos; ਖੋਲ੍ਹਣ ਵਿੱਚ ਗਲਤੀ ਆਈ...</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -4730,7 +4787,7 @@ Create a backup!</source>
     <message>
         <location line="+28"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This pane shows the list of columns of the currently browsed table or the just executed query. You can select the columns that you want to be used as X or Y axis for the plot pane below. The table shows detected axis type that will affect the resulting plot. For the Y axis you can only select numeric columns, but for the X axis you will be able to select:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Date/Time&lt;/span&gt;: strings with format &amp;quot;yyyy-MM-dd hh:mm:ss&amp;quot; or &amp;quot;yyyy-MM-ddThh:mm:ss&amp;quot;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Date&lt;/span&gt;: strings with format &amp;quot;yyyy-MM-dd&amp;quot;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Time&lt;/span&gt;: strings with format &amp;quot;hh:mm:ss&amp;quot;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Label&lt;/span&gt;: other string formats. Selecting this column as X axis will produce a Bars plot with the column values as labels for the bars&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Numeric&lt;/span&gt;: integer or real values&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Double-clicking the Y cells you can change the used color for that graph.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਪੈਨ ਇਸ ਵੇਲੇ ਬ੍ਰਾਊਜ਼ ਕੀਤੇ ਜਾ ਰਹੇ ਟੇਬਲ ਜਾਂ ਹੁਣੇ ਚਲਾਈ ਗਈ query ਦੇ ਕਾਲਮਾਂ ਦੀ ਸੂਚੀ ਵਿਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਉਹ ਕਾਲਮ ਚੁਣ ਸਕਦੇ ਹੋ ਜੋ ਤੁਸੀਂ ਹੇਠਲੇ ਪਲਾਟ ਪੈਨ ਲਈ X ਜਾਂ Y ਧੁਰੇ ਵਜੋਂ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ। ਟੇਬਲ ਪਤਾ ਲੱਗੀ ਧੁਰੇ ਦੀ ਕਿਸਮ ਵਿਖਾਉਂਦਾ ਹੈ ਜੋ ਨਤੀਜੇ ਵਜੋਂ ਬਣਨ ਵਾਲੇ ਪਲਾਟ ਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰੇਗੀ। Y ਧੁਰੇ ਲਈ ਤੁਸੀਂ ਸਿਰਫ਼ ਸੰਖਿਆਤਮਕ ਕਾਲਮ ਚੁਣ ਸਕਦੇ ਹੋ, ਪਰ X ਧੁਰੇ ਲਈ ਤੁਸੀਂ ਇਹ ਚੁਣ ਸਕੋਗੇ:&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;ਮਿਤੀ/ਸਮਾਂ&lt;/span&gt;: &amp;quot;yyyy-MM-dd hh:mm:ss&amp;quot; ਜਾਂ &amp;quot;yyyy-MM-ddThh:mm:ss&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;ਮਿਤੀ&lt;/span&gt;: &amp;quot;yyyy-MM-dd&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;ਸਮਾਂ&lt;/span&gt;: &amp;quot;hh:mm:ss&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;ਲੇਬਲ&lt;/span&gt;: ਹੋਰ ਸਟ੍ਰਿੰਗ ਫਾਰਮੈਟ। ਇਸ ਕਾਲਮ ਨੂੰ X ਧੁਰੇ ਵਜੋਂ ਚੁਣਨ ਨਾਲ ਬਾਰ ਪਲਾਟ ਬਣੇਗਾ ਜਿਸ ਵਿੱਚ ਕਾਲਮ ਦੇ ਮੁੱਲ ਬਾਰਾਂ ਦੇ ਲੇਬਲ ਹੋਣਗੇ&lt;/li&gt;&lt;li style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;ਸੰਖਿਆਤਮਕ&lt;/span&gt;: integer ਜਾਂ real ਮੁੱਲ&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Y ਸੈੱਲਾਂ ਉੱਤੇ ਡਬਲ-ਕਲਿੱਕ ਕਰਕੇ ਤੁਸੀਂ ਉਸ ਗ੍ਰਾਫ਼ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਰੰਗ ਬਦਲ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਪੈਨ ਇਸ ਵੇਲੇ ਬ੍ਰਾਊਜ਼ ਕੀਤੇ ਜਾ ਰਹੇ ਟੇਬਲ ਜਾਂ ਹੁਣੇ ਚਲਾਈ ਗਈ query ਦੇ ਕਾਲਮਾਂ ਦੀ ਸੂਚੀ ਵਿਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਉਹ ਕਾਲਮ ਚੁਣ ਸਕਦੇ ਹੋ ਜੋ ਤੁਸੀਂ ਹੇਠਲੇ ਪਲਾਟ ਪੈਨ ਲਈ X ਜਾਂ Y ਧੁਰੇ ਵਜੋਂ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ। ਟੇਬਲ ਪਤਾ ਲੱਗੀ ਧੁਰੇ ਦੀ ਕਿਸਮ ਵਿਖਾਉਂਦਾ ਹੈ ਜੋ ਨਤੀਜੇ ਵਜੋਂ ਬਣਨ ਵਾਲੇ ਪਲਾਟ ਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰੇਗੀ। Y ਧੁਰੇ ਲਈ ਤੁਸੀਂ ਸਿਰਫ਼ ਸੰਖਿਆਤਮਕ ਕਾਲਮ ਚੁਣ ਸਕਦੇ ਹੋ, ਪਰ X ਧੁਰੇ ਲਈ ਤੁਸੀਂ ਇਹ ਚੁਣ ਸਕੋਗੇ:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਮਿਤੀ/ਸਮਾਂ&lt;/span&gt;: &amp;quot;yyyy-MM-dd hh:mm:ss&amp;quot; ਜਾਂ &amp;quot;yyyy-MM-ddThh:mm:ss&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਮਿਤੀ&lt;/span&gt;: &amp;quot;yyyy-MM-dd&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਸਮਾਂ&lt;/span&gt;: &amp;quot;hh:mm:ss&amp;quot; ਫਾਰਮੈਟ ਵਾਲੀਆਂ ਸਟ੍ਰਿੰਗਾਂ&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਲੇਬਲ&lt;/span&gt;: ਹੋਰ ਸਟ੍ਰਿੰਗ ਫਾਰਮੈਟ। ਇਸ ਕਾਲਮ ਨੂੰ X ਧੁਰੇ ਵਜੋਂ ਚੁਣਨ ਨਾਲ ਬਾਰ ਪਲਾਟ ਬਣੇਗਾ ਜਿਸ ਵਿੱਚ ਕਾਲਮ ਦੇ ਮੁੱਲ ਬਾਰਾਂ ਦੇ ਲੇਬਲ ਹੋਣਗੇ&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਸੰਖਿਆਤਮਕ&lt;/span&gt;: integer ਜਾਂ real ਮੁੱਲ&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Y ਸੈੱਲਾਂ ਉੱਤੇ ਡਬਲ-ਕਲਿੱਕ ਕਰਕੇ ਤੁਸੀਂ ਉਸ ਗ੍ਰਾਫ਼ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਰੰਗ ਬਦਲ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -5614,7 +5671,7 @@ Can be set to 0 for disabling completion.</source>
     <message>
         <location line="+7"/>
         <source>&quot;Double quotes&quot; - Standard SQL (recommended)</source>
-        <translation>"Double quotes" - ਮਿਆਰੀ SQL (ਸਿਫ਼ਾਰਸ਼ੀ)</translation>
+        <translation>&quot;Double quotes&quot; - ਮਿਆਰੀ SQL (ਸਿਫ਼ਾਰਸ਼ੀ)</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -5709,7 +5766,7 @@ Can be set to 0 for disabling completion.</source>
     <message>
         <location line="+7"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite provides an SQL function for loading extensions from a shared library file. Activate this if you want to use the &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; function from SQL code.&lt;/p&gt;&lt;p&gt;For security reasons, extension loading is turned off by default and must be enabled through this setting. You can always load extensions through the GUI, even though this option is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite ਸਾਂਝੀ ਲਾਇਬ੍ਰੇਰੀ ਫ਼ਾਈਲ ਤੋਂ ਐਕਸਟੈਂਸ਼ਨਾਂ ਲੋਡ ਕਰਨ ਲਈ ਇੱਕ SQL ਫੰਕਸ਼ਨ ਦਿੰਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ SQL ਕੋਡ ਤੋਂ &lt;span style=" font-style:italic;"&gt;load_extension()&lt;/span&gt; ਫੰਕਸ਼ਨ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।&lt;/p&gt;&lt;p&gt;ਸੁਰੱਖਿਆ ਕਾਰਨਾਂ ਕਰਕੇ, ਐਕਸਟੈਂਸ਼ਨ ਲੋਡ ਕਰਨਾ ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇਸ ਸੈਟਿੰਗ ਰਾਹੀਂ ਚਾਲੂ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। ਇਹ ਵਿਕਲਪ ਬੰਦ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਤੁਸੀਂ ਹਮੇਸ਼ਾ GUI ਰਾਹੀਂ ਐਕਸਟੈਂਸ਼ਨਾਂ ਲੋਡ ਕਰ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SQLite ਸਾਂਝੀ ਲਾਇਬ੍ਰੇਰੀ ਫ਼ਾਈਲ ਤੋਂ ਐਕਸਟੈਂਸ਼ਨਾਂ ਲੋਡ ਕਰਨ ਲਈ ਇੱਕ SQL ਫੰਕਸ਼ਨ ਦਿੰਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ SQL ਕੋਡ ਤੋਂ &lt;span style=&quot; font-style:italic;&quot;&gt;load_extension()&lt;/span&gt; ਫੰਕਸ਼ਨ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।&lt;/p&gt;&lt;p&gt;ਸੁਰੱਖਿਆ ਕਾਰਨਾਂ ਕਰਕੇ, ਐਕਸਟੈਂਸ਼ਨ ਲੋਡ ਕਰਨਾ ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇਸ ਸੈਟਿੰਗ ਰਾਹੀਂ ਚਾਲੂ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। ਇਹ ਵਿਕਲਪ ਬੰਦ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਤੁਸੀਂ ਹਮੇਸ਼ਾ GUI ਰਾਹੀਂ ਐਕਸਟੈਂਸ਼ਨਾਂ ਲੋਡ ਕਰ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -5871,7 +5928,7 @@ Please check again.</source>
         <translation>ਜਸਟੀਫ਼ਾਈ</translation>
     </message>
     <message>
-        <location filename="../FileDialog.cpp" line="+82"/>
+        <location filename="../FileDialog.cpp" line="+87"/>
         <source>All files (*)</source>
         <translation>ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ (*)</translation>
     </message>
@@ -5983,7 +6040,7 @@ Please check again.</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../Settings.cpp" line="+279"/>
+        <location filename="../Settings.cpp" line="+283"/>
         <source>SQLite database files (*.db *.sqlite *.sqlite3 *.db3)</source>
         <translation>SQLite ਡਾਟਾਬੇਸ ਫ਼ਾਈਲਾਂ (*.db *.sqlite *.sqlite3 *.db3)</translation>
     </message>
@@ -6016,7 +6073,7 @@ Please check again.</source>
         <translation>ਕਿਊਰੀ ਸਫਲਤਾਪੂਰਵਕ ਚੱਲੀ। %1ms ਲੱਗੇ%2</translation>
     </message>
     <message>
-        <location line="+88"/>
+        <location line="+90"/>
         <source>executing query</source>
         <translation>ਕਿਊਰੀ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ</translation>
     </message>
@@ -6109,7 +6166,7 @@ Please check again.</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਜਦੋਂ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ ਲੱਭਣ ਵਾਲਾ ਪੈਟਰਨ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href="https://en.wikibooks.org/wiki/Regular_Expressions"&gt;Wikibooks ਵਿੱਚ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਜਦੋਂ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ ਲੱਭਣ ਵਾਲਾ ਪੈਟਰਨ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Wikibooks ਵਿੱਚ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -6125,7 +6182,7 @@ Please check again.</source>
     <message>
         <location line="+45"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Results of the last executed statements.&lt;/p&gt;&lt;p&gt;You may want to collapse this panel and use the &lt;span style=&quot; font-style:italic;&quot;&gt;SQL Log&lt;/span&gt; dock with &lt;span style=&quot; font-style:italic;&quot;&gt;User&lt;/span&gt; selection instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਆਖਰੀ ਚਲਾਈਆਂ ਸਟੇਟਮੈਂਟਾਂ ਦੇ ਨਤੀਜੇ।&lt;/p&gt;&lt;p&gt;ਤੁਸੀਂ ਇਸ ਪੈਨਲ ਨੂੰ ਸਮੇਟ ਕੇ ਇਸਦੀ ਥਾਂ &lt;span style=" font-style:italic;"&gt;ਵਰਤੋਂਕਾਰ&lt;/span&gt; ਚੋਣ ਨਾਲ &lt;span style=" font-style:italic;"&gt;SQL ਲੌਗ&lt;/span&gt; ਡੌਕ ਵਰਤਣਾ ਚਾਹ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਆਖਰੀ ਚਲਾਈਆਂ ਸਟੇਟਮੈਂਟਾਂ ਦੇ ਨਤੀਜੇ।&lt;/p&gt;&lt;p&gt;ਤੁਸੀਂ ਇਸ ਪੈਨਲ ਨੂੰ ਸਮੇਟ ਕੇ ਇਸਦੀ ਥਾਂ &lt;span style=&quot; font-style:italic;&quot;&gt;ਵਰਤੋਂਕਾਰ&lt;/span&gt; ਚੋਣ ਨਾਲ &lt;span style=&quot; font-style:italic;&quot;&gt;SQL ਲੌਗ&lt;/span&gt; ਡੌਕ ਵਰਤਣਾ ਚਾਹ ਸਕਦੇ ਹੋ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -6150,7 +6207,7 @@ Please check again.</source>
     <message>
         <location line="+214"/>
         <source>Couldn&apos;t read file &quot;%1&quot;: %2.</source>
-        <translation>ਫ਼ਾਈਲ "%1" ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ: %2।</translation>
+        <translation>ਫ਼ਾਈਲ &quot;%1&quot; ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ: %2।</translation>
     </message>
     <message>
         <location line="+30"/>
@@ -6166,17 +6223,17 @@ Please check again.</source>
     <message>
         <location line="+6"/>
         <source>The file &quot;%1&quot; was modified by another program. Do you want to reload it?%2</source>
-        <translation>ਫ਼ਾਈਲ "%1" ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਬਦਲਿਆ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸਨੂੰ ਮੁੜ-ਲੋਡ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?%2</translation>
+        <translation>ਫ਼ਾਈਲ &quot;%1&quot; ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਬਦਲਿਆ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸਨੂੰ ਮੁੜ-ਲੋਡ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?%2</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Answer &quot;Yes to All&quot; to reload the file on any external update without further prompting.</source>
-        <translation>ਹਰ ਬਾਹਰੀ ਅੱਪਡੇਟ ਉੱਤੇ ਬਿਨਾਂ ਪੁੱਛੇ ਫ਼ਾਈਲ ਮੁੜ-ਲੋਡ ਕਰਨ ਲਈ "Yes to All" ਚੁਣੋ।</translation>
+        <translation>ਹਰ ਬਾਹਰੀ ਅੱਪਡੇਟ ਉੱਤੇ ਬਿਨਾਂ ਪੁੱਛੇ ਫ਼ਾਈਲ ਮੁੜ-ਲੋਡ ਕਰਨ ਲਈ &quot;Yes to All&quot; ਚੁਣੋ।</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Answer &quot;No to All&quot; to ignore any external update without further prompting.</source>
-        <translation>ਹਰ ਬਾਹਰੀ ਅੱਪਡੇਟ ਨੂੰ ਬਿਨਾਂ ਪੁੱਛੇ ਅਣਡਿੱਠਾ ਕਰਨ ਲਈ "No to All" ਚੁਣੋ।</translation>
+        <translation>ਹਰ ਬਾਹਰੀ ਅੱਪਡੇਟ ਨੂੰ ਬਿਨਾਂ ਪੁੱਛੇ ਅਣਡਿੱਠਾ ਕਰਨ ਲਈ &quot;No to All&quot; ਚੁਣੋ।</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -6232,7 +6289,7 @@ Please check again.</source>
     <message>
         <location line="+1"/>
         <source>(X,Y) The glob(X,Y) function is equivalent to the expression &quot;Y GLOB X&quot;.</source>
-        <translation>(X,Y) glob(X,Y) ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ "Y GLOB X" ਦੇ ਬਰਾਬਰ ਹੈ।</translation>
+        <translation>(X,Y) glob(X,Y) ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ &quot;Y GLOB X&quot; ਦੇ ਬਰਾਬਰ ਹੈ।</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -6267,12 +6324,12 @@ Please check again.</source>
     <message>
         <location line="+1"/>
         <source>(X,Y) The like() function is used to implement the &quot;Y LIKE X&quot; expression.</source>
-        <translation>(X,Y) like() ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ "Y LIKE X" ਲਾਗੂ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</translation>
+        <translation>(X,Y) like() ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ &quot;Y LIKE X&quot; ਲਾਗੂ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>(X,Y,Z) The like() function is used to implement the &quot;Y LIKE X ESCAPE Z&quot; expression.</source>
-        <translation>(X,Y,Z) like() ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ "Y LIKE X ESCAPE Z" ਲਾਗੂ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</translation>
+        <translation>(X,Y,Z) like() ਫੰਕਸ਼ਨ ਐਕਸਪ੍ਰੈਸ਼ਨ &quot;Y LIKE X ESCAPE Z&quot; ਲਾਗੂ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -6785,8 +6842,8 @@ Hold %3Shift and click to jump there</source>
  - ਮੁੱਲ ਨੂੰ ਇਨਲਾਈਨ ਸੰਪਾਦਿਤ ਕਰਨ ਲਈ ਲਿਖਣਾ ਸ਼ੁਰੂ ਕਰੋ।
  - ਕਿਸੇ ਵੀ ਰਿਕਾਰਡ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਸੈੱਲ ਸੰਪਾਦਕ ਵਿੰਡੋ ਵਿੱਚ ਸੰਪਾਦਿਤ ਕਰਨ ਲਈ ਉਸ ਉੱਤੇ ਡਬਲ-ਕਲਿੱਕ ਕਰੋ।
  - ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਮਿਟਾ ਕੇ NULL ਕਰਨ ਲਈ Alt+Del।
- - ਮੌਜੂਦਾ ਰਿਕਾਰਡ ਦੀ ਨਕਲ ਬਣਾਉਣ ਲਈ Ctrl+"।
- - ਉੱਪਰਲੇ ਸੈੱਲ ਦਾ ਮੁੱਲ ਕਾਪੀ ਕਰਨ ਲਈ Ctrl+'।
+ - ਮੌਜੂਦਾ ਰਿਕਾਰਡ ਦੀ ਨਕਲ ਬਣਾਉਣ ਲਈ Ctrl+&quot;।
+ - ਉੱਪਰਲੇ ਸੈੱਲ ਦਾ ਮੁੱਲ ਕਾਪੀ ਕਰਨ ਲਈ Ctrl+&apos;।
  - ਮਿਆਰੀ ਚੋਣ ਅਤੇ ਕਾਪੀ/ਪੇਸਟ ਕਾਰਵਾਈਆਂ।</translation>
     </message>
     <message>
@@ -6858,7 +6915,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the pattern to find is interpreted as a UNIX regular expression. See &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Regular Expression in Wikibooks&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਹੋਣ ਤੇ, ਲੱਭਣ ਵਾਲੇ ਪੈਟਰਨ ਨੂੰ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href="https://en.wikibooks.org/wiki/Regular_Expressions"&gt;Wikibooks ਵਿੱਚ Regular Expression&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਹੋਣ ਤੇ, ਲੱਭਣ ਵਾਲੇ ਪੈਟਰਨ ਨੂੰ UNIX ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਵੇਖੋ &lt;a href=&quot;https://en.wikibooks.org/wiki/Regular_Expressions&quot;&gt;Wikibooks ਵਿੱਚ Regular Expression&lt;/a&gt;।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -6995,7 +7052,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button is used to navigate to the record number specified in the Go to area.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਬਟਨ "ਇੱਥੇ ਜਾਓ" ਖੇਤਰ ਵਿੱਚ ਦੱਸੇ ਰਿਕਾਰਡ ਨੰਬਰ ਉੱਤੇ ਜਾਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਬਟਨ &quot;ਇੱਥੇ ਜਾਓ&quot; ਖੇਤਰ ਵਿੱਚ ਦੱਸੇ ਰਿਕਾਰਡ ਨੰਬਰ ਉੱਤੇ ਜਾਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -7010,7 +7067,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+3"/>
         <source>Type a record number in this area and click the Go to: button to display the record in the database view</source>
-        <translation>ਇਸ ਖੇਤਰ ਵਿੱਚ ਰਿਕਾਰਡ ਨੰਬਰ ਲਿਖੋ ਅਤੇ ਰਿਕਾਰਡ ਨੂੰ ਡੇਟਾਬੇਸ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਵੇਖਣ ਲਈ "ਇੱਥੇ ਜਾਓ:" ਬਟਨ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ</translation>
+        <translation>ਇਸ ਖੇਤਰ ਵਿੱਚ ਰਿਕਾਰਡ ਨੰਬਰ ਲਿਖੋ ਅਤੇ ਰਿਕਾਰਡ ਨੂੰ ਡੇਟਾਬੇਸ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਵੇਖਣ ਲਈ &quot;ਇੱਥੇ ਜਾਓ:&quot; ਬਟਨ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -7062,11 +7119,11 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This button creates a new record in the database. Hold the mouse button to open a pop-up menu of different options:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt;: insert a new record with default values in the database.&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Insert Values...&lt;/span&gt;: open a dialog for entering values before they are inserted in the database. This allows to enter values accomplishing the different constraints. This dialog is also open if the &lt;span style=&quot; font-weight:600;&quot;&gt;New Record&lt;/span&gt; option fails due to these constraints.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਬਟਨ ਡੇਟਾਬੇਸ ਵਿੱਚ ਨਵਾਂ ਰਿਕਾਰਡ ਬਣਾਉਂਦਾ ਹੈ। ਵੱਖ-ਵੱਖ ਵਿਕਲਪਾਂ ਦਾ ਪੌਪ-ਅੱਪ ਮੀਨੂ ਖੋਲ੍ਹਣ ਲਈ ਮਾਊਸ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=" font-weight:600;"&gt;ਨਵਾਂ ਰਿਕਾਰਡ&lt;/span&gt;: ਡੇਟਾਬੇਸ ਵਿੱਚ ਡਿਫ਼ਾਲਟ ਮੁੱਲਾਂ ਨਾਲ ਨਵਾਂ ਰਿਕਾਰਡ ਪਾਓ।&lt;/li&gt;&lt;li&gt;&lt;span style=" font-weight:600;"&gt;ਮੁੱਲ ਪਾਓ...&lt;/span&gt;: ਡੇਟਾਬੇਸ ਵਿੱਚ ਪਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੁੱਲ ਦਰਜ ਕਰਨ ਲਈ ਡਾਇਲਾਗ ਖੋਲ੍ਹੋ। ਇਹ ਵੱਖ-ਵੱਖ ਕੰਸਟ੍ਰੇਂਟਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨ ਵਾਲੇ ਮੁੱਲ ਦਰਜ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ। ਜੇ &lt;span style=" font-weight:600;"&gt;ਨਵਾਂ ਰਿਕਾਰਡ&lt;/span&gt; ਵਿਕਲਪ ਇਹਨਾਂ ਕੰਸਟ੍ਰੇਂਟਾਂ ਕਾਰਨ ਅਸਫ਼ਲ ਹੋ ਜਾਵੇ ਤਾਂ ਇਹ ਡਾਇਲਾਗ ਵੀ ਖੁੱਲ੍ਹਦਾ ਹੈ।&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਬਟਨ ਡੇਟਾਬੇਸ ਵਿੱਚ ਨਵਾਂ ਰਿਕਾਰਡ ਬਣਾਉਂਦਾ ਹੈ। ਵੱਖ-ਵੱਖ ਵਿਕਲਪਾਂ ਦਾ ਪੌਪ-ਅੱਪ ਮੀਨੂ ਖੋਲ੍ਹਣ ਲਈ ਮਾਊਸ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਨਵਾਂ ਰਿਕਾਰਡ&lt;/span&gt;: ਡੇਟਾਬੇਸ ਵਿੱਚ ਡਿਫ਼ਾਲਟ ਮੁੱਲਾਂ ਨਾਲ ਨਵਾਂ ਰਿਕਾਰਡ ਪਾਓ।&lt;/li&gt;&lt;li&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;ਮੁੱਲ ਪਾਓ...&lt;/span&gt;: ਡੇਟਾਬੇਸ ਵਿੱਚ ਪਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੁੱਲ ਦਰਜ ਕਰਨ ਲਈ ਡਾਇਲਾਗ ਖੋਲ੍ਹੋ। ਇਹ ਵੱਖ-ਵੱਖ ਕੰਸਟ੍ਰੇਂਟਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨ ਵਾਲੇ ਮੁੱਲ ਦਰਜ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ। ਜੇ &lt;span style=&quot; font-weight:600;&quot;&gt;ਨਵਾਂ ਰਿਕਾਰਡ&lt;/span&gt; ਵਿਕਲਪ ਇਹਨਾਂ ਕੰਸਟ੍ਰੇਂਟਾਂ ਕਾਰਨ ਅਸਫ਼ਲ ਹੋ ਜਾਵੇ ਤਾਂ ਇਹ ਡਾਇਲਾਗ ਵੀ ਖੁੱਲ੍ਹਦਾ ਹੈ।&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../TableBrowser.cpp" line="+1195"/>
+        <location filename="../TableBrowser.cpp" line="+1189"/>
         <source>Delete Record</source>
         <translation>ਰਿਕਾਰਡ ਮਿਟਾਓ</translation>
     </message>
@@ -7160,7 +7217,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+3"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This pop-up menu provides the following options applying to the currently browsed and filtered table:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Export to CSV: this option exports the data of the browsed table as currently displayed (after filters, display formats and order column) to a CSV file.&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Save as view: this option saves the current setting of the browsed table (filters, display formats and order column) as an SQL view that you can later browse or use in SQL statements.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਪੌਪ-ਅੱਪ ਮੀਨੂ ਇਸ ਵੇਲੇ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਅਤੇ ਫਿਲਟਰ ਕੀਤੀ ਟੇਬਲ ਉੱਤੇ ਲਾਗੂ ਹੋਣ ਵਾਲੇ ਹੇਠਾਂ ਦਿੱਤੇ ਵਿਕਲਪ ਦਿੰਦਾ ਹੈ:&lt;/p&gt;&lt;ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"&gt;&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;CSV ਵਿੱਚ ਐਕਸਪੋਰਟ: ਇਹ ਵਿਕਲਪ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਟੇਬਲ ਦਾ ਡੇਟਾ, ਜਿਵੇਂ ਇਸ ਵੇਲੇ ਵਿਖਾਇਆ ਗਿਆ ਹੈ (ਫਿਲਟਰਾਂ, ਡਿਸਪਲੇ ਫਾਰਮੈਟਾਂ ਅਤੇ ਕ੍ਰਮ ਕਾਲਮ ਤੋਂ ਬਾਅਦ), CSV ਫ਼ਾਈਲ ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰਦਾ ਹੈ।&lt;/li&gt;&lt;li style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੋ: ਇਹ ਵਿਕਲਪ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਟੇਬਲ ਦੀ ਮੌਜੂਦਾ ਸੈਟਿੰਗ (ਫਿਲਟਰ, ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਅਤੇ ਕ੍ਰਮ ਕਾਲਮ) ਨੂੰ SQL ਵਿਊ ਵਜੋਂ ਸੰਭਾਲਦਾ ਹੈ, ਜਿਸਨੂੰ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ SQL ਸਟੇਟਮੈਂਟਾਂ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹੋ।&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਇਹ ਪੌਪ-ਅੱਪ ਮੀਨੂ ਇਸ ਵੇਲੇ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਅਤੇ ਫਿਲਟਰ ਕੀਤੀ ਟੇਬਲ ਉੱਤੇ ਲਾਗੂ ਹੋਣ ਵਾਲੇ ਹੇਠਾਂ ਦਿੱਤੇ ਵਿਕਲਪ ਦਿੰਦਾ ਹੈ:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;CSV ਵਿੱਚ ਐਕਸਪੋਰਟ: ਇਹ ਵਿਕਲਪ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਟੇਬਲ ਦਾ ਡੇਟਾ, ਜਿਵੇਂ ਇਸ ਵੇਲੇ ਵਿਖਾਇਆ ਗਿਆ ਹੈ (ਫਿਲਟਰਾਂ, ਡਿਸਪਲੇ ਫਾਰਮੈਟਾਂ ਅਤੇ ਕ੍ਰਮ ਕਾਲਮ ਤੋਂ ਬਾਅਦ), CSV ਫ਼ਾਈਲ ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰਦਾ ਹੈ।&lt;/li&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੋ: ਇਹ ਵਿਕਲਪ ਬ੍ਰਾਊਜ਼ ਕੀਤੀ ਟੇਬਲ ਦੀ ਮੌਜੂਦਾ ਸੈਟਿੰਗ (ਫਿਲਟਰ, ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਅਤੇ ਕ੍ਰਮ ਕਾਲਮ) ਨੂੰ SQL ਵਿਊ ਵਜੋਂ ਸੰਭਾਲਦਾ ਹੈ, ਜਿਸਨੂੰ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ SQL ਸਟੇਟਮੈਂਟਾਂ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹੋ।&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -7454,7 +7511,7 @@ Hold %3Shift and click to jump there</source>
         <translation>ਪਹਿਲੇ ਕਾਲਮ ਤੋਂ ਲੈ ਕੇ ਇਸ ਕਾਲਮ ਤੱਕ ਦੇ ਸਾਰੇ ਕਾਲਮਾਂ ਨੂੰ ਖਿਤਿਜੀ ਸਕ੍ਰੋਲ ਕਰਨ ਸਮੇਂ ਹਿੱਲਣ ਤੋਂ ਰੋਕੋ</translation>
     </message>
     <message>
-        <location filename="../TableBrowser.cpp" line="-1504"/>
+        <location filename="../TableBrowser.cpp" line="-1497"/>
         <source>Filter in any column</source>
         <translation>ਕਿਸੇ ਵੀ ਕਾਲਮ ਵਿੱਚ ਫਿਲਟਰ ਕਰੋ</translation>
     </message>
@@ -7464,7 +7521,7 @@ Hold %3Shift and click to jump there</source>
         <translation>Ctrl+R</translation>
     </message>
     <message numerus="yes">
-        <location line="+441"/>
+        <location line="+434"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n ਕਤਾਰ</numerusform>
@@ -7487,7 +7544,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+154"/>
         <source>Conditional formats for &quot;%1&quot;</source>
-        <translation>"%1" ਲਈ ਕੰਡੀਸ਼ਨਲ ਫਾਰਮੈਟ</translation>
+        <translation>&quot;%1&quot; ਲਈ ਕੰਡੀਸ਼ਨਲ ਫਾਰਮੈਟ</translation>
     </message>
     <message>
         <location line="+84"/>
@@ -7532,7 +7589,7 @@ Hold %3Shift and click to jump there</source>
     <message>
         <location line="+4"/>
         <source>Ctrl+&quot;</source>
-        <translation>Ctrl+"</translation>
+        <translation>Ctrl+&quot;</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -7599,7 +7656,7 @@ Leave the field empty for using the database encoding.</source>
     <message>
         <location line="+17"/>
         <source>Set a new name for the data browser. Use the &apos;&amp;&amp;&apos; character to allow using the following character as a keyboard shortcut.</source>
-        <translation>ਡੇਟਾ ਬ੍ਰਾਊਜ਼ਰ ਲਈ ਨਵਾਂ ਨਾਂ ਸੈੱਟ ਕਰੋ। ਅਗਲੇ ਅੱਖਰ ਨੂੰ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਜੋਂ ਵਰਤਣ ਲਈ '&amp;&amp;' ਅੱਖਰ ਵਰਤੋ।</translation>
+        <translation>ਡੇਟਾ ਬ੍ਰਾਊਜ਼ਰ ਲਈ ਨਵਾਂ ਨਾਂ ਸੈੱਟ ਕਰੋ। ਅਗਲੇ ਅੱਖਰ ਨੂੰ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਜੋਂ ਵਰਤਣ ਲਈ &apos;&amp;&amp;&apos; ਅੱਖਰ ਵਰਤੋ।</translation>
     </message>
 </context>
 <context>
