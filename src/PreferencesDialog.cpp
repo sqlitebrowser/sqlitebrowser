@@ -21,6 +21,9 @@ PreferencesDialog::PreferencesDialog(QWidget* parent, Tabs tab)
       m_dbFileExtensions(Settings::getValue("General", "DBFileExtensions").toString().split(";;"))
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(buttonBoxClicked(QAbstractButton*)));
     ui->treeSyntaxHighlighting->setColumnHidden(0, true);
 
     ui->fr_bin_bg->installEventFilter(this);
@@ -44,7 +47,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent, Tabs tab)
 
     loadSettings();
 
-    connect(ui->appStyleCombo, SIGNAL(currentIndexChanged(int)), this, SLOT(adjustColorsToStyle(int)));
+    connect(ui->appStyleCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PreferencesDialog::adjustColorsToStyle);
 
     // Avoid different heights due to having check boxes or not
     ui->treeSyntaxHighlighting->setUniformRowHeights(true);
@@ -123,6 +126,10 @@ void PreferencesDialog::loadSettings()
     ui->spinCompleteThreshold->setValue(Settings::getValue("databrowser", "complete_threshold").toInt());
     ui->checkShowImagesInline->setChecked(Settings::getValue("databrowser", "image_preview").toBool());
     ui->checkCellWordWrap->setChecked(Settings::getValue("databrowser", "cell_word_wrap").toBool());
+    ui->checkSortCycleNone->setChecked(Settings::getValue("databrowser", "sort_cycle_none").toBool());
+    ui->spinBlobHexLimit->setValue(Settings::getValue("databrowser", "blob_hex_limit").toInt());
+    ui->spinRowPadding->setValue(Settings::getValue("databrowser", "row_padding").toInt());
+    ui->checkLocaleNumbers->setChecked(Settings::getValue("databrowser", "locale_numbers").toBool());
     ui->txtNull->setText(Settings::getValue("databrowser", "null_text").toString());
     ui->txtBlob->setText(Settings::getValue("databrowser", "blob_text").toString());
     ui->editFilterEscape->setText(Settings::getValue("databrowser", "filter_escape").toString());
@@ -166,7 +173,9 @@ void PreferencesDialog::loadSettings()
     ui->checkCompleteUpper->setChecked(Settings::getValue("editor", "upper_keywords").toBool());
     ui->checkErrorIndicators->setChecked(Settings::getValue("editor", "error_indicators").toBool());
     ui->checkHorizontalTiling->setChecked(Settings::getValue("editor", "horizontal_tiling").toBool());
+    ui->checkSortResults->setChecked(Settings::getValue("editor", "sort_results").toBool());
     ui->checkCloseButtonOnTabs->setChecked(Settings::getValue("editor", "close_button_on_tabs").toBool());
+    ui->checkToggleCommentOnMarginClick->setChecked(Settings::getValue("editor", "toggle_comment_on_margin_click").toBool());
 
     ui->listExtensions->addItems(Settings::getValue("extensions", "list").toStringList());
     for (int i=0;i<ui->listBuiltinExtensions->count();++i)
@@ -209,6 +218,10 @@ void PreferencesDialog::saveSettings(bool accept)
     Settings::setValue("databrowser", "fontsize", ui->spinDataBrowserFontSize->value());
     Settings::setValue("databrowser", "image_preview", ui->checkShowImagesInline->isChecked());
     Settings::setValue("databrowser", "cell_word_wrap", ui->checkCellWordWrap->isChecked());
+    Settings::setValue("databrowser", "sort_cycle_none", ui->checkSortCycleNone->isChecked());
+    Settings::setValue("databrowser", "blob_hex_limit", ui->spinBlobHexLimit->value());
+    Settings::setValue("databrowser", "row_padding", ui->spinRowPadding->value());
+    Settings::setValue("databrowser", "locale_numbers", ui->checkLocaleNumbers->isChecked());
     saveColorSetting(ui->fr_null_fg, "null_fg");
     saveColorSetting(ui->fr_null_bg, "null_bg");
     saveColorSetting(ui->fr_reg_fg, "reg_fg");
@@ -243,7 +256,9 @@ void PreferencesDialog::saveSettings(bool accept)
     Settings::setValue("editor", "upper_keywords", ui->checkCompleteUpper->isChecked());
     Settings::setValue("editor", "error_indicators", ui->checkErrorIndicators->isChecked());
     Settings::setValue("editor", "horizontal_tiling", ui->checkHorizontalTiling->isChecked());
+    Settings::setValue("editor", "sort_results", ui->checkSortResults->isChecked());
     Settings::setValue("editor", "close_button_on_tabs", ui->checkCloseButtonOnTabs->isChecked());
+    Settings::setValue("editor", "toggle_comment_on_margin_click", ui->checkToggleCommentOnMarginClick->isChecked());
 
     QStringList extList;
     for(int i=0;i<ui->listExtensions->count();++i)

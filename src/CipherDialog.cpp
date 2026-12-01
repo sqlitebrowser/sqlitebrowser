@@ -17,6 +17,9 @@ CipherDialog::CipherDialog(QWidget* parent, bool encrypt) :
 {
     ui->setupUi(this);
 
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->buttonBox, SIGNAL(helpRequested()), this, SLOT(help()));
+
     int minimumPageSizeExponent = 9;
     int maximumPageSizeExponent = 16;
     int defaultPageSizeExponent = 10;

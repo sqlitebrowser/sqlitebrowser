@@ -16,13 +16,10 @@ set(CMAKE_AUTOUIC ON)
 add_executable(${PROJECT_NAME})
 
 
-if(QT_MAJOR STREQUAL "Qt5")
-    set(CMAKE_CXX_STANDARD 14)
-elseif(QT_MAJOR STREQUAL "Qt6")
-    set(CMAKE_CXX_STANDARD 17)
-else()
-    message(FATAL_ERROR "Uknown Qt Version: ${QT_MAJOR}")
+if(NOT QT_MAJOR STREQUAL "Qt6")
+    message(FATAL_ERROR "Qt5 support has been dropped; please build with Qt6 (got QT_MAJOR=${QT_MAJOR})")
 endif()
+set(CMAKE_CXX_STANDARD 17)
 
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
@@ -66,23 +63,16 @@ endif()
 
 include(config/platform.cmake)
 
-find_package(${QT_MAJOR} REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml)
 set(QT_LIBS
-    ${QT_MAJOR}::Gui
-    ${QT_MAJOR}::Test
-    ${QT_MAJOR}::PrintSupport
-    ${QT_MAJOR}::Widgets
-    ${QT_MAJOR}::Network
-    ${QT_MAJOR}::Concurrent
-    ${QT_MAJOR}::Xml
+    Qt6::Gui
+    Qt6::Test
+    Qt6::PrintSupport
+    Qt6::Widgets
+    Qt6::Network
+    Qt6::Concurrent
+    Qt6::Xml
 )
-if(QT_MAJOR STREQUAL "Qt6")
-    find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
-    list(APPEND QT_LIBS Qt6::Core5Compat)
-    set_target_properties(${PROJECT_NAME} PROPERTIES
-        AUTOUIC_OPTIONS "--connections=string"
-    )
-endif()
 
 target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE ${CMAKE_CURRENT_LIST_DIR}/libs/json)
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR} src)
@@ -109,9 +99,11 @@ target_sources(${PROJECT_NAME}
     src/sql/sqlitetypes.h
     src/sql/Query.h
     src/sql/ObjectIdentifier.h
+    src/sql/DropOrder.h
     src/csvparser.h
     src/sqlite.h
     src/Data.h
+    src/JsonbUtil.h
     src/IconCache.h
     src/sql/parser/ParserDriver.h
     src/sql/parser/sqlite3_lexer.h
@@ -151,6 +143,7 @@ target_sources(${PROJECT_NAME}
     src/ColumnDisplayFormatDialog.h
     src/FilterLineEdit.h
     src/GlobalFilter.h
+    src/ExplainTree.h
     src/ForeignKeyEditorDelegate.h
     src/PlotDock.h
     src/FindReplaceDialog.h
@@ -191,6 +184,7 @@ target_sources(${PROJECT_NAME}
     src/sql/sqlitetypes.cpp
     src/sql/Query.cpp
     src/sql/ObjectIdentifier.cpp
+    src/sql/DropOrder.cpp
     src/sqltextedit.cpp
     src/docktextedit.cpp
     src/csvparser.cpp
@@ -205,13 +199,17 @@ target_sources(${PROJECT_NAME}
     src/ColumnDisplayFormatDialog.cpp
     src/FilterLineEdit.cpp
     src/GlobalFilter.cpp
+    src/ExplainTree.cpp
     src/ForeignKeyEditorDelegate.cpp
     src/PlotDock.cpp
+    src/ProjectFile.cpp
+    src/SqlExecutionController.cpp
     src/FindReplaceDialog.cpp
     src/ExtendedScintilla.cpp
     src/FileExtensionManager.cpp
     src/CondFormatManager.cpp
     src/Data.cpp
+    src/JsonbUtil.cpp
     src/CipherSettings.cpp
     src/Palette.cpp
     src/CondFormat.cpp
@@ -219,6 +217,7 @@ target_sources(${PROJECT_NAME}
     src/ProxyDialog.cpp
     src/IconCache.cpp
     src/SelectItemsPopup.cpp
+    src/BrowseDataTableSettings.cpp
     src/TableBrowser.cpp
     src/sql/parser/ParserDriver.cpp
     src/sql/parser/sqlite3_lexer.cpp

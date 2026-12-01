@@ -78,6 +78,17 @@ ExtendedScintilla::ExtendedScintilla(QWidget* parent) :
     QShortcut* shortcutPrint = new QShortcut(QKeySequence(tr("Ctrl+P")), this, nullptr, nullptr, Qt::WidgetShortcut);
     connect(shortcutPrint, &QShortcut::activated, this, &ExtendedScintilla::openPrintDialog);
 
+    // QScintilla only binds Ctrl++ and Ctrl+- to zoom. On keyboards where the plus sign needs the Shift key (Ctrl+Shift+= on
+    // a US layout, Ctrl+Shift+; on a Japanese one) the Shift modifier is sent too, so that binding never matches and there
+    // was no way to zoom in. Add the usual alternatives as well as a way back to the normal size. Ctrl+0 would be the
+    // obvious key for the latter but it is already used by the main window to reset the window layout.
+    QShortcut* shortcutZoomInShift = new QShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Plus), this, nullptr, nullptr, Qt::WidgetShortcut);
+    connect(shortcutZoomInShift, &QShortcut::activated, this, [this]() { zoomIn(); });
+    QShortcut* shortcutZoomInEqual = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Equal), this, nullptr, nullptr, Qt::WidgetShortcut);
+    connect(shortcutZoomInEqual, &QShortcut::activated, this, [this]() { zoomIn(); });
+    QShortcut* shortcutZoomReset = new QShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_0), this, nullptr, nullptr, Qt::WidgetShortcut);
+    connect(shortcutZoomReset, &QShortcut::activated, this, [this]() { zoomTo(0); });
+
     // Prepare for adding the find/replace option to the QScintilla context menu
     setContextMenuPolicy(Qt::CustomContextMenu);
     connect(this, &ExtendedScintilla::customContextMenuRequested, this, &ExtendedScintilla::showContextMenu);
@@ -223,7 +234,12 @@ void ExtendedScintilla::reloadLexerSettings(QsciLexer *lexer)
 void ExtendedScintilla::clearErrorIndicators()
 {
     // Clear any error indicators from position (0,0) to the last column of the last line
-    clearIndicatorRange(0, 0, lines(), lineLength(lines()), errorIndicatorNumber);
+    int lineCount = lines();
+    if(lineCount <= 0)
+        return;
+    int lastLine = lineCount - 1;
+    int lastLen = std::max(0, lineLength(lastLine));
+    clearIndicatorRange(0, 0, lastLine, lastLen, errorIndicatorNumber);
 }
 
 void ExtendedScintilla::setErrorIndicator(int fromRow, int fromIndex, int toRow, int toIndex)
@@ -237,11 +253,18 @@ void ExtendedScintilla::setErrorIndicator(int position)
 {
     // Set error indicator for the position until end of line, but only if they're enabled
     if(showErrorIndicators) {
+        int docLen = length();
+        if(docLen <= 0)
+            return;
+        position = std::max(0, std::min(position, docLen));
 
         int column = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_GETCOLUMN, position));
         int line = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_LINEFROMPOSITION, position));
 
-        fillIndicatorRange(line, column, line+1, 0, errorIndicatorNumber);
+        if(line + 1 < lines())
+            fillIndicatorRange(line, column, line + 1, 0, errorIndicatorNumber);
+        else
+            fillIndicatorRange(line, column, line, std::max(0, lineLength(line)), errorIndicatorNumber);
     }
 }
 

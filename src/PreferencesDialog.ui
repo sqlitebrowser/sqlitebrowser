@@ -1293,6 +1293,26 @@ in new project file</string>
               </property>
              </widget>
             </item>
+            <item row="4" column="0">
+             <widget class="QLabel" name="labelSortCycleNone">
+              <property name="text">
+               <string>Clicking a sorted column header a third time removes sorting</string>
+              </property>
+              <property name="buddy">
+               <cstring>checkSortCycleNone</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="0">
+             <widget class="QLabel" name="labelBlobHexLimit">
+              <property name="text">
+               <string>Show BLOBs as hex up to</string>
+              </property>
+              <property name="buddy">
+               <cstring>spinBlobHexLimit</cstring>
+              </property>
+             </widget>
+            </item>
             <item row="0" column="1">
              <widget class="QSpinBox" name="spinSymbolLimit">
               <property name="correctionMode">
@@ -1340,6 +1360,72 @@ Can be set to 0 for disabling completion.</string>
              <widget class="QCheckBox" name="checkCellWordWrap">
               <property name="toolTip">
                <string>Enable this option to turn on word wrap in the cells.</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="1">
+             <widget class="QCheckBox" name="checkSortCycleNone">
+              <property name="toolTip">
+               <string>Enable this option to cycle through ascending, descending and no sorting when clicking a column header, instead of only switching between ascending and descending.</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="1">
+             <widget class="QSpinBox" name="spinBlobHexLimit">
+              <property name="toolTip">
+               <string>BLOBs of at most this many bytes are shown as a hexadecimal string in the cells. Larger BLOBs are shown as the BLOB text above. The hexadecimal string is cut off at the symbol limit. Set to 0 to always show the BLOB text.</string>
+              </property>
+              <property name="specialValueText">
+               <string>Off</string>
+              </property>
+              <property name="suffix">
+               <string> bytes</string>
+              </property>
+              <property name="correctionMode">
+               <enum>QAbstractSpinBox::CorrectToNearestValue</enum>
+              </property>
+              <property name="minimum">
+               <number>0</number>
+              </property>
+              <property name="maximum">
+               <number>10000</number>
+              </property>
+             </widget>
+            </item>
+            <item row="6" column="0">
+             <widget class="QLabel" name="labelRowPadding">
+              <property name="text">
+               <string>Row padding (px)</string>
+              </property>
+              <property name="buddy">
+               <cstring>spinRowPadding</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="6" column="1">
+             <widget class="QSpinBox" name="spinRowPadding">
+              <property name="toolTip">
+               <string>The height of a row is the height of the font plus this many pixels. Lower it to fit more rows on the screen.</string>
+              </property>
+              <property name="maximum">
+               <number>50</number>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="0">
+             <widget class="QLabel" name="labelLocaleNumbers">
+              <property name="text">
+               <string>Show numbers in the system number format</string>
+              </property>
+              <property name="buddy">
+               <cstring>checkLocaleNumbers</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="1">
+             <widget class="QCheckBox" name="checkLocaleNumbers">
+              <property name="toolTip">
+               <string>Enable this option to show the numbers in the cells of columns with a numeric type (INTEGER, REAL or NUMERIC) with the digit grouping and decimal separator of the system locale, e.g. 1.234,5 instead of 1234.5. Only the display changes. The stored values and the values which are edited, copied or exported stay the same.</string>
               </property>
              </widget>
             </item>
@@ -1861,6 +1947,26 @@ Can be set to 0 for disabling completion.</string>
           </widget>
          </item>
          <item row="10" column="0">
+          <widget class="QLabel" name="labelSortResults">
+           <property name="text">
+            <string>Sort results</string>
+           </property>
+           <property name="buddy">
+            <cstring>checkSortResults</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="10" column="1">
+          <widget class="QCheckBox" name="checkSortResults">
+           <property name="toolTip">
+            <string>If enabled, clicking a column header of the results of a SELECT statement sorts the results by this column. Clicking again reverses the order, and clicking a third time goes back to the original order.</string>
+           </property>
+           <property name="text">
+            <string>enabled</string>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="0">
           <widget class="QLabel" name="labelCloseButtonOnTabs">
            <property name="text">
             <string>Close button on tabs</string>
@@ -1870,10 +1976,30 @@ Can be set to 0 for disabling completion.</string>
            </property>
           </widget>
          </item>
-         <item row="10" column="1">
+         <item row="11" column="1">
           <widget class="QCheckBox" name="checkCloseButtonOnTabs">
            <property name="toolTip">
             <string>If enabled, SQL editor tabs will have a close button. In any case, you can use the contextual menu or the keyboard shortcut to close them.</string>
+           </property>
+           <property name="text">
+            <string>enabled</string>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="0">
+          <widget class="QLabel" name="labelToggleCommentOnMarginClick">
+           <property name="text">
+            <string>Toggle comment on line number click</string>
+           </property>
+           <property name="buddy">
+            <cstring>checkToggleCommentOnMarginClick</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="1">
+          <widget class="QCheckBox" name="checkToggleCommentOnMarginClick">
+           <property name="toolTip">
+            <string>If enabled, clicking a line number in the SQL editors comments or uncomments that line instead of selecting it. The Un/comment block command and its keyboard shortcut can always be used.</string>
            </property>
            <property name="text">
             <string>enabled</string>
@@ -2071,6 +2197,10 @@ Can be set to 0 for disabling completion.</string>
   <tabstop>spinCompleteThreshold</tabstop>
   <tabstop>checkShowImagesInline</tabstop>
   <tabstop>checkCellWordWrap</tabstop>
+  <tabstop>checkSortCycleNone</tabstop>
+  <tabstop>spinBlobHexLimit</tabstop>
+  <tabstop>spinRowPadding</tabstop>
+  <tabstop>checkLocaleNumbers</tabstop>
   <tabstop>spinFilterDelay</tabstop>
   <tabstop>editFilterEscape</tabstop>
   <tabstop>treeSyntaxHighlighting</tabstop>
@@ -2085,7 +2215,9 @@ Can be set to 0 for disabling completion.</string>
   <tabstop>checkCompleteUpper</tabstop>
   <tabstop>checkErrorIndicators</tabstop>
   <tabstop>checkHorizontalTiling</tabstop>
+  <tabstop>checkSortResults</tabstop>
   <tabstop>checkCloseButtonOnTabs</tabstop>
+  <tabstop>checkToggleCommentOnMarginClick</tabstop>
   <tabstop>listExtensions</tabstop>
   <tabstop>buttonAddExtension</tabstop>
   <tabstop>buttonRemoveExtension</tabstop>
@@ -2176,22 +2308,6 @@ Can be set to 0 for disabling completion.</string>
     <hint type="destinationlabel">
      <x>733</x>
      <y>474</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>clicked(QAbstractButton*)</signal>
-   <receiver>PreferencesDialog</receiver>
-   <slot>buttonBoxClicked(QAbstractButton*)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>644</x>
-     <y>614</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>385</x>
-     <y>306</y>
     </hint>
    </hints>
   </connection>

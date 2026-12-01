@@ -23,6 +23,10 @@ ExportSqlDialog::ExportSqlDialog(DBBrowserDB* db, QWidget* parent, const QString
     // Create UI
     ui->setupUi(this);
 
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->buttonDeselectAll, SIGNAL(clicked()), this, SLOT(doDeselectAll()));
+    connect(ui->buttonSelectAll, SIGNAL(clicked()), this, SLOT(doSelectAll()));
+
     // Load settings
     ui->checkColNames->setChecked(Settings::getValue("exportsql", "insertcolnames").toBool());
     ui->checkMultiple->setChecked(Settings::getValue("exportsql", "insertmultiple").toBool());

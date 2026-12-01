@@ -42,7 +42,9 @@ bool Settings::isVaildSettingsFile(const QString& userSettingsFile)
 
         if(file->open(QIODevice::ReadOnly | QIODevice::Text))
         {
-            if(file->exists() &&
+            // A file without any content yet is fine, too. It is a settings file which just doesn't contain any settings,
+            // just as if the file did not exist.
+            if(file->exists() && file->size() > 0 &&
               QString::compare(QString("[%General]\n"), file->readLine(), Qt::CaseInsensitive) != 0)
                 isNormalUserSettingsFile = false;
         }
@@ -188,6 +190,8 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
     {
         if(name == "firstrowheader")
             return false;
+        if(name == "skiprows")
+            return 0;
         if(name == "trimfields")
             return true;
         if(name == "separatetables")
@@ -199,6 +203,8 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
         if(name == "encoding")
             return "UTF-8";
         if(name == "localconventions")
+            return false;
+        if(name == "quotedastext")
             return false;
     }
 
@@ -319,8 +325,14 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
             return 1000;
         if(name == "image_preview")
             return false;
+        if(name == "locale_numbers")
+            return false;
         if(name == "cell_word_wrap")
             return true;
+        if(name == "sort_cycle_none")
+            return false;
+        if(name == "row_padding")
+            return 10;
         if(name == "indent_compact")
             return false;
         if (name == "sort_keys")
@@ -333,6 +345,8 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
             return "NULL";
         if(name == "blob_text")
             return "BLOB";
+        if(name == "blob_hex_limit")
+            return 0;
         if(name == "filter_escape")
             return "\\";
         if(name == "filter_delay")
@@ -408,6 +422,14 @@ QVariant Settings::getDefaultValue(const std::string& group, const std::string& 
 
     // editor/horizontal_tiling?
     if(group == "editor" && name == "horizontal_tiling")
+        return false;
+
+    // editor/sort_results?
+    if(group == "editor" && name == "sort_results")
+        return false;
+
+    // editor/toggle_comment_on_margin_click?
+    if(group == "editor" && name == "toggle_comment_on_margin_click")
         return false;
 
     // editor/splitter1_sizes?

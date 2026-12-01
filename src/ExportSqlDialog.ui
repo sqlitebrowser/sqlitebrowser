@@ -178,38 +178,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>buttonDeselectAll</sender>
-   <signal>clicked()</signal>
-   <receiver>ExportSqlDialog</receiver>
-   <slot>doDeselectAll()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>488</x>
-     <y>129</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonSelectAll</sender>
-   <signal>clicked()</signal>
-   <receiver>ExportSqlDialog</receiver>
-   <slot>doSelectAll()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>140</x>
-     <y>129</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>ExportSqlDialog</receiver>

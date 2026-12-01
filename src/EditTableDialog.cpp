@@ -58,6 +58,7 @@ EditTableDialog::EditTableDialog(DBBrowserDB& db, const sqlb::ObjectIdentifier& 
     ui->treeWidget->setItemDelegateForColumn(kAutoIncrement, new NoEditDelegate(this));
     ui->treeWidget->setItemDelegateForColumn(kUnique, new NoEditDelegate(this));
     ui->treeWidget->setItemDelegateForColumn(kCollation, new NoEditDelegate(this));
+    ui->treeWidget->setItemDelegateForColumn(kStored, new NoEditDelegate(this));
 
     // Set up popup menu for adding constraints
     QMenu* constraint_menu = new QMenu(this);
@@ -177,6 +178,8 @@ void EditTableDialog::updateColumnWidth()
     ui->treeWidget->setColumnWidth(kPrimaryKey, 25);
     ui->treeWidget->setColumnWidth(kAutoIncrement, 25);
     ui->treeWidget->setColumnWidth(kUnique, 25);
+    ui->treeWidget->setColumnWidth(kGenerated, 150);
+    ui->treeWidget->setColumnWidth(kStored, 50);
     ui->treeWidget->setColumnWidth(kForeignKey, 500);
 
     ui->tableIndexConstraints->setColumnWidth(kConstraintColumns, 180);
@@ -221,7 +224,7 @@ void EditTableDialog::populateFields()
         }
         typeBox->setCurrentIndex(index);
         typeBox->installEventFilter(this);
-        connect(typeBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(typeBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
         ui->treeWidget->setItemWidget(tbitem, kType, typeBox);
 
@@ -252,8 +255,13 @@ void EditTableDialog::populateFields()
         }
         collationBox->setCurrentIndex(index);
         collationBox->installEventFilter(this);
-        connect(collationBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(collationBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
         ui->treeWidget->setItemWidget(tbitem, kCollation, collationBox);
+
+        // Generated columns show their expression. The checkbox tells whether they are stored instead of virtual.
+        if(f.generated())
+            tbitem->setText(kGenerated, QString::fromStdString(f.generated()->expression()));
+        tbitem->setCheckState(kStored, f.generated() && f.generated()->storage() == "STORED" ? Qt::Checked : Qt::Unchecked);
 
         auto fk = m_table.foreignKey({f.name()});
         if(fk)
@@ -311,12 +319,19 @@ void EditTableDialog::populateIndexConstraints()
             {
                 auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
                 pk->setName(it.second->name());
+                pk->setConflictAction(it.second->conflictAction());
                 m_table.addConstraint(it.first, pk);
             } else if(type->itemData(index).toString() == "u") {
                 auto u = std::make_shared<sqlb::UniqueConstraint>();
                 u->setName(it.second->name());
+                u->setConflictAction(it.second->conflictAction());
                 m_table.addConstraint(it.first, u);
             }
+
+            // The conflict action is carried over to the new constraint, so make sure the primary key's combo box shows the current one
+            ui->comboOnConflict->blockSignals(true);
+            ui->comboOnConflict->setCurrentText(m_table.primaryKey() ? QString::fromStdString(m_table.primaryKey()->conflictAction()).toUpper() : QString());
+            ui->comboOnConflict->blockSignals(false);
 
             // Update SQL and view
             populateFields();
@@ -621,6 +636,17 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
             break;
         case kPrimaryKey:
         {
+            // A generated column cannot be part of the primary key
+            if(item->checkState(column) == Qt::Checked && field.generated())
+            {
+                QMessageBox::warning(this, qApp->applicationName(), tr("A generated column cannot be part of the primary key."));
+
+                ui->treeWidget->blockSignals(true);
+                item->setCheckState(column, Qt::Unchecked);
+                ui->treeWidget->blockSignals(false);
+                return;
+            }
+
             // Check if there already is a primary key
             auto pk = m_table.primaryKey();
             if(pk)
@@ -686,6 +712,16 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
         case kAutoIncrement:
         {
             bool ischecked = item->checkState(column) == Qt::Checked;
+            if(ischecked && field.generated())
+            {
+                // Autoincrement requires a primary key
+                QMessageBox::warning(this, qApp->applicationName(), tr("A generated column cannot be part of the primary key."));
+
+                ui->treeWidget->blockSignals(true);
+                item->setCheckState(column, Qt::Unchecked);
+                ui->treeWidget->blockSignals(false);
+                return;
+            }
             if(ischecked)
             {
                 // First check if the contents of this column are all integers. If not this field cannot be set to AI
@@ -775,6 +811,18 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
         case kDefault:
         {
             QString new_value = item->text(column);
+
+            // A generated column cannot have a default value
+            if(!new_value.isEmpty() && field.generated())
+            {
+                QMessageBox::warning(this, qApp->applicationName(), tr("A generated column cannot have a default value."));
+
+                ui->treeWidget->blockSignals(true);
+                item->setText(column, QString());
+                ui->treeWidget->blockSignals(false);
+                return;
+            }
+
             // If the default value isn't a SQL keyword perform an extra check: If it isn't numeric but doesn't start and end with quotes,
             // add the quotes
             if(new_value.size() && new_value.compare("null", Qt::CaseInsensitive) &&
@@ -811,6 +859,76 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
         break;
         case kCheck:
             field.setCheck(item->text(column).toStdString());
+            break;
+        case kGenerated:
+        {
+            const std::string expression = item->text(column).trimmed().toStdString();
+            if(expression.empty())
+            {
+                // No expression, so this is an ordinary column
+                field.setGenerated(nullptr);
+
+                ui->treeWidget->blockSignals(true);
+                item->setCheckState(kStored, Qt::Unchecked);
+                ui->treeWidget->blockSignals(false);
+            } else {
+                // Checks whether the expression can be applied. If not, the old expression is restored in the view.
+                QString error;
+                const auto pkColumns = m_table.primaryKeyColumns();
+                if(contains(pkColumns, field.name()))
+                    error = tr("A generated column cannot be part of the primary key. Please remove the primary key flag first.");
+                else if(!field.defaultValue().empty())
+                    error = tr("A generated column cannot have a default value. Please remove the default value first.");
+                if(!error.isEmpty())
+                {
+                    QMessageBox::warning(this, qApp->applicationName(), error);
+
+                    ui->treeWidget->blockSignals(true);
+                    item->setText(column, field.generated() ? QString::fromStdString(field.generated()->expression()) : QString());
+                    ui->treeWidget->blockSignals(false);
+                    return;
+                }
+
+                // Turning an existing column into a generated column replaces its contents by the calculated values
+                if(!m_bNewTable && !field.generated())
+                {
+                    const sqlb::TablePtr old_table = pdb.getTableByName(curTable);
+                    bool has_data = false;
+                    for(const auto& it : trackColumns)
+                    {
+                        if(!it.first.isNull() && it.second == QString::fromStdString(field.name()))
+                        {
+                            auto old_field = sqlb::findField(*old_table, it.first.toStdString());
+                            has_data = old_field != old_table->fields.end() && !old_field->generated();
+                        }
+                    }
+                    if(has_data && QMessageBox::warning(this, QApplication::applicationName(),
+                                                        tr("Are you sure you want to make the field '%1' a generated column?\nAll data currently stored in this field will be replaced by the calculated values.").arg(item->text(kName)),
+                                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No)
+                    {
+                        ui->treeWidget->blockSignals(true);
+                        item->setText(column, QString());
+                        ui->treeWidget->blockSignals(false);
+                        return;
+                    }
+                }
+
+                // Always use a new constraint object because the old one might still be used by the table object of the main window
+                auto generated = std::make_shared<sqlb::GeneratedColumnConstraint>(expression, item->checkState(kStored) == Qt::Checked ? "STORED" : "VIRTUAL");
+                if(field.generated())
+                    generated->setName(field.generated()->name());
+                field.setGenerated(generated);
+            }
+        }
+        break;
+        case kStored:
+            // Without an expression there is nothing to change here yet. The check state is applied as soon as an expression is entered.
+            if(field.generated())
+            {
+                auto generated = std::make_shared<sqlb::GeneratedColumnConstraint>(field.generated()->expression(), item->checkState(column) == Qt::Checked ? "STORED" : "VIRTUAL");
+                generated->setName(field.generated()->name());
+                field.setGenerated(generated);
+            }
             break;
         case kForeignKey:
             // handled in delegate
@@ -988,7 +1106,7 @@ void EditTableDialog::addField()
 
     ui->treeWidget->setItemWidget(tbitem, kType, typeBox);
     typeBox->installEventFilter(this);
-    connect(typeBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+    connect(typeBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
     QComboBox* collationBox = new QComboBox(ui->treeWidget);
     collationBox->setProperty("column", tbitem->text(kName));
@@ -996,12 +1114,13 @@ void EditTableDialog::addField()
     collationBox->setCurrentIndex(collationBox->findText(""));
     ui->treeWidget->setItemWidget(tbitem, kCollation, collationBox);
     collationBox->installEventFilter(this);
-    connect(collationBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+    connect(collationBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
 
     tbitem->setCheckState(kNotNull, Qt::Unchecked);
     tbitem->setCheckState(kPrimaryKey, Qt::Unchecked);
     tbitem->setCheckState(kAutoIncrement, Qt::Unchecked);
     tbitem->setCheckState(kUnique, Qt::Unchecked);
+    tbitem->setCheckState(kStored, Qt::Unchecked);
 
     ui->treeWidget->addTopLevelItem(tbitem);
     ui->treeWidget->scrollToBottom();
@@ -1055,12 +1174,14 @@ void EditTableDialog::fieldSelectionChanged()
 {
     bool hasSelection = ui->treeWidget->selectionModel()->hasSelection();
 
-    // Enable the remove and the move up/down buttons if a field is selected, disable it otherwise
+    // Enable the remove and the move buttons if a field is selected, disable them otherwise
     ui->removeFieldButton->setEnabled(hasSelection);
     ui->buttonMoveUp->setEnabled(hasSelection);
+    ui->buttonMoveTop->setEnabled(hasSelection);
     ui->buttonMoveDown->setEnabled(hasSelection);
+    ui->buttonMoveBottom->setEnabled(hasSelection);
 
-    // If the selected line is the first one disable the move up button, it it's the last one disable the move down button
+    // If the selected line is the first one disable the move up/top buttons, if it's the last one disable the move down/bottom buttons
     if(hasSelection)
     {
         ui->buttonMoveUp->setEnabled(ui->treeWidget->selectionModel()->currentIndex().row() != 0);
@@ -1094,6 +1215,10 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
 {
     int currentRow = ui->treeWidget->currentIndex().row();
     int currentCol = ui->treeWidget->currentIndex().column();
+    int rowCount = ui->treeWidget->topLevelItemCount();
+    if(currentRow < 0 || currentRow >= rowCount)
+        return;
+
     int newRow;
     if(dir == MoveUp)
         newRow = currentRow - 1;
@@ -1102,8 +1227,11 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
     else if(dir == MoveTop)
         newRow = 0;
     else if(dir == MoveBottom)
-        newRow = ui->treeWidget->topLevelItemCount() - 1;
+        newRow = rowCount - 1;
     else
+        return;
+
+    if(newRow < 0 || newRow >= rowCount || newRow == currentRow)
         return;
 
     // Save the comboboxes first by making copies
@@ -1116,7 +1244,7 @@ void EditTableDialog::moveCurrentField(MoveFieldDirection dir)
         newCombo[c] = new QComboBox(ui->treeWidget);
         newCombo[c]->setProperty("column", oldCombo->property("column"));
         newCombo[c]->installEventFilter(this);
-        connect(newCombo[c], SIGNAL(currentIndexChanged(int)), this, SLOT(updateTypeAndCollation()));
+        connect(newCombo[c], QOverload<int>::of(&QComboBox::currentIndexChanged), this, QOverload<>::of(&EditTableDialog::updateTypeAndCollation));
         newCombo[c]->setEditable(oldCombo->isEditable());
         for(int i=0; i < oldCombo->count(); ++i)
             newCombo[c]->addItem(oldCombo->itemText(i));

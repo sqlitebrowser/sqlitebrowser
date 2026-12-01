@@ -13,6 +13,12 @@ private slots:
     void issueFixtureReturnsNewYork();
     void ordinaryTermsRemainAndConnected();
     void projectRoundTripPreservesRegexTerm();
+    void exactFilterMatches_data();
+    void exactFilterMatches();
+    void exactFilterQuoting_data();
+    void exactFilterQuoting();
+    void loadGivesUpOnBrokenDocuments_data();
+    void loadGivesUpOnBrokenDocuments();
 };
 
 #endif // TESTGLOBALFILTER_H

@@ -1,0 +1,165 @@
+name: macOS Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to publish (e.g., v3.13.99-macos)'
+        required: true
+        default: 'v0.0.1-macos'
+      prerelease:
+        description: 'Mark as prerelease'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-arm64:
+    name: Build macOS (Apple Silicon arm64)
+    runs-on: macos-15
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Homebrew dependencies
+        run: |
+          brew update
+          brew install cmake ninja qt@6 sqlite dylibbundler
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION="${{ github.ref_name }}"
+          else
+            VERSION="${{ inputs.release_tag }}"
+          fi
+          echo "ARTIFACT_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "QT_PREFIX=$(brew --prefix qt@6)" >> "$GITHUB_ENV"
+          echo "BREW_PREFIX=$(brew --prefix)" >> "$GITHUB_ENV"
+
+      - name: Build SQLiteBrowser2
+        run: |
+          set -e
+          cmake -S . -B build-macos -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$PWD/dist/stage" \
+            -DCMAKE_PREFIX_PATH="$QT_PREFIX;$BREW_PREFIX" \
+            -DENABLE_TESTING=OFF
+          ninja -C build-macos
+          ninja -C build-macos install
+
+      - name: Assemble SQLiteBrowser2.app bundle and package DMG
+        run: |
+          set -e
+          APP="$PWD/dist/SQLiteBrowser2.app"
+          rm -rf "$APP" release-assets dmg-root
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
+
+          cp "$PWD/dist/stage/bin/sqlitebrowser" "$APP/Contents/MacOS/sqlitebrowser"
+          chmod +x "$APP/Contents/MacOS/sqlitebrowser"
+
+          cat > "$APP/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDevelopmentRegion</key>
+            <string>en</string>
+            <key>CFBundleExecutable</key>
+            <string>sqlitebrowser</string>
+            <key>CFBundleIdentifier</key>
+            <string>org.sqlitebrowser.sqlitebrowser2</string>
+            <key>CFBundleInfoDictionaryVersion</key>
+            <string>6.0</string>
+            <key>CFBundleName</key>
+            <string>SQLiteBrowser2</string>
+            <key>CFBundleDisplayName</key>
+            <string>SQLiteBrowser2</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>CFBundleShortVersionString</key>
+            <string>${ARTIFACT_VERSION}</string>
+            <key>CFBundleVersion</key>
+            <string>${ARTIFACT_VERSION}</string>
+            <key>LSMinimumSystemVersion</key>
+            <string>${MACOSX_DEPLOYMENT_TARGET}</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+
+          # Bundle Qt6 frameworks and plugins
+          "$QT_PREFIX/bin/macdeployqt" "$APP" -always-overwrite
+
+          # Bundle non-Qt dylibs
+          dylibbundler -od -b \
+            -x "$APP/Contents/MacOS/sqlitebrowser" \
+            -d "$APP/Contents/Frameworks" \
+            -p "@executable_path/../Frameworks/" \
+            -s "$BREW_PREFIX/lib"
+
+          # Ad-hoc codesign (required for Apple Silicon arm64 execution)
+          codesign --force --deep --sign - "$APP"
+
+          # Package into a DMG with an Applications symlink
+          mkdir -p dmg-root release-assets
+          cp -R "$APP" dmg-root/
+          ln -s /Applications dmg-root/Applications
+          hdiutil create \
+            -volname "SQLiteBrowser2" \
+            -srcfolder dmg-root \
+            -ov -format UDZO \
+            "release-assets/sqlitebrowser2-${ARTIFACT_VERSION}-macos-arm64.dmg"
+          ls -lh release-assets/
+
+      - name: Upload macOS release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlitebrowser2-macos-arm64-release
+          path: release-assets/*
+
+  publish-release:
+    name: Publish macOS Release
+    needs: build-macos-arm64
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download macOS release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sqlitebrowser2-macos-arm64-release
+          path: release-assets
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=${{ inputs.prerelease }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: "SQLiteBrowser2 macOS (${{ steps.tag.outputs.name }})"
+          prerelease: ${{ steps.tag.outputs.prerelease }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*.dmg

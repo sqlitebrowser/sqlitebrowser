@@ -16,6 +16,9 @@ ColumnDisplayFormatDialog::ColumnDisplayFormatDialog(DBBrowserDB& db, const sqlb
 {
     // Create UI
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->buttonBox, SIGNAL(helpRequested()), this, SLOT(help()));
     ui->comboDisplayFormat->addItem(tr("Default"), "default");
     ui->comboDisplayFormat->insertSeparator(ui->comboDisplayFormat->count());
     ui->comboDisplayFormat->addItem(tr("Decimal number"), "decimal");

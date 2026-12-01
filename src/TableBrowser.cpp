@@ -19,11 +19,13 @@
 #include <QMessageBox>
 #include <QScrollBar>
 #include <QShortcut>
-#include <QTextCodec>
 #include <QColorDialog>
 
 std::map<sqlb::ObjectIdentifier, BrowseDataTableSettings> TableBrowser::m_settings;
 QString TableBrowser::m_defaultEncoding;
+
+// When columns are automatically resized to fit their contents they don't get wider than this
+static const int maxAutoColumnWidth = 300;
 
 TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     QWidget(parent),
@@ -37,6 +39,12 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     m_columnSearchLastFoundIndex(-1)
 {
     ui->setupUi(this);
+
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionFilteredTableExportCsv, SIGNAL(triggered()), this, SLOT(exportCsvFilteredTable()));
+    connect(ui->actionFilteredTableExportJson, SIGNAL(triggered()), this, SLOT(exportJsonFilteredTable()));
+    connect(ui->actionFilterSaveAsView, SIGNAL(triggered()), this, SLOT(saveFilterAsView()));
+    connect(ui->actionCopyColumnName, SIGNAL(triggered()), this, SLOT(copyColumnName()));
 
     // Set the validator for the goto line edit
     ui->editGoto->setValidator(gotoValidator);
@@ -64,6 +72,7 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     popupHeaderMenu->addAction(ui->actionHideColumns);
     popupHeaderMenu->addAction(ui->actionShowAllColumns);
     popupHeaderMenu->addAction(ui->actionSelectColumn);
+    popupHeaderMenu->addAction(ui->actionResizeColumnsToContents);
     popupHeaderMenu->addSeparator();
     popupHeaderMenu->addAction(ui->actionUnlockViewEditing);
     popupHeaderMenu->addAction(ui->actionBrowseTableEditDisplayFormat);
@@ -75,6 +84,9 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
 
     connect(ui->actionSelectColumn, &QAction::triggered, this, [this]() {
         ui->dataTable->selectColumn(ui->actionBrowseTableEditDisplayFormat->property("clicked_column").toInt());
+    });
+    connect(ui->actionResizeColumnsToContents, &QAction::triggered, this, [this]() {
+        ui->dataTable->fitColumnsToContents(maxAutoColumnWidth);
     });
     connect(ui->actionFreezeColumns, &QAction::triggered, this, [this](bool checked) {
         if(checked)
@@ -111,7 +123,14 @@ TableBrowser::TableBrowser(DBBrowserDB* _db, QWidget* parent) :
     QStyledItemDelegate* styledItemDelegate = new QStyledItemDelegate(ui->comboBrowseTable);
     ui->comboBrowseTable->setItemDelegate(styledItemDelegate);
 
+    // The shortcuts of these actions only apply while the focus is inside this browser. Without adding them to this widget they would only apply
+    // inside the toolbar or, without a context, be ambiguous when there are multiple browsers.
+    addAction(ui->actionNewRecord);
+    addAction(ui->actionDeleteRecord);
+
     // Add the documentation of shortcuts, which aren't otherwise visible in the user interface, to some buttons.
+    addShortcutsTooltip(ui->actionNewRecord);
+    addShortcutsTooltip(ui->actionDeleteRecord);
     addShortcutsTooltip(ui->actionRefresh, {QKeySequence(tr("Ctrl+R"))});
     addShortcutsTooltip(ui->actionPrintTable);
 
@@ -580,7 +599,9 @@ void TableBrowser::refresh()
     // Retrieve the stored data for this table if there is any. If there are no settings for this table,
     // this will insert and return a settings object with default values.
     const sqlb::ObjectIdentifier tablename = currentlyBrowsedTableName();
-    const BrowseDataTableSettings& storedData = m_settings[tablename];
+    BrowseDataTableSettings& storedData = m_settings[tablename];
+    if(const auto table = db->getTableByName(tablename))
+        storedData.updateColumnNames(table->fieldNames());
 
     // Set column widths to match contents when no column widths were provided in the stored settings.
     // This needs to be done before setting the query because the data is returned asynchronously and
@@ -1213,38 +1234,14 @@ void TableBrowser::headerClicked(int logicalindex)
 
     // Before sorting, first check if the Control key is pressed. If it is, we want to append this column to the list of sort columns. If it is not,
     // we want to sort only by the new column.
-    if(QApplication::keyboardModifiers().testFlag(Qt::ControlModifier))
-    {
-        // Multi column sorting
+    const bool multiColumn = QApplication::keyboardModifiers().testFlag(Qt::ControlModifier);
+    sqlb::updateSortColumns(columns, column, multiColumn, Settings::getValue("databrowser", "sort_cycle_none").toBool());
 
-        // If the column was control+clicked again, change its sort order.
-        // If not already in the sort order, add the column as a new sort column to the list.
-        bool present = false;
-        for(sqlb::OrderBy& sortedCol : columns) {
-            if(sortedCol.expr == column) {
-                sortedCol.direction = (sortedCol.direction == sqlb::OrderBy::Ascending ? sqlb::OrderBy::Descending : sqlb::OrderBy::Ascending);
-                present = true;
-                break;
-            }
-        }
-        if(!present)
-            columns.emplace_back(column, sqlb::OrderBy::Ascending);
-    } else {
-        // Single column sorting
-
-        // If we have exactly one sort column and it is the column which was just clicked, change its sort order.
-        // If not, clear the list of sorting columns and replace it by a single new sort column.
-        if(columns.size() == 1 && columns.front().expr == column)
-        {
-            columns.front().direction = (columns.front().direction == sqlb::OrderBy::Ascending ? sqlb::OrderBy::Descending : sqlb::OrderBy::Ascending);
-        } else {
-            columns.clear();
-            columns.emplace_back(column, sqlb::OrderBy::Ascending);
-        }
-    }
-
-    // Do the actual sorting
-    ui->dataTable->sortByColumns(columns);
+    // Do the actual sorting. Sorting by no column at all is what clearing the sort columns does.
+    if(columns.empty())
+        clearSorting();
+    else
+        ui->dataTable->sortByColumns(columns);
 
     ui->actionClearSorting->setEnabled(columns.size() > 0);
 
@@ -1482,7 +1479,10 @@ void TableBrowser::editDisplayFormat()
     // column is always the rowid column. Ultimately, get the column name from the column object
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     size_t field_number = sender()->property("clicked_column").toUInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(field_number-1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || field_number == 0 || field_number > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(field_number-1).name());
 
     // Get the current display format of the field
     QString current_displayformat = m_settings[current_table].displayFormats[field_number];
@@ -1530,7 +1530,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     // Ask the user for a new encoding
     bool ok;
     QString question;
-    QStringList availableCodecs = toStringList(QTextCodec::availableCodecs());
+    QStringList availableCodecs = availableEncodings();
     availableCodecs.removeDuplicates();
     int currentItem = availableCodecs.indexOf(encoding);
 
@@ -1550,7 +1550,7 @@ void TableBrowser::setTableEncoding(bool forAllTables)
     if(ok)
     {
         // Check if encoding is valid
-        if(!encoding.isEmpty() && !QTextCodec::codecForName(encoding.toUtf8()))
+        if(!encoding.isEmpty() && !isEncodingSupported(encoding))
         {
             QMessageBox::warning(this, qApp->applicationName(), tr("This encoding is either not valid or not supported."));
             return;
@@ -1583,7 +1583,10 @@ void TableBrowser::setDefaultTableEncoding()
 void TableBrowser::copyColumnName(){
     sqlb::ObjectIdentifier current_table = currentlyBrowsedTableName();
     int col_index = ui->actionBrowseTableEditDisplayFormat->property("clicked_column").toInt();
-    QString field_name = QString::fromStdString(db->getTableByName(current_table)->fields.at(col_index - 1).name());
+    sqlb::TablePtr current_table_obj = db->getTableByName(current_table);
+    if(!current_table_obj || col_index < 1 || static_cast<size_t>(col_index) > current_table_obj->fields.size())
+        return;
+    QString field_name = QString::fromStdString(current_table_obj->fields.at(static_cast<size_t>(col_index) - 1).name());
 
     QClipboard *clipboard = QApplication::clipboard();
     clipboard->setText(field_name);
@@ -1831,11 +1834,6 @@ void TableBrowser::fetchedData()
 
     if (m_settings[currentlyBrowsedTableName()].columnWidths.empty()) {
         // Set column widths according to their contents but make sure they don't exceed a certain size
-        ui->dataTable->resizeColumnsToContents();
-        for(int i = 0; i < m_model->columnCount(); i++)
-        {
-            if(ui->dataTable->columnWidth(i) > 300)
-                ui->dataTable->setColumnWidth(i, 300);
-        }
+        ui->dataTable->fitColumnsToContents(maxAutoColumnWidth);
     }
 }

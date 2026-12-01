@@ -1,69 +1,36 @@
-# DB Browser for SQLite
+# DB Browser for SQLite (Qt6 Fork)
 
-[![Join the chat at https://gitter.im/sqlitebrowser/sqlitebrowser][gitter-img]][gitter]
-[![Wiki][wiki-img]][wiki]
-[![Patreon][patreon-img]][patreon]<br>
-[![C/C++ CI][ghaction-img]][ghaction]
-[![Qt][qt-img]][qt]<br>
-[![CodeQL](https://github.com/sqlitebrowser/sqlitebrowser/actions/workflows/codeql.yml/badge.svg)](https://github.com/sqlitebrowser/sqlitebrowser/actions/workflows/codeql.yml)
-[![Coverity][coverity-img]][coverity]<br>
-[![Download][download-img]][download]
-[![snapcraft](https://snapcraft.io/sqlitebrowser/badge.svg)](https://snapcraft.io/sqlitebrowser)
-[![snapcraft](https://snapcraft.io/sqlitebrowser/trending.svg?name=0)](https://snapcraft.io/sqlitebrowser)
+![DB Browser for SQLite Screenshot](images/sqlitebrowser.png "DB Browser for SQLite Screenshot")
 
-![DB Browser for SQLite Screenshot](https://github.com/sqlitebrowser/sqlitebrowser/raw/master/images/sqlitebrowser.png "DB Browser for SQLite Screenshot")
+An actively maintained **Qt6 / C++17** fork of _DB Browser for SQLite_ (DB4S), bringing modern Qt6 compatibility, critical crash fixes, architectural cleanups, and numerous quality-of-life enhancements over the unmaintained upstream version.
 
 ## Table of Contents
-- [DB Browser for SQLite](#db-browser-for-sqlite)
-  - [Table of Contents](#table-of-contents)
-  - [What it is](#what-it-is)
-  - [What it is not](#what-it-is-not)
-  - [Wiki](#wiki)
-  - [Continuous, Nightly builds](#continuous-nightly-builds)
-  - [Windows](#windows)
-      - [Continuous, Nightly builds](#continuous-nightly-builds-1)
-  - [macOS](#macos)
-      - [Stable release](#stable-release)
-      - [Continuous, Nightly builds](#continuous-nightly-builds-2)
-  - [Linux](#linux)
-    - [Arch Linux](#arch-linux)
-    - [Debian](#debian)
-    - [Fedora](#fedora)
-    - [openSUSE](#opensuse)
-    - [Ubuntu and Derivatives](#ubuntu-and-derivatives)
-      - [Stable release](#stable-release-1)
-      - [Nightly builds](#nightly-builds)
-    - [Other Linux](#other-linux)
-  - [FreeBSD](#freebsd)
-  - [Snap packages](#snap-packages)
-      - [Snap Nightlies](#snap-nightlies)
-      - [Snap Stable](#snap-stable)
-  - [Nix Packages](#nix-packages)
-    - [Flox](#flox)
-  - [Compiling](#compiling)
-  - [X (Known as Twitter)](#x-known-as-twitter)
-  - [Website](#website)
-  - [Old project page](#old-project-page)
-  - [Releases](#releases)
-  - [History](#history)
-  - [Contributors](#contributors)
-  - [License](#license)
+
+- [What it is](#what-it-is)
+- [What it is not](#what-it-is-not)
+- [What's New in This Fork](#whats-new-in-this-fork)
+  - [Qt6 & C++17 Migration](#qt6--c17-migration)
+  - [Key Bug & Crash Fixes](#key-bug--crash-fixes)
+  - [SQL Editor & Query Execution](#sql-editor--query-execution)
+  - [Data Browser & Cell Editing](#data-browser--cell-editing)
+  - [Schema, CSV/TSV & Project Improvements](#schema-csvtsv--project-improvements)
+  - [Architecture, Testing & CI](#architecture-testing--ci)
+- [Building from Source](#building-from-source)
+- [License](#license)
 
 ## What it is
 
-_DB Browser for SQLite_ (DB4S) is a high quality, visual, open source tool to
-create, design, and edit database files compatible with SQLite.
+_DB Browser for SQLite_ (DB4S) is a visual, open-source tool to create, design, and edit database files compatible with SQLite.
 
-DB4S is for users and developers who want to create, search, and edit
-databases.  DB4S uses a familiar spreadsheet-like interface, so complicated SQL commands do not have to be learned.
+DB4S is for users and developers who want to create, search, and edit databases using a familiar spreadsheet-like interface, without needing to memorize SQL commands for routine tasks.
 
-Controls and wizards are available for users to:
+Controls and wizards are available to:
 
 * Create and compact database files
-* Create, define, modify and delete tables
+* Create, define, modify, and delete tables (including generated columns)
 * Create, define, and delete indexes
 * Browse, edit, add, and delete records
-* Search records
+* Search and filter records
 * Import and export records as text
 * Import and export tables from/to CSV files
 * Import and export databases from/to SQL dump files
@@ -73,338 +40,84 @@ Controls and wizards are available for users to:
 
 ## What it is not
 
-Even though DB4S comes with a spreadsheet-like interface, it is not meant to replace your spreadsheet application.
-We implement a few convenience functions which go beyond a simple database frontend but do not add them when they
-do not make sense in a database context or are so complex to implement that they will only ever be a poor
-replacement for your favorite spreadsheet application. We are a small team with limited time after all. Thanks
-for your understanding :)
+Even though DB4S comes with a spreadsheet-like interface, it is not meant to replace your spreadsheet application. It focuses on being a reliable, fast, and practical frontend for SQLite databases.
 
-## Wiki
+## What's New in This Fork
 
-For user and developer documentation, check out our Wiki at:
-https://github.com/sqlitebrowser/sqlitebrowser/wiki.
+This fork builds upon the original DB4S codebase with a full Qt6 migration, dozens of bug fixes, and enhancements that never landed in the stalled upstream project.
 
-## Continuous, Nightly builds
+### Qt6 & C++17 Migration
 
-Download continuous builds for AppImage, macOS and Windows here:
+* **Full Qt6 cutover**: Dropped legacy Qt5 support and migrated the build system and codebase to **Qt6** and **C++17**.
+* **Removed `Qt6Core5Compat` / `QTextCodec`**: Replaced deprecated Qt5 compatibility APIs with native Qt6 equivalents.
+* **Modernized UI connections & deprecations**: Dropped legacy `uic` string-based signal/slot connections and resolved Qt6 deprecation warnings across the codebase and test suite.
 
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/continuous
-> Note: A continuous build is generated when a new commit is added to the `master` branch.<br>
+### Key Bug & Crash Fixes
 
-Download nightly builds for Windows and macOS here:
+* **Priority crash fixes**: Resolved crashes in the Edit Table dialog, SQL editor (`ExtendedScintilla`), and table model, as well as double-closing the `sqlite3` handle during database creation.
+* **Uncached row paste crash**: Fixed an `std::out_of_range` crash when pasting into rows not yet loaded into the sparse table cache.
+* **Cell editor re-entrancy & clipboard fixes**: Fixed cell editor prompt re-entrancy issues, clipboard quote parsing, and paste range warnings.
+* **Foreign key & constraint renames**: Fixed an iterator bug where renaming a column could skip updating subsequent foreign keys; `CHECK` constraint expressions are now updated on column rename as well.
+* **Large tables & error reporting**: Prevented row count integer wrap-around on tables with more than `INT_MAX` rows, and properly surfaced query preparation errors in `RowLoader` instead of silently showing an empty table.
+* **Broken project files**: Prevented hangs when opening malformed project files and allowed empty settings files.
 
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/nightly
+### SQL Editor & Query Execution
 
-## Windows
+* **`WITH ... INSERT ... RETURNING` & `VALUES` queries**: Fixed execution and result display for CTE `RETURNING` statements and standalone `VALUES` queries.
+* **Sortable query results**: Click any column header in the Execute SQL results view to sort results.
+* **`EXPLAIN QUERY PLAN` tree view**: Displays query plan details as an indented tree for easier reading.
+* **Statement detection & line execution**: Correctly detects statement types despite leading comments, fixes executing the current line without running the next line's statement, and fixes line/selection execution following multibyte characters.
+* **Editor ergonomics**: Added an option to comment/uncomment lines by clicking their line numbers, plus additional zoom shortcuts and zoom reset.
 
-Download Windows releases here:
+### Data Browser & Cell Editing
 
-* https://sqlitebrowser.org/dl/#windows
+* **JSONB viewer**: Detects SQLite JSONB blobs (SQLite 3.45+) and renders them as readable JSON in the Edit Cell dock.
+* **Small BLOBs as hex**: Added an option to display small BLOB values as hex strings directly in table cells.
+* **Sorting & column management**: Added an option to cycle column header sorting through ascending, descending, and none; added "Resize columns to contents" to the column menu; preserved Browse Data column settings across schema changes; and showed column numbers in header tooltips.
+* **Formatting & layout**: Added preferences for data browser row padding and displaying numbers in the system number format.
+* **Record & clipboard improvements**: Added keyboard shortcuts for New Record, Delete Record, and Revert Changes; preserved binary data as BLOB when pasting multiple cells; fixed Duplicate Record for composite `WITHOUT ROWID` keys and `UNIQUE` columns; and avoided quoting numbers in exact-match filters.
 
-Or use Chocolatey:
+### Schema, CSV/TSV & Project Improvements
 
-```
-choco install sqlitebrowser
-```
+* **Generated columns in Edit Table**: Full UI support for creating and editing `VIRTUAL` and `STORED` generated columns.
+* **Multi-object deletion**: Select and delete multiple database objects at once with dependency-ordered `DROP` statements.
+* **`ON CONFLICT` clauses**: Added parsing and preservation of `ON CONFLICT` clauses on table `CHECK`, `NULL`, and index constraints.
+* **CSV/TSV import & export**:
+  * Improved RFC 4180 compliance and proper quoting of Unicode line breaks in CSV/TSV export.
+  * Added options to match CSV columns to table columns by name, skip leading rows on import, choose target schema on import, and import quoted CSV values as text.
+  * Added detection for incomplete writes during CSV and JSON export.
+* **Project loading**: Automatically refreshes browser tabs when loading a project file.
 
-Or use winget:
+### Architecture, Testing & CI
 
-```
-winget install -e --id DBBrowserForSQLite.DBBrowserForSQLite
-```
+* **Core refactoring**: Extracted `ProjectFile` and `SqlExecutionController` into a dedicated `db4s_core` library and wired `MainWindow::executeQuery` through the controller with hardened bounds checks.
+* **Expanded test suite**: Added `add_db4s_test()` CMake helper and automated regression tests covering table models, Edit Table dialog, Edit Cell / JSONB, SQL execution, and SQL objects.
+* **Sanitizers & Release CI**: Added an AddressSanitizer/UndefinedBehaviorSanitizer (ASan/UBSan) GitHub Actions workflow and a release build workflow targeting Windows x64 (`.exe` + `.zip`) and Ubuntu 26.04 x64.
 
-Or use scoop:
-```
-scoop install sqlitebrowser
-```
+## Building from Source
 
-#### Continuous, Nightly builds
+### Prerequisites
 
-Continuous builds are available here:
+* A C++17-compatible compiler (GCC, Clang, or MSVC)
+* **CMake** (3.16+)
+* **Qt 6** (`Core`, `Gui`, `Widgets`, `Network`, `PrintSupport`, `Concurrent`, `LinguistTools`, `Test`)
+* **SQLite 3** (or SQLCipher) development headers and libraries
 
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/continuous
+### Build Steps
 
-Nightly builds are available here:
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/nightly
-
-## macOS
-
-DB Browser for SQLite works well on macOS.
-
-* macOS 10.15 (Catalina) - 14.0 (Sonoma) are tested and known to work.
-
-#### Stable release
-
-Download macOS releases here:
-
-* https://sqlitebrowser.org/dl/#macos
-
-The latest macOS binary can be installed via [Homebrew Cask](https://formulae.brew.sh/cask/db-browser-for-sqlite "Homebrew Cask"):
-
-```
-brew install --cask db-browser-for-sqlite
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
 ```
 
-#### Continuous, Nightly builds
+To build and run the test suite:
 
-Continuous builds are available here:
-
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/continuous
-
-Nightly builds are available here:
-* https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/nightly
-
-and also you can be installed via [Homebrew Cask](https://formulae.brew.sh/cask/db-browser-for-sqlite "Homebrew Cask"):
-
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_TESTING=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
 ```
-brew tap homebrew/cask-versions
-
-# for the version without SQLCipher support
-brew install --cask db-browser-for-sqlite-nightly
-
-# for the version with SQLCipher support
-brew install --cask db-browser-for-sqlcipher-nightly
-```
-
-It also has its own Homebrew tap the include Cask for older version.<br>
-For more information, see the following: https://github.com/sqlitebrowser/homebrew-tap
-
-## Linux
-
-DB Browser for SQLite works well on Linux.
-
-### Arch Linux
-
-Arch Linux provides an [up to date version](https://archlinux.org/packages/extra/x86_64/sqlitebrowser/)
-
-Install with the following command:
-
-    sudo pacman -S sqlitebrowser
-
-### Debian
-
-Debian focuses more on stability rather than newest features.<br>
-Therefore packages will typically contain an older (but well tested) version, compared to the latest release.
-
-Update the cache using:
-
-    sudo apt-get update
-
-Install the package using:
-
-    sudo apt-get install sqlitebrowser
-
-### Fedora
-
-Install for Fedora (i386 and x86_64) by issuing the following command:
-
-    sudo dnf install sqlitebrowser
-    
-### openSUSE
-
-    sudo zypper install sqlitebrowser
-
-### Ubuntu and Derivatives
-
-#### Stable release
-
-For Ubuntu and derivatives, [@deepsidhu1313](https://github.com/deepsidhu1313)
-provides a PPA with the latest release here:
-
-* https://launchpad.net/~linuxgndu/+archive/ubuntu/sqlitebrowser
-
-To add this PPA just type in this command in terminal:
-
-    sudo add-apt-repository -y ppa:linuxgndu/sqlitebrowser
-
-Then update the cache using:
-
-    sudo apt-get update
-
-Install the package using:
-
-    sudo apt-get install sqlitebrowser
-
-Packages for Older Ubuntu releases are supported while launchpad keeps building those or if Older Ubuntu release has dependency packages that are required to build the latest version of Sqlitebrowser. We don't remove builds from our ppa repos, so users can still install older version of sqlitebrowser if they like. Alternatively Linux users can also switch to Snap packages if Snap packages are supported by the distro they are using.
-
-#### Nightly builds
-
-Nightly builds are available here:
-
-* https://launchpad.net/~linuxgndu/+archive/ubuntu/sqlitebrowser-testing
-
-To add this PPA, type these commands into the terminal:
-
-    sudo add-apt-repository -y ppa:linuxgndu/sqlitebrowser-testing
-
-Then update the cache using:
-
-    sudo apt-get update
-
-Install the package using:
-
-    sudo apt-get install sqlitebrowser
-
-### Other Linux
-
-On others, compile DB4S using the instructions in [BUILDING.md](BUILDING.md).
-
-## FreeBSD
-
-DB Browser for SQLite works well on FreeBSD, and there is a port for it (thanks
-to [lbartoletti](https://github.com/lbartoletti) :smile:).<br>DB4S can be installed
-using either this command:
-
-    make -C /usr/ports/databases/sqlitebrowser install
-
-or this command:
-
-    pkg install sqlitebrowser
-
-## Snap packages
-
-[![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-black.svg)](https://snapcraft.io/sqlitebrowser)
-
-#### Snap Nightlies
-
-     snap install sqlitebrowser --edge
-
-#### Snap Stable
-
-     snap install sqlitebrowser
-
-## Nix Packages
-
-`sqlitebrowser` is packaged and available in nixpkgs.
-It can be used with the experimental flakes and nix-command features with:
-
-    nix profile install nixpkgs#sqlitebrowser
-
-Or with the `nix-env` or `nix-shell` commands:
-
-    nix-shell -p sqlitebrowser
-
-### Flox
-
-`sqlitebrowser` can be installed into a Flox environment with.
-
-    flox install sqlitebrowser
-
-## Compiling
-
-Instructions for compiling on Windows, macOS, Linux, and FreeBSD are
-in [BUILDING](BUILDING.md).
-
-## X (Known as Twitter)
-
-Follow us on X: https://x.com/sqlitebrowser
-
-## Website
-
-* https://sqlitebrowser.org
-
-## Old project page
-
-* https://sourceforge.net/projects/sqlitebrowser
-
-## Releases
-
-* [Version 3.13.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1) - 2024-10-16
-* [Version 3.13.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.0) - 2024-07-23
-* [Version 3.12.2 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.12.2) - 2021-05-18
-* [Version 3.12.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.12.1) - 2020-11-09
-* [Version 3.12.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.12.0) - 2020-06-16
-* [Version 3.11.2 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.11.2) - 2019-04-03
-* [Version 3.11.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.11.1) - 2019-02-18
-* [Version 3.11.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.11.0) - 2019-02-07
-* [Version 3.10.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.10.1) - 2017-09-20
-* [Version 3.10.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.10.0) - 2017-08-20
-* [Version 3.9.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.9.1) - 2016-10-03
-* [Version 3.9.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.9.0) - 2016-08-24
-* [Version 3.8.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.8.0) - 2015-12-25
-* [Version 3.7.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.7.0) - 2015-06-14
-* [Version 3.6.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.6.0) - 2015-04-27
-* [Version 3.5.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.5.1) - 2015-02-08
-* [Version 3.5.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.5.0) - 2015-01-31
-* [Version 3.4.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.4.0) - 2014-10-29
-* [Version 3.3.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.3.1) - 2014-08-31 - Project renamed from "SQLite Database Browser"
-* [Version 3.3.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.3.0) - 2014-08-24
-* [Version 3.2.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.2.0) - 2014-07-06
-* [Version 3.1.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.1.0) - 2014-05-17
-* [Version 3.0.3 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.0.3) - 2014-04-28
-* [Version 3.0.2 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.0.2) - 2014-02-12
-* [Version 3.0.1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.0.1) - 2013-12-02
-* [Version 3.0 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/sqlb-3.0) - 2013-09-15
-* [Version 3.0rc1 released](https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/rc1) - 2013-09-09 - Project now on GitHub
-* Version 2.0b1 released - 2009-12-10 - Based on Qt4.6
-* Version 1.2 released - 2005-04-05
-* Version 1.1 released - 2004-07-20
-* Version 1.01 released - 2003-10-02
-* Version 1.0 released to public domain - 2003-08-19
-
-## History
-
-This program was developed originally by Mauricio Piacentini
-([@piacentini](https://github.com/piacentini)) from Tabuleiro Producoes as
-the Arca Database Browser. The original version was used as a free companion
-tool to the Arca Database Xtra, a commercial product that embeds SQLite
-databases with some additional extensions to handle compressed and binary data.
-
-The original code was trimmed and adjusted to be compatible with standard
-SQLite 2.x databases. The resulting program was renamed SQLite Database
-Browser, and released into the Public Domain by Mauricio. Icons were
-contributed by [Raquel Ravanini](http://www.raquelravanini.com), also from
-Tabuleiro. Jens Miltner ([@jmiltner](https://github.com/jmiltner)) contributed
-the code to support SQLite 3.x databases for the 1.2 release.
-
-Pete Morgan ([@daffodil](https://github.com/daffodil)) created an initial
-project on GitHub with the code in 2012, where several contributors fixed and
-improved pieces over the years. René Peinthor ([@rp-](https://github.com/rp-))
-and Martin Kleusberg ([@MKleusberg](https://github.com/MKleusberg)) then
-became involved, and have been the main driving force from that point.  Justin
-Clift ([@justinclift](https://github.com/justinclift)) helps out with testing
-on OSX, and started the new github.com/sqlitebrowser organisation on GitHub.
-
-[John T. Haller](https://johnhaller.com), of
-[PortableApps.com](https://portableapps.com) fame, created the new logo.  He
-based it on the Tango icon set (public domain).
-
-In August 2014, the project was renamed to "Database Browser for SQLite" at
-the request of [Richard Hipp](https://www.hwaci.com/drh) (creator of
-[SQLite](https://sqlite.org)), as the previous name was creating unintended
-support issues.
-
-In September 2014, the project was renamed to "DB Browser for SQLite", to
-avoid confusion with an existing application called "Database Browser".
-
-## Contributors
-
-View the list by going to the [__Contributors__ tab](https://github.com/sqlitebrowser/sqlitebrowser/graphs/contributors).
 
 ## License
 
 See the [LICENSE](LICENSE) file for licensing information.
-
-  [gitter-img]: https://badges.gitter.im/sqlitebrowser/sqlitebrowser.svg
-  [gitter]: https://gitter.im/sqlitebrowser/sqlitebrowser
-
-  [slack-img]: https://img.shields.io/badge/chat-on%20slack-orange.svg
-  [slack]: https://join.slack.com/t/db4s/shared_invite/enQtMzc3MzY5OTU4NDgzLWRlYjk0ZmE5ZDEzYWVmNDQxYTYxNmJjNWVkMjI3ZmVjZTY2NDBjODY3YzNhNTNmZDVlNWI2ZGFjNTk5MjJkYmU
-
-  [download-img]: https://img.shields.io/github/downloads/sqlitebrowser/sqlitebrowser/total.svg
-  [download]: https://github.com/sqlitebrowser/sqlitebrowser/releases
-
-  [qt-img]: https://img.shields.io/badge/Qt-cmake-green.svg
-  [qt]: https://www.qt.io
-
-  [coverity-img]: https://img.shields.io/coverity/scan/11712.svg
-  [coverity]: https://scan.coverity.com/projects/sqlitebrowser-sqlitebrowser
-
-  [patreon-img]: https://img.shields.io/badge/donate-Patreon-coral.svg
-  [patreon]: https://www.patreon.com/bePatron?u=11578749
-
-  [wiki-img]: https://img.shields.io/badge/docs-Wiki-blue.svg
-  [wiki]: https://github.com/sqlitebrowser/sqlitebrowser/wiki
-
-  [ghaction-img]: https://github.com/sqlitebrowser/sqlitebrowser/actions/workflows/cppcmake.yml/badge.svg
-  [ghaction]: https://github.com/sqlitebrowser/sqlitebrowser/actions/workflows/cppcmake.yml

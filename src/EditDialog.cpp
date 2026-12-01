@@ -1,6 +1,7 @@
 #include "EditDialog.h"
 #include "ui_EditDialog.h"
 #include "Settings.h"
+#include "JsonbUtil.h"
 #include "qhexedit.h"
 #include "docktextedit.h"
 #include "FileDialog.h"
@@ -36,8 +37,16 @@ EditDialog::EditDialog(QWidget* parent)
 {
     ui->setupUi(this);
 
+    // Connections moved from the .ui file (uic cannot resolve slots of the derived class)
+    connect(ui->actionIndent, SIGNAL(toggled(bool)), this, SLOT(setMustIndentAndCompact(bool)));
+    connect(ui->actionSortKeys, SIGNAL(toggled(bool)), this, SLOT(setMustSortKeys(bool)));
+    connect(ui->buttonAutoSwitchMode, SIGNAL(toggled(bool)), this, SLOT(switchEditorMode(bool)));
+    connect(ui->actionPrint, SIGNAL(triggered()), this, SLOT(openPrintDialog()));
+    connect(ui->actionCopyHexAscii, SIGNAL(triggered()), this, SLOT(copyHexAscii()));
+    connect(ui->actionWordWrap, SIGNAL(toggled(bool)), this, SLOT(setWordWrapping(bool)));
+
     // Add Ctrl-Enter (Cmd-Enter on OSX) as a shortcut for the Apply button
-    ui->buttonApply->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Return));
+    ui->buttonApply->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Return));
     ui->buttonApply->setToolTip(ui->buttonApply->toolTip() + " [" + ui->buttonApply->shortcut().toString(QKeySequence::NativeText) + "]");
 
     // Text editor
@@ -110,7 +119,11 @@ EditDialog::~EditDialog()
 
 void EditDialog::promptSaveData()
 {
+    if (m_promptingSave)
+        return;
+
     if (m_currentIndex.isValid() && isModified()) {
+        m_promptingSave = true;
 
         QMessageBox::StandardButton reply = QMessageBox::question(
             this,
@@ -120,10 +133,14 @@ void EditDialog::promptSaveData()
             .arg(m_currentIndex.row() + 1).arg(m_currentIndex.column()),
             QMessageBox::Apply | QMessageBox::Discard, QMessageBox::Apply);
 
-        if (reply == QMessageBox::Apply)
+        if (reply == QMessageBox::Apply) {
             accept();
-        else
+        } else {
+            setModified(false);
             reject();
+        }
+
+        m_promptingSave = false;
     }
 }
 
@@ -193,6 +210,9 @@ void EditDialog::loadData(const QByteArray& bArrdata)
 
     // Get the current editor mode (eg text, hex, image, json or xml mode)
     int editMode = ui->comboMode->currentIndex();
+
+    // The JSONB view below makes the text editor read-only independently of the dialog's state
+    sciEdit->setReadOnly(isReadOnly);
 
     // Data type specific handling
     switch (dataType) {
@@ -359,13 +379,31 @@ void EditDialog::loadData(const QByteArray& bArrdata)
         case TextEditor:
         case JsonEditor:
         case XmlEditor:
-        case SqlEvaluator:
+        case SqlEvaluator: {
+            // SQLite's binary JSON format can be shown as read-only JSON text. The data stays in the hex buffer.
+            QString jsonbText;
+            if(jsonbToText(bArrdata, jsonbText))
+            {
+                if(editMode == JsonEditor && mustIndentAndCompact)
+                {
+                    auto jsonDoc = ordered_json::parse(jsonbText.toStdString(), nullptr, false);
+                    if(!jsonDoc.is_discarded())
+                        jsonbText = QString::fromStdString(jsonDoc.dump(4));
+                }
+                sciEdit->setText(jsonbText);
+                sciEdit->setTextInMargin(tr("JSONB"));
+                sciEdit->setReadOnly(true);
+                sciEdit->setEnabled(true);
+                break;
+            }
+
             // Disable text editing, and use a warning message as the contents
             sciEdit->setText(QString(tr("Binary data can't be viewed in this mode.") % '\n' %
                                      tr("Try switching to Binary mode.")));
             sciEdit->setTextInMargin(Settings::getValue("databrowser", "blob_text").toString());
             sciEdit->setEnabled(false);
             break;
+        }
 
         case RtlTextEditor:
             // Disable text editing, and use a warning message as the contents
@@ -1149,7 +1187,11 @@ void EditDialog::updateCellInfoAndMode(const QByteArray& bArrdata)
         // Determine the length of the cell data
         int dataLength = cellData.length();
         // If none of the above data types, consider it general binary data
-        ui->labelInfo->setText(tr("Type: Binary; Size: %n byte(s)", "", dataLength));
+        QString jsonbText;
+        if(jsonbToText(cellData, jsonbText))
+            ui->labelInfo->setText(tr("Type: Binary (JSONB); Size: %n byte(s)", "", dataLength));
+        else
+            ui->labelInfo->setText(tr("Type: Binary; Size: %n byte(s)", "", dataLength));
         break;
     }
 }

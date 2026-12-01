@@ -3,6 +3,7 @@
 
 #include "dbstructureqitemviewfacade.h"
 #include "sqlitedb.h"
+#include "sql/DropOrder.h"
 
 #include <memory>
 #include <vector>
@@ -17,6 +18,7 @@ class ExtendedTableWidget;
 class FindReplaceDialog;
 class PlotDock;
 class RunSql;
+class SqlExecutionController;
 class SqliteTableModel;
 class TableBrowser;
 class TableBrowserDock;
@@ -115,7 +117,7 @@ private:
     TableBrowser* currentTableBrowser;
     FindReplaceDialog* findReplaceDialog;
 
-    std::unique_ptr<RunSql> execute_sql_worker;
+    std::unique_ptr<SqlExecutionController> execute_sql_controller;
 
     QString defaultOpenTabs;
     QByteArray defaultWindowState;
@@ -153,6 +155,7 @@ private:
 
     QList<TableBrowserDock*> allTableBrowserDocks() const;
     void getSelectedObject(QString &type, sqlb::ObjectIdentifier& obj);
+    void deleteObjects(const std::vector<sqlb::DropItem>& items);    // Expects items in the order of sqlb::orderForDrop()
 
 protected:
     void closeEvent(QCloseEvent *) override;

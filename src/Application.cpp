@@ -1,7 +1,6 @@
 #include <QFile>
 #include <QFileOpenEvent>
 #include <QTranslator>
-#include <QTextCodec>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QDebug>
@@ -107,9 +106,6 @@ Application::Application(int& argc, char** argv) :
     setOrganizationName("sqlitebrowser");
     setApplicationName("DB Browser for SQLite");
 
-    // Set character encoding to UTF8
-    QTextCodec::setCodecForLocale(QTextCodec::codecForName("UTF-8"));
-
     // Load translations
     bool ok;
     QString name = Settings::getValue("General", "language").toString();
@@ -135,7 +131,7 @@ Application::Application(int& argc, char** argv) :
         m_translatorQt = new QTranslator(this);
 
         ok = m_translatorQt->load("qt_" + name,
-                                  QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+                                  QLibraryInfo::path(QLibraryInfo::TranslationsPath));
         if (ok == false)
             ok = m_translatorQt->load("qt_" + name, "translations");
         if (ok == true)

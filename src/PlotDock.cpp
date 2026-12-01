@@ -45,7 +45,7 @@ PlotDock::PlotDock(QWidget* parent)
       m_fixedFormat(false),
       m_logScaleX(false),
       m_logScaleY(false),
-      m_xtype(QVariant::Invalid)
+      m_xtype(QMetaType::UnknownType)
 {
     ui->setupUi(this);
 
@@ -218,25 +218,25 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
             // Add each column with a supported data type to the column selection view
             for(int i=0;i<model->columnCount();++i)
             {
-                QVariant::Type columntype = guessDataType(model, i);
-                if(columntype != QVariant::Invalid)
+                QMetaType::Type columntype = guessDataType(model, i);
+                if(columntype != QMetaType::UnknownType)
                 {
                     QTreeWidgetItem* columnitem = new QTreeWidgetItem(ui->treePlotColumns);
 
                     switch (columntype) {
-                    case QVariant::DateTime:
+                    case QMetaType::QDateTime:
                         columnitem->setText(PlotColumnType, tr("Date/Time"));
                         break;
-                    case QVariant::Date:
+                    case QMetaType::QDate:
                         columnitem->setText(PlotColumnType, tr("Date"));
                         break;
-                    case QVariant::Time:
+                    case QMetaType::QTime:
                         columnitem->setText(PlotColumnType, tr("Time"));
                         break;
-                    case QVariant::Double:
+                    case QMetaType::Double:
                         columnitem->setText(PlotColumnType, tr("Numeric"));
                         break;
-                    case QVariant::String:
+                    case QMetaType::QString:
                         columnitem->setText(PlotColumnType, tr("Label"));
                         break;
                     default:
@@ -258,7 +258,7 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
                           columnitem->setCheckState(PlotColumnY[y_ind], mapItemsY[y_ind][columnitem->text(PlotColumnField)].active ? Qt::Checked : Qt::Unchecked);
                           columnitem->setBackground(PlotColumnY[y_ind], mapItemsY[y_ind][columnitem->text(PlotColumnField)].colour);
                         } else {
-                        if (columntype == QVariant::Double)
+                        if (columntype == QMetaType::Double)
                           columnitem->setCheckState(PlotColumnY[y_ind], Qt::Unchecked);
                         }
                       }
@@ -280,7 +280,7 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
                 // Just set RowNumId in the user role information field here to somehow indicate what column this is
                 columnitem->setData(PlotColumnField, Qt::UserRole, RowNumId);
                 columnitem->setText(PlotColumnField, tr("Row #"));
-                columnitem->setData(PlotColumnType, Qt::UserRole, static_cast<int>(QVariant::Double));
+                columnitem->setData(PlotColumnType, Qt::UserRole, static_cast<int>(QMetaType::Double));
                 columnitem->setText(PlotColumnType, tr("Numeric"));
 
                 // restore previous check state
@@ -341,26 +341,26 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
 
         // check if we have a x axis with datetime data
         switch (m_xtype) {
-        case QVariant::Date: {
+        case QMetaType::QDate: {
             QSharedPointer<QCPAxisTickerDateTime> ticker(new QCPAxisTickerDateTime);
             ticker->setDateTimeFormat("yyyy-MM-dd");
             ui->plotWidget->xAxis->setTicker(ticker);
             break;
         }
-        case QVariant::DateTime: {
+        case QMetaType::QDateTime: {
             QSharedPointer<QCPAxisTickerDateTime> ticker(new QCPAxisTickerDateTime);
             ticker->setDateTimeFormat("yyyy-MM-dd\nhh:mm:ss");
             ui->plotWidget->xAxis->setTicker(ticker);
             break;
         }
-        case QVariant::Time: {
+        case QMetaType::QTime: {
             QSharedPointer<QCPAxisTickerDateTime> ticker(new QCPAxisTickerDateTime);
             ticker->setDateTimeFormat("hh:mm:ss");
             ticker->setDateTimeSpec(Qt::UTC);
             ui->plotWidget->xAxis->setTicker(ticker);
             break;
         }
-        case QVariant::String: {
+        case QMetaType::QString: {
             // Ticker is set when we have got the labels
             ui->plotWidget->xAxis->setTickLabelRotation(60);
             break;
@@ -414,7 +414,7 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
                         // NULL values produce gaps in the linear graphs. We use NaN values in
                         // that case as required by QCustomPlot.
                         // Bar plots will display the configured string for NULL values.
-                        if(m_xtype == QVariant::String) {
+                        if(m_xtype == QMetaType::QString) {
                             xdata[j] = j+1;
                             labels << model->data(model->index(j, x), Qt::DisplayRole).toString();
                         } else
@@ -423,20 +423,20 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
 
                         // convert x type axis if it's datetime
                         switch (m_xtype) {
-                        case QVariant::DateTime:
-                        case QVariant::Date: {
+                        case QMetaType::QDateTime:
+                        case QMetaType::QDate: {
                             QString s = model->data(model->index(j, x)).toString();
                             QDateTime d = QDateTime::fromString(s, Qt::ISODate);
                             xdata[j] = static_cast<double>(d.toMSecsSinceEpoch()) / 1000.0;
                             break;
                         }
-                        case QVariant::Time: {
+                        case QMetaType::QTime: {
                             QString s = model->data(model->index(j, x)).toString();
                             QTime t = QTime::fromString(s);
                             xdata[j] = t.msecsSinceStartOfDay() / 1000.0;
                             break;
                         }
-                        case QVariant::String: {
+                        case QMetaType::QString: {
                             xdata[j] = j+1;
                             labels << model->data(model->index(j, x)).toString();
                             break;
@@ -476,8 +476,8 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
                 }
 
                 // Line type and point shape are not supported by the String X type (Bars)
-                ui->comboLineType->setEnabled(m_xtype != QVariant::String);
-                ui->comboPointShape->setEnabled(m_xtype != QVariant::String);
+                ui->comboLineType->setEnabled(m_xtype != QMetaType::QString);
+                ui->comboPointShape->setEnabled(m_xtype != QMetaType::QString);
 
                 // WARN: ssDot is removed
                 int shapeIdx = ui->comboPointShape->currentIndex();
@@ -490,7 +490,7 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
                 // When it is not sorted by x, we draw a curve, so the order selected by the user in the table or in the query is
                 // respected.  In this case the line will have loops and only None and Line is supported as line style.
                 // TODO: how to make the user aware of this without disturbing.
-                if (m_xtype == QVariant::String) {
+                if (m_xtype == QMetaType::QString) {
 
                     for(size_t y_ind = 0; y_ind < 2; y_ind++)
                     {
@@ -595,7 +595,9 @@ void PlotDock::updatePlot(SqliteTableModel* model, BrowseDataTableSettings* sett
     // Warn user if not all data has been fetched and hint about the button for loading all the data
     if (model && (model->rowCountAvailable() != SqliteTableModel::RowCount::Complete || !model->isCacheComplete())) {
         ui->buttonLoadAllData->setEnabled(true);
-        ui->buttonLoadAllData->setStyleSheet("QToolButton {color: white; background-color: rgb(255, 102, 102)}");
+        // The style sheet needs to set a border, too. Otherwise the button is still drawn by the style of the application, and some
+        // of them (e.g. the ones from certain platform themes) don't use the background colour of the style sheet in that case.
+        ui->buttonLoadAllData->setStyleSheet("QToolButton {color: white; background-color: rgb(255, 102, 102); border: 1px solid rgb(204, 51, 51); border-radius: 3px; padding: 2px}");
         ui->buttonLoadAllData->setToolTip(tr("Load all data and redraw plot.\n"
                                              "Warning: not all data has been fetched from the table yet due to the partial fetch mechanism."));
     } else {
@@ -685,7 +687,7 @@ void PlotDock::columnItemDoubleClicked(QTreeWidgetItem* item, int column)
 
     for(size_t y_ind = 0; y_ind < 2; y_ind++)
     {
-        if(column == PlotColumnY[y_ind] && type == QVariant::Double)
+        if(column == PlotColumnY[y_ind] && type == QMetaType::Double)
         {
             // On double click open the colordialog
             QColorDialog colordialog(this);
@@ -835,15 +837,15 @@ void PlotDock::pointShapeChanged(int index)
     }
 }
 
-QVariant::Type PlotDock::guessDataType(SqliteTableModel* model, int column) const
+QMetaType::Type PlotDock::guessDataType(SqliteTableModel* model, int column) const
 {
-    QVariant::Type type = QVariant::Invalid;
-    for(int i = 0; i < std::min(10, model->rowCount()) && type != QVariant::String; ++i)
+    QMetaType::Type type = QMetaType::UnknownType;
+    for(int i = 0; i < std::min(10, model->rowCount()) && type != QMetaType::QString; ++i)
     {
         QVariant varData = model->data(model->index(i, column), Qt::EditRole);
-        if(varData.isNull() || varData.convert(QVariant::Double))
+        if(varData.isNull() || varData.convert(QMetaType(QMetaType::Double)))
         {
-            type = QVariant::Double;
+            type = QMetaType::Double;
         } else {
             QString s = model->data(model->index(i, column)).toString();
             QDateTime dt = QDateTime::fromString(s, Qt::ISODate);
@@ -852,14 +854,14 @@ QVariant::Type PlotDock::guessDataType(SqliteTableModel* model, int column) cons
                 // Since the way to discriminate dates with times and pure dates is that the time part is 0, we must take into account
                 // that some DateTimes could have "00:00:00" as time part and still the entire column has time information, so a single
                 // final Date should not set the type to Date if it has already been guessed as DateTime.
-                if (type != QVariant::DateTime && dt.time().msecsSinceStartOfDay() == 0)
-                    type = QVariant::Date;
+                if (type != QMetaType::QDateTime && dt.time().msecsSinceStartOfDay() == 0)
+                    type = QMetaType::QDate;
                 else
-                    type = QVariant::DateTime;
+                    type = QMetaType::QDateTime;
             else if (t.isValid())
-                type = QVariant::Time;
+                type = QMetaType::QTime;
             else
-                type = QVariant::String;
+                type = QMetaType::QString;
         }
     }
 
@@ -949,16 +951,16 @@ void PlotDock::mouseMove(QMouseEvent* event)
     QString xLabel;
 
     switch (m_xtype) {
-    case QVariant::Date:
+    case QMetaType::QDate:
         xLabel = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(x*1000.0)).toString("yyyy-MM-dd, ");
         break;
-    case QVariant::Time:
+    case QMetaType::QTime:
         xLabel = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(x*1000.0), Qt::UTC).toString("hh:mm:ss, ");
         break;
-    case QVariant::DateTime:
+    case QMetaType::QDateTime:
         xLabel = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(x*1000.0)).toString("yyyy-MM-dd hh:mm:ss, ");
         break;
-    case QVariant::String:
+    case QMetaType::QString:
         // In this case, only the y value is displayed
         xLabel = QString("y=");
         break;

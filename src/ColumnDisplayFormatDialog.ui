@@ -126,22 +126,6 @@
     </hint>
    </hints>
   </connection>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>helpRequested()</signal>
-   <receiver>ColumnDisplayFormatDialog</receiver>
-   <slot>help()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>338</x>
-     <y>195</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>338</x>
-     <y>108</y>
-    </hint>
-   </hints>
-  </connection>
  </connections>
  <slots>
   <slot>updateSqlCode()</slot>

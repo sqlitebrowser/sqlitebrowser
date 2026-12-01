@@ -1,6 +1,9 @@
 #include <QDebug>
 #include <QRegularExpression>
 
+#include <algorithm>
+#include <limits>
+
 #include "RowLoader.h"
 #include "sqlite.h"
 
@@ -105,7 +108,12 @@ int RowLoader::countRows() const
         if(sqlite3_prepare_v2(pDb.get(), utf8Query, utf8Query.size(), &stmt, nullptr) == SQLITE_OK)
         {
             if(sqlite3_step(stmt) == SQLITE_ROW)
-                retval = sqlite3_column_int(stmt, 0);
+            {
+                // The row count is passed on as an int. Clamp it instead of reading it as an int because that would wrap
+                // around for tables with more rows than an int can hold, resulting in a negative or just plain wrong count.
+                const sqlite3_int64 count = sqlite3_column_int64(stmt, 0);
+                retval = static_cast<int>(std::min<sqlite3_int64>(count, std::numeric_limits<int>::max()));
+            }
             sqlite3_finalize(stmt);
         } else {
             qWarning() << "Count query failed: " << countQuery;
@@ -204,11 +212,21 @@ void RowLoader::run ()
 void RowLoader::process (Task & t)
 {
     QString sLimitQuery;
+    bool isModifyingWith = false;
+    if(query.startsWith("WITH", Qt::CaseInsensitive))
+    {
+        QByteArray utf8Check = query.toUtf8();
+        sqlite3_stmt* checkStmt = nullptr;
+        if(sqlite3_prepare_v2(pDb.get(), utf8Check, utf8Check.size(), &checkStmt, nullptr) == SQLITE_OK)
+            isModifyingWith = (sqlite3_stmt_readonly(checkStmt) == 0);
+        sqlite3_finalize(checkStmt);
+    }
+
     if(query.startsWith("PRAGMA", Qt::CaseInsensitive) || query.startsWith("EXPLAIN", Qt::CaseInsensitive) ||
         // With RETURNING keyword DELETE,INSERT,UPDATE can return rows
         // https://www.sqlite.org/lang_returning.html
         query.startsWith("DELETE", Qt::CaseInsensitive) || query.startsWith("INSERT", Qt::CaseInsensitive) ||
-        query.startsWith("UPDATE", Qt::CaseInsensitive))
+        query.startsWith("UPDATE", Qt::CaseInsensitive) || isModifyingWith)
     {
         sLimitQuery = query;
     } else {
@@ -225,6 +243,9 @@ void RowLoader::process (Task & t)
         if(queryTemp.contains(QRegularExpression("LIMIT\\s+.+\\s*((,|\\b(OFFSET)\\b)\\s*.+\\s*)?$", QRegularExpression::CaseInsensitiveOption)) ||
                 queryTemp.contains(QRegularExpression("\\s(UNION)|(INTERSECT)|(EXCEPT)\\s", QRegularExpression::CaseInsensitiveOption)))
             sLimitQuery = queryTemp;
+        else if(queryTemp.startsWith("VALUES", Qt::CaseInsensitive))
+            // A VALUES clause does not accept a LIMIT clause when it is used on its own, so make it a sub-query instead
+            sLimitQuery = "SELECT * FROM (" + queryTemp + ")" + QString(" LIMIT %1 OFFSET %2;").arg(t.row_end-t.row_begin).arg(t.row_begin);
         else
             sLimitQuery = queryTemp + QString(" LIMIT %1 OFFSET %2;").arg(t.row_end-t.row_begin).arg(t.row_begin);
     }
@@ -277,6 +298,9 @@ void RowLoader::process (Task & t)
             else
                 emit rowCountComplete(t.token, static_cast<int>(row-t.row_begin));
         }
+    } else if(!t.cancel) {
+        // The statement could not be prepared, e.g. because the table doesn't exist anymore or the database is locked
+        emit error(t.token, QString::fromUtf8(sqlite3_errmsg(pDb.get())));
     }
 
     emit fetched(t.token, t.row_begin, row);

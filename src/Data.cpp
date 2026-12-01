@@ -4,11 +4,14 @@
 #include <QDateTime>
 #include <QImageReader>
 #include <QLocale>
-#include <QTextCodec>
+#include <QStringConverter>
 #include <QFile>
 #include <QRegularExpression>
+#include <QIODevice>
+#include <QTextStream>
 
 #include <algorithm>
+#include <optional>
 
 // Note that these aren't all possible BOMs. But they are probably the most common ones.
 // The size is needed at least for the ones with character zero in them.
@@ -20,11 +23,13 @@ static const QByteArray bom4b("\xFF\xFE\x00\x00", 4);
 
 bool isTextOnly(QByteArray data, const QString& encoding, bool quickTest)
 {
-    // If the data starts with a Unicode BOM, we can use detection provided by QTextCodec.
+    // If the data starts with a Unicode BOM, we can use detection provided by QStringConverter.
     if(startsWithBom(data)) {
-        QTextCodec *codec = encoding.isEmpty()? QTextCodec::codecForName("UTF-8") : QTextCodec::codecForName(encoding.toUtf8());
-        QTextCodec *detectedCodec = QTextCodec::codecForUtfText(data, nullptr);
-        return detectedCodec == codec;
+        std::optional<QStringConverter::Encoding> expected = encoding.isEmpty() ?
+            std::optional<QStringConverter::Encoding>(QStringConverter::Utf8) :
+            QStringConverter::encodingForName(encoding.toUtf8().constData());
+        std::optional<QStringConverter::Encoding> detected = QStringConverter::encodingForData(data);
+        return expected && detected && *expected == *detected;
     }
 
     // Truncate to the first few bytes for quick testing
@@ -41,10 +46,12 @@ bool isTextOnly(QByteArray data, const QString& encoding, bool quickTest)
         if((encoding.isEmpty() || encoding.startsWith("ISO-8859")) && data.contains('\0'))
             return false;
 
-        QTextCodec::ConverterState state;
-        QTextCodec *codec = encoding.isEmpty()? QTextCodec::codecForName("UTF-8") : QTextCodec::codecForName(encoding.toUtf8());
-        codec->toUnicode(data.constData(), testSize, &state);
-        return state.invalidChars == 0;
+        QStringDecoder decoder = encoding.isEmpty() ? QStringDecoder(QStringConverter::Utf8) : QStringDecoder(encoding.toUtf8().constData());
+        if(!decoder.isValid())
+            return false;
+        QString decoded = decoder.decode(QByteArrayView(data.constData(), testSize));
+        Q_UNUSED(decoded)
+        return !decoder.hasError();
     } else {
         // Convert to Unicode if necessary
         data = decodeString(data, encoding);
@@ -140,12 +147,40 @@ QStringList toStringList(const QList<QByteArray>& list) {
     return strings;
 }
 
+bool isEncodingSupported(const QString& encoding)
+{
+    return QStringDecoder(encoding.toUtf8().constData()).isValid();
+}
+
+QStringList availableEncodings()
+{
+    // QStringConverter cannot enumerate its codecs, so probe a list of common encodings.
+    static const char* const candidates[] = {
+        "UTF-8", "UTF-16", "UTF-16LE", "UTF-16BE", "UTF-32", "UTF-32LE", "UTF-32BE", "Latin1", "System",
+        "ISO-8859-1", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7",
+        "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16",
+        "windows-1250", "windows-1251", "windows-1252", "windows-1253", "windows-1254", "windows-1255",
+        "windows-1256", "windows-1257", "windows-1258", "KOI8-R", "KOI8-U", "IBM437", "IBM850", "IBM866",
+        "Big5", "Big5-HKSCS", "GBK", "GB18030", "EUC-JP", "EUC-KR", "Shift_JIS", "ISO-2022-JP", "TIS-620"
+    };
+    QStringList result;
+    for(const char* name : candidates)
+        if(QStringDecoder(name).isValid())
+            result << QString::fromLatin1(name);
+    return result;
+}
+
 QByteArray encodeString(const QByteArray& str, const QString& encoding)
 {
     if(encoding.isEmpty())
         return str;
     else
-        return QTextCodec::codecForName(encoding.toUtf8())->fromUnicode(str);
+    {
+        QStringEncoder encoder(encoding.toUtf8().constData());
+        if(!encoder.isValid())
+            return str;
+        return encoder.encode(QString::fromUtf8(str));
+    }
 }
 
 QByteArray decodeString(const QByteArray& str, const QString& encoding)
@@ -153,7 +188,12 @@ QByteArray decodeString(const QByteArray& str, const QString& encoding)
     if(encoding.isEmpty())
         return str;
     else
-        return QTextCodec::codecForName(encoding.toUtf8())->toUnicode(str).toUtf8();
+    {
+        QStringDecoder decoder(encoding.toUtf8().constData());
+        if(!decoder.isValid())
+            return str;
+        return QString(decoder.decode(str)).toUtf8();
+    }
 }
 
 QString humanReadableSize(unsigned long byteCount)
@@ -257,9 +297,9 @@ std::vector<BufferRow> parseClipboard(QString clipboard)
 
     result.push_back(BufferRow());
 
-    // A quoted field must start at the beginning of a row or just after a tab.
+    // A quoted field must start at the beginning of a row or just after a tab, and end before a tab, line break, or end of string.
     const static QRegularExpression re(
-        "(?:^|(?<=[\t\n]))(\"(?:[^\t\"]+|\"\"[^\"]*\"\")*)\"|(\t|\r?\n)",
+        "(?:^|(?<=[\t\n]))(\"(?:[^\"]|\"\")*)\"(?=\t|\r?\n|$)|(\t|\r?\n)",
         QRegularExpression::DotMatchesEverythingOption);
     int offset = 0;
     int whitespace_offset = 0;
@@ -306,4 +346,25 @@ std::vector<BufferRow> parseClipboard(QString clipboard)
     }
 
     return result;
+}
+
+bool writeAll(QIODevice& device, const char* data, qint64 size)
+{
+    while(size > 0)
+    {
+        const qint64 written = device.write(data, size);
+        if(written <= 0)
+            return false;
+
+        data += written;
+        size -= written;
+    }
+
+    return true;
+}
+
+bool flushStream(QTextStream& stream)
+{
+    stream.flush();
+    return stream.status() == QTextStream::Ok;
 }

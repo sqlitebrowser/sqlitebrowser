@@ -508,86 +508,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>actionIndent</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>EditDialog</receiver>
-   <slot>setMustIndentAndCompact(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionSortKeys</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>EditDialog</receiver>
-   <slot>setMustSortKeys(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonAutoSwitchMode</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>EditDialog</receiver>
-   <slot>switchEditorMode(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>162</x>
-     <y>33</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionPrint</sender>
-   <signal>triggered()</signal>
-   <receiver>EditDialog</receiver>
-   <slot>openPrintDialog()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionCopyHexAscii</sender>
-   <signal>triggered()</signal>
-   <receiver>EditDialog</receiver>
-   <slot>copyHexAscii()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>actionNull</sender>
    <signal>triggered()</signal>
    <receiver>EditDialog</receiver>
@@ -624,22 +544,6 @@
    <signal>triggered()</signal>
    <receiver>EditDialog</receiver>
    <slot>exportData()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>308</x>
-     <y>190</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionWordWrap</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>EditDialog</receiver>
-   <slot>setWordWrapping(bool)</slot>
    <hints>
     <hint type="sourcelabel">
      <x>-1</x>
