@@ -182,7 +182,7 @@ jobs:
 
       # The Qt 5 binaries for MSVC2019 are binary compatible with the VS2022 toolset.
       - name: Setup MSVC
-        uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
+        uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
         with:
           arch: ${{ matrix.msvc-arch }}
 
@@ -282,7 +282,7 @@ jobs:
 
       - if: matrix.arch == 'arm64'
         name: Setup MSVC for the x64 SQLCipher build tools to be used on ARM64
-        uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
+        uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
         with:
           arch: x64
 
@@ -294,7 +294,7 @@ jobs:
 
       - if: matrix.arch == 'arm64'
         name: Setup MSVC for ARM64 again
-        uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
+        uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
         with:
           arch: ${{ matrix.msvc-arch }}
 
