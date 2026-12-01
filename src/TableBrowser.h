@@ -27,6 +27,9 @@ class TableBrowser;
 struct BrowseDataTableSettings
 {
     using CondFormatMap = std::map<size_t, std::vector<CondFormat>>;
+    std::vector<std::string> columnNames;
+    void updateColumnNames(const std::vector<std::string>& names);
+
     std::vector<sqlb::OrderBy> sortColumns;
     std::map<int, int> columnWidths;
     std::map<std::string, QString> filterValues;
