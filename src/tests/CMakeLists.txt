@@ -123,3 +123,7 @@ set(TESTCACHE_HDR
 add_executable(test-cache ${TESTCACHE_HDR} ${TESTCACHE_SRC})
 target_link_libraries(test-cache ${QT_MAJOR}::Test)
 add_test(NAME test-cache COMMAND $<TARGET_FILE:test-cache>)
+
+add_executable(test-browse-settings TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp)
+target_link_libraries(test-browse-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
+add_test(NAME test-browse-settings COMMAND $<TARGET_FILE:test-browse-settings>)
