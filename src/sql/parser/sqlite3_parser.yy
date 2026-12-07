@@ -749,6 +749,30 @@ columnconstraint:
 												fk->setConstraint($5);
 												$$.second = fk;
 											}
+	| optional_constraintname REFERENCES tableid optional_columnid_with_paren_list NOT NULL optional_conflictclause	{	// The NOT after a foreign key clause is always shifted because it might start a NOT DEFERRABLE.
+												// So a NOT NULL which follows a foreign key clause needs to be parsed here.
+												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
+												fk->setName($1);
+												fk->setTable($3);
+												fk->setColumns($4);
+												$$.second = fk;
+
+												auto nn = std::make_shared<sqlb::NotNullConstraint>();
+												nn->setConflictAction($7);
+												drv.last_table_column->setNotNull(nn);
+											}
+	| optional_constraintname REFERENCES tableid optional_columnid_with_paren_list fk_clause_part_list NOT NULL optional_conflictclause	{	// Same as above.
+												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
+												fk->setName($1);
+												fk->setTable($3);
+												fk->setColumns($4);
+												fk->setConstraint($5);
+												$$.second = fk;
+
+												auto nn = std::make_shared<sqlb::NotNullConstraint>();
+												nn->setConflictAction($8);
+												drv.last_table_column->setNotNull(nn);
+											}
 	| optional_constraintname optional_always_generated AS "(" expr ")" optional_storage_identifier	{		// TODO Solve shift/reduce conflict.
 												auto g = std::make_shared<sqlb::GeneratedColumnConstraint>($5, $7);
 												g->setName($1);

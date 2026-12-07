@@ -34,6 +34,7 @@ private slots:
     void parseNonASCIICharsEs();
     void parseSQLEscapedQuotes();
     void parseSQLForeignKeys();
+    void parseSQLForeignKeyNotNull();
     void parseSQLCheckConstraint();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
