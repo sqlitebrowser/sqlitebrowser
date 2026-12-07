@@ -13,7 +13,14 @@ public:
     enum AppStyle {
         FollowDesktopStyle,
         DarkStyle,
-        LightStyle
+        LightStyle,
+
+        // Appended after the three original values on purpose: the integer value
+        // of this enum is persisted in the settings file as General/appStyle, so
+        // inserting anything before them would silently change the theme that
+        // existing installations start up with.
+        ModernDarkStyle,
+        ModernLightStyle
     };
 
     static void setUserSettingsFile(const QString& userSettingsFileArg);

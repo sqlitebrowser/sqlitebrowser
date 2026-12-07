@@ -146,6 +146,14 @@ void ExtendedScintilla::reloadCommonSettings()
         setMarginsBackgroundColor(QColor(0xC9, 0xCD, 0xD0));
         setMarginsForegroundColor(QColor(0x00, 0x00, 0x00));
         break;
+    case Settings::ModernDarkStyle :
+        setMarginsBackgroundColor(QColor(0x1D, 0x21, 0x27));
+        setMarginsForegroundColor(QColor(0xA0, 0xA9, 0xB3));
+        break;
+    case Settings::ModernLightStyle :
+        setMarginsBackgroundColor(QColor(0xEE, 0xF0, 0xF3));
+        setMarginsForegroundColor(QColor(0x5B, 0x66, 0x72));
+        break;
     }
     // Reuse color of current line background in fold margin.
     QColor currentLineColor (Settings::getValue("syntaxhighlighter", "currentline_colour").toString());

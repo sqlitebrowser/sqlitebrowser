@@ -173,6 +173,16 @@
            <string>Light style</string>
           </property>
          </item>
+         <item>
+          <property name="text">
+           <string>Modern dark style</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Modern light style</string>
+          </property>
+         </item>
         </widget>
        </item>
        <item row="3" column="0">

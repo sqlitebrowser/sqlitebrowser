@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="qdarkstyle/modern-dark">
+    <file>modern-darkstyle.qss</file>
+  </qresource>
+</RCC>

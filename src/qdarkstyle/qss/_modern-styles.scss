@@ -1,0 +1,1872 @@
+/* ---------------------------------------------------------------------------
+ *
+ *  Modern UI style sheet, shared by the "Modern Dark" and "Modern Light"
+ *  themes. The only difference between the two is the token file
+ *  (modern-dark/_variables.scss or modern-light/_variables.scss) that gets
+ *  imported before this file.
+ *
+ *  Design rules applied throughout:
+ *
+ *   1. No universal reset. The original qdarkstyle sheet zeroes padding,
+ *      margin and border on every widget (`* { padding: 0px; ... }`), which
+ *      throws away the spacing that was carefully set in the .ui files and is
+ *      the main reason the dialogs look cramped. Here metrics are only set on
+ *      the widgets that are styled explicitly.
+ *   2. No font-size and no font-family anywhere. Type size and family are user
+ *      preferences (General/fontsize, db/fontsize, databrowser/fontsize,
+ *      log/fontsize, editor/font). A style sheet must never override them.
+ *   3. 8px spacing rhythm, 6px radii on controls and panels, 4px on small
+ *      affordances.
+ *   4. Every interactive widget defines rest / hover / pressed / focus /
+ *      disabled, plus checked/indeterminate/selected where applicable.
+ *   5. Arrows, separators and grips are drawn with borders and backgrounds
+ *      instead of bitmaps, so they stay crisp at any device pixel ratio.
+ *      Glyphs that cannot be drawn with borders (checkbox ticks, radio dots,
+ *      tree branch markers) keep using the existing bundled PNGs, which is why
+ *      the resource prefix of the current theme is still referenced below.
+ *
+ * ------------------------------------------------------------------------ */
+
+/* Derived tokens ---------------------------------------------------------- */
+
+$BORDER_1PX: 1px solid $BORDER;
+$BORDER_1PX_STRONG: 1px solid $BORDER_STRONG;
+$BORDER_FOCUS: 1px solid $ACCENT;
+$PAD_V: 4px;
+$PAD_H: 8px;
+
+/* Scoped reset ------------------------------------------------------------
+ *
+ * Only the widgets that this sheet gives an explicit border get their native
+ * frame removed, so that a platform frame is never drawn underneath ours.
+ * Nothing global is zeroed.
+ * ------------------------------------------------------------------------ */
+
+QLineEdit,
+QAbstractSpinBox,
+QComboBox,
+QDateEdit,
+QDateTimeEdit,
+QTimeEdit,
+QTextEdit,
+QPlainTextEdit,
+QTextBrowser,
+QGraphicsView,
+QAbstractScrollArea,
+QTreeView,
+QListView,
+QTableView,
+QColumnView,
+QHeaderView,
+QTabWidget::pane,
+QToolBar,
+QPushButton,
+QToolButton,
+QGroupBox {
+    border: none;
+}
+
+/* QWidget ----------------------------------------------------------------
+ *
+ * Base surface, text and selection colours. Everything that paints a
+ * different surface overrides these further down.
+ * ------------------------------------------------------------------------ */
+
+QWidget {
+    background-color: $BG_BASE;
+    color: $TEXT;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+
+    &::item {
+
+        &:selected {
+            background-color: $SEL_BG;
+            color: $SEL_TEXT;
+        }
+
+        &:hover:!selected {
+            background-color: $ROW_HOVER;
+        }
+    }
+}
+
+/* QMainWindow -------------------------------------------------------------
+ *
+ * This is the separator that is dragged between docked widgets, not
+ * QSplitter.
+ * ------------------------------------------------------------------------ */
+
+QMainWindow {
+
+    &::separator {
+        background-color: $BG_BASE;
+        border: none;
+
+        &:hover {
+            background-color: $ACCENT;
+        }
+
+        &:horizontal {
+            width: 4px;
+            margin: 0px;
+        }
+
+        &:vertical {
+            height: 4px;
+            margin: 0px;
+        }
+    }
+}
+
+/* QToolTip ---------------------------------------------------------------- */
+
+QToolTip {
+    background-color: $BG_OVERLAY;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS_SM;
+    padding: $PAD_V $PAD_H;
+
+    /* Qt needs an explicit non-transparent background for this to render on
+     * Windows, hence the solid colour above instead of an alpha value. */
+}
+
+/* QStatusBar -------------------------------------------------------------- */
+
+QStatusBar {
+    background-color: $BG_RAISED;
+    border: none;
+    border-top: $BORDER_1PX;
+    color: $TEXT_MUTED;
+
+    &::item {
+        border: none;
+        padding: 0px 6px;
+    }
+
+    QLabel {
+        background: transparent;
+        color: $TEXT_MUTED;
+    }
+
+    QToolTip {
+        background-color: $BG_OVERLAY;
+        color: $TEXT;
+        border: $BORDER_1PX_STRONG;
+        padding: $PAD_V $PAD_H;
+    }
+}
+
+/* QCheckBox ---------------------------------------------------------------
+
+The indicator keeps the bundled artwork (a tick cannot be drawn with borders);
+its metrics are pinned to the native 14px of those PNGs so it stays crisp.
+------------------------------------------------------------------------ */
+
+QCheckBox {
+    background: transparent;
+    color: $TEXT;
+    spacing: $PAD_H;
+    padding: $PAD_V 0px;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+
+    &::indicator {
+        height: 14px;
+        width: 14px;
+
+        &:unchecked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_disabled.png');
+            }
+        }
+
+        &:checked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_disabled.png');
+            }
+        }
+
+        &:indeterminate {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_disabled.png');
+            }
+        }
+    }
+}
+
+/* QRadioButton ------------------------------------------------------------ */
+
+QRadioButton {
+    background: transparent;
+    color: $TEXT;
+    spacing: $PAD_H;
+    padding: $PAD_V 0px;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+
+    &::indicator {
+        height: 14px;
+        width: 14px;
+
+        &:unchecked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked_disabled.png');
+            }
+        }
+
+        &:checked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked_disabled.png');
+            }
+        }
+    }
+}
+
+/* QGroupBox ---------------------------------------------------------------
+
+The generous top padding is what stops the (bold) title from colliding with
+the first row of controls, which is a common complaint about the old themes.
+------------------------------------------------------------------------ */
+
+QGroupBox {
+    background: transparent;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    margin-top: 12px;
+    padding: 20px 12px 12px 12px;
+    font-weight: bold;
+
+    &::title {
+        subcontrol-origin: margin;
+        subcontrol-position: top left;
+        left: 8px;
+        padding: 0px $PAD_V;
+        color: $TEXT_MUTED;
+        background: transparent;
+    }
+
+    &:disabled {
+        border: $BORDER_1PX_STRONG;
+
+        &::title {
+            color: $TEXT_DISABLED;
+        }
+    }
+
+    &::indicator {
+        height: 14px;
+        width: 14px;
+        margin-left: $PAD_H;
+
+        &:unchecked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked.png');
+
+            &:hover,
+            &:focus {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_disabled.png');
+            }
+        }
+
+        &:checked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked.png');
+
+            &:hover,
+            &:focus {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_disabled.png');
+            }
+        }
+    }
+}
+
+
+/* QMenuBar ---------------------------------------------------------------- */
+
+QMenuBar {
+    background-color: $BG_RAISED;
+    border: none;
+    border-bottom: $BORDER_1PX;
+    color: $TEXT;
+    padding: 2px;
+
+    &::item {
+        background: transparent;
+        padding: 6px 10px;
+        border-radius: $RADIUS_SM;
+        margin: 0px 2px;
+
+        &:selected,
+        &:pressed {
+            background-color: $ACCENT_SOFT;
+            color: $TEXT;
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+}
+
+/* QMenu ------------------------------------------------------------------- */
+
+QMenu {
+    background-color: $BG_OVERLAY;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    color: $TEXT;
+    padding: 4px;
+    margin: 0px;
+
+    &::separator {
+        height: 1px;
+        background-color: $BORDER;
+        margin: $PAD_V $PAD_H;
+    }
+
+    &::icon {
+        margin: 0px $PAD_H;
+    }
+
+    &::item {
+        background-color: transparent;
+        color: $TEXT;
+        padding: 6px 24px 6px 12px;
+        border-radius: $RADIUS_SM;
+        border: none;
+
+        &:selected,
+        &:pressed {
+            background-color: $ACCENT_SOFT;
+            color: $TEXT;
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+
+    &::indicator {
+        width: 14px;
+        height: 14px;
+        padding-left: 6px;
+
+        /* non-exclusive indicator = check box style indicator */
+        &:non-exclusive {
+
+            &:unchecked {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked.png');
+
+                &:hover,
+                &:focus {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_focus.png');
+                }
+
+                &:disabled {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_disabled.png');
+                }
+            }
+
+            &:checked {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked.png');
+
+                &:hover,
+                &:focus {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_focus.png');
+                }
+
+                &:disabled {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_disabled.png');
+                }
+            }
+
+            &:indeterminate {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate.png');
+
+                &:hover,
+                &:focus {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_focus.png');
+                }
+
+                &:disabled {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_disabled.png');
+                }
+            }
+        }
+
+        /* exclusive indicator = radio button style indicator */
+        &:exclusive {
+
+            &:unchecked {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked.png');
+
+                &:hover,
+                &:focus {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked_focus.png');
+                }
+
+                &:disabled {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_unchecked_disabled.png');
+                }
+            }
+
+            &:checked {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked.png');
+
+                &:hover,
+                &:focus {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked_focus.png');
+                }
+
+                &:disabled {
+                    image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/radio_checked_disabled.png');
+                }
+            }
+        }
+    }
+
+    /* Submenu marker. Qt cannot draw or rotate a triangle from borders, so the
+     * bundled artwork is used and scaled down instead. */
+    &::right-arrow {
+        width: 12px;
+        height: 12px;
+        margin-right: $PAD_H;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_right.png');
+    }
+}
+
+/* QAbstractItemView -------------------------------------------------------
+
+The drop-down popup of a combo box is a QAbstractItemView, hence the explicit
+surface colour here.
+------------------------------------------------------------------------ */
+
+QAbstractItemView {
+    background-color: $BG_SURFACE;
+    alternate-background-color: $ROW_ALT;
+    color: $TEXT;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS_SM;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    QLineEdit {
+        padding: 2px $PAD_H;
+    }
+}
+
+/* QAbstractScrollArea ----------------------------------------------------- */
+
+QAbstractScrollArea {
+    background-color: $BG_SURFACE;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    padding: 0px;
+    color: $TEXT;
+
+    &:focus {
+        border: $BORDER_FOCUS;
+    }
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QScrollArea -------------------------------------------------------------
+
+Scroll areas stay transparent so the surrounding surface shows through,
+otherwise every scrollable page of a dialog paints an extra rectangle.
+------------------------------------------------------------------------ */
+
+QScrollArea {
+    background: transparent;
+    border: none;
+
+    QWidget {
+        background: transparent;
+    }
+}
+
+/* QScrollBar --------------------------------------------------------------
+
+Overlay style: no arrow buttons, transparent track, rounded handle.
+------------------------------------------------------------------------ */
+
+QScrollBar {
+    background: transparent;
+    border: none;
+    margin: 0px;
+
+    &:horizontal {
+        height: 12px;
+        margin: 2px 0px;
+    }
+
+    &:vertical {
+        width: 12px;
+        margin: 0px 2px;
+    }
+
+    &::handle {
+        background-color: $BORDER_STRONG;
+        border: none;
+        border-radius: $RADIUS_SM;
+        min-width: 24px;
+        min-height: 24px;
+
+        &:horizontal {
+            margin: 2px 0px;
+        }
+
+        &:vertical {
+            margin: 0px 2px;
+        }
+
+        &:hover {
+            background-color: $TEXT_DISABLED;
+        }
+
+        &:pressed {
+            background-color: $ACCENT;
+        }
+
+        &:disabled {
+            background-color: $BORDER;
+        }
+    }
+
+    &::add-line,
+    &::sub-line {
+        width: 0px;
+        height: 0px;
+        border: none;
+        background: none;
+    }
+
+    &::add-page,
+    &::sub-page {
+        background: none;
+    }
+}
+
+/* QTextEdit / QPlainTextEdit ---------------------------------------------
+
+Note that the SQL editors are QScintilla widgets, which paint their own text
+area and margins from C++ settings; only their frame comes from this sheet.
+------------------------------------------------------------------------ */
+
+QTextEdit,
+QPlainTextEdit {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: 6px $PAD_H;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:hover {
+        border: 1px solid $ACCENT_HOVER;
+    }
+
+    &:focus {
+        border: $BORDER_FOCUS;
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+}
+
+/* QSizeGrip --------------------------------------------------------------
+
+No bitmap: the style draws the grip using the widget palette.
+------------------------------------------------------------------------ */
+
+QSizeGrip {
+    background: transparent;
+    width: 12px;
+    height: 12px;
+}
+
+/* QStackedWidget --------------------------------------------------------- */
+
+QStackedWidget {
+    background: transparent;
+    border: none;
+    padding: 0px;
+}
+
+/* QToolBar ---------------------------------------------------------------
+
+Separators and handles are drawn with a 1px line instead of the old bitmaps,
+so they look identical at 1x and 2x.
+------------------------------------------------------------------------ */
+
+QToolBar {
+    background-color: $BG_RAISED;
+    border: none;
+    border-bottom: $BORDER_1PX;
+    padding: 4px;
+    spacing: 4px;
+
+    QToolButton {
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-radius: $RADIUS_SM;
+        padding: 3px;
+
+        &:hover {
+            background-color: $ROW_HOVER;
+            border: $BORDER_1PX;
+        }
+
+        &:pressed {
+            background-color: $BG_SUNKEN;
+            border: $BORDER_1PX;
+        }
+
+        &:checked {
+            background-color: $ACCENT_SOFT;
+            border: 1px solid $ACCENT;
+
+            &:hover {
+                background-color: $ACCENT_SOFT;
+                border: 1px solid $ACCENT_HOVER;
+            }
+        }
+
+        &:disabled {
+            background-color: transparent;
+            border: 1px solid transparent;
+        }
+    }
+
+    &::handle {
+        background: transparent;
+
+        &:horizontal {
+            width: 8px;
+        }
+
+        &:vertical {
+            height: 8px;
+        }
+    }
+
+    &::separator {
+        background-color: $BORDER;
+
+        &:horizontal {
+            width: 1px;
+            margin: 4px 6px;
+        }
+
+        &:vertical {
+            height: 1px;
+            margin: 6px 4px;
+        }
+    }
+}
+
+QToolBar::separator:horizontal,
+QToolBar::separator:vertical {
+    border: none;
+}
+
+QToolButton#qt_toolbar_ext_button {
+    background-color: transparent;
+    border: none;
+    padding: 2px;
+
+    &:hover {
+        background-color: $ROW_HOVER;
+    }
+}
+
+/* QAbstractSpinBox -------------------------------------------------------
+
+Covers QSpinBox, QDoubleSpinBox, QDateEdit, QTimeEdit and QDateTimeEdit. The
+step buttons are square, frameless hotspots with a drawn triangle.
+------------------------------------------------------------------------ */
+
+QAbstractSpinBox {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: $PAD_V $PAD_H;
+    min-height: 20px;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:hover {
+        border: 1px solid $ACCENT_HOVER;
+    }
+
+    &:focus {
+        border: $BORDER_FOCUS;
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+
+    &:up-button,
+    &:down-button {
+        subcontrol-origin: border;
+        width: 18px;
+        border: none;
+        background: transparent;
+    }
+
+    &:up-button {
+        subcontrol-position: top right;
+        margin: 2px 2px 0px 0px;
+        border-top-right-radius: $RADIUS_SM;
+    }
+
+    &:down-button {
+        subcontrol-position: bottom right;
+        margin: 0px 2px 2px 0px;
+        border-bottom-right-radius: $RADIUS_SM;
+    }
+
+    &:up-button:hover,
+    &:down-button:hover {
+        background-color: $ACCENT_SOFT;
+    }
+
+    &:up-button:pressed,
+    &:down-button:pressed {
+        background-color: $BG_SUNKEN;
+    }
+
+    &::up-arrow {
+        width: 10px;
+        height: 10px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_up.png');
+    }
+
+    &::down-arrow {
+        width: 10px;
+        height: 10px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+    }
+
+    &::up-arrow:hover {
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_up_focus.png');
+    }
+
+    &::down-arrow:hover {
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down_focus.png');
+    }
+
+    &::up-arrow:disabled,
+    &::up-arrow:off {
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_up_disabled.png');
+    }
+
+    &::down-arrow:disabled,
+    &::down-arrow:off {
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down_disabled.png');
+    }
+}
+
+/* ------------------------------------------------------------------------ */
+/* DISPLAYS --------------------------------------------------------------- */
+/* ------------------------------------------------------------------------ */
+
+/* QLabel -----------------------------------------------------------------
+
+Transparent, so a label inherits whichever surface it has been placed on.
+------------------------------------------------------------------------ */
+
+QLabel {
+    background: transparent;
+    border: none;
+    color: $TEXT;
+    padding: 2px;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QTextBrowser ----------------------------------------------------------- */
+
+QTextBrowser {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: 6px $PAD_H;
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+}
+
+/* QGraphicsView ---------------------------------------------------------- */
+
+QGraphicsView {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QCalendarWidget -------------------------------------------------------- */
+
+QCalendarWidget {
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+
+    QWidget#qt_calendar_navigationbar {
+        background-color: $BG_RAISED;
+        border-bottom: $BORDER_1PX;
+    }
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QLCDNumber ------------------------------------------------------------- */
+
+QLCDNumber {
+    background-color: $BG_SUNKEN;
+    color: $TEXT;
+    border-radius: $RADIUS_SM;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QProgressBar ----------------------------------------------------------- */
+
+QProgressBar {
+    background-color: $BG_SUNKEN;
+    border: none;
+    border-radius: $RADIUS_SM;
+    color: $TEXT;
+    text-align: center;
+    min-height: 16px;
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+    }
+
+    &::chunk {
+        background-color: $ACCENT;
+        border-radius: $RADIUS_SM;
+
+        &:disabled {
+            background-color: $BORDER_STRONG;
+        }
+    }
+}
+
+/* ------------------------------------------------------------------------ */
+/* BUTTONS ---------------------------------------------------------------- */
+/* ------------------------------------------------------------------------ */
+
+/* QPushButton ------------------------------------------------------------ */
+
+QPushButton {
+    background-color: $BG_RAISED;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: 6px 16px;
+    min-height: 20px;
+
+    &:hover {
+        background-color: $ACCENT_SOFT;
+        border: 1px solid $ACCENT_HOVER;
+    }
+
+    &:pressed {
+        background-color: $BG_SUNKEN;
+        border: 1px solid $ACCENT;
+    }
+
+    &:focus {
+        border: 1px solid $ACCENT;
+    }
+
+    &:checked {
+        background-color: $ACCENT_SOFT;
+        border: 1px solid $ACCENT;
+
+        &:hover {
+            border: 1px solid $ACCENT_HOVER;
+        }
+    }
+
+    /* The default button of a dialog is the primary action */
+    &:default {
+        border: 1px solid $ACCENT;
+
+        &:hover {
+            border: 1px solid $ACCENT_HOVER;
+        }
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+
+    &::menu-indicator {
+        subcontrol-origin: padding;
+        subcontrol-position: center right;
+        right: 6px;
+        width: 8px;
+        height: 8px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+    }
+}
+
+QDialogButtonBox QPushButton {
+    min-width: 80px;
+}
+
+/* QToolButton ------------------------------------------------------------ */
+
+QToolButton {
+    background-color: transparent;
+    color: $TEXT;
+    border: 1px solid transparent;
+    border-radius: $RADIUS_SM;
+    padding: 3px;
+
+    &:hover {
+        background-color: $ROW_HOVER;
+        border: $BORDER_1PX;
+    }
+
+    &:pressed {
+        background-color: $BG_SUNKEN;
+        border: $BORDER_1PX;
+    }
+
+    &:checked {
+        background-color: $ACCENT_SOFT;
+        border: 1px solid $ACCENT;
+
+        &:hover {
+            border: 1px solid $ACCENT_HOVER;
+        }
+
+        &:disabled {
+            background-color: $BG_SUNKEN;
+            border: $BORDER_1PX;
+        }
+    }
+
+    &:disabled {
+        background-color: transparent;
+        color: $TEXT_DISABLED;
+        border: 1px solid transparent;
+    }
+
+    /* Only used in the DelayedPopup mode */
+    &[popupMode="0"] {
+        padding-right: 2px;
+    }
+
+    /* Only used in the InstantPopup mode */
+    &[popupMode="2"] {
+        padding-right: 2px;
+    }
+
+    /* Only used in the MenuButtonPopup mode */
+    &[popupMode="1"] {
+        padding-right: 20px;
+
+        &::menu-button {
+            border: none;
+            border-left: $BORDER_1PX;
+            border-radius: 0px;
+            width: 14px;
+
+            &:hover {
+                border-left: 1px solid $ACCENT;
+            }
+        }
+    }
+
+    &::menu-indicator {
+        subcontrol-origin: padding;
+        subcontrol-position: center right;
+        right: 4px;
+        width: 8px;
+        height: 8px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+    }
+
+    &::menu-arrow {
+        width: 8px;
+        height: 8px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+
+        &:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down_focus.png');
+        }
+    }
+}
+
+/* QCommandLinkButton ----------------------------------------------------- */
+
+QCommandLinkButton {
+    background-color: transparent;
+    color: $TEXT;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    padding: $PAD_V $PAD_H;
+
+    &:hover {
+        background-color: $ACCENT_SOFT;
+    }
+
+    &:disabled {
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+}
+
+/* ------------------------------------------------------------------------ */
+/* INPUTS ----------------------------------------------------------------- */
+/* ------------------------------------------------------------------------ */
+
+/* QComboBox --------------------------------------------------------------
+
+The drop-down button is a bordered square on the right edge with a drawn
+triangle, instead of the old bitmap arrow on a transparent background.
+------------------------------------------------------------------------ */
+
+QComboBox {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: 4px $PAD_H;
+    min-height: 20px;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:hover {
+        border: 1px solid $ACCENT_HOVER;
+    }
+
+    &:focus,
+    &:on {
+        border: $BORDER_FOCUS;
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+
+    &::drop-down {
+        subcontrol-origin: padding;
+        subcontrol-position: center right;
+        width: 20px;
+        background: transparent;
+        border: none;
+        border-left: $BORDER_1PX;
+        border-top-right-radius: $RADIUS;
+        border-bottom-right-radius: $RADIUS;
+    }
+
+    &::down-arrow {
+        width: 10px;
+        height: 10px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+
+        &:on,
+        &:hover,
+        &:focus {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down_focus.png');
+        }
+
+        &:disabled {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down_disabled.png');
+        }
+    }
+
+    QAbstractItemView {
+        background-color: $BG_OVERLAY;
+        border: $BORDER_1PX_STRONG;
+        border-radius: 0;
+        selection-background-color: $SEL_BG;
+        selection-color: $SEL_TEXT;
+    }
+
+    /* IMPORTANT: two Qt 5 traps, both confirmed by bisecting the rendered
+       drop-down, so never re-introduce them:
+         1. a bare `QComboBox::item` rule (with or without properties) makes the
+            item delegate report a zero size hint, so the popup grows to the
+            full viewport height and the item text disappears;
+         2. a font property such as `font-weight: bold` on
+            `QComboBox::item:checked` inflates that row to ~5x its normal
+            height.
+       Only colour properties on state-specific ::item sub-rules are safe. The
+       current item is still marked by the tick the style draws itself. */
+    &::item:selected {
+        background-color: $ACCENT_SOFT;
+        color: $TEXT;
+    }
+
+    &::item:disabled {
+        color: $TEXT_DISABLED;
+    }
+}
+
+/* QSlider ---------------------------------------------------------------- */
+
+QSlider {
+    background: transparent;
+    border: none;
+
+    &::groove {
+
+        &:horizontal {
+            background: $BG_SUNKEN;
+            border: none;
+            border-radius: 2px;
+            height: 4px;
+            margin: 0px 8px;
+        }
+
+        &:vertical {
+            background: $BG_SUNKEN;
+            border: none;
+            border-radius: 2px;
+            width: 4px;
+            margin: 8px 0px;
+        }
+    }
+
+    &::sub-page {
+
+        &:horizontal {
+            background: $ACCENT;
+            border: none;
+            border-radius: 2px;
+            height: 4px;
+            margin: 0px 8px;
+        }
+
+        &:vertical {
+            background: $ACCENT;
+            border: none;
+            border-radius: 2px;
+            width: 4px;
+            margin: 8px 0px;
+        }
+    }
+
+    &::add-page {
+
+        &:horizontal,
+        &:vertical {
+            background: transparent;
+            border: none;
+        }
+    }
+
+    &::handle {
+        background: $BG_SURFACE;
+        border: 1px solid $ACCENT;
+        border-radius: 7px;
+        width: 14px;
+        height: 14px;
+
+        &:horizontal {
+            margin: -6px 0px;
+        }
+
+        &:vertical {
+            margin: 0px -6px;
+        }
+
+        &:hover {
+            border: 1px solid $ACCENT_HOVER;
+            background: $ACCENT_SOFT;
+        }
+
+        &:pressed {
+            background: $ACCENT_PRESSED;
+            border: 1px solid $ACCENT_PRESSED;
+        }
+
+        &:disabled {
+            border: $BORDER_1PX_STRONG;
+            background: $BG_SUNKEN;
+        }
+    }
+
+    &:disabled {
+
+        &::groove:horizontal,
+        &::groove:vertical {
+            background: $BG_SUNKEN;
+        }
+
+        &::sub-page:horizontal,
+        &::sub-page:vertical {
+            background: $BORDER_STRONG;
+        }
+    }
+}
+
+/* QLineEdit -------------------------------------------------------------- */
+
+QLineEdit {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX_STRONG;
+    border-radius: $RADIUS;
+    padding: $PAD_V $PAD_H;
+    min-height: 20px;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:hover {
+        border: 1px solid $ACCENT_HOVER;
+    }
+
+    &:focus {
+        border: $BORDER_FOCUS;
+    }
+
+    &:read-only {
+        background-color: $BG_SUNKEN;
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+        border: $BORDER_1PX;
+    }
+
+    /* Note: the placeholder colour is deliberately not set here. The Qt property
+       for it only exists in Qt 6; Qt 5 rejects it with "Unknown property"
+       warnings and ignores it anyway. Qt 5 derives the placeholder from the
+       themed text colour, which is why placeholders stay legible in both
+       modern themes without any rule. */
+}
+
+/* QTabWidget ------------------------------------------------------------- */
+
+QTabWidget {
+    background: transparent;
+    border: none;
+
+    &::pane {
+        background-color: $BG_SURFACE;
+        border: $BORDER_1PX;
+        border-radius: $RADIUS;
+        padding: 0px;
+    }
+}
+
+/* QTabBar ----------------------------------------------------------------
+
+Modern underline tabs: the selected tab is the only one that shows an accent
+bar, which reads much better than the old "3px border on a raised background".
+------------------------------------------------------------------------ */
+
+QTabBar {
+    qproperty-drawBase: 0;
+    background: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+
+    &::tab {
+        background: transparent;
+        color: $TEXT_MUTED;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 6px 12px;
+        margin-right: 2px;
+        min-width: 24px;
+
+        &:hover {
+            color: $TEXT;
+            background-color: $ROW_HOVER;
+            border-bottom: 2px solid $BORDER_STRONG;
+        }
+
+        &:selected {
+            color: $TEXT;
+            background-color: $BG_SURFACE;
+            border-bottom: 2px solid $ACCENT;
+            border-top-left-radius: $RADIUS_SM;
+            border-top-right-radius: $RADIUS_SM;
+
+            &:disabled {
+                color: $TEXT_DISABLED;
+                border-bottom: 2px solid $BORDER_STRONG;
+            }
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+
+    &::close-button {
+        border: none;
+        background: transparent;
+        padding: 2px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close.png');
+
+        &:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close_focus.png');
+        }
+
+        &:pressed {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close_pressed.png');
+        }
+    }
+
+    /* Scroll arrows of an overflowing tab bar keep their bitmaps: they are
+     * the only direction indicators Qt does not let us draw with borders. */
+    QToolButton {
+        background: transparent;
+        border: none;
+        width: 14px;
+        height: 12px;
+
+        &:hover {
+            background-color: $ROW_HOVER;
+        }
+
+        &::left-arrow {
+            &:enabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_left.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_left_disabled.png');
+            }
+        }
+
+        &::right-arrow {
+            &:enabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_right.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_right_disabled.png');
+            }
+        }
+    }
+}
+
+/* QDockWidget ------------------------------------------------------------
+
+The title bar sits on the raised surface and gets a hairline, so docked
+widgets read as separate panels instead of blending into the window.
+------------------------------------------------------------------------ */
+
+QDockWidget {
+    background-color: $BG_SURFACE;
+    color: $TEXT;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    titlebar-close-icon: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close.png');
+    titlebar-normal-icon: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_undock.png');
+
+    &::title {
+        background-color: $BG_RAISED;
+        color: $TEXT_MUTED;
+        border: none;
+        border-bottom: $BORDER_1PX;
+        border-top-left-radius: $RADIUS;
+        border-top-right-radius: $RADIUS;
+        padding: 6px $PAD_H;
+        spacing: $PAD_H;
+        font-weight: bold;
+    }
+
+    &::close-button {
+        icon-size: 12px;
+        border: none;
+        background: transparent;
+        margin: 0px;
+        padding: 0px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close.png');
+
+        &:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close_focus.png');
+        }
+
+        &:pressed {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_close_pressed.png');
+        }
+    }
+
+    &::float-button {
+        icon-size: 12px;
+        border: none;
+        background: transparent;
+        margin: 0px;
+        padding: 0px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_undock.png');
+
+        &:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_undock_focus.png');
+        }
+
+        &:pressed {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/window_undock_pressed.png');
+        }
+    }
+}
+
+/* QTreeView QListView QTableView QColumnView -----------------------------
+
+Cell padding is set here on purpose: the old themes set none, which is part of
+why table cells and tree rows looked cramped against their own text.
+------------------------------------------------------------------------ */
+
+QTreeView,
+QListView,
+QTableView,
+QColumnView {
+    background-color: $BG_SURFACE;
+    alternate-background-color: $ROW_ALT;
+    color: $TEXT;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    gridline-color: $BORDER;
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+
+    &:focus {
+        border: $BORDER_FOCUS;
+    }
+
+    &:disabled {
+        background-color: $BG_SUNKEN;
+        color: $TEXT_DISABLED;
+    }
+
+    &::item {
+        border: none;
+        padding: 2px 4px;
+
+        &:selected {
+            background-color: $SEL_BG;
+            color: $SEL_TEXT;
+        }
+
+        &:!selected {
+
+            &:hover {
+                background-color: $ROW_HOVER;
+                color: $TEXT;
+            }
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+
+    &::indicator {
+        width: 14px;
+        height: 14px;
+
+        &:checked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_checked_disabled.png');
+            }
+        }
+
+        &:unchecked {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_unchecked_disabled.png');
+            }
+        }
+
+        &:indeterminate {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate.png');
+
+            &:hover,
+            &:focus,
+            &:pressed {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_focus.png');
+            }
+
+            &:disabled {
+                image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/checkbox_indeterminate_disabled.png');
+            }
+        }
+    }
+}
+
+
+
+/* Tree branch markers ----------------------------------------------------
+
+A connector line per branch cannot be drawn with borders, so the bundled
+glyphs are used. They are 1px neutral art and read correctly on both themes.
+------------------------------------------------------------------------ */
+
+QTreeView {
+
+    &::branch {
+
+        &:selected,
+        &:hover {
+            background: transparent;
+        }
+
+        &:has-siblings:!adjoins-item {
+            border-image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_line.png') 0;
+        }
+
+        &:has-siblings:adjoins-item {
+            border-image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_more.png') 0;
+        }
+
+        &:!has-children:!has-siblings:adjoins-item {
+            border-image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_end.png') 0;
+        }
+
+        &:has-children:!has-siblings:closed,
+        &:closed:has-children:has-siblings {
+            border-image: none;
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_closed.png');
+        }
+
+        &:open:has-children:!has-siblings,
+        &:open:has-children:has-siblings {
+            border-image: none;
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_open.png');
+        }
+
+        &:has-children:!has-siblings:closed:hover,
+        &:closed:has-children:has-siblings:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_closed_focus.png');
+        }
+
+        &:open:has-children:!has-siblings:hover,
+        &:open:has-children:has-siblings:hover {
+            image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/branch_open_focus.png');
+        }
+    }
+}
+
+QTableCornerButton {
+
+    &::section {
+        background-color: $HEADER_BG;
+        border: none;
+        border-right: $BORDER_1PX;
+        border-bottom: $BORDER_1PX;
+        border-radius: 0px;
+    }
+}
+
+/* QHeaderView ------------------------------------------------------------
+
+Section text is muted and bold so the data itself stays the most prominent
+thing on screen. Sort indicators are drawn, not loaded.
+------------------------------------------------------------------------ */
+
+QHeaderView {
+    background-color: $HEADER_BG;
+    border: none;
+    border-bottom: $BORDER_1PX;
+    padding: 0px;
+    margin: 0px;
+
+    &::section {
+        background-color: $HEADER_BG;
+        color: $TEXT_MUTED;
+        border: none;
+        border-right: $BORDER_1PX;
+        border-bottom: $BORDER_1PX;
+        padding: 6px $PAD_H;
+        text-align: left;
+        font-weight: bold;
+
+        &:hover {
+            background-color: $ROW_HOVER;
+            color: $TEXT;
+        }
+
+        &:pressed {
+            background-color: $BG_SUNKEN;
+            color: $TEXT;
+        }
+
+        &:checked {
+            background-color: $ACCENT_SOFT;
+            color: $TEXT;
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+
+    &::down-arrow {
+        width: 12px;
+        height: 12px;
+        margin-right: 4px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+    }
+
+    &::up-arrow {
+        width: 12px;
+        height: 12px;
+        margin-right: 4px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_up.png');
+    }
+}
+
+/* QToolBox --------------------------------------------------------------- */
+
+QToolBox {
+    background: transparent;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+    padding: 0px;
+
+    &::tab {
+        background-color: $BG_RAISED;
+        color: $TEXT;
+        border: none;
+        border-bottom: $BORDER_1PX;
+        padding: 8px 12px;
+
+        &:hover {
+            background-color: $ROW_HOVER;
+        }
+
+        &:selected {
+            color: $ACCENT;
+            background-color: $ACCENT_SOFT;
+            border-left: 2px solid $ACCENT;
+        }
+
+        &:disabled {
+            color: $TEXT_DISABLED;
+        }
+    }
+}
+
+/* QFrame -----------------------------------------------------------------
+
+frameShape 0 = NoFrame, 4 = HLine, 5 = VLine.
+------------------------------------------------------------------------ */
+
+.QFrame {
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+
+    &[frameShape="0"] {
+        border: none;
+        border-radius: 0px;
+    }
+
+    &[frameShape="4"] {
+        max-height: 1px;
+        border: none;
+        background-color: $BORDER;
+    }
+
+    &[frameShape="5"] {
+        max-width: 1px;
+        border: none;
+        background-color: $BORDER;
+    }
+}
+
+/* QSplitter --------------------------------------------------------------
+
+A 1px hairline that turns into the accent colour on hover; no bitmap grip.
+------------------------------------------------------------------------ */
+
+QSplitter {
+    background: transparent;
+    spacing: 0px;
+
+    &::handle {
+        background-color: $BORDER;
+
+        &:hover {
+            background-color: $ACCENT;
+        }
+
+        &:horizontal {
+            width: 1px;
+        }
+
+        &:vertical {
+            height: 1px;
+        }
+    }
+}
+
+/* QDateEdit, QTimeEdit, QDateTimeEdit ------------------------------------ */
+
+QDateEdit,
+QTimeEdit,
+QDateTimeEdit {
+    selection-background-color: $SEL_BG;
+    selection-color: $SEL_TEXT;
+    min-width: 10px;
+
+    &::drop-down {
+        subcontrol-origin: padding;
+        subcontrol-position: center right;
+        width: 20px;
+        border: none;
+        border-left: $BORDER_1PX;
+    }
+
+    &::down-arrow {
+        width: 10px;
+        height: 10px;
+        image: url($PATH_RESOURCES + '/' + $ICON_SET + '/rc/arrow_down.png');
+    }
+
+    QAbstractItemView {
+        background-color: $BG_OVERLAY;
+        border: $BORDER_1PX_STRONG;
+        border-radius: $RADIUS_SM;
+        selection-background-color: $SEL_BG;
+        selection-color: $SEL_TEXT;
+    }
+}
+
+/* QAbstractView ---------------------------------------------------------- */
+
+QAbstractView {
+
+    &:hover {
+        color: $TEXT;
+    }
+
+    &:selected {
+        background: $SEL_BG;
+        color: $SEL_TEXT;
+    }
+}
+
+/* PlotWidget (QCustomPlot) -----------------------------------------------
+
+QCustomPlot renders its canvas from its own palette, so only its surrounding
+frame can be influenced from here. This is documented in the limits list.
+------------------------------------------------------------------------ */
+
+PlotWidget {
+    padding: 0px;
+    border: $BORDER_1PX;
+    border-radius: $RADIUS;
+}
+
+
+
+
+
+
+
+

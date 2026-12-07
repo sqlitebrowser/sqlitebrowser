@@ -533,6 +533,34 @@ QColor Settings::getDefaultColorValue(const std::string& group, const std::strin
             if(name == "formatted_bg_colour")
                 return QColor(0xFA, 0xFA, 0xFA);
             break;
+        case ModernDarkStyle :
+            if(name == "null_fg_colour" || name == "bin_fg_colour")
+                return QColor(0x76, 0x7F, 0x8B);
+            if(name == "null_bg_colour" || name == "bin_bg_colour")
+                return QColor(0x1D, 0x21, 0x27);
+            if(name == "reg_fg_colour")
+                return QColor(0xE6, 0xE9, 0xEC);
+            if(name == "reg_bg_colour")
+                return QColor(0x1D, 0x21, 0x27);
+            if(name == "formatted_fg_colour")
+                return QColor(0xE6, 0xE9, 0xEC);
+            if(name == "formatted_bg_colour")
+                return QColor(0x1A, 0x1E, 0x24);
+            break;
+        case ModernLightStyle :
+            if(name == "null_fg_colour" || name == "bin_fg_colour")
+                return QColor(0x80, 0x8A, 0x95);
+            if(name == "null_bg_colour" || name == "bin_bg_colour")
+                return QColor(0xEE, 0xF0, 0xF3);
+            if(name == "reg_fg_colour")
+                return QColor(0x1A, 0x1F, 0x26);
+            if(name == "reg_bg_colour")
+                return QColor(0xFF, 0xFF, 0xFF);
+            if(name == "formatted_fg_colour")
+                return QColor(0x1A, 0x1F, 0x26);
+            if(name == "formatted_bg_colour")
+                return QColor(0xFB, 0xFC, 0xFD);
+            break;
         }
     }
 
@@ -557,6 +585,14 @@ QColor Settings::getDefaultColorValue(const std::string& group, const std::strin
             case LightStyle :
                 foregroundColour = QColor(0x00, 0x00, 0x00);
                 backgroundColour = QColor(0xFA, 0xFA, 0xFA);
+                break;
+            case ModernDarkStyle :
+                foregroundColour = QColor(0xE6, 0xE9, 0xEC);
+                backgroundColour = QColor(0x1D, 0x21, 0x27);
+                break;
+            case ModernLightStyle :
+                foregroundColour = QColor(0x1A, 0x1F, 0x26);
+                backgroundColour = QColor(0xFF, 0xFF, 0xFF);
                 break;
             }
             if(name == "foreground_colour")

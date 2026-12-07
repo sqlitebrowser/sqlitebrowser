@@ -1,0 +1,65 @@
+// ---------------------------------------------------------------------------
+//
+//    Modern Light theme - design tokens
+//
+//    This file is hand written (unlike the dark/ and light/ themes which are
+//    generated from the qdarkstyle palette module). It is the single source of
+//    truth for every colour used by qss/_modern-styles.scss.
+//
+//    All values are sRGB hex. The text/background pairs used for any element
+//    that carries text meet WCAG 2.1 AA (>= 4.5:1) for normal text; large or
+//    non-text affordances meet >= 3:1.
+//
+//    Do NOT add font-size or font-family tokens here: type size and family are
+//    user preferences (General/fontsize, db/fontsize, databrowser/fontsize,
+//    log/fontsize) and must never be overridden by the style sheet.
+//
+// ---------------------------------------------------------------------------
+
+$ID: 'modern-light';
+
+// Existing icon resources are reused as is (no new assets are shipped with
+// this theme). They live under the qss_icons/light prefix.
+$ICON_SET: 'light';
+$PATH_RESOURCES: ':/qss_icons';
+
+// Surfaces ---------------------------------------------------------------
+$BG_BASE: #F7F8FA;      // window / workspace background
+$BG_SURFACE: #FFFFFF;   // content panes: tables, editors, line edits
+$BG_RAISED: #FFFFFF;    // toolbars, menu bar, dock titles
+$BG_SUNKEN: #EEF0F3;    // pressed states, wells
+$BG_OVERLAY: #FFFFFF;   // menus, tooltips, popups
+
+// Lines ------------------------------------------------------------------
+$BORDER: #DDE1E6;         // hairline dividers
+$BORDER_STRONG: #C6CCD4;  // control outlines
+
+// Text -------------------------------------------------------------------
+$TEXT: #1A1F26;           // 15.59:1 on $BG_BASE
+$TEXT_MUTED: #5B6672;     // 5.51:1
+$TEXT_DISABLED: #808A95;  // 3.30:1 (disabled text, exempt from AA)
+$TEXT_ON_ACCENT: #FFFFFF; // white on the blue accent, 5.28:1
+
+// Accent -----------------------------------------------------------------
+$ACCENT: #0B6BCB;         // 4.97:1 on $BG_BASE
+$ACCENT_HOVER: #0A5FB5;
+$ACCENT_PRESSED: #09529E;
+$ACCENT_SOFT: #E8F1FC;    // tinted fill for hover / focus / checked
+
+// Selection and rows -----------------------------------------------------
+$SEL_BG: #0B6BCB;         // selection fill
+$SEL_TEXT: #FFFFFF;       // 5.28:1 on $SEL_BG
+$ROW_HOVER: #EEF2F7;
+$ROW_ALT: #FBFCFD;        // alternate row / column striping
+$HEADER_BG: #F2F4F7;      // table and tree headers
+
+// Semantic ---------------------------------------------------------------
+$DANGER: #C1352B;         // 5.51:1
+$DANGER_SOFT: #FBEAE9;
+
+// Metrics ----------------------------------------------------------------
+// Spacing follows an 8px rhythm (4 / 8 / 12 / 16 / 24).
+$RADIUS: 6px;      // inputs, buttons, panels, tabs, tooltips, menus
+$RADIUS_SM: 4px;   // small affordances: scrollbar handles, menu items
+
+$OPACITY_TOOLTIP: 250;

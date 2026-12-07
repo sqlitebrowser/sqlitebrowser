@@ -275,6 +275,8 @@ target_sources(${PROJECT_NAME}
     # Styles
     src/qdarkstyle/dark/darkstyle.qrc
     src/qdarkstyle/light/lightstyle.qrc
+    src/qdarkstyle/modern-dark/modern-darkstyle.qrc
+    src/qdarkstyle/modern-light/modern-lightstyle.qrc
 )
 
 target_link_libraries(${PROJECT_NAME}

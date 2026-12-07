@@ -30,6 +30,7 @@
 #include "RemoteNetwork.h"
 #include "TableBrowser.h"
 #include "TableBrowserDock.h"
+#include "IconCache.h"
 
 #ifdef Q_OS_WIN
 #include "WindowsJumpList.h"
@@ -1393,9 +1394,9 @@ void MainWindow::executeQuery()
         // We work with a pointer to the current tab here instead of its index because the user might reorder the tabs in the meantime.
         // We set different icons for general tabs, which are either new or loaded from the project file, and for tabs loaded from a file.
         if(sqlWidget->fileName().isEmpty())
-            ui->tabSqlAreas->setTabIcon(ui->tabSqlAreas->indexOf(current_tab), QIcon(":/icons/open_sql"));
+            setTabIconStyled(ui->tabSqlAreas->indexOf(current_tab), QIcon(":/icons/open_sql"));
         else
-            ui->tabSqlAreas->setTabIcon(ui->tabSqlAreas->indexOf(current_tab), QIcon(":/icons/document_open"));
+            setTabIconStyled(ui->tabSqlAreas->indexOf(current_tab), QIcon(":/icons/document_open"));
 
         // Set no-running-query state
         ui->tabSqlAreas->tabBar()->setTabData(ui->tabSqlAreas->indexOf(current_tab), QVariant(false));
@@ -1414,7 +1415,7 @@ void MainWindow::executeQuery()
     });
 
     // Add an hourglass icon to the current tab to indicate that there's a running execution in there.
-    ui->tabSqlAreas->setTabIcon(ui->tabSqlAreas->currentIndex(), QIcon(":icons/hourglass"));
+    setTabIconStyled(ui->tabSqlAreas->currentIndex(), QIcon(":icons/hourglass"));
     // We use the tab data to check whether a specific SQL tab is currently running a query or not.
     ui->tabSqlAreas->tabBar()->setTabData(ui->tabSqlAreas->currentIndex(), QVariant(true));
 
@@ -1745,11 +1746,11 @@ void MainWindow::changeObjectSelection()
 
     if (type.isEmpty())
     {
-        ui->editDeleteObjectAction->setIcon(QIcon(":icons/table_delete"));
-        ui->editModifyObjectAction->setIcon(QIcon(":icons/table_modify"));
+        ui->editDeleteObjectAction->setIcon(themedIcon(QIcon(":icons/table_delete")));
+        ui->editModifyObjectAction->setIcon(themedIcon(QIcon(":icons/table_modify")));
     } else {
-        ui->editDeleteObjectAction->setIcon(QIcon(QString(":icons/%1_delete").arg(type)));
-        ui->editModifyObjectAction->setIcon(QIcon(QString(":icons/%1_modify").arg(type)));
+        ui->editDeleteObjectAction->setIcon(themedIcon(QIcon(QString(":icons/%1_delete").arg(type))));
+        ui->editModifyObjectAction->setIcon(themedIcon(QIcon(QString(":icons/%1_modify").arg(type))));
     }
 
     if (type == "view") {
@@ -2311,7 +2312,7 @@ int MainWindow::openSqlTab(bool resetCounter)
     // Connect now the find shortcut to the editor with widget context, so it isn't ambiguous with other Scintilla Widgets.
     QShortcut* shortcutFind = new QShortcut(ui->actionSqlFind->shortcut(), w->getEditor(), nullptr, nullptr, Qt::WidgetShortcut);
     connect(shortcutFind, &QShortcut::activated, ui->actionSqlFind, &QAction::toggle);
-    ui->tabSqlAreas->setTabIcon(index, QIcon(":icons/open_sql"));
+    setTabIconStyled(index, QIcon(":icons/open_sql"));
     // The new tab is not currently running a query
     ui->tabSqlAreas->tabBar()->setTabData(index, false);
 
@@ -2353,7 +2354,7 @@ void MainWindow::openSqlFile(int tabindex, QString filename)
     sqlarea->openFile(filename);
     QFileInfo fileinfo(filename);
     ui->tabSqlAreas->setTabText(tabindex, fileinfo.fileName());
-    ui->tabSqlAreas->setTabIcon(tabindex, QIcon(":/icons/document_open"));
+    setTabIconStyled(tabindex, QIcon(":/icons/document_open"));
 }
 
 void MainWindow::openSqlFile()
@@ -2423,7 +2424,7 @@ void MainWindow::saveSqlFileAs()
 
         QFileInfo fileinfo(file);
         ui->tabSqlAreas->setTabText(ui->tabSqlAreas->currentIndex(), fileinfo.fileName());
-        ui->tabSqlAreas->setTabIcon(ui->tabSqlAreas->currentIndex(), QIcon(":/icons/document_open"));
+        setTabIconStyled(ui->tabSqlAreas->currentIndex(), QIcon(":/icons/document_open"));
     }
 }
 
@@ -2461,6 +2462,82 @@ void MainWindow::loadExtension()
         QMessageBox::information(this, QApplication::applicationName(), tr("Extension successfully loaded."));
     else
         QMessageBox::warning(this, QApplication::applicationName(), tr("Error loading extension: %1").arg(db.lastError()));
+}
+
+QIcon MainWindow::themedIcon(const QIcon& base) const
+{
+    if (!m_modernIconsActive || base.isNull())
+        return base;
+    return IconCache::flatten(base, m_iconTint);
+}
+
+void MainWindow::applyModernIconStyle(bool modern, bool dark)
+{
+    m_modernIconsActive = modern;
+    // Reuse the theme's primary text colour so the flat glyphs stay legible
+    // against the toolbar background.
+    m_iconTint = dark ? QColor(0xE6, 0xE9, 0xEC) : QColor(0x1A, 0x1F, 0x26);
+
+    // Modern themes render the structure tree / docks text-only (no icons) and
+    // keep flat glyphs only on the toolbar/menu actions.
+    IconCache::setFlatStyle(modern);
+
+    // Action icons (toolbars + menus + view menu toggles). Note that the flat
+    // glyphs only *appear* on the toolbar/View-menu on platforms with a
+    // Qt-drawn menu bar; macOS renders menus natively and ignores menu-item
+    // icons (in every theme), so there the recolouring still applies to the
+    // shared toolbar actions but stays invisible inside the drop-down menus.
+    const QList<QAction*> actions = findChildren<QAction*>();
+    for (QAction* action : actions) {
+        if (!action)
+            continue;
+
+        if (modern) {
+            const QIcon current = action->icon();
+            if (current.isNull())
+                continue;
+            if (!m_originalActionIcons.contains(action))
+                m_originalActionIcons.insert(action, current);
+            action->setIcon(IconCache::flatten(m_originalActionIcons.value(action), m_iconTint));
+        } else {
+            const auto it = m_originalActionIcons.constFind(action);
+            if (it != m_originalActionIcons.constEnd())
+                action->setIcon(it.value());
+        }
+    }
+
+    // Stop button in the status bar (a QToolButton, not a QAction)
+    if (modern) {
+        if (!m_stopIconCaptured) {
+            m_originalStopIcon = statusStopButton->icon();
+            m_stopIconCaptured = true;
+        }
+        statusStopButton->setIcon(IconCache::flatten(m_originalStopIcon, m_iconTint));
+    } else if (m_stopIconCaptured) {
+        statusStopButton->setIcon(m_originalStopIcon);
+    }
+
+    // SQL-area tabs: hidden (text-only) under the modern themes, restored otherwise
+    for (int i = 0; i < ui->tabSqlAreas->count(); ++i) {
+        QWidget* page = ui->tabSqlAreas->widget(i);
+        if (!page)
+            continue;
+        if (!m_originalTabIcons.contains(page) && !ui->tabSqlAreas->tabIcon(i).isNull())
+            m_originalTabIcons.insert(page, ui->tabSqlAreas->tabIcon(i));
+        ui->tabSqlAreas->setTabIcon(i, modern ? QIcon() : m_originalTabIcons.value(page));
+    }
+}
+
+void MainWindow::setTabIconStyled(int index, const QIcon& base)
+{
+    if (index < 0 || index >= ui->tabSqlAreas->count())
+        return;
+
+    QWidget* page = ui->tabSqlAreas->widget(index);
+    if (page)
+        m_originalTabIcons.insert(page, base);
+
+    ui->tabSqlAreas->setTabIcon(index, m_modernIconsActive ? QIcon() : base);
 }
 
 void MainWindow::reloadSettings()
@@ -2511,6 +2588,21 @@ void MainWindow::reloadSettings()
     Settings::AppStyle style = static_cast<Settings::AppStyle>(Settings::getValue("General", "appStyle").toInt());
 
     switch (style) {
+    case Settings::ModernDarkStyle :
+    case Settings::ModernLightStyle :
+        {
+            QFile f(style == Settings::ModernDarkStyle ? ":qdarkstyle/modern-dark/modern-darkstyle.qss"
+                                                       : ":qdarkstyle/modern-light/modern-lightstyle.qss");
+            if (!f.exists()) {
+                QMessageBox::warning(this, qApp->applicationName(),
+                                   tr("Could not find resource file: %1").arg(f.fileName()));
+            } else {
+                f.open(QFile::ReadOnly | QFile::Text);
+                QTextStream ts(&f);
+                qApp->setStyleSheet(ts.readAll());
+            }
+        }
+        break;
     case Settings::FollowDesktopStyle :
         qApp->setStyleSheet("");
 
@@ -2528,6 +2620,11 @@ void MainWindow::reloadSettings()
         }
         break;
     }
+
+    // Give the modern themes a matching flat, monochrome icon set; legacy
+    // styles keep their original full-colour icons.
+    applyModernIconStyle(style == Settings::ModernDarkStyle || style == Settings::ModernLightStyle,
+                         style == Settings::ModernDarkStyle);
 
     ui->toolbarDB->setToolButtonStyle(static_cast<Qt::ToolButtonStyle>(Settings::getValue("General", "toolbarStyle").toInt()));
     ui->dbToolbar->setToolButtonStyle(static_cast<Qt::ToolButtonStyle>(Settings::getValue("General", "toolbarStyleStructure").toInt()));

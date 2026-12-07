@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="qdarkstyle/modern-light">
+    <file>modern-lightstyle.qss</file>
+  </qresource>
+</RCC>

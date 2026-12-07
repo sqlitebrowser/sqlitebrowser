@@ -9,6 +9,9 @@
 
 #include <QMainWindow>
 #include <QFileSystemWatcher>
+#include <QHash>
+#include <QIcon>
+#include <QColor>
 
 struct BrowseDataTableSettings;
 class DbStructureModel;
@@ -125,6 +128,15 @@ private:
 
     QFileSystemWatcher fileSystemWatch;
 
+    // Cache of the untouched (full-colour) action icons so the modern themes'
+    // flat monochrome icons can be reverted when switching back to a legacy style.
+    QHash<QAction*, QIcon> m_originalActionIcons;
+    QHash<QWidget*, QIcon> m_originalTabIcons;
+    QIcon m_originalStopIcon;
+    bool m_stopIconCaptured = false;
+    bool m_modernIconsActive = false;
+    QColor m_iconTint;
+
     void init();
     void clearCompleterModelsFields();
 
@@ -147,6 +159,14 @@ private:
     bool askSaveSqlTab(int index, bool& ignoreUnattachedBuffers, bool singleTabClose = false);
     void focusSqlEditor();
     void moveDocksTo(Qt::DockWidgetArea area);
+
+    // Recolour the action icons into flat monochrome glyphs for the modern themes,
+    // or restore the original full-colour icons for the legacy styles.
+    void applyModernIconStyle(bool modern, bool dark);
+    QIcon themedIcon(const QIcon& base) const;
+    // Sets a SQL-area tab icon but remembers the original so it can be hidden
+    // under the modern themes (text-only tabs) and restored for legacy styles.
+    void setTabIconStyled(int index, const QIcon& base);
 
     // Identifier of the currently browsed table in the current data browser tab
     sqlb::ObjectIdentifier currentlyBrowsedTableName() const;
