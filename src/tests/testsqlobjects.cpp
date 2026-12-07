@@ -465,6 +465,35 @@ void TestTable::parseSQLForeignKeys()
     QCOMPARE(tab.foreignKey({tab.fields.at(1).name()})->toString(), "\"w\"(\"y\",\"z\") on delete set null");
 }
 
+void TestTable::parseSQLForeignKeyNotNull()
+{
+    std::string sql = "CREATE TABLE foreign_key_test(\n"
+                      "\ta int REFERENCES x(id) NOT NULL,\n"
+                      "\tb int REFERENCES x(id) ON DELETE CASCADE NOT NULL UNIQUE,\n"
+                      "\tc REFERENCES x(id) NOT NULL ON CONFLICT ROLLBACK,\n"
+                      "\td int REFERENCES x(id) NOT DEFERRABLE,\n"
+                      "\te int REFERENCES x(id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY DEFERRED\n"
+                      ");";
+
+    Table tab(*Table::parseSQL(sql));
+
+    QVERIFY(tab.fullyParsed());
+    QCOMPARE(tab.fields.size(), 5);
+
+    QVERIFY(tab.fields.at(0).notnull());
+    QCOMPARE(tab.foreignKey({"a"})->toString(), "\"x\"(\"id\")");
+    QVERIFY(tab.fields.at(1).notnull());
+    QVERIFY(tab.fields.at(1).unique());
+    QCOMPARE(tab.foreignKey({"b"})->toString(), "\"x\"(\"id\") ON DELETE CASCADE");
+    QVERIFY(tab.fields.at(2).notnull());
+    QCOMPARE(tab.foreignKey({"c"})->toString(), "\"x\"(\"id\")");
+
+    QVERIFY(!tab.fields.at(3).notnull());
+    QCOMPARE(tab.foreignKey({"d"})->toString(), "\"x\"(\"id\") NOT DEFERRABLE");
+    QVERIFY(!tab.fields.at(4).notnull());
+    QCOMPARE(tab.foreignKey({"e"})->toString(), "\"x\"(\"id\") ON DELETE CASCADE NOT DEFERRABLE INITIALLY DEFERRED");
+}
+
 void TestTable::parseSQLCheckConstraint()
 {
     std::string sql = "CREATE TABLE a (\"b\" text CHECK(\"b\"='A' or \"b\"='B'));";
