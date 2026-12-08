@@ -554,11 +554,20 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
                 type = SQLITE_FLOAT;
         }
 
-        if(m_db.updateRecord(m_query.table(), m_headers.at(column), cached_row.at(0), newValue, type, m_query.rowIdColumns()))
+        // In ordinary rowid tables, changing a column which is an alias for the rowid (usually an INTEGER PRIMARY KEY column) changes the rowid
+        // of the record as well. We need to update the cached rowid then, or all further changes to this record would be made using the old
+        // rowid which does not exist anymore and would silently be lost (see issue #4083). Because the parsed schema does not tell us reliably
+        // whether a column really is an alias for the rowid (e.g. a column declared as INTEGER PRIMARY KEY DESC is not), we let SQLite return
+        // the rowid of the record after the update. For older SQLite versions see below.
+        QByteArray newRowid;
+        const bool requestRowid = m_table_of_query && !m_table_of_query->isView() && !m_table_of_query->isVirtual() && !m_table_of_query->withoutRowidTable();
+
+        if(m_db.updateRecord(m_query.table(), m_headers.at(column), cached_row.at(0), newValue, type, m_query.rowIdColumns(), requestRowid ? &newRowid : nullptr))
         {
             cached_row[column] = newValue;
 
             // After updating the value itself in the cache, we need to check if we need to update the rowid too.
+            bool rowidChanged = false;
             if(contains(m_query.rowIdColumns(), m_headers.at(column)))
             {
                 // When the cached rowid column needs to be updated as well, we need to distinguish between single-column and multi-column primary keys.
@@ -578,6 +587,34 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
                     }
                     cached_row[0] = output;
                 }
+                rowidChanged = true;
+            } else if(!newRowid.isEmpty() && newRowid != cached_row.at(0)) {
+                // The update has changed the rowid of the record (see above)
+                cached_row[0] = newRowid;
+                rowidChanged = true;
+            } else if(requestRowid && !DBBrowserDB::isReturningSupported() && !newValue.isNull()) {
+                // SQLite versions before 3.35.0 do not support the RETURNING clause. In this case we ask the database for the current rowid
+                // of the record instead. This is only possible if the column is the only primary key column and of type INTEGER, i.e. a likely
+                // alias for the rowid. Then its new value identifies this record.
+                const auto pk = m_table_of_query->primaryKeyColumns();
+                const auto field = sqlb::findField(m_table_of_query, m_headers.at(column));
+                if(pk.size() == 1 && compare_ci(pk.front().name(), m_headers.at(column)) &&
+                        field != m_table_of_query->fields.end() && compare_ci(field->type(), "integer"))
+                {
+                    const QByteArray rowid = m_db.querySingleValueFromDb("SELECT " + sqlb::escapeIdentifier(m_query.rowIdColumns().front()) +
+                                                                         " FROM " + m_query.table().toString() +
+                                                                         " WHERE " + sqlb::escapeIdentifier(m_headers.at(column)) + "=" +
+                                                                         sqlb::escapeByteArray(newValue).toStdString() + ";");
+                    if(!rowid.isEmpty() && rowid != cached_row.at(0))
+                    {
+                        cached_row[0] = rowid;
+                        rowidChanged = true;
+                    }
+                }
+            }
+
+            if(rowidChanged)
+            {
                 const QModelIndex& rowidIndex = index.sibling(index.row(), 0);
                 lock.unlock();
                 emit dataChanged(rowidIndex, rowidIndex);

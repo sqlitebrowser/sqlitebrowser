@@ -247,6 +247,11 @@ bool DBBrowserDB::isLockingSupported(const QString& path)
     return vfsForFile(path) == nullptr;
 }
 
+bool DBBrowserDB::isReturningSupported()
+{
+    return sqlite3_libversion_number() >= 3035000;
+}
+
 bool DBBrowserDB::isWalMode(const QString& path)
 {
     QFile file(path);
@@ -1639,8 +1644,12 @@ bool DBBrowserDB::deleteRecords(const sqlb::ObjectIdentifier& table, const std::
 }
 
 bool DBBrowserDB::updateRecord(const sqlb::ObjectIdentifier& table, const std::string& column,
-                               const QByteArray& rowid, const QByteArray& value, int force_type, const sqlb::StringVector& pseudo_pk)
+                               const QByteArray& rowid, const QByteArray& value, int force_type, const sqlb::StringVector& pseudo_pk,
+                               QByteArray* new_rowid)
 {
+    if(new_rowid)
+        new_rowid->clear();
+
     waitForDbRelease();
     if (!isOpen()) return false;
 
@@ -1659,6 +1668,11 @@ bool DBBrowserDB::updateRecord(const sqlb::ObjectIdentifier& table, const std::s
       sql += sqlb::escapeIdentifier(pks.front()) + "=" + sqlb::escapeByteArray(rowid).toStdString();
     else
         sql += "sqlb_make_single_value(" + sqlb::joinStringVector(sqlb::escapeIdentifier(pks), ",") + ")=" + sqlb::escapeString(rowid.toStdString());
+
+    // If requested, let SQLite return the key of the updated record. Updating a column which is an alias for the rowid changes the rowid,
+    // and only SQLite knows for sure whether a column is such an alias (e.g. INTEGER PRIMARY KEY DESC is not).
+    if(new_rowid && pks.size() == 1 && isReturningSupported())
+        sql += " RETURNING " + sqlb::escapeIdentifier(pks.front());
 
     setSavepoint();
 
@@ -1688,7 +1702,13 @@ bool DBBrowserDB::updateRecord(const sqlb::ObjectIdentifier& table, const std::s
     }
     if(success == 1) {
         logSQL(QString::fromUtf8(sqlite3_expanded_sql(stmt)), kLogMsg_App);
-        if(sqlite3_step(stmt) != SQLITE_DONE)
+        int rc;
+        while((rc = sqlite3_step(stmt)) == SQLITE_ROW)
+        {
+            if(new_rowid)
+                *new_rowid = QByteArray(static_cast<const char*>(sqlite3_column_blob(stmt, 0)), sqlite3_column_bytes(stmt, 0));
+        }
+        if(rc != SQLITE_DONE)
             success = -1;
     }
     if(success != 0 && sqlite3_finalize(stmt) != SQLITE_OK)
@@ -1698,6 +1718,8 @@ bool DBBrowserDB::updateRecord(const sqlb::ObjectIdentifier& table, const std::s
     {
         return true;
     } else {
+        if(new_rowid)
+            new_rowid->clear();
         lastErrorMessage = sqlite3_errmsg(_db);
         qWarning() << "updateRecord: " << lastErrorMessage;
         return false;
