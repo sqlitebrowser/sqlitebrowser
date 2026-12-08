@@ -4094,7 +4094,14 @@ TableBrowserDock* MainWindow::newTableBrowserTab(const sqlb::ObjectIdentifier& t
     connect(d->tableBrowser(), &TableBrowser::projectModified, this, [this]() {
        isProjectModified = true;
     });
-    connect(d->tableBrowser()->model(), &SqliteTableModel::dataChanged, this, &MainWindow::dataTableSelectionChanged);
+    connect(d->tableBrowser()->model(), &SqliteTableModel::dataChanged, this, [this](const QModelIndex& topLeft, const QModelIndex& bottomRight) {
+        // When an edit changes the rowid of a record, e.g. when changing its primary key, the model reports the change of the rowid
+        // column 0 before the change of the edited cell. Don't move the Edit Cell dock to the usually hidden rowid column for this,
+        // unless the dock is on that column. The dock might be applying its data at this moment and would then ask whether to apply it.
+        if(topLeft.column() == 0 && bottomRight.column() == 0 && editDock->currentIndex().column() != 0)
+            return;
+        dataTableSelectionChanged(topLeft);
+    });
     connect(d->tableBrowser(), &TableBrowser::dataAboutToBeEdited, this, &MainWindow::dataTableSelectionChanged);
     connect(d->tableBrowser(), &TableBrowser::selectionChanged, this, &MainWindow::dataTableSelectionChanged);
     connect(d->tableBrowser(), &TableBrowser::selectionChangedByDoubleClick, this, &MainWindow::doubleClickTable);

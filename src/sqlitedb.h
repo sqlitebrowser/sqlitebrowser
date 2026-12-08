@@ -201,7 +201,14 @@ private:
 public:
     QString addRecord(const sqlb::ObjectIdentifier& tablename);
     bool deleteRecords(const sqlb::ObjectIdentifier& table, const std::vector<QByteArray>& rowids, const sqlb::StringVector& pseudo_pk = {});
-    bool updateRecord(const sqlb::ObjectIdentifier& table, const std::string& column, const QByteArray& rowid, const QByteArray& value, int force_type = 0, const sqlb::StringVector& pseudo_pk = {});
+    /**
+     * @brief updateRecord Sets the value of one column in the record with the given rowid.
+     * @param new_rowid If set and the object has a single-column key, this receives the key value of the updated record after the update.
+     *        It differs from rowid when the update changes the rowid, e.g. when updating an INTEGER PRIMARY KEY column. It stays empty when
+     *        no record was updated or when the RETURNING clause is not supported (see isReturningSupported()).
+     */
+    bool updateRecord(const sqlb::ObjectIdentifier& table, const std::string& column, const QByteArray& rowid, const QByteArray& value, int force_type = 0,
+                      const sqlb::StringVector& pseudo_pk = {}, QByteArray* new_rowid = nullptr);
 
     bool createTable(const sqlb::ObjectIdentifier& name, const sqlb::FieldVector& structure);
     bool renameTable(const std::string& schema, const std::string& from_table, const std::string& to_table);
@@ -241,6 +248,8 @@ public:
     bool encrypted() const { return isEncrypted; }
     bool readOnly() const { return isReadOnly; }
     static bool isLockingSupported(const QString& path);
+    // The RETURNING clause requires SQLite 3.35.0
+    static bool isReturningSupported();
     static bool isWalMode(const QString& path);
     static QString attachNotSupportedMessage();
     bool getDirty() const;
