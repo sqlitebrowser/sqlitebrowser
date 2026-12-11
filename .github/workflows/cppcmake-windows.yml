@@ -314,6 +314,22 @@ jobs:
           # Avoid the C2059 error.
           mv VERSION VERSION.txt
 
+      # FIXME
+      # Related: https://github.com/actions/runner-images/issues/15504, https://github.com/hendrikmuhs/ccache-action/issues/487
+      - name: Provide unzip for ccache-action
+        shell: bash
+        run: |
+          shim_dir="$(cygpath -u "$RUNNER_TEMP")/unzip-shim"
+          mkdir -p "$shim_dir"
+          cat > "$shim_dir/unzip" <<'SHIM'
+          #!/bin/sh
+          # ccache-action runs: unzip <archive> -d <directory>
+          [ "$#" -eq 3 ] && [ "$2" = "-d" ] || { echo "unzip shim: unsupported arguments: $*" >&2; exit 2; }
+          exec /c/Windows/System32/tar.exe -xf "$1" -C "$3"
+          SHIM
+          chmod +x "$shim_dir/unzip"
+          cygpath -w "$shim_dir" >> "$GITHUB_PATH"
+
       - name: Set up ccache
         uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
         with:
