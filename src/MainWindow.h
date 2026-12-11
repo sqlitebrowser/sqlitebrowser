@@ -100,6 +100,7 @@ private:
     QVector<QAction*> recentFileActs;
     QAction* clearRecentFilesAction;
     QAction* optionToAutoLoadLastDBFileAtStartup;
+    QAction* optionToAttachRecentFile;
     QAction* recentSeparatorAct;
 
     /**

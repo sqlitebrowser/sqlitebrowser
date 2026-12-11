@@ -268,6 +268,10 @@ void MainWindow::init()
         ui->fileRecentFiles->insertAction(ui->fileExitAction, recentFileActs[i]);
 
     recentSeparatorAct = ui->fileRecentFiles->insertSeparator(ui->fileExitAction);
+    optionToAttachRecentFile = ui->fileRecentFiles->addAction(tr("Attach to current connection"));
+    optionToAttachRecentFile->setCheckable(true);
+    optionToAttachRecentFile->setChecked(false);
+    optionToAttachRecentFile->setEnabled(false);
     optionToAutoLoadLastDBFileAtStartup = ui->fileRecentFiles->addAction(tr("Automatically load the last opened DB file at startup"));
     optionToAutoLoadLastDBFileAtStartup->setCheckable(true);
     optionToAutoLoadLastDBFileAtStartup->setChecked(Settings::getValue("General", "autoLoadLastDBFileAtStartup").toBool());
@@ -1884,6 +1888,13 @@ void MainWindow::openRecentFile()
             read_only = true;
         }
 
+        if(optionToAttachRecentFile->isChecked() && db.isOpen())
+        {
+            optionToAttachRecentFile->setChecked(false);
+            fileAttach(file);
+            return;
+        }
+
         // Holding the Shift key while opening a recent file inverts the read only flag
         if(Application::keyboardModifiers().testFlag(Qt::ShiftModifier))
             read_only = !read_only;
@@ -2117,6 +2128,9 @@ void MainWindow::activateFields(bool enable)
     ui->fileCloseAction->setEnabled(enable);
     ui->fileSaveAsAction->setEnabled(enable);
     ui->fileAttachAction->setEnabled(enable);
+    optionToAttachRecentFile->setEnabled(enable);
+    if(!enable)
+        optionToAttachRecentFile->setChecked(false);
     ui->fileCompactAction->setEnabled(enable && write);
     ui->fileExportJsonAction->setEnabled(enable);
     ui->fileExportCSVAction->setEnabled(enable);
