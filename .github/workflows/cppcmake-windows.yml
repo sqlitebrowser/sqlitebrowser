@@ -12,11 +12,11 @@ on:
       CONSOLIDATE_DEPENDENCY_SUMMARY:
         default: false
         type: boolean
-    secrets:
-      SIGNPATH_API_TOKEN:
-        required: false
-      SIGNPATH_ORGANIZATION_ID:
-        required: false
+    # secrets:
+    #   SIGNPATH_API_TOKEN:
+    #     required: false
+    #   SIGNPATH_ORGANIZATION_ID:
+    #     required: false
   workflow_dispatch:
 
 jobs:
@@ -409,27 +409,27 @@ jobs:
             throw "ICE validation failed with exit code $ExitCode."
           }
 
-      - if: github.event_name != 'pull_request'
-        name: Upload artifacts for code signing with SignPath
-        id: unsigned-artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-artifacts-${{ matrix.os }}-win-${{ matrix.arch }}-unsigned
-          path: installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi
-          retention-days: 3
-
-      # Change the signing-policy-slug when you release an RC, RTM or stable release.
-      - if: github.event_name != 'pull_request'
-        name: Code signing with SignPath
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
-        with:
-          api-token: "${{ secrets.SIGNPATH_API_TOKEN }}"
-          github-artifact-id: "${{ steps.unsigned-artifacts.outputs.artifact-id }}"
-          organization-id: "${{ secrets.SIGNPATH_ORGANIZATION_ID }}"
-          output-artifact-directory: .\installer\${{ matrix.installer }}
-          project-slug: "sqlitebrowser"
-          signing-policy-slug: "test-signing"
-          wait-for-completion: true
+      # - if: github.event_name != 'pull_request'
+      #   name: Upload artifacts for code signing with SignPath
+      #   id: unsigned-artifacts
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: build-artifacts-${{ matrix.os }}-win-${{ matrix.arch }}-unsigned
+      #     path: installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi
+      #     retention-days: 3
+      #
+      # # Change the signing-policy-slug when you release an RC, RTM or stable release.
+      # - if: github.event_name != 'pull_request'
+      #   name: Code signing with SignPath
+      #   uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+      #   with:
+      #     api-token: "${{ secrets.SIGNPATH_API_TOKEN }}"
+      #     github-artifact-id: "${{ steps.unsigned-artifacts.outputs.artifact-id }}"
+      #     organization-id: "${{ secrets.SIGNPATH_ORGANIZATION_ID }}"
+      #     output-artifact-directory: .\installer\${{ matrix.installer }}
+      #     project-slug: "sqlitebrowser"
+      #     signing-policy-slug: "test-signing"
+      #     wait-for-completion: true
 
       - name: Create ZIP
         run: |
