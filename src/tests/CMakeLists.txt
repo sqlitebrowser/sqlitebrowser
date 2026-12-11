@@ -159,3 +159,7 @@ if(WIN32)
     # Like test-global-filter, this needs to find the SQLite DLL built by the CI jobs
     set_tests_properties(test-table-model PROPERTIES ENVIRONMENT "PATH=${TESTGLOBALFILTER_PATH}")
 endif()
+
+add_executable(test-browse-settings TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp)
+target_link_libraries(test-browse-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
+add_test(NAME test-browse-settings COMMAND $<TARGET_FILE:test-browse-settings>)

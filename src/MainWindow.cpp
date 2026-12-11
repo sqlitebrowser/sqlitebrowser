@@ -46,6 +46,8 @@
 #include <QScrollBar>
 #include <QMimeData>
 #include <QDesktopServices>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 #include <QInputDialog>
@@ -2774,6 +2776,12 @@ static void loadCondFormatMap(BrowseDataTableSettings::CondFormatMap& condFormat
 
 static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb::TablePtr obj, QXmlStreamReader& xml)
 {
+    const auto savedNames = QJsonDocument::fromJson(xml.attributes().value("column_names").toUtf8()).array();
+    for(const auto& name : savedNames)
+        settings.columnNames.push_back(name.toString().toStdString());
+    if(settings.columnNames.empty())
+        settings.columnNames = obj->fieldNames();
+
     settings.showRowid = xml.attributes().value("show_row_id").toInt();
     settings.encoding = xml.attributes().value("encoding").toString();
     settings.plotXAxis = xml.attributes().value("plot_x_axis").toString();
@@ -2790,8 +2798,8 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
                 {
                     int index = xml.attributes().value("index").toInt();
                     int mode = xml.attributes().value("mode").toInt();
-                    if(static_cast<size_t>(index) < obj->fields.size())
-                        settings.sortColumns.emplace_back(obj->fields.at(static_cast<size_t>(index)).name(), mode == Qt::AscendingOrder ? sqlb::OrderBy::Ascending : sqlb::OrderBy::Descending);
+                    if(static_cast<size_t>(index) < settings.columnNames.size())
+                        settings.sortColumns.emplace_back(settings.columnNames.at(static_cast<size_t>(index)), mode == Qt::AscendingOrder ? sqlb::OrderBy::Ascending : sqlb::OrderBy::Descending);
                     xml.skipCurrentElement();
                 }
             }
@@ -2808,8 +2816,8 @@ static void loadBrowseDataTableSettings(BrowseDataTableSettings& settings, sqlb:
                 if (xml.name() == QT_UNICODE_LITERAL("column")) {
                     size_t index = xml.attributes().value("index").toUInt();
                     QString value = xml.attributes().value("value").toString();
-                    if(!value.isEmpty())
-                        settings.filterValues[obj->fields.at(index).name()] = value;
+                    if(!value.isEmpty() && index < settings.columnNames.size())
+                        settings.filterValues[settings.columnNames.at(index)] = value;
                     xml.skipCurrentElement();
                 }
             }
@@ -3077,6 +3085,7 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                                     } else {
                                         BrowseDataTableSettings settings;
                                         loadBrowseDataTableSettings(settings, table, xml);
+                                        settings.updateColumnNames(table->fieldNames());
                                         TableBrowser::setSettings(tableIdentifier, settings);
                                     }
                                 }
@@ -3180,6 +3189,11 @@ static void saveCondFormatMap(const QString& elementName, const BrowseDataTableS
 
 static void saveBrowseDataTableSettings(const BrowseDataTableSettings& object, sqlb::TablePtr obj, QXmlStreamWriter& xml)
 {
+    // Keep numeric indices readable by older versions, and record the layout they refer to.
+    QJsonArray names;
+    for(const auto& name : object.columnNames)
+        names.append(QString::fromStdString(name));
+    xml.writeAttribute("column_names", QString::fromUtf8(QJsonDocument(names).toJson(QJsonDocument::Compact)));
     xml.writeAttribute("show_row_id", QString::number(object.showRowid));
     xml.writeAttribute("encoding", object.encoding);
     xml.writeAttribute("plot_x_axis", object.plotXAxis);
@@ -3373,14 +3387,18 @@ void MainWindow::saveProject(const QString& currentFilename)
         xml.writeEndElement();
 
         xml.writeStartElement("browse_table_settings");
-        const auto settings = TableBrowser::allSettings();
-        for(auto tableIt=settings.cbegin(); tableIt!=settings.cend(); ++tableIt) {
+        auto settings = TableBrowser::allSettings();
+        for(auto tableIt=settings.begin(); tableIt!=settings.end(); ++tableIt) {
+
+            const auto obj = db.getTableByName(tableIt->first);
+            if(!obj)
+                continue;
+            tableIt->second.updateColumnNames(obj->fieldNames());
 
             xml.writeStartElement("table");
             xml.writeAttribute("schema", QString::fromStdString(tableIt->first.schema()));
             xml.writeAttribute("name", QString::fromStdString(tableIt->first.name()));
 
-            auto obj = db.getTableByName(tableIt->first);
             saveBrowseDataTableSettings(tableIt->second, obj, xml);
             xml.writeEndElement();
         }
