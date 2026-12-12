@@ -36,6 +36,7 @@ private slots:
     void parseSQLForeignKeys();
     void parseSQLForeignKeyNotNull();
     void parseSQLCheckConstraint();
+    void renameColumnInCheckConstraints();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
     void createTableWithIn();
