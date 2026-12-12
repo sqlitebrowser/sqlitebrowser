@@ -70,8 +70,8 @@ jobs:
       - name: Remove dependency summary artifacts
         run: find target -depth -name 'dependency-summary-*' -exec rm -rfv {} +
 
-      - name: Remove unsigned Windows artifacts
-        run: find target -depth -name '*unsigned*' -exec rm -rfv {} +
+      # - name: Remove unsigned Windows artifacts
+      #   run: find target -depth -name '*unsigned*' -exec rm -rfv {} +
 
       - name: Flatten artifacts
         run: |
