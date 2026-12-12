@@ -12,11 +12,11 @@ on:
       CONSOLIDATE_DEPENDENCY_SUMMARY:
         default: false
         type: boolean
-    secrets:
-      SIGNPATH_API_TOKEN:
-        required: false
-      SIGNPATH_ORGANIZATION_ID:
-        required: false
+    # secrets:
+    #   SIGNPATH_API_TOKEN:
+    #     required: false
+    #   SIGNPATH_ORGANIZATION_ID:
+    #     required: false
   workflow_dispatch:
 
 jobs:
@@ -314,6 +314,22 @@ jobs:
           # Avoid the C2059 error.
           mv VERSION VERSION.txt
 
+      # FIXME
+      # Related: https://github.com/actions/runner-images/issues/15504, https://github.com/hendrikmuhs/ccache-action/issues/487
+      - name: Provide unzip for ccache-action
+        shell: bash
+        run: |
+          shim_dir="$(cygpath -u "$RUNNER_TEMP")/unzip-shim"
+          mkdir -p "$shim_dir"
+          cat > "$shim_dir/unzip" <<'SHIM'
+          #!/bin/sh
+          # ccache-action runs: unzip <archive> -d <directory>
+          [ "$#" -eq 3 ] && [ "$2" = "-d" ] || { echo "unzip shim: unsupported arguments: $*" >&2; exit 2; }
+          exec /c/Windows/System32/tar.exe -xf "$1" -C "$3"
+          SHIM
+          chmod +x "$shim_dir/unzip"
+          cygpath -w "$shim_dir" >> "$GITHUB_PATH"
+
       - name: Set up ccache
         uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
         with:
@@ -409,27 +425,27 @@ jobs:
             throw "ICE validation failed with exit code $ExitCode."
           }
 
-      - if: github.event_name != 'pull_request'
-        name: Upload artifacts for code signing with SignPath
-        id: unsigned-artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-artifacts-${{ matrix.os }}-win-${{ matrix.arch }}-unsigned
-          path: installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi
-          retention-days: 3
-
-      # Change the signing-policy-slug when you release an RC, RTM or stable release.
-      - if: github.event_name != 'pull_request'
-        name: Code signing with SignPath
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
-        with:
-          api-token: "${{ secrets.SIGNPATH_API_TOKEN }}"
-          github-artifact-id: "${{ steps.unsigned-artifacts.outputs.artifact-id }}"
-          organization-id: "${{ secrets.SIGNPATH_ORGANIZATION_ID }}"
-          output-artifact-directory: .\installer\${{ matrix.installer }}
-          project-slug: "sqlitebrowser"
-          signing-policy-slug: "test-signing"
-          wait-for-completion: true
+      # - if: github.event_name != 'pull_request'
+      #   name: Upload artifacts for code signing with SignPath
+      #   id: unsigned-artifacts
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: build-artifacts-${{ matrix.os }}-win-${{ matrix.arch }}-unsigned
+      #     path: installer\${{ matrix.installer }}\DB.Browser.for.SQLite-*.msi
+      #     retention-days: 3
+      #
+      # # Change the signing-policy-slug when you release an RC, RTM or stable release.
+      # - if: github.event_name != 'pull_request'
+      #   name: Code signing with SignPath
+      #   uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+      #   with:
+      #     api-token: "${{ secrets.SIGNPATH_API_TOKEN }}"
+      #     github-artifact-id: "${{ steps.unsigned-artifacts.outputs.artifact-id }}"
+      #     organization-id: "${{ secrets.SIGNPATH_ORGANIZATION_ID }}"
+      #     output-artifact-directory: .\installer\${{ matrix.installer }}
+      #     project-slug: "sqlitebrowser"
+      #     signing-policy-slug: "test-signing"
+      #     wait-for-completion: true
 
       - name: Create ZIP
         run: |
