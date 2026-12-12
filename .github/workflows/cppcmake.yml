@@ -14,12 +14,16 @@ on:
         required: true
         type: boolean
 
+# Expressions cannot split a string, so for push events the run name is left
+# as whitespace: GitHub then falls back to its default run name, which is the
+# first line of the head commit message.
+# Related: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#run-name
 run-name: >-
   ${{
     (github.event_name == 'schedule' || inputs.NIGHTLY == true)
       && 'Build and Deploy Nightly Builds'
+      || github.event_name == 'push' && ' '
       || github.event.pull_request.title
-      || github.event.head_commit.message
       || format('{0} on {1}', github.workflow, github.ref_name)
   }}
 
