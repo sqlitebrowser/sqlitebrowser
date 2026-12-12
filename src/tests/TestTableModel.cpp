@@ -69,6 +69,26 @@ void TestTableModel::setDataOnUncachedRowLoadsRowAndUpdates()
     QCOMPARE(f.model->data(idx, Qt::EditRole).toString(), QString("changed"));
 }
 
+void TestTableModel::dumpViewWithTrailingComment()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    DBBrowserDB source;
+    QVERIFY(source.open(":memory:"));
+    QVERIFY(source.executeSQL("CREATE TABLE t (value INTEGER);"));
+    QVERIFY(source.executeSQL("INSERT INTO t VALUES (42);"));
+    QVERIFY(source.executeSQL("CREATE VIEW v AS SELECT value FROM t -- comment\n;"));
+
+    QFile dump(dir.filePath("export.sql"));
+    QVERIFY(source.dump(dump.fileName(), {"t", "v"}, false, false, false, true, true, true));
+    QVERIFY(dump.open(QIODevice::ReadOnly));
+
+    DBBrowserDB restored;
+    QVERIFY(restored.open(":memory:"));
+    QVERIFY2(restored.executeMultiSQL(dump.readAll(), false), qPrintable(restored.lastError()));
+    QCOMPARE(restored.querySingleValueFromDb("SELECT value FROM v"), QByteArray("42"));
+}
+
 int main(int argc, char* argv[])
 {
     // The model needs a QApplication, but the tests must also run on machines without a display (e.g. CI)
