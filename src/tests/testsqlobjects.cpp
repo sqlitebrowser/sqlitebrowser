@@ -450,6 +450,49 @@ void TestTable::parseSQLEscapedQuotes()
     QCOMPARE(tab.fields.at(0).defaultValue(), "'a''a'");
 }
 
+void TestTable::parseSQLMultiLineQuotedStrings()
+{
+    // SQLite allows line breaks inside string literals and quoted identifiers
+    std::string sql = "CREATE TABLE \"multi\nline\"(\n"
+                      "\t\"a\nb\" text DEFAULT 'first line\nsecond line',\n"
+                      "\t[c\nd] text CHECK([c\nd] <> 'x\ny'),\n"
+                      "\t`e\nf` text DEFAULT \"g\nh\"\n"
+                      ");";
+
+    Table tab(*Table::parseSQL(sql));
+
+    QVERIFY(tab.fullyParsed());
+    QCOMPARE(tab.name(), "multi\nline");
+    QCOMPARE(tab.fields.size(), 3);
+    QCOMPARE(tab.fields.at(0).name(), "a\nb");
+    QCOMPARE(tab.fields.at(0).defaultValue(), "'first line\nsecond line'");
+    QCOMPARE(tab.fields.at(1).name(), "c\nd");
+    QCOMPARE(tab.fields.at(1).check(), "\"c\nd\" <> 'x\ny'");
+    QCOMPARE(tab.fields.at(2).name(), "e\nf");
+    QCOMPARE(tab.fields.at(2).defaultValue(), "'g\nh'");
+}
+
+void TestTable::parseSQLMultiLineQuotedStringsCRLF()
+{
+    // Same with Windows line breaks. The schema SQL is passed to the parser as is,
+    // so the \r must be kept inside quoted names and strings
+    std::string sql = "CREATE TABLE \"multi\r\nline\"(\r\n"
+                      "\t\"a\r\nb\" text DEFAULT 'first line\r\nsecond line',\r\n"
+                      "\t[c\r\nd] text CHECK([c\r\nd] <> 'x\r\ny'),\r\n"
+                      "\t`e\r\nf` text DEFAULT \"g\r\nh\"\r\n"
+                      ");";
+    Table tab(*Table::parseSQL(sql));
+    QVERIFY(tab.fullyParsed());
+    QCOMPARE(tab.name(), "multi\r\nline");
+    QCOMPARE(tab.fields.size(), 3);
+    QCOMPARE(tab.fields.at(0).name(), "a\r\nb");
+    QCOMPARE(tab.fields.at(0).defaultValue(), "'first line\r\nsecond line'");
+    QCOMPARE(tab.fields.at(1).name(), "c\r\nd");
+    QCOMPARE(tab.fields.at(1).check(), "\"c\r\nd\" <> 'x\r\ny'");
+    QCOMPARE(tab.fields.at(2).name(), "e\r\nf");
+    QCOMPARE(tab.fields.at(2).defaultValue(), "'g\r\nh'");
+}
+
 void TestTable::parseSQLForeignKeys()
 {
     std::string sql = "CREATE TABLE foreign_key_test(a int, b int, foreign key (a) references x, foreign key (b) references w(y,z) on delete set null);";
