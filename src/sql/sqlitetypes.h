@@ -324,6 +324,7 @@ public:
     const std::string& type() const { return m_type; }
     bool notnull() const { return m_notnull ? true : false; }
     std::string check() const { return m_check ? m_check->expression() : std::string{}; }
+    std::shared_ptr<CheckConstraint> checkConstraint() const { return m_check; }
     std::string defaultValue() const { return m_defaultvalue ? m_defaultvalue->value() : std::string{}; }
     bool unique() const { return m_unique ? true : false; }
     std::string collation() const { return m_collation ? m_collation->collation() : std::string{}; }

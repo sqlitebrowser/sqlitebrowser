@@ -7,6 +7,7 @@
 #include <iostream>
 #include <iterator>
 #include <numeric>
+#include <set>
 
 namespace sqlb {
 
@@ -535,10 +536,24 @@ void Table::removeKeyFromAllConstraints(const std::string& key)
         match_and_remove(m_foreignKeys, it);
 }
 
-// Replace all references to the column 'from' in the SQL expression 'expr' by the column name 'to'. String literals, comments and function
-// names are left alone. Quoted identifiers keep their quoting style, unquoted ones are replaced by a quoted identifier.
+// Replace all references to the column 'from' in the SQL expression 'expr' by the column name 'to'. This is a lexical rewrite, not a full parse:
+// - String literals, comments, function names, blob literals, bind parameters and numbers are left alone.
+// - Table qualifiers (the 'a' in 'a.b') are left alone, only the column part is replaced.
+// - Bare words that are SQL keywords (END, LIKE, NULL, ...) and the type or collation name after AS or COLLATE are not column references.
+// Quoted identifiers keep their quoting style, bare words are replaced by an escaped identifier. Note that expressions coming from the parser
+// always have their column references quoted, so the bare word handling is only relevant for expressions typed in by the user.
 static std::string renameColumnInExpression(const std::string& expr, const std::string& from, const std::string& to)
 {
+    static const std::set<std::string> keywords = {
+        "ABORT", "ALL", "AND", "AS", "ASC", "BETWEEN", "CASE", "CAST", "COLLATE", "CURRENT_DATE", "CURRENT_TIME", "CURRENT_TIMESTAMP", "DESC",
+        "DISTINCT", "ELSE", "END", "ESCAPE", "EXISTS", "FAIL", "FALSE", "FROM", "GLOB", "IGNORE", "IN", "IS", "ISNULL", "LIKE", "MATCH", "NOT",
+        "NOTNULL", "NULL", "OR", "RAISE", "REGEXP", "ROLLBACK", "SELECT", "THEN", "TRUE", "WHEN",
+    };
+
+    const auto toUpper = [](std::string str) {
+        std::transform(str.begin(), str.end(), str.begin(), [](char c) { return static_cast<char>(std::toupper(static_cast<unsigned char>(c))); });
+        return str;
+    };
     const auto iequals = [](const std::string& a, const std::string& b) {
         return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) {
             return std::tolower(static_cast<unsigned char>(x)) == std::tolower(static_cast<unsigned char>(y));
@@ -558,8 +573,16 @@ static std::string renameColumnInExpression(const std::string& expr, const std::
         return result;
     };
 
-    std::string result;
     const size_t len = expr.size();
+
+    const auto nextChar = [&expr, len](size_t pos) {
+        while(pos < len && std::isspace(static_cast<unsigned char>(expr[pos])))
+            pos++;
+        return pos < len ? expr[pos] : '\0';
+    };
+
+    std::string result;
+    std::string prevWord;
     size_t i = 0;
     while(i < len)
     {
@@ -584,19 +607,27 @@ static std::string renameColumnInExpression(const std::string& expr, const std::
                 content += expr[j++];
             }
             const size_t end = j < len ? j + 1 : len;   // One past the closing quote
-            if(c != '\'' && iequals(content, from))
+            const char next = nextChar(end);
+            const bool is_reference = c != '\'' && next != '.' && next != '(' && prevWord != "AS" && prevWord != "COLLATE";
+            if(is_reference && iequals(content, from))
                 result += c + duplicate(to, c) + c;
             else
                 result.append(expr, i, end - i);
+            prevWord.clear();
             i = end;
         } else if(c == '[') {
             // Identifier in square brackets
             const size_t close = expr.find(']', i + 1);
             const size_t end = close == std::string::npos ? len : close + 1;
-            if(close != std::string::npos && iequals(expr.substr(i + 1, close - i - 1), from))
-                result += '[' + to + ']';
-            else
+            const char next = nextChar(end);
+            if(close != std::string::npos && next != '.' && next != '(' && prevWord != "AS" && prevWord != "COLLATE" &&
+               iequals(expr.substr(i + 1, close - i - 1), from))
+            {
+                result += to.find(']') == std::string::npos ? '[' + to + ']' : '"' + duplicate(to, '"') + '"';
+            } else {
                 result.append(expr, i, end - i);
+            }
+            prevWord.clear();
             i = end;
         } else if(c == '-' && i + 1 < len && expr[i + 1] == '-') {
             // Line comment
@@ -612,25 +643,31 @@ static std::string renameColumnInExpression(const std::string& expr, const std::
             i = stop;
         } else if(isIdentChar(c)) {
             // Bare word or number
+            const bool is_number = std::isdigit(static_cast<unsigned char>(c));
             size_t j = i;
-            while(j < len && (isIdentChar(expr[j]) || (std::isdigit(static_cast<unsigned char>(c)) && expr[j] == '.')))
+            while(j < len && (isIdentChar(expr[j]) || (is_number && expr[j] == '.')))
                 j++;
             const std::string word = expr.substr(i, j - i);
+            const std::string upper = toUpper(word);
 
-            // Skip function names, i.e. words followed by an opening parenthesis, and the prefix of blob literals
-            size_t next = j;
-            while(next < len && std::isspace(static_cast<unsigned char>(expr[next])))
-                next++;
-            const bool is_function = next < len && expr[next] == '(';
+            // Words which are not column references: numbers, function names (followed by an opening parenthesis), table qualifiers (followed by
+            // a dot), the prefix of blob literals, bind parameters, keywords and type or collation names after AS or COLLATE
+            const char next = nextChar(j);
             const bool is_blob = j < len && expr[j] == '\'' && word.size() == 1 && (word[0] == 'x' || word[0] == 'X');
+            const bool is_parameter = i > 0 && (expr[i-1] == ':' || expr[i-1] == '@');
+            const bool is_reference = !is_number && !is_blob && !is_parameter && next != '(' && next != '.' &&
+                                      keywords.find(upper) == keywords.end() && prevWord != "AS" && prevWord != "COLLATE";
 
-            if(!std::isdigit(static_cast<unsigned char>(c)) && !is_function && !is_blob && iequals(word, from))
+            if(is_reference && iequals(word, from))
                 result += escapeIdentifier(to);
             else
                 result += word;
+            prevWord = upper;
             i = j;
         } else {
             result += c;
+            if(!std::isspace(static_cast<unsigned char>(c)))
+                prevWord.clear();
             i++;
         }
     }
@@ -677,11 +714,20 @@ void Table::renameKeyInAllConstraints(const std::string& key, const std::string&
         match_and_rename(m_foreignKeys, it, [key, to](const std::string& c) { return c == key ? to : c; });
 
     // The expressions of check constraints reference columns by name, too. For column constraints we need to set a new constraint object because
-    // the old one might be shared with other copies of this table.
+    // the old one might be shared with other copies of this table. The new object is a copy of the old one in order to keep its name etc.
     for(auto& field : fields)
     {
-        if(!field.check().empty())
-            field.setCheck(renameColumnInExpression(field.check(), key, to));
+        const auto check = field.checkConstraint();
+        if(check)
+        {
+            const std::string new_expression = renameColumnInExpression(check->expression(), key, to);
+            if(new_expression != check->expression())
+            {
+                auto new_check = std::make_shared<CheckConstraint>(*check);
+                new_check->setExpression(new_expression);
+                field.setCheck(new_check);
+            }
+        }
     }
     for(auto& constraint : m_checkConstraints)
         constraint->setExpression(renameColumnInExpression(constraint->expression(), key, to));

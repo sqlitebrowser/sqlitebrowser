@@ -614,6 +614,12 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
             // Update the constraints view
             populateIndexConstraints();
             populateForeignKeys();
+
+            ui->treeWidget->blockSignals(true);
+            for(size_t i = 0; i < m_table.fields.size() && static_cast<int>(i) < ui->treeWidget->topLevelItemCount(); ++i)
+                ui->treeWidget->topLevelItem(static_cast<int>(i))->setText(kCheck, QString::fromStdString(m_table.fields[i].check()));
+            ui->treeWidget->blockSignals(false);
+            populateCheckConstraints();
             } break;
         case kType:
         case kCollation:

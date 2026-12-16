@@ -513,6 +513,36 @@ void TestTable::renameColumnInCheckConstraints()
     Table tab4(*Table::parseSQL(tab.sql()));
     QCOMPARE(tab4.fields.at(0).check(), "\"x\" > 0");
 
+    Table tab5(*Table::parseSQL("CREATE TABLE t5(\"start\" INT, \"end\" INT, \"like\" TEXT, \"null\" INT, \"text\" TEXT, nocase TEXT, "
+                                "CHECK(CASE WHEN \"start\" < \"end\" THEN 1 ELSE 0 END), "
+                                "CHECK(\"like\" LIKE 'a%' AND \"null\" IS NOT NULL AND CAST(\"start\" AS TEXT) <> '' AND nocase = 'A' COLLATE nocase));"));
+    tab5.fields.at(1).setName("finish");
+    tab5.renameKeyInAllConstraints("end", "finish");
+    QCOMPARE(tab5.checkConstraints().at(0)->expression(), "CASE WHEN \"start\" < \"finish\" THEN 1 ELSE 0 END");
+    tab5.renameKeyInAllConstraints("like", "l");
+    tab5.renameKeyInAllConstraints("null", "n");
+    tab5.renameKeyInAllConstraints("text", "body");
+    tab5.renameKeyInAllConstraints("nocase", "q");
+    QCOMPARE(tab5.checkConstraints().at(1)->expression(),
+             "\"l\" LIKE 'a%' AND \"n\" IS NOT NULL AND CAST(\"start\" AS TEXT) <> '' AND \"q\" = 'A' COLLATE nocase");
+
+    Table tab6(*Table::parseSQL("CREATE TABLE a(a INT, b INT);"));
+    tab6.fields.at(0).setCheck("a > 0 AND a.a < 5 AND abs(a) AND CAST(b AS a) AND b COLLATE a AND :a = a /* a */ AND x'0a' <> a AND [A] <> \"a\"");
+    tab6.fields.at(0).setName("x");
+    tab6.renameKeyInAllConstraints("a", "x");
+    QCOMPARE(tab6.fields.at(0).check(), "\"x\" > 0 AND a.\"x\" < 5 AND abs(\"x\") AND CAST(b AS a) AND b COLLATE a AND :a = \"x\" /* a */ AND x'0a' <> \"x\" AND [x] <> \"x\"");
+
+    Table tab7(*Table::parseSQL("CREATE TABLE t7(a INTEGER CONSTRAINT ck_a CHECK(a > 0), b INTEGER);"));
+    Table tab7b(tab7);
+    tab7b.fields.at(1).setName("y");
+    tab7b.renameKeyInAllConstraints("b", "y");
+    QCOMPARE(tab7b.fields.at(0).checkConstraint()->name(), "ck_a");
+    QVERIFY(tab7b.sql().find("CONSTRAINT \"ck_a\" CHECK(\"a\" > 0)") != std::string::npos);
+    tab7.fields.at(0).setName("x");
+    tab7.renameKeyInAllConstraints("a", "x");
+    QCOMPARE(tab7.fields.at(0).checkConstraint()->name(), "ck_a");
+    QCOMPARE(tab7.fields.at(0).check(), "\"x\" > 0");
+
     // The original table, which shares data with the copy, must not have been modified
     QCOMPARE(orig.fields.at(0).check(), "\"a\" > 0");
     QCOMPARE(orig.checkConstraints().at(0)->expression(), "\"a\" < \"b\" AND length(\"c\") > 1");
