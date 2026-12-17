@@ -535,7 +535,7 @@ Se una qualunque altra impostazione è stata modificata per l&apos;inserimento d
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
         <source>JSON</source>
-        <translation type="unfinished">JSON</translation>
+        <translation>JSON</translation>
     </message>
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="46"/>
@@ -696,7 +696,7 @@ Se una qualunque altra impostazione è stata modificata per l&apos;inserimento d
     <message>
         <location filename="../sqlitedb.cpp" line="540"/>
         <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questo database usa la modalità diario WAL. L&apos;apertura di database in modalità WAL all&apos;interno di WSL (Windows Subsystem for Linux) non è supportata. Cambia prima la sua modalità diario all&apos;interno di WSL, ad esempio in DELETE.</translation>
     </message>
     <message>
         <location filename="../sqlitedb.cpp" line="837"/>
@@ -871,7 +871,7 @@ Messaggio dal DB:
     <message>
         <location filename="../sqlitedb.cpp" line="262"/>
         <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è possibile allegare database quando il database principale o il file del database allegato si trova all&apos;interno di WSL (Windows Subsystem for Linux).</translation>
     </message>
     <message>
         <location filename="../sqlitedb.cpp" line="2211"/>
@@ -1069,17 +1069,17 @@ Messaggio dal DB:
     <message>
         <location filename="../EditDialog.ui" line="326"/>
         <source>SortKeys</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordina chiavi</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="329"/>
         <source>Sort Keys: when pretty print is on, will sort the json keys alphabetically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordina chiavi: quando la formattazione leggibile è attiva, ordina alfabeticamente le chiavi JSON.</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="332"/>
         <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
-        <translation type="unfinished"></translation>
+        <translation>Se abilitato insieme alla formattazione leggibile, le chiavi JSON saranno ordinate alfabeticamente per nome</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="389"/>
@@ -2673,12 +2673,12 @@ x~y	Intervallo: valori tra x e y
     <message>
         <location filename="../ImportCsvDialog.ui" line="405"/>
         <source>Replace non-alphanumeric characters in column name with an underscore.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisce i caratteri non alfanumerici nel nome della colonna con un trattino basso.</translation>
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="412"/>
         <source>Replace non-alphanumeric in column name</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci i caratteri non alfanumerici nel nome della colonna</translation>
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="463"/>
@@ -3204,55 +3204,55 @@ Puoi trascinare statement SQL dalla colonna Schema e rilasciarli dentro l&apos;e
     <message>
         <location filename="../MainWindow.ui" line="2400"/>
         <source>SELECT Statement</source>
-        <translation type="unfinished"></translation>
+        <translation>Istruzione SELECT</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2414"/>
         <source>INSERT Statement</source>
-        <translation type="unfinished"></translation>
+        <translation>Istruzione INSERT</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2417"/>
         <location filename="../MainWindow.ui" line="2420"/>
         <source>When dragging fields from the same table or a single table, drop an INSERT statement into the editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Quando trascini campi dalla stessa tabella o da una singola tabella, rilascia un&apos;istruzione INSERT nell&apos;editor</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2428"/>
         <source>Just Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo i nomi</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2431"/>
         <location filename="../MainWindow.ui" line="2434"/>
         <source>When dragging fields or tables, drop just the names into the editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Quando trascini campi o tabelle, rilascia solo i nomi nell&apos;editor</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2442"/>
         <source>Qualified Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomi qualificati</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2456"/>
         <source>Enquoted Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomi tra virgolette</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2467"/>
         <source>Copy</source>
-        <translation type="unfinished">Copia</translation>
+        <translation>Copia</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2474"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2477"/>
         <location filename="../MainWindow.ui" line="2480"/>
         <source>Copies to the clipboard the selection according to the chosen Drag &amp; Drop/Clipboard options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Copia la selezione negli appunti secondo le opzioni di Trascina e rilascia/Appunti scelte.</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2530"/>
@@ -3352,7 +3352,7 @@ Puoi trascinare statement SQL dalla colonna Schema e rilasciarli dentro l&apos;e
     <message>
         <location filename="../MainWindow.ui" line="2742"/>
         <source>Check for Updates...</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla aggiornamenti...</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="502"/>
@@ -4252,43 +4252,44 @@ Sei sicuro di voler salvare il database?</translation>
         <location filename="../MainWindow.cpp" line="1850"/>
         <location filename="../MainWindow.cpp" line="4042"/>
         <source>Recent Files</source>
-        <translation type="unfinished"></translation>
+        <translation>File recenti</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1948"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questo file di database si trova all&apos;interno di WSL (Windows Subsystem for Linux) e usa la modalità diario WAL. L&apos;apertura di database in modalità WAL all&apos;interno di WSL non è supportata, quindi non verrà aperto.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1950"/>
         <source>To open it, change its journal mode inside WSL first, for example by running:
 sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Per aprirlo, cambia prima la sua modalità diario all&apos;interno di WSL, ad esempio eseguendo:
+sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1963"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questo file di database si trova all&apos;interno di WSL (Windows Subsystem for Linux), che non supporta il blocco dei file. Verrà aperto senza blocco.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1965"/>
         <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non modificare questo database da altri programmi, ad esempio dall&apos;interno di WSL, mentre è aperto qui. Altrimenti il file del database potrebbe DANNEGGIARSI.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1968"/>
         <source>Don&apos;t open</source>
-        <translation type="unfinished"></translation>
+        <translation>Non aprire</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2200"/>
         <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vuoi salvare le modifiche apportate a questa scheda SQL in un nuovo file di progetto?</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2201"/>
         <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vuoi salvare le modifiche apportate a questa scheda SQL nel file di progetto &apos;%1&apos;?</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2248"/>
@@ -4298,7 +4299,7 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
     <message>
         <location filename="../MainWindow.cpp" line="2667"/>
         <source>You are using the latest version.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stai usando la versione più recente.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="3059"/>
@@ -4308,7 +4309,7 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
     <message>
         <location filename="../MainWindow.cpp" line="3421"/>
         <source>Failed to save project file &apos;%1&apos;!</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile salvare il file di progetto &apos;%1&apos;!</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="3437"/>
@@ -4320,7 +4321,9 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
         <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
 
 To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
-        <translation type="unfinished"></translation>
+        <translation>La modifica della criptatura non è supportata per i file di database che si trovano all&apos;interno di WSL (Windows Subsystem for Linux).
+
+Per modificarla, copia il file del database in una cartella di Windows, modifica lì la criptatura e poi ricopialo al suo posto.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="3647"/>
@@ -4475,12 +4478,12 @@ Se rispondi di no proveremo ad importare i dati del file SQL all&apos;interno de
     <message>
         <location filename="../MainWindow.cpp" line="262"/>
         <source>Clipboard/Drop Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni appunti/rilascio</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="263"/>
         <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni per le operazioni di Trascina e rilascia e di Copia negli appunti.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="353"/>
@@ -4989,12 +4992,12 @@ Seleziona le etichette dell&apos;asse o degli assi per trascinare o ingrandire s
     <message>
         <location filename="../PlotDock.cpp" line="128"/>
         <source>Logarithmic scale (X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala logaritmica (X)</translation>
     </message>
     <message>
         <location filename="../PlotDock.cpp" line="138"/>
         <source>Logarithmic scale (Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala logaritmica (Y)</translation>
     </message>
     <message>
         <location filename="../PlotDock.cpp" line="228"/>
@@ -5438,32 +5441,33 @@ Può essere impostato a 0 per disabilitare il completamento.</translation>
         <location filename="../PreferencesDialog.ui" line="224"/>
         <source>Read-only Recent File
 Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Scorciatoie file recenti
+in sola lettura</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="235"/>
         <source>Enable the keyboard shortcuts for opening recent files toggling the read-only mode. Turn this off if Ctrl+Shift+number is ambiguous with your keyboard layout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abilita le scorciatoie da tastiera per aprire i file recenti invertendo la modalità di sola lettura. Disattivala se Ctrl+Maiusc+numero è ambiguo con il tuo layout di tastiera.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="773"/>
         <source>When the database is open in readonly mode, watch the database file and refresh when it is updated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Quando il database è aperto in sola lettura, controlla il file del database e aggiorna la vista quando viene modificato.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="776"/>
         <source>&amp;When readonly, refresh on changed file</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;In sola lettura, aggiorna quando il file cambia</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="796"/>
         <source>When enabled, DB4S searches parent folders for .db4s.env files, which can slow down opening encrypted databases.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se abilitato, DB4S cerca i file .db4s.env nelle cartelle superiori, il che può rallentare l&apos;apertura dei database criptati.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="799"/>
         <source>Search parent folders for .db4s.env SQLCipher passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerca le password SQLCipher .db4s.env nelle cartelle superiori</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="959"/>
@@ -5473,12 +5477,12 @@ Shortcuts</source>
     <message>
         <location filename="../PreferencesDialog.ui" line="1289"/>
         <source>Enable word wrap in cell</source>
-        <translation type="unfinished"></translation>
+        <translation>Abilita a capo automatico nella cella</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="1342"/>
         <source>Enable this option to turn on word wrap in the cells.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abilita questa opzione per attivare l&apos;a capo automatico nelle celle.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="1377"/>
@@ -6271,17 +6275,17 @@ Si prega di ricontrollare.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="83"/>
         <source>(X,...) The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,...) La funzione concat(...) ritorna una stringa che è la concatenazione della rappresentazione testuale di tutti i suoi argomenti non NULL. Se tutti gli argomenti sono NULL, concat() ritorna una stringa vuota.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="84"/>
         <source>(SEP,X,...) The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator.</source>
-        <translation type="unfinished"></translation>
+        <translation>(SEP,X,...) La funzione concat_ws(SEP,...) ritorna una stringa che è la concatenazione di tutti gli argomenti non NULL successivi al primo, usando il valore testuale del primo argomento come separatore.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="85"/>
         <source>(FORMAT,...) The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
-        <translation type="unfinished"></translation>
+        <translation>(FORMAT,...) La funzione SQL format(FORMAT,...) funziona come la funzione C sqlite3_mprintf() e la funzione printf() della libreria standard del C.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="86"/>
@@ -6331,12 +6335,12 @@ Si prega di ricontrollare.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="95"/>
         <source>(X,Y) The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) Lo scopo della funzione likelihood(X,Y) è indicare al pianificatore delle query che l&apos;argomento X è un booleano vero con una probabilità di circa Y.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="96"/>
         <source>(X) The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Lo scopo della funzione likely(X) è indicare al pianificatore delle query che l&apos;argomento X è un valore booleano di solito vero.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="97"/>
@@ -6385,7 +6389,7 @@ L&apos;utilizzo di questa funzione dev&apos;essere permesso tramite le Preferenz
     <message>
         <location filename="../SqlUiLexer.cpp" line="105"/>
         <source>(X) The octet_length(X) function returns the number of bytes in the encoding of X.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) La funzione octet_length(X) ritorna il numero di byte della codifica di X.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="106"/>
@@ -6470,12 +6474,12 @@ L&apos;utilizzo di questa funzione dev&apos;essere permesso tramite le Preferenz
     <message>
         <location filename="../SqlUiLexer.cpp" line="122"/>
         <source>(X) The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) La funzione unhex(X) ritorna un valore BLOB che è la decodifica della stringa esadecimale X. X deve essere una stringa esadecimale pura.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="123"/>
         <source>(X,Y) The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) La funzione unhex(X,Y) ritorna un valore BLOB che è la decodifica della stringa esadecimale X. Se X contiene caratteri che non sono cifre esadecimali e che non sono in Y, unhex(X,Y) ritorna NULL.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="124"/>
@@ -6485,7 +6489,7 @@ L&apos;utilizzo di questa funzione dev&apos;essere permesso tramite le Preferenz
     <message>
         <location filename="../SqlUiLexer.cpp" line="125"/>
         <source>(X) The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Lo scopo della funzione unlikely(X) è indicare al pianificatore delle query che l&apos;argomento X è un valore booleano di solito falso.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="126"/>
@@ -6533,7 +6537,7 @@ L&apos;utilizzo di questa funzione dev&apos;essere permesso tramite le Preferenz
     <message>
         <location filename="../SqlUiLexer.cpp" line="139"/>
         <source>(X,Y) string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) La funzione string_agg(X,Y) è un alias di group_concat(X,Y). String_agg() è compatibile con PostgreSQL e SQL Server, mentre group_concat() è compatibile con MySQL.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="140"/>
@@ -7006,22 +7010,22 @@ Tieni premuto %3Shift e clicca per saltare lì</translation>
     <message>
         <location filename="../TableBrowser.ui" line="489"/>
         <source>Enter column name</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci il nome della colonna</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="499"/>
         <source>Find previous column</source>
-        <translation type="unfinished"></translation>
+        <translation>Trova la colonna precedente</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="510"/>
         <source>Find next column</source>
-        <translation type="unfinished"></translation>
+        <translation>Trova la colonna successiva</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="541"/>
         <source>Close column search</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiudi la ricerca delle colonne</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="578"/>
@@ -7368,12 +7372,12 @@ Tieni premuto %3Shift e clicca per saltare lì</translation>
     <message>
         <location filename="../TableBrowser.ui" line="1216"/>
         <source>Find Column</source>
-        <translation type="unfinished"></translation>
+        <translation>Trova colonna</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="1219"/>
         <source>Search for column names</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerca i nomi delle colonne</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="1227"/>
