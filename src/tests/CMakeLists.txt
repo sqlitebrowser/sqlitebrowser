@@ -228,3 +228,7 @@ if(WIN32)
 else()
     set_tests_properties(test-import-csv-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
+
+add_executable(test-browse-settings TestBrowseSettings.cpp ../BrowseDataTableSettings.cpp)
+target_link_libraries(test-browse-settings ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets)
+add_test(NAME test-browse-settings COMMAND $<TARGET_FILE:test-browse-settings>)

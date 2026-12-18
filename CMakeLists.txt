@@ -219,6 +219,7 @@ target_sources(${PROJECT_NAME}
     src/ProxyDialog.cpp
     src/IconCache.cpp
     src/SelectItemsPopup.cpp
+    src/BrowseDataTableSettings.cpp
     src/TableBrowser.cpp
     src/sql/parser/ParserDriver.cpp
     src/sql/parser/sqlite3_lexer.cpp
