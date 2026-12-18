@@ -510,7 +510,7 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="45"/>
         <source>JSON</source>
-        <translation type="unfinished">JSON</translation>
+        <translation>JSON</translation>
     </message>
     <message>
         <location filename="../ColumnDisplayFormatDialog.cpp" line="149"/>
@@ -696,7 +696,7 @@ Bila sebarang pengaturan lain diubah untuk berkas basis data ini, Anda perlu men
     <message>
         <location filename="../sqlitedb.cpp" line="540"/>
         <source>This database uses the WAL journal mode. Opening WAL mode databases inside WSL(Windows Subsystem for Linux) is not supported. Change its journal mode inside WSL first, for example to DELETE.</source>
-        <translation type="unfinished"></translation>
+        <translation>Database ini menggunakan mode jurnal WAL. Membuka database mode WAL di dalam WSL (Windows Subsystem for Linux) tidak didukung. Ubah mode jurnalnya di dalam WSL terlebih dahulu, misalnya ke DELETE.</translation>
     </message>
     <message>
         <location filename="../sqlitedb.cpp" line="837"/>
@@ -888,7 +888,7 @@ Pesan dari mesin basis data:
     <message>
         <location filename="../sqlitedb.cpp" line="262"/>
         <source>Attaching databases is not supported when the main database or the attached database file is located inside WSL(Windows Subsystem for Linux).</source>
-        <translation type="unfinished"></translation>
+        <translation>Melampirkan database tidak didukung ketika database utama atau file database terlampir berada di dalam WSL (Windows Subsystem for Linux).</translation>
     </message>
     <message>
         <location filename="../sqlitedb.cpp" line="2205"/>
@@ -1091,17 +1091,17 @@ Pesan dari mesin basis data:
     <message>
         <location filename="../EditDialog.ui" line="326"/>
         <source>SortKeys</source>
-        <translation type="unfinished"></translation>
+        <translation>SortKeys</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="329"/>
         <source>Sort Keys: when pretty print is on, will sort the json keys alphabetically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Urutkan Kunci: ketika pretty print aktif, kunci json akan diurutkan secara alfabetis.</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="332"/>
         <source>When enabled alongside pretty print, the json keys will be ordered alphabetically by their name</source>
-        <translation type="unfinished"></translation>
+        <translation>Ketika diaktifkan bersama pretty print, kunci json akan diurutkan berdasarkan namanya secara alfabetis</translation>
     </message>
     <message>
         <location filename="../EditDialog.ui" line="389"/>
@@ -2673,12 +2673,12 @@ x~y	Rentang: nilai antara x dan y
     <message>
         <location filename="../ImportCsvDialog.ui" line="405"/>
         <source>Replace non-alphanumeric characters in column name with an underscore.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti karakter non-alfanumerik pada nama kolom dengan garis bawah.</translation>
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="412"/>
         <source>Replace non-alphanumeric in column name</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti karakter non-alfanumerik pada nama kolom</translation>
     </message>
     <message>
         <location filename="../ImportCsvDialog.ui" line="463"/>
@@ -3235,55 +3235,55 @@ Anda dapat menyeret pernyataan SQL dari kolom Skema dan menjatuhkan mereka ke da
     <message>
         <location filename="../MainWindow.ui" line="2400"/>
         <source>SELECT Statement</source>
-        <translation type="unfinished"></translation>
+        <translation>Pernyataan SELECT</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2414"/>
         <source>INSERT Statement</source>
-        <translation type="unfinished"></translation>
+        <translation>Pernyataan INSERT</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2417"/>
         <location filename="../MainWindow.ui" line="2420"/>
         <source>When dragging fields from the same table or a single table, drop an INSERT statement into the editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Saat menyeret bidang dari tabel yang sama atau satu tabel, letakkan pernyataan INSERT ke editor</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2428"/>
         <source>Just Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Hanya Nama</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2431"/>
         <location filename="../MainWindow.ui" line="2434"/>
         <source>When dragging fields or tables, drop just the names into the editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Saat menyeret bidang atau tabel, letakkan hanya nama ke editor</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2442"/>
         <source>Qualified Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Nama Berkualifikasi</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2456"/>
         <source>Enquoted Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Nama dengan Tanda Kutip</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2467"/>
         <source>Copy</source>
-        <translation type="unfinished">Salin</translation>
+        <translation>Salin</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2474"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2477"/>
         <location filename="../MainWindow.ui" line="2480"/>
         <source>Copies to the clipboard the selection according to the chosen Drag &amp; Drop/Clipboard options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menyalin pilihan ke papan klip sesuai opsi Drag &amp; Drop/Papan Klip yang dipilih.</translation>
     </message>
     <message>
         <location filename="../MainWindow.ui" line="2617"/>
@@ -3333,7 +3333,7 @@ Anda dapat menyeret pernyataan SQL dari kolom Skema dan menjatuhkan mereka ke da
     <message>
         <location filename="../MainWindow.ui" line="2742"/>
         <source>Check for Updates...</source>
-        <translation type="unfinished"></translation>
+        <translation>Periksa Pembaruan...</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="502"/>
@@ -4259,12 +4259,12 @@ Anda yakin?</translation>
     <message>
         <location filename="../MainWindow.cpp" line="262"/>
         <source>Clipboard/Drop Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi Papan Klip/Seret dan Letakkan</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="263"/>
         <source>Options for Drag &amp;&amp; Drop and Copy to Clipboard operations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi untuk operasi Seret &amp;&amp; Letakkan dan Salin ke Papan Klip.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="356"/>
@@ -4434,7 +4434,7 @@ Anda yakin ingin menyimpan basis data?</translation>
         <location filename="../MainWindow.cpp" line="1850"/>
         <location filename="../MainWindow.cpp" line="4042"/>
         <source>Recent Files</source>
-        <translation type="unfinished"></translation>
+        <translation>File Terbaru</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1868"/>
@@ -4451,28 +4451,29 @@ Anda yakin ingin menyimpan basis data?</translation>
     <message>
         <location filename="../MainWindow.cpp" line="1948"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux) and uses the WAL journal mode. Opening WAL mode databases inside WSL is not supported, so it will not be opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>File database ini berada di dalam WSL (Windows Subsystem for Linux) dan menggunakan mode jurnal WAL. Membuka database mode WAL di dalam WSL tidak didukung, sehingga database tidak akan dibuka.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1950"/>
         <source>To open it, change its journal mode inside WSL first, for example by running:
 sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Untuk membukanya, ubah mode jurnalnya di dalam WSL terlebih dahulu, misalnya dengan menjalankan:
+sqlite3 &lt;file&gt; "PRAGMA journal_mode=DELETE;"</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1963"/>
         <source>This database file is located inside WSL(Windows Subsystem for Linux), which does not support file locking. It will be opened without locking.</source>
-        <translation type="unfinished"></translation>
+        <translation>File database ini berada di dalam WSL (Windows Subsystem for Linux), yang tidak mendukung penguncian file. Database akan dibuka tanpa penguncian.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1965"/>
         <source>Do not modify this database from other programs, for example from inside WSL, while it is open here. Otherwise the database file may become CORRUPTED.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jangan ubah database ini dari program lain, misalnya dari dalam WSL, selama database ini terbuka di sini. Jika tidak, file database dapat menjadi RUSAK.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="1968"/>
         <source>Don&apos;t open</source>
-        <translation type="unfinished"></translation>
+        <translation>Jangan Buka</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2003"/>
@@ -4492,12 +4493,12 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
     <message>
         <location filename="../MainWindow.cpp" line="2200"/>
         <source>Do you want to save the changes made to this SQL tab in a new project file?</source>
-        <translation type="unfinished"></translation>
+        <translation>Apakah Anda ingin menyimpan perubahan yang dibuat pada tab SQL ini ke file proyek baru?</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2201"/>
         <source>Do you want to save the changes made to this SQL tab in the project file &apos;%1&apos;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Apakah Anda ingin menyimpan perubahan yang dibuat pada tab SQL ini ke file proyek '%1'?</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2205"/>
@@ -4517,7 +4518,7 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
     <message>
         <location filename="../MainWindow.cpp" line="2667"/>
         <source>You are using the latest version.</source>
-        <translation type="unfinished"></translation>
+        <translation>Anda menggunakan versi terbaru.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="2924"/>
@@ -4542,14 +4543,16 @@ sqlite3 &lt;file&gt; &quot;PRAGMA journal_mode=DELETE;&quot;</source>
     <message>
         <location filename="../MainWindow.cpp" line="3421"/>
         <source>Failed to save project file &apos;%1&apos;!</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagal menyimpan file proyek '%1'!</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="3480"/>
         <source>Changing the encryption is not supported for database files located inside WSL (Windows Subsystem for Linux).
 
 To change it, copy the database file to a Windows folder, change the encryption there and copy it back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengubah enkripsi tidak didukung untuk file database yang berada di dalam WSL (Windows Subsystem for Linux).
+
+Untuk mengubahnya, salin file database ke folder Windows, ubah enkripsi di sana, lalu salin kembali.</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="3647"/>
@@ -4995,12 +4998,12 @@ Pilih sumbu atau label sumbu untuk menyeret dan memperbesar hanya dalam orientas
     <message>
         <location filename="../PlotDock.cpp" line="128"/>
         <source>Logarithmic scale (X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skala logaritmik (X)</translation>
     </message>
     <message>
         <location filename="../PlotDock.cpp" line="138"/>
         <source>Logarithmic scale (Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skala logaritmik (Y)</translation>
     </message>
     <message>
         <location filename="../PlotDock.cpp" line="228"/>
@@ -5529,32 +5532,33 @@ Dapat diatur ke 0 untuk menonaktifkan pelengkapan.</translation>
         <location filename="../PreferencesDialog.ui" line="224"/>
         <source>Read-only Recent File
 Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Pintasan File Terbaru
+Baca-saja</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="235"/>
         <source>Enable the keyboard shortcuts for opening recent files toggling the read-only mode. Turn this off if Ctrl+Shift+number is ambiguous with your keyboard layout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktifkan pintasan keyboard untuk membuka file terbaru dan mengalihkan mode baca-saja. Nonaktifkan ini jika Ctrl+Shift+angka ambigu dengan tata letak keyboard Anda.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="773"/>
         <source>When the database is open in readonly mode, watch the database file and refresh when it is updated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Saat database dibuka dalam mode baca-saja, pantau file database dan segarkan ketika diperbarui.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="776"/>
         <source>&amp;When readonly, refresh on changed file</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Saat baca-saja, segarkan jika file berubah</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="796"/>
         <source>When enabled, DB4S searches parent folders for .db4s.env files, which can slow down opening encrypted databases.</source>
-        <translation type="unfinished"></translation>
+        <translation>Saat diaktifkan, DB4S mencari folder induk untuk file .db4s.env, yang dapat memperlambat pembukaan database terenkripsi.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="799"/>
         <source>Search parent folders for .db4s.env SQLCipher passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>Cari folder induk untuk kata sandi SQLCipher di .db4s.env</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="926"/>
@@ -5597,12 +5601,12 @@ Shortcuts</source>
     <message>
         <location filename="../PreferencesDialog.ui" line="1289"/>
         <source>Enable word wrap in cell</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktifkan pembungkusan kata di sel</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="1342"/>
         <source>Enable this option to turn on word wrap in the cells.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktifkan opsi ini untuk mengaktifkan pembungkusan kata di dalam sel.</translation>
     </message>
     <message>
         <location filename="../PreferencesDialog.ui" line="1580"/>
@@ -6270,17 +6274,17 @@ Harap periksa lagi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="83"/>
         <source>(X,...) The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,...) Fungsi concat(...) mengembalikan string yang merupakan penggabungan representasi string dari semua argumen non-NULL. Jika semua argumen NULL, concat() mengembalikan string kosong.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="84"/>
         <source>(SEP,X,...) The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator.</source>
-        <translation type="unfinished"></translation>
+        <translation>(SEP,X,...) Fungsi concat_ws(SEP,...) mengembalikan string yang merupakan penggabungan semua argumen non-null setelah argumen pertama, menggunakan nilai teks argumen pertama sebagai pemisah.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="85"/>
         <source>(FORMAT,...) The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library.</source>
-        <translation type="unfinished"></translation>
+        <translation>(FORMAT,...) Fungsi SQL format(FORMAT,...) bekerja seperti fungsi C sqlite3_mprintf() dan fungsi printf() dari pustaka C standar.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="86"/>
@@ -6330,12 +6334,12 @@ Harap periksa lagi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="95"/>
         <source>(X,Y) The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) Tujuan fungsi likelihood(X,Y) adalah memberi petunjuk kepada perencana kueri bahwa argumen X adalah boolean yang bernilai benar dengan probabilitas sekitar Y.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="96"/>
         <source>(X) The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Tujuan fungsi likely(X) adalah memberi petunjuk kepada perencana kueri bahwa argumen X adalah nilai boolean yang biasanya benar.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="97"/>
@@ -6384,7 +6388,7 @@ Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="105"/>
         <source>(X) The octet_length(X) function returns the number of bytes in the encoding of X.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Fungsi octet_length(X) mengembalikan jumlah byte dalam encoding X.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="106"/>
@@ -6469,12 +6473,12 @@ Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="122"/>
         <source>(X) The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Fungsi unhex(X) mengembalikan nilai BLOB yang merupakan hasil dekode dari string heksadesimal X. X harus berupa string heksadesimal murni.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="123"/>
         <source>(X,Y) The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) Fungsi unhex(X,Y) mengembalikan nilai BLOB yang merupakan hasil dekode dari string heksadesimal X. Jika X berisi karakter yang bukan digit heksadesimal dan tidak terdapat dalam Y, unhex(X,Y) mengembalikan NULL.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="124"/>
@@ -6484,7 +6488,7 @@ Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="125"/>
         <source>(X) The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X) Tujuan fungsi unlikely(X) adalah memberi petunjuk kepada perencana kueri bahwa argumen X adalah nilai boolean yang biasanya tidak benar.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="126"/>
@@ -6532,7 +6536,7 @@ Penggunaan fungsi ini mesti diotorisasi dari Preferensi.</translation>
     <message>
         <location filename="../SqlUiLexer.cpp" line="139"/>
         <source>(X,Y) string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL.</source>
-        <translation type="unfinished"></translation>
+        <translation>(X,Y) Fungsi string_agg(X,Y) adalah alias untuk group_concat(X,Y). string_agg() kompatibel dengan PostgreSQL dan SQL-Server, sedangkan group_concat() kompatibel dengan MySQL.</translation>
     </message>
     <message>
         <location filename="../SqlUiLexer.cpp" line="140"/>
@@ -7005,22 +7009,22 @@ Tahan Shift%3 dan klik untuk melompat ke sana</translation>
     <message>
         <location filename="../TableBrowser.ui" line="489"/>
         <source>Enter column name</source>
-        <translation type="unfinished"></translation>
+        <translation>Masukkan nama kolom</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="499"/>
         <source>Find previous column</source>
-        <translation type="unfinished"></translation>
+        <translation>Temukan kolom sebelumnya</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="510"/>
         <source>Find next column</source>
-        <translation type="unfinished"></translation>
+        <translation>Temukan kolom berikutnya</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="541"/>
         <source>Close column search</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutup pencarian kolom</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="578"/>
@@ -7489,12 +7493,12 @@ Tahan Shift%3 dan klik untuk melompat ke sana</translation>
     <message>
         <location filename="../TableBrowser.ui" line="1216"/>
         <source>Find Column</source>
-        <translation type="unfinished"></translation>
+        <translation>Temukan Kolom</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="1219"/>
         <source>Search for column names</source>
-        <translation type="unfinished"></translation>
+        <translation>Cari nama kolom</translation>
     </message>
     <message>
         <location filename="../TableBrowser.ui" line="1227"/>
