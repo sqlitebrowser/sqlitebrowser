@@ -86,6 +86,13 @@ int wslAttachAuthorizer(void* mainDbInWsl, int action, const char* filename, con
     return SQLITE_OK;
 }
 
+void writeOriginalSchema(QTextStream& stream, const std::string& sql)
+{
+    // A trailing line comment can swallow a semicolon on the same line.
+    const bool complete = sqlite3_complete((sql + ";").c_str());
+    stream << QString::fromStdString(sql) << (complete ? ";\n" : "\n;\n");
+}
+
 }
 
 const QStringList DBBrowserDB::journalModeValues = {"DELETE", "TRUNCATE", "PERSIST", "MEMORY", "WAL", "OFF"};
@@ -1039,9 +1046,9 @@ bool DBBrowserDB::dump(const QString& filePath,
                 if(it->fullyParsed() && !keepOriginal)
                     stream << QString::fromStdString(it->sql("main", keepOldSchema)) << "\n";
                 else {
-                    QString statement = QString::fromStdString(it->originalSql());
+                    std::string statement = it->originalSql();
                     if(keepOldSchema) {
-                        if (statement.startsWith("CREATE VIRTUAL TABLE", Qt::CaseInsensitive)) {
+                        if (starts_with_ci(statement, "CREATE VIRTUAL TABLE")) {
                             const int createTableLength = 20;
                             statement.replace(0, createTableLength, "CREATE VIRTUAL TABLE IF NOT EXISTS");
                         } else {
@@ -1050,7 +1057,7 @@ bool DBBrowserDB::dump(const QString& filePath,
                             statement.replace(0, createTableLength, "CREATE TABLE IF NOT EXISTS");
                         }
                     }
-                    stream << statement << ";\n";
+                    writeOriginalSchema(stream, statement);
                 }
             }
         }
@@ -1178,7 +1185,7 @@ bool DBBrowserDB::dump(const QString& filePath,
                         if(it->fullyParsed() && !keepOriginal)
                             stream << QString::fromStdString(it->sql("main", keepOldSchema)) << "\n";
                         else
-                            stream << QString::fromStdString(it->originalSql()) << ";\n";
+                            writeOriginalSchema(stream, it->originalSql());
                     }
                 }
             };
