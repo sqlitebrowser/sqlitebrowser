@@ -3081,7 +3081,9 @@ MainWindow::LoadAttempResult MainWindow::loadProject(QString filename, bool read
                                     }
                                 }
                             }
-                        } else {
+                        } else if(xml.isStartElement()) {
+                            // Skip unknown elements only. For the whitespace between the elements of a formatted
+                            // file this would skip everything up to the end of tab_browse.
                             xml.skipCurrentElement();
                         }
                     }
