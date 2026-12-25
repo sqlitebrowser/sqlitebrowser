@@ -50,6 +50,7 @@ private slots:
     void extraParentheses();
     void moduloOperator();
     void complexExpression();
+    void caseExpressions();
     void parseIdentifierWithDollar();
 
     void onConflictAccessors();
