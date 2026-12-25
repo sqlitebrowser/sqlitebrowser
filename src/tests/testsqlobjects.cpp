@@ -821,6 +821,26 @@ void TestTable::complexExpression()
     QCOMPARE(c.at(0)->expression(), "(\"a\" = 'S' AND \"b\" IS NOT NULL) OR (\"a\" IN ('A', 'P'))");
 }
 
+void TestTable::caseExpressions()
+{
+    std::string sql = "CREATE TABLE test("
+                      "status INTEGER,"
+                      "name TEXT GENERATED ALWAYS AS (CASE status WHEN 0 THEN 'new' WHEN 1 THEN 'open' ELSE 'closed' END),"
+                      "CHECK(CASE WHEN status IS NULL THEN 0 WHEN abs(status) < 3 THEN 1 WHEN (status = 5) THEN 1 END)"
+                      ");";
+
+    auto tab = Table::parseSQL(sql);
+    QVERIFY(tab->fullyParsed());
+    QCOMPARE(tab->fields.at(1).generated()->expression(), "CASE \"status\" WHEN 0 THEN 'new' WHEN 1 THEN 'open' ELSE 'closed' END");
+    QCOMPARE(tab->checkConstraints().at(0)->expression(),
+             "CASE WHEN \"status\" IS NULL THEN 0 WHEN abs(\"status\") < 3 THEN 1 WHEN (\"status\" = 5) THEN 1 END");
+
+    // The generated SQL must be parseable again
+    auto tab2 = Table::parseSQL(tab->sql());
+    QVERIFY(tab2->fullyParsed());
+    QCOMPARE(tab2->sql(), tab->sql());
+}
+
 void TestTable::parseIdentifierWithDollar()
 {
     std::string sql = "CREATE TABLE te$st(te$st$ INTEGER);";

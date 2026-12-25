@@ -482,7 +482,7 @@ in_expr:
 
 whenthenlist_expr:
 	WHEN expr THEN expr				{ $$ = "WHEN " + $2 + " THEN " + $4; }
-	| whenthenlist_expr WHEN expr THEN expr		{ $$ = $1 + " WHEN" + $3 + " THEN " + $5; }
+	| whenthenlist_expr WHEN expr THEN expr		{ $$ = $1 + " WHEN " + $3 + " THEN " + $5; }
 	;
 
 case_expr:

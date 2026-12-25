@@ -2362,7 +2362,7 @@ namespace  sqlb { namespace parser  {
 
   case 152: // whenthenlist_expr: whenthenlist_expr "WHEN" expr "THEN" expr
 #line 485 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " WHEN" + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
 #line 2367 "sqlite3_parser.cpp"
     break;
 
