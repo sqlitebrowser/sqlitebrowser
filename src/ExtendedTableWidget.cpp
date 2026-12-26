@@ -28,6 +28,7 @@
 #include <QShortcut>
 #include <QProgressDialog>
 
+#include <algorithm>
 #include <limits>
 
 using BufferRow = std::vector<QByteArray>;
@@ -774,8 +775,16 @@ void ExtendedTableWidget::paste()
         return;
     }
 
-    // If more than one cell was selected, check if the selection matches the cliboard dimensions
-    if(selectedRows != rows || selectedColumns != columns)
+    // If the selection doesn't match the clipboard dimensions, check if all the cells we are going to overwrite are selected and visible. The
+    // selection might have gaps or include hidden columns, e.g. the rowid column when selecting entire rows. We check for a width of 0 here
+    // because the view for the frozen columns gives a hidden rowid column that width without hiding it, so isColumnHidden() would miss it.
+    const auto isOverwritten = [&](const QModelIndex& index) {
+        return index.row() >= firstRow && index.row() < firstRow + rows &&
+                index.column() >= firstColumn && index.column() < firstColumn + columns &&
+                columnWidth(index.column()) > 0;
+    };
+    if((selectedRows != rows || selectedColumns != columns) &&
+            std::count_if(indices.cbegin(), indices.cend(), isOverwritten) != rows * columns)
     {
         // Ask user if they are sure about this
         if(QMessageBox::question(this, QApplication::applicationName(),
@@ -787,7 +796,8 @@ void ExtendedTableWidget::paste()
         }
     }
 
-    // If we get here, we can definitely start pasting: either the ranges match in their size or the user agreed to paste anyway
+    // If we get here, we can definitely start pasting: either the ranges match in their size, only selected and visible cells are overwritten, or
+    // the user agreed to paste anyway
 
     // Copy the data cell by cell and as-is from the source buffer to the table
     int row = firstRow;
