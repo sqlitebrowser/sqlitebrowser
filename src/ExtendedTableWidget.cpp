@@ -28,6 +28,7 @@
 #include <QShortcut>
 #include <QProgressDialog>
 
+#include <algorithm>
 #include <limits>
 
 using BufferRow = std::vector<QByteArray>;
@@ -449,11 +450,9 @@ bool ExtendedTableWidget::copyMimeData(const QModelIndexList& fromIndices, QMime
     // Remove all indices from hidden columns, because if we don't, we might copy data from hidden columns as well which is very
     // unintuitive; especially copying the rowid column when selecting all columns of a table is a problem because pasting the data
     // won't work as expected.
-    QMutableListIterator<QModelIndex> it(indices);
-    while (it.hasNext()) {
-        if (isColumnHidden(it.next().column()))
-            it.remove();
-    }
+    indices.erase(std::remove_if(indices.begin(), indices.end(),
+                                 [this](const QModelIndex& index) { return isColumnHidden(index.column()); }),
+                  indices.end());
 
     // Abort if there's nothing to copy
     if (indices.isEmpty())
@@ -520,6 +519,10 @@ bool ExtendedTableWidget::copyMimeData(const QModelIndexList& fromIndices, QMime
         rowsInIndexes.insert(idx.row());
     }
 
+    // Not a QSet: with Qt 6 it is very slow for more than 16 columns, because qHash(QModelIndex) is row * 16 + column
+    QModelIndexList sortedIndices = indices;
+    std::sort(sortedIndices.begin(), sortedIndices.end());
+
     const QString fieldSepText = "\t";
 #ifdef Q_OS_WIN
     const QString rowSepText = "\r\n";
@@ -582,7 +585,7 @@ bool ExtendedTableWidget::copyMimeData(const QModelIndexList& fromIndices, QMime
         for(const int column : colsInIndexes) {
 
             const QModelIndex index = indices.first().sibling(row, column);
-            const bool isContained = indices.contains(index);
+            const bool isContained = std::binary_search(sortedIndices.cbegin(), sortedIndices.cend(), index);
 
             if (column != firstColumn) {
                 // Add text separators
