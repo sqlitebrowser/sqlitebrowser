@@ -130,6 +130,7 @@ set(TESTTABLEMODEL_SRC
     TestTableModel.cpp
     ../sqlitetablemodel.cpp
     ../RowLoader.cpp
+    ../RunSql.cpp
     ../sqlitedb.cpp
     ../CipherSettings.cpp
     ../CipherDialog.cpp
