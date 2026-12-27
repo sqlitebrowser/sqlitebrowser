@@ -347,6 +347,16 @@ void TestTable::parseSQLMultiPk()
     QCOMPARE(pk.at(1).name(), tab.fields.at(1).name());
 }
 
+void TestTable::parseSQLSortOrderInConstraints()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(a TEXT, b TEXT, PRIMARY KEY(a, b COLLATE NOCASE DESC), UNIQUE(a ASC, b DESC));");
+    QVERIFY(tab->fullyParsed());
+
+    const std::string sql = tab->sql();
+    QVERIFY(sql.find("PRIMARY KEY(\"a\",\"b\" COLLATE NOCASE DESC)") != std::string::npos);
+    QVERIFY(sql.find("UNIQUE(\"a\" ASC,\"b\" DESC)") != std::string::npos);
+}
+
 void TestTable::parseSQLForeignKey()
 {
     std::string sSQL = "CREATE TABLE grammar_test(id, test, FOREIGN KEY(test) REFERENCES other_table);";
@@ -576,6 +586,24 @@ void TestTable::parseSQLCheckConstraint()
     QCOMPARE(tab.fields.at(0).check(), "\"b\" = 'A' OR \"b\" = 'B'");
 }
 
+void TestTable::parseSQLMultipleCheckConstraints()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(a INTEGER CHECK(a > 0) CONSTRAINT small CHECK(a < 10), b TEXT CHECK(b <> '') NOT NULL CHECK(b <> 'x'), CHECK(a <> 5));");
+    QVERIFY(tab->fullyParsed());
+
+    // Only the first check constraint is stored in the column. The other ones must not get lost
+    QCOMPARE(tab->fields.at(0).check(), "\"a\" > 0");
+    QCOMPARE(tab->fields.at(1).check(), "\"b\" <> ''");
+    QVERIFY(tab->fields.at(1).notnull());
+
+    const auto checks = tab->checkConstraints();
+    QCOMPARE(checks.size(), static_cast<size_t>(3));
+    QCOMPARE(checks.at(0)->expression(), "\"a\" < 10");
+    QCOMPARE(checks.at(0)->name(), "small");
+    QCOMPARE(checks.at(1)->expression(), "\"b\" <> 'x'");
+    QCOMPARE(checks.at(2)->expression(), "\"a\" <> 5");
+}
+
 void TestTable::renameColumnInCheckConstraints()
 {
     // Renaming a column must also update column names referenced in column and table CHECK constraints
@@ -724,6 +752,23 @@ void TestTable::createTableWithNotLikeConstraint()
     QCOMPARE(tab.fields.at(5).check(), "\"value6\" NOT BETWEEN 1 AND 100");
 }
 
+void TestTable::createTableWithNotLikeEscapeConstraint()
+{
+    std::string sSQL = "CREATE TABLE t(\n"
+                       "a TEXT CHECK(a NOT LIKE '10!%' ESCAPE '!'),\n"
+                       "b TEXT CHECK(b NOT GLOB 'x' ESCAPE '!'),\n"
+                       "c TEXT CHECK(c NOT MATCH 'x' ESCAPE '!'),\n"
+                       "d TEXT CHECK(d NOT REGEXP 'x' ESCAPE '!')\n"
+                       ");";
+
+    Table tab(*Table::parseSQL(sSQL));
+
+    QCOMPARE(tab.fields.at(0).check(), "\"a\" NOT LIKE '10!%' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(1).check(), "\"b\" NOT GLOB 'x' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(2).check(), "\"c\" NOT MATCH 'x' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(3).check(), "\"d\" NOT REGEXP 'x' ESCAPE '!'");
+}
+
 void TestTable::rowValues()
 {
     std::string sql = "CREATE TABLE test(\n"
@@ -798,6 +843,15 @@ void TestTable::moduloOperator()
     QCOMPARE(tab.fields.at(0).name(), "xy");
     QCOMPARE(tab.fields.at(0).type(), "INTEGER");
     QCOMPARE(tab.fields.at(0).defaultValue(), "(7 % 2)");
+}
+
+void TestTable::doubleNegation()
+{
+    // Without the space the rest of the line would be a comment
+    Table tab(*Table::parseSQL("CREATE TABLE t(a INTEGER CHECK(- -a > 1 - -1), b INTEGER DEFAULT (-(-5)));"));
+
+    QCOMPARE(tab.fields.at(0).check(), "- -\"a\" > 1 - -1");
+    QCOMPARE(tab.fields.at(1).defaultValue(), "(-(-5))");
 }
 
 void TestTable::complexExpression()

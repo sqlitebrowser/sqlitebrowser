@@ -42,7 +42,7 @@
 
 
 // Unqualified %code blocks.
-#line 39 "sqlite3_parser.yy"
+#line 47 "sqlite3_parser.yy"
 
 	#include "ParserDriver.h"
 	
@@ -234,6 +234,10 @@ namespace  sqlb { namespace parser  {
   {
     switch (that.kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.YY_MOVE_OR_COPY< ColumnConstraint > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.YY_MOVE_OR_COPY< ColumnList > (YY_MOVE (that.value));
         break;
@@ -278,10 +282,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.YY_MOVE_OR_COPY< std::bitset<sqlb::Table::NumOptions> > (YY_MOVE (that.value));
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.YY_MOVE_OR_COPY< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -432,6 +432,10 @@ namespace  sqlb { namespace parser  {
   {
     switch (that.kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.move< ColumnConstraint > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.move< ColumnList > (YY_MOVE (that.value));
         break;
@@ -476,10 +480,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.move< std::bitset<sqlb::Table::NumOptions> > (YY_MOVE (that.value));
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.move< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -630,6 +630,10 @@ namespace  sqlb { namespace parser  {
     state = that.state;
     switch (that.kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.copy< ColumnConstraint > (that.value);
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.copy< ColumnList > (that.value);
         break;
@@ -674,10 +678,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.copy< std::bitset<sqlb::Table::NumOptions> > (that.value);
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.copy< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (that.value);
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -827,6 +827,10 @@ namespace  sqlb { namespace parser  {
     state = that.state;
     switch (that.kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.move< ColumnConstraint > (that.value);
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.move< ColumnList > (that.value);
         break;
@@ -871,10 +875,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.move< std::bitset<sqlb::Table::NumOptions> > (that.value);
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.move< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (that.value);
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -1269,6 +1269,10 @@ namespace  sqlb { namespace parser  {
          when using variants.  */
       switch (yyr1_[yyn])
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        yylhs.value.emplace< ColumnConstraint > ();
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         yylhs.value.emplace< ColumnList > ();
         break;
@@ -1313,10 +1317,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         yylhs.value.emplace< std::bitset<sqlb::Table::NumOptions> > ();
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        yylhs.value.emplace< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ();
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -1473,1135 +1473,1135 @@ namespace  sqlb { namespace parser  {
           switch (yyn)
             {
   case 4: // statement: createindex_stmt
-#line 278 "sqlite3_parser.yy"
+#line 286 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::IndexPtr > (); }
 #line 1479 "sqlite3_parser.cpp"
     break;
 
   case 5: // statement: createvirtualtable_stmt
-#line 279 "sqlite3_parser.yy"
+#line 287 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::TablePtr > (); }
 #line 1485 "sqlite3_parser.cpp"
     break;
 
   case 6: // statement: createtable_stmt
-#line 280 "sqlite3_parser.yy"
+#line 288 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::TablePtr > (); }
 #line 1491 "sqlite3_parser.cpp"
     break;
 
   case 7: // literalvalue: "numeric"
-#line 288 "sqlite3_parser.yy"
+#line 296 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1497 "sqlite3_parser.cpp"
     break;
 
   case 8: // literalvalue: "string literal"
-#line 289 "sqlite3_parser.yy"
+#line 297 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1503 "sqlite3_parser.cpp"
     break;
 
   case 9: // literalvalue: "blob literal"
-#line 290 "sqlite3_parser.yy"
+#line 298 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1509 "sqlite3_parser.cpp"
     break;
 
   case 10: // literalvalue: "NULL"
-#line 291 "sqlite3_parser.yy"
+#line 299 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1515 "sqlite3_parser.cpp"
     break;
 
   case 11: // literalvalue: "TRUE"
-#line 292 "sqlite3_parser.yy"
+#line 300 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1521 "sqlite3_parser.cpp"
     break;
 
   case 12: // literalvalue: "FALSE"
-#line 293 "sqlite3_parser.yy"
+#line 301 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1527 "sqlite3_parser.cpp"
     break;
 
   case 13: // literalvalue: "CURRENT_TIME"
-#line 294 "sqlite3_parser.yy"
+#line 302 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1533 "sqlite3_parser.cpp"
     break;
 
   case 14: // literalvalue: "CURRENT_DATE"
-#line 295 "sqlite3_parser.yy"
+#line 303 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1539 "sqlite3_parser.cpp"
     break;
 
   case 15: // literalvalue: "CURRENT_TIMESTAMP"
-#line 296 "sqlite3_parser.yy"
+#line 304 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1545 "sqlite3_parser.cpp"
     break;
 
   case 16: // id: "identifier"
-#line 300 "sqlite3_parser.yy"
+#line 308 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1551 "sqlite3_parser.cpp"
     break;
 
   case 17: // id: "quoted literal"
-#line 301 "sqlite3_parser.yy"
+#line 309 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1557 "sqlite3_parser.cpp"
     break;
 
   case 18: // allowed_keywords_as_identifier: "ABORT"
-#line 306 "sqlite3_parser.yy"
+#line 314 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1563 "sqlite3_parser.cpp"
     break;
 
   case 19: // allowed_keywords_as_identifier: "ACTION"
-#line 307 "sqlite3_parser.yy"
+#line 315 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1569 "sqlite3_parser.cpp"
     break;
 
   case 20: // allowed_keywords_as_identifier: "ALWAYS"
-#line 308 "sqlite3_parser.yy"
+#line 316 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1575 "sqlite3_parser.cpp"
     break;
 
   case 21: // allowed_keywords_as_identifier: "ASC"
-#line 309 "sqlite3_parser.yy"
+#line 317 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1581 "sqlite3_parser.cpp"
     break;
 
   case 22: // allowed_keywords_as_identifier: "CASCADE"
-#line 310 "sqlite3_parser.yy"
+#line 318 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1587 "sqlite3_parser.cpp"
     break;
 
   case 23: // allowed_keywords_as_identifier: "CAST"
-#line 311 "sqlite3_parser.yy"
+#line 319 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1593 "sqlite3_parser.cpp"
     break;
 
   case 24: // allowed_keywords_as_identifier: "CONFLICT"
-#line 312 "sqlite3_parser.yy"
+#line 320 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1599 "sqlite3_parser.cpp"
     break;
 
   case 25: // allowed_keywords_as_identifier: "DEFERRED"
-#line 313 "sqlite3_parser.yy"
+#line 321 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1605 "sqlite3_parser.cpp"
     break;
 
   case 26: // allowed_keywords_as_identifier: "DESC"
-#line 314 "sqlite3_parser.yy"
+#line 322 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1611 "sqlite3_parser.cpp"
     break;
 
   case 27: // allowed_keywords_as_identifier: "END"
-#line 315 "sqlite3_parser.yy"
+#line 323 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1617 "sqlite3_parser.cpp"
     break;
 
   case 28: // allowed_keywords_as_identifier: "FAIL"
-#line 316 "sqlite3_parser.yy"
+#line 324 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1623 "sqlite3_parser.cpp"
     break;
 
   case 29: // allowed_keywords_as_identifier: "FILTER"
-#line 317 "sqlite3_parser.yy"
+#line 325 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1629 "sqlite3_parser.cpp"
     break;
 
   case 30: // allowed_keywords_as_identifier: "FOLLOWING"
-#line 318 "sqlite3_parser.yy"
+#line 326 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1635 "sqlite3_parser.cpp"
     break;
 
   case 31: // allowed_keywords_as_identifier: "GENERATED"
-#line 319 "sqlite3_parser.yy"
+#line 327 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1641 "sqlite3_parser.cpp"
     break;
 
   case 32: // allowed_keywords_as_identifier: "GLOB"
-#line 320 "sqlite3_parser.yy"
+#line 328 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1647 "sqlite3_parser.cpp"
     break;
 
   case 33: // allowed_keywords_as_identifier: "KEY"
-#line 321 "sqlite3_parser.yy"
+#line 329 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1653 "sqlite3_parser.cpp"
     break;
 
   case 34: // allowed_keywords_as_identifier: "LIKE"
-#line 322 "sqlite3_parser.yy"
+#line 330 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1659 "sqlite3_parser.cpp"
     break;
 
   case 35: // allowed_keywords_as_identifier: "IGNORE"
-#line 323 "sqlite3_parser.yy"
+#line 331 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1665 "sqlite3_parser.cpp"
     break;
 
   case 36: // allowed_keywords_as_identifier: "INITIALLY"
-#line 324 "sqlite3_parser.yy"
+#line 332 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1671 "sqlite3_parser.cpp"
     break;
 
   case 37: // allowed_keywords_as_identifier: "IMMEDIATE"
-#line 325 "sqlite3_parser.yy"
+#line 333 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1677 "sqlite3_parser.cpp"
     break;
 
   case 38: // allowed_keywords_as_identifier: "MATCH"
-#line 326 "sqlite3_parser.yy"
+#line 334 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1683 "sqlite3_parser.cpp"
     break;
 
   case 39: // allowed_keywords_as_identifier: "NO"
-#line 327 "sqlite3_parser.yy"
+#line 335 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1689 "sqlite3_parser.cpp"
     break;
 
   case 40: // allowed_keywords_as_identifier: "OVER"
-#line 328 "sqlite3_parser.yy"
+#line 336 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1695 "sqlite3_parser.cpp"
     break;
 
   case 41: // allowed_keywords_as_identifier: "PARTITION"
-#line 329 "sqlite3_parser.yy"
+#line 337 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1701 "sqlite3_parser.cpp"
     break;
 
   case 42: // allowed_keywords_as_identifier: "PRECEDING"
-#line 330 "sqlite3_parser.yy"
+#line 338 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1707 "sqlite3_parser.cpp"
     break;
 
   case 43: // allowed_keywords_as_identifier: "RAISE"
-#line 331 "sqlite3_parser.yy"
+#line 339 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1713 "sqlite3_parser.cpp"
     break;
 
   case 44: // allowed_keywords_as_identifier: "RANGE"
-#line 332 "sqlite3_parser.yy"
+#line 340 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1719 "sqlite3_parser.cpp"
     break;
 
   case 45: // allowed_keywords_as_identifier: "REGEXP"
-#line 333 "sqlite3_parser.yy"
+#line 341 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1725 "sqlite3_parser.cpp"
     break;
 
   case 46: // allowed_keywords_as_identifier: "REPLACE"
-#line 334 "sqlite3_parser.yy"
+#line 342 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1731 "sqlite3_parser.cpp"
     break;
 
   case 47: // allowed_keywords_as_identifier: "RESTRICT"
-#line 335 "sqlite3_parser.yy"
+#line 343 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1737 "sqlite3_parser.cpp"
     break;
 
   case 48: // allowed_keywords_as_identifier: "RETURNING"
-#line 336 "sqlite3_parser.yy"
+#line 344 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1743 "sqlite3_parser.cpp"
     break;
 
   case 49: // allowed_keywords_as_identifier: "ROLLBACK"
-#line 337 "sqlite3_parser.yy"
+#line 345 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1749 "sqlite3_parser.cpp"
     break;
 
   case 50: // allowed_keywords_as_identifier: "ROWID"
-#line 338 "sqlite3_parser.yy"
+#line 346 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1755 "sqlite3_parser.cpp"
     break;
 
   case 51: // allowed_keywords_as_identifier: "ROWS"
-#line 339 "sqlite3_parser.yy"
+#line 347 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1761 "sqlite3_parser.cpp"
     break;
 
   case 52: // allowed_keywords_as_identifier: "STORED"
-#line 340 "sqlite3_parser.yy"
+#line 348 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1767 "sqlite3_parser.cpp"
     break;
 
   case 53: // allowed_keywords_as_identifier: "STRICT"
-#line 341 "sqlite3_parser.yy"
+#line 349 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1773 "sqlite3_parser.cpp"
     break;
 
   case 54: // allowed_keywords_as_identifier: "TEMPORARY"
-#line 342 "sqlite3_parser.yy"
+#line 350 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1779 "sqlite3_parser.cpp"
     break;
 
   case 55: // allowed_keywords_as_identifier: "TEMP"
-#line 343 "sqlite3_parser.yy"
+#line 351 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1785 "sqlite3_parser.cpp"
     break;
 
   case 56: // allowed_keywords_as_identifier: "UNBOUNDED"
-#line 344 "sqlite3_parser.yy"
+#line 352 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1791 "sqlite3_parser.cpp"
     break;
 
   case 57: // allowed_keywords_as_identifier: "VIRTUAL"
-#line 345 "sqlite3_parser.yy"
+#line 353 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1797 "sqlite3_parser.cpp"
     break;
 
   case 58: // allowed_keywords_as_identifier: "WITHOUT"
-#line 346 "sqlite3_parser.yy"
+#line 354 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1803 "sqlite3_parser.cpp"
     break;
 
   case 59: // tableid: allowed_keywords_as_identifier
-#line 350 "sqlite3_parser.yy"
+#line 358 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1809 "sqlite3_parser.cpp"
     break;
 
   case 60: // tableid: "CURRENT_TIME"
-#line 351 "sqlite3_parser.yy"
+#line 359 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1815 "sqlite3_parser.cpp"
     break;
 
   case 61: // tableid: "CURRENT_DATE"
-#line 352 "sqlite3_parser.yy"
+#line 360 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1821 "sqlite3_parser.cpp"
     break;
 
   case 62: // tableid: "CURRENT_TIMESTAMP"
-#line 353 "sqlite3_parser.yy"
+#line 361 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1827 "sqlite3_parser.cpp"
     break;
 
   case 63: // tableid: id
-#line 354 "sqlite3_parser.yy"
+#line 362 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1833 "sqlite3_parser.cpp"
     break;
 
   case 64: // tableid: "string literal"
-#line 355 "sqlite3_parser.yy"
+#line 363 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = unquote_text(yystack_[0].value.as < std::string > (), '\''); }
 #line 1839 "sqlite3_parser.cpp"
     break;
 
   case 65: // columnid: allowed_keywords_as_identifier
-#line 359 "sqlite3_parser.yy"
+#line 367 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1845 "sqlite3_parser.cpp"
     break;
 
   case 66: // columnid: "CURRENT_TIME"
-#line 360 "sqlite3_parser.yy"
+#line 368 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1851 "sqlite3_parser.cpp"
     break;
 
   case 67: // columnid: "CURRENT_DATE"
-#line 361 "sqlite3_parser.yy"
+#line 369 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1857 "sqlite3_parser.cpp"
     break;
 
   case 68: // columnid: "CURRENT_TIMESTAMP"
-#line 362 "sqlite3_parser.yy"
+#line 370 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1863 "sqlite3_parser.cpp"
     break;
 
   case 69: // columnid: "IF"
-#line 363 "sqlite3_parser.yy"
+#line 371 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1869 "sqlite3_parser.cpp"
     break;
 
   case 70: // columnid: id
-#line 364 "sqlite3_parser.yy"
+#line 372 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1875 "sqlite3_parser.cpp"
     break;
 
   case 71: // columnid: "string literal"
-#line 365 "sqlite3_parser.yy"
+#line 373 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = unquote_text(yystack_[0].value.as < std::string > (), '\''); }
 #line 1881 "sqlite3_parser.cpp"
     break;
 
   case 72: // signednumber: "+" "numeric"
-#line 369 "sqlite3_parser.yy"
+#line 377 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "+" + yystack_[0].value.as < std::string > (); }
 #line 1887 "sqlite3_parser.cpp"
     break;
 
   case 73: // signednumber: "-" "numeric"
-#line 370 "sqlite3_parser.yy"
+#line 378 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "-" + yystack_[0].value.as < std::string > (); }
 #line 1893 "sqlite3_parser.cpp"
     break;
 
   case 74: // signednumber_or_numeric: signednumber
-#line 374 "sqlite3_parser.yy"
+#line 382 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1899 "sqlite3_parser.cpp"
     break;
 
   case 75: // signednumber_or_numeric: "numeric"
-#line 375 "sqlite3_parser.yy"
+#line 383 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1905 "sqlite3_parser.cpp"
     break;
 
   case 76: // typename_namelist: tableid
-#line 379 "sqlite3_parser.yy"
+#line 387 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1911 "sqlite3_parser.cpp"
     break;
 
   case 77: // typename_namelist: typename_namelist tableid
-#line 380 "sqlite3_parser.yy"
+#line 388 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
 #line 1917 "sqlite3_parser.cpp"
     break;
 
   case 78: // type_name: typename_namelist
-#line 384 "sqlite3_parser.yy"
+#line 392 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 1923 "sqlite3_parser.cpp"
     break;
 
   case 79: // type_name: typename_namelist "(" signednumber_or_numeric ")"
-#line 385 "sqlite3_parser.yy"
+#line 393 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 1929 "sqlite3_parser.cpp"
     break;
 
   case 80: // type_name: typename_namelist "(" signednumber_or_numeric "," signednumber_or_numeric ")"
-#line 386 "sqlite3_parser.yy"
+#line 394 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + "(" + yystack_[3].value.as < std::string > () + ", " + yystack_[1].value.as < std::string > () + ")"; }
 #line 1935 "sqlite3_parser.cpp"
     break;
 
   case 81: // unary_expr: "-" expr
-#line 390 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "-" + yystack_[0].value.as < std::string > (); }
+#line 398 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = (yystack_[0].value.as < std::string > ().front() == '-' ? "- " : "-") + yystack_[0].value.as < std::string > (); }
 #line 1941 "sqlite3_parser.cpp"
     break;
 
   case 82: // unary_expr: "+" expr
-#line 391 "sqlite3_parser.yy"
+#line 399 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "+" + yystack_[0].value.as < std::string > (); }
 #line 1947 "sqlite3_parser.cpp"
     break;
 
   case 83: // unary_expr: "~" expr
-#line 392 "sqlite3_parser.yy"
+#line 400 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "~" + yystack_[0].value.as < std::string > (); }
 #line 1953 "sqlite3_parser.cpp"
     break;
 
   case 84: // unary_expr: "NOT" expr
-#line 393 "sqlite3_parser.yy"
+#line 401 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "NOT " + yystack_[0].value.as < std::string > (); }
 #line 1959 "sqlite3_parser.cpp"
     break;
 
   case 85: // binary_expr: expr "||" expr
-#line 397 "sqlite3_parser.yy"
+#line 405 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " || " + yystack_[0].value.as < std::string > (); }
 #line 1965 "sqlite3_parser.cpp"
     break;
 
   case 86: // binary_expr: expr "*" expr
-#line 398 "sqlite3_parser.yy"
+#line 406 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " * " + yystack_[0].value.as < std::string > (); }
 #line 1971 "sqlite3_parser.cpp"
     break;
 
   case 87: // binary_expr: expr "/" expr
-#line 399 "sqlite3_parser.yy"
+#line 407 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " / " + yystack_[0].value.as < std::string > (); }
 #line 1977 "sqlite3_parser.cpp"
     break;
 
   case 88: // binary_expr: expr "%" expr
-#line 400 "sqlite3_parser.yy"
+#line 408 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " % " + yystack_[0].value.as < std::string > (); }
 #line 1983 "sqlite3_parser.cpp"
     break;
 
   case 89: // binary_expr: expr "+" expr
-#line 401 "sqlite3_parser.yy"
+#line 409 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " + " + yystack_[0].value.as < std::string > (); }
 #line 1989 "sqlite3_parser.cpp"
     break;
 
   case 90: // binary_expr: expr "-" expr
-#line 402 "sqlite3_parser.yy"
+#line 410 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " - " + yystack_[0].value.as < std::string > (); }
 #line 1995 "sqlite3_parser.cpp"
     break;
 
   case 91: // binary_expr: expr "<<" expr
-#line 403 "sqlite3_parser.yy"
+#line 411 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " << " + yystack_[0].value.as < std::string > (); }
 #line 2001 "sqlite3_parser.cpp"
     break;
 
   case 92: // binary_expr: expr ">>" expr
-#line 404 "sqlite3_parser.yy"
+#line 412 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >> " + yystack_[0].value.as < std::string > (); }
 #line 2007 "sqlite3_parser.cpp"
     break;
 
   case 93: // binary_expr: expr "&" expr
-#line 405 "sqlite3_parser.yy"
+#line 413 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " & " + yystack_[0].value.as < std::string > (); }
 #line 2013 "sqlite3_parser.cpp"
     break;
 
   case 94: // binary_expr: expr "|" expr
-#line 406 "sqlite3_parser.yy"
+#line 414 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " | " + yystack_[0].value.as < std::string > (); }
 #line 2019 "sqlite3_parser.cpp"
     break;
 
   case 95: // binary_expr: expr "<" expr
-#line 407 "sqlite3_parser.yy"
+#line 415 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " < " + yystack_[0].value.as < std::string > (); }
 #line 2025 "sqlite3_parser.cpp"
     break;
 
   case 96: // binary_expr: expr "<=" expr
-#line 408 "sqlite3_parser.yy"
+#line 416 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <= " + yystack_[0].value.as < std::string > (); }
 #line 2031 "sqlite3_parser.cpp"
     break;
 
   case 97: // binary_expr: expr ">" expr
-#line 409 "sqlite3_parser.yy"
+#line 417 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " > " + yystack_[0].value.as < std::string > (); }
 #line 2037 "sqlite3_parser.cpp"
     break;
 
   case 98: // binary_expr: expr ">=" expr
-#line 410 "sqlite3_parser.yy"
+#line 418 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >= " + yystack_[0].value.as < std::string > (); }
 #line 2043 "sqlite3_parser.cpp"
     break;
 
   case 99: // binary_expr: expr "=" expr
-#line 411 "sqlite3_parser.yy"
+#line 419 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " = " + yystack_[0].value.as < std::string > (); }
 #line 2049 "sqlite3_parser.cpp"
     break;
 
   case 100: // binary_expr: expr "==" expr
-#line 412 "sqlite3_parser.yy"
+#line 420 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " == " + yystack_[0].value.as < std::string > (); }
 #line 2055 "sqlite3_parser.cpp"
     break;
 
   case 101: // binary_expr: expr "!=" expr
-#line 413 "sqlite3_parser.yy"
+#line 421 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " != " + yystack_[0].value.as < std::string > (); }
 #line 2061 "sqlite3_parser.cpp"
     break;
 
   case 102: // binary_expr: expr "<>" expr
-#line 414 "sqlite3_parser.yy"
+#line 422 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <> " + yystack_[0].value.as < std::string > (); }
 #line 2067 "sqlite3_parser.cpp"
     break;
 
   case 103: // binary_expr: expr "IS" expr
-#line 415 "sqlite3_parser.yy"
+#line 423 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IS " + yystack_[0].value.as < std::string > (); }
 #line 2073 "sqlite3_parser.cpp"
     break;
 
   case 104: // binary_expr: expr "IS" "DISTINCT" "FROM" expr
-#line 416 "sqlite3_parser.yy"
+#line 424 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IS DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
 #line 2079 "sqlite3_parser.cpp"
     break;
 
   case 105: // binary_expr: expr "IS" "NOT" "DISTINCT" "FROM" expr
-#line 417 "sqlite3_parser.yy"
+#line 425 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IS NOT DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
 #line 2085 "sqlite3_parser.cpp"
     break;
 
   case 106: // binary_expr: expr "AND" expr
-#line 418 "sqlite3_parser.yy"
+#line 426 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
 #line 2091 "sqlite3_parser.cpp"
     break;
 
   case 107: // binary_expr: expr "OR" expr
-#line 419 "sqlite3_parser.yy"
+#line 427 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " OR " + yystack_[0].value.as < std::string > (); }
 #line 2097 "sqlite3_parser.cpp"
     break;
 
   case 108: // like_expr: expr "LIKE" expr
-#line 423 "sqlite3_parser.yy"
+#line 431 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " LIKE " + yystack_[0].value.as < std::string > (); }
 #line 2103 "sqlite3_parser.cpp"
     break;
 
   case 109: // like_expr: expr "GLOB" expr
-#line 424 "sqlite3_parser.yy"
+#line 432 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " GLOB " + yystack_[0].value.as < std::string > (); }
 #line 2109 "sqlite3_parser.cpp"
     break;
 
   case 110: // like_expr: expr "MATCH" expr
-#line 425 "sqlite3_parser.yy"
+#line 433 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " MATCH " + yystack_[0].value.as < std::string > (); }
 #line 2115 "sqlite3_parser.cpp"
     break;
 
   case 111: // like_expr: expr "REGEXP" expr
-#line 426 "sqlite3_parser.yy"
+#line 434 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " REGEXP " + yystack_[0].value.as < std::string > (); }
 #line 2121 "sqlite3_parser.cpp"
     break;
 
   case 112: // like_expr: expr "NOT" "LIKE" expr
-#line 427 "sqlite3_parser.yy"
+#line 435 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT LIKE " + yystack_[0].value.as < std::string > (); }
 #line 2127 "sqlite3_parser.cpp"
     break;
 
   case 113: // like_expr: expr "NOT" "GLOB" expr
-#line 428 "sqlite3_parser.yy"
+#line 436 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT GLOB " + yystack_[0].value.as < std::string > (); }
 #line 2133 "sqlite3_parser.cpp"
     break;
 
   case 114: // like_expr: expr "NOT" "MATCH" expr
-#line 429 "sqlite3_parser.yy"
+#line 437 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT MATCH " + yystack_[0].value.as < std::string > (); }
 #line 2139 "sqlite3_parser.cpp"
     break;
 
   case 115: // like_expr: expr "NOT" "REGEXP" expr
-#line 430 "sqlite3_parser.yy"
+#line 438 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT REGEXP " + yystack_[0].value.as < std::string > (); }
 #line 2145 "sqlite3_parser.cpp"
     break;
 
   case 116: // like_expr: expr "LIKE" expr "ESCAPE" expr
-#line 431 "sqlite3_parser.yy"
+#line 439 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2151 "sqlite3_parser.cpp"
     break;
 
   case 117: // like_expr: expr "GLOB" expr "ESCAPE" expr
-#line 432 "sqlite3_parser.yy"
+#line 440 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2157 "sqlite3_parser.cpp"
     break;
 
   case 118: // like_expr: expr "MATCH" expr "ESCAPE" expr
-#line 433 "sqlite3_parser.yy"
+#line 441 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2163 "sqlite3_parser.cpp"
     break;
 
   case 119: // like_expr: expr "REGEXP" expr "ESCAPE" expr
-#line 434 "sqlite3_parser.yy"
+#line 442 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2169 "sqlite3_parser.cpp"
     break;
 
   case 120: // like_expr: expr "NOT" "LIKE" expr "ESCAPE" expr
-#line 435 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT LIKE " + yystack_[3].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 443 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2175 "sqlite3_parser.cpp"
     break;
 
   case 121: // like_expr: expr "NOT" "GLOB" expr "ESCAPE" expr
-#line 436 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT GLOB " + yystack_[3].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 444 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2181 "sqlite3_parser.cpp"
     break;
 
   case 122: // like_expr: expr "NOT" "MATCH" expr "ESCAPE" expr
-#line 437 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT MATCH " + yystack_[3].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 445 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2187 "sqlite3_parser.cpp"
     break;
 
   case 123: // like_expr: expr "NOT" "REGEXP" expr "ESCAPE" expr
-#line 438 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT REGEXP " + yystack_[3].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 446 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
 #line 2193 "sqlite3_parser.cpp"
     break;
 
   case 124: // exprlist_expr: expr
-#line 442 "sqlite3_parser.yy"
+#line 450 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2199 "sqlite3_parser.cpp"
     break;
 
   case 125: // exprlist_expr: exprlist_expr "," expr
-#line 443 "sqlite3_parser.yy"
+#line 451 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + ", " + yystack_[0].value.as < std::string > (); }
 #line 2205 "sqlite3_parser.cpp"
     break;
 
   case 126: // function_expr: id "(" exprlist_expr ")"
-#line 447 "sqlite3_parser.yy"
+#line 455 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2211 "sqlite3_parser.cpp"
     break;
 
   case 127: // function_expr: id "(" "DISTINCT" exprlist_expr ")"
-#line 448 "sqlite3_parser.yy"
+#line 456 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + "(DISTINCT " + yystack_[1].value.as < std::string > () + ")"; }
 #line 2217 "sqlite3_parser.cpp"
     break;
 
   case 128: // function_expr: id "(" ")"
-#line 449 "sqlite3_parser.yy"
+#line 457 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + "()"; }
 #line 2223 "sqlite3_parser.cpp"
     break;
 
   case 129: // function_expr: id "(" "*" ")"
-#line 450 "sqlite3_parser.yy"
+#line 458 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(*)"; }
 #line 2229 "sqlite3_parser.cpp"
     break;
 
   case 130: // isnull_expr: expr "ISNULL"
-#line 454 "sqlite3_parser.yy"
+#line 462 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " ISNULL"; }
 #line 2235 "sqlite3_parser.cpp"
     break;
 
   case 131: // isnull_expr: expr "NOTNULL"
-#line 455 "sqlite3_parser.yy"
+#line 463 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " NOTNULL"; }
 #line 2241 "sqlite3_parser.cpp"
     break;
 
   case 132: // isnull_expr: expr "NOT" "NULL"
-#line 456 "sqlite3_parser.yy"
+#line 464 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " NOT NULL"; }
 #line 2247 "sqlite3_parser.cpp"
     break;
 
   case 133: // between_expr: expr "BETWEEN" expr "AND BETWEEN" expr
-#line 460 "sqlite3_parser.yy"
+#line 468 "sqlite3_parser.yy"
                                                                 { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
 #line 2253 "sqlite3_parser.cpp"
     break;
 
   case 134: // between_expr: expr "NOT" "BETWEEN" expr "AND BETWEEN" expr
-#line 461 "sqlite3_parser.yy"
+#line 469 "sqlite3_parser.yy"
                                                                 { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
 #line 2259 "sqlite3_parser.cpp"
     break;
 
   case 135: // in_expr: expr "IN" "(" ")"
-#line 465 "sqlite3_parser.yy"
+#line 473 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " IN ()"; }
 #line 2265 "sqlite3_parser.cpp"
     break;
 
   case 136: // in_expr: expr "IN" "(" select_stmt ")"
-#line 466 "sqlite3_parser.yy"
+#line 474 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2271 "sqlite3_parser.cpp"
     break;
 
   case 137: // in_expr: expr "IN" "(" exprlist_expr ")"
-#line 467 "sqlite3_parser.yy"
+#line 475 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2277 "sqlite3_parser.cpp"
     break;
 
   case 138: // in_expr: expr "IN" id "." tableid
-#line 468 "sqlite3_parser.yy"
+#line 476 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2283 "sqlite3_parser.cpp"
     break;
 
   case 139: // in_expr: expr "IN" tableid
-#line 469 "sqlite3_parser.yy"
+#line 477 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2289 "sqlite3_parser.cpp"
     break;
 
   case 140: // in_expr: expr "IN" id "." id "(" ")"
-#line 470 "sqlite3_parser.yy"
+#line 478 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
 #line 2295 "sqlite3_parser.cpp"
     break;
 
   case 141: // in_expr: expr "IN" id "." id "(" exprlist_expr ")"
-#line 471 "sqlite3_parser.yy"
+#line 479 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2301 "sqlite3_parser.cpp"
     break;
 
   case 142: // in_expr: expr "IN" id "(" exprlist_expr ")"
-#line 472 "sqlite3_parser.yy"
+#line 480 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2307 "sqlite3_parser.cpp"
     break;
 
   case 143: // in_expr: expr "NOT" "IN" "(" ")"
-#line 473 "sqlite3_parser.yy"
+#line 481 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " NOT IN ()"; }
 #line 2313 "sqlite3_parser.cpp"
     break;
 
   case 144: // in_expr: expr "NOT" "IN" "(" select_stmt ")"
-#line 474 "sqlite3_parser.yy"
+#line 482 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2319 "sqlite3_parser.cpp"
     break;
 
   case 145: // in_expr: expr "NOT" "IN" "(" exprlist_expr ")"
-#line 475 "sqlite3_parser.yy"
+#line 483 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2325 "sqlite3_parser.cpp"
     break;
 
   case 146: // in_expr: expr "NOT" "IN" id "." tableid
-#line 476 "sqlite3_parser.yy"
+#line 484 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2331 "sqlite3_parser.cpp"
     break;
 
   case 147: // in_expr: expr "NOT" "IN" tableid
-#line 477 "sqlite3_parser.yy"
+#line 485 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2337 "sqlite3_parser.cpp"
     break;
 
   case 148: // in_expr: expr "NOT" "IN" id "." id "(" ")"
-#line 478 "sqlite3_parser.yy"
+#line 486 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
 #line 2343 "sqlite3_parser.cpp"
     break;
 
   case 149: // in_expr: expr "NOT" "IN" id "." id "(" exprlist_expr ")"
-#line 479 "sqlite3_parser.yy"
+#line 487 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[8].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2349 "sqlite3_parser.cpp"
     break;
 
   case 150: // in_expr: expr "NOT" "IN" id "(" exprlist_expr ")"
-#line 480 "sqlite3_parser.yy"
+#line 488 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " NOT IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2355 "sqlite3_parser.cpp"
     break;
 
   case 151: // whenthenlist_expr: "WHEN" expr "THEN" expr
-#line 484 "sqlite3_parser.yy"
+#line 492 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
 #line 2361 "sqlite3_parser.cpp"
     break;
 
   case 152: // whenthenlist_expr: whenthenlist_expr "WHEN" expr "THEN" expr
-#line 485 "sqlite3_parser.yy"
+#line 493 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " WHEN" + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
 #line 2367 "sqlite3_parser.cpp"
     break;
 
   case 153: // case_expr: "CASE" expr whenthenlist_expr "ELSE" expr "END"
-#line 489 "sqlite3_parser.yy"
+#line 497 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "CASE " + yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
 #line 2373 "sqlite3_parser.cpp"
     break;
 
   case 154: // case_expr: "CASE" expr whenthenlist_expr "END"
-#line 490 "sqlite3_parser.yy"
+#line 498 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "CASE " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " END"; }
 #line 2379 "sqlite3_parser.cpp"
     break;
 
   case 155: // case_expr: "CASE" whenthenlist_expr "ELSE" expr "END"
-#line 491 "sqlite3_parser.yy"
+#line 499 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "CASE " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
 #line 2385 "sqlite3_parser.cpp"
     break;
 
   case 156: // case_expr: "CASE" whenthenlist_expr "END"
-#line 492 "sqlite3_parser.yy"
+#line 500 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "CASE " + yystack_[1].value.as < std::string > () + " END"; }
 #line 2391 "sqlite3_parser.cpp"
     break;
 
   case 157: // raise_expr: "RAISE" "(" "IGNORE" ")"
-#line 496 "sqlite3_parser.yy"
+#line 504 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "RAISE(IGNORE)"; }
 #line 2397 "sqlite3_parser.cpp"
     break;
 
   case 158: // raise_expr: "RAISE" "(" "ROLLBACK" "," "string literal" ")"
-#line 497 "sqlite3_parser.yy"
+#line 505 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "RAISE(ROLLBACK, " + yystack_[1].value.as < std::string > () + ")"; }
 #line 2403 "sqlite3_parser.cpp"
     break;
 
   case 159: // raise_expr: "RAISE" "(" "ABORT" "," "string literal" ")"
-#line 498 "sqlite3_parser.yy"
+#line 506 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "RAISE(ABORT, " + yystack_[1].value.as < std::string > () + ")"; }
 #line 2409 "sqlite3_parser.cpp"
     break;
 
   case 160: // raise_expr: "RAISE" "(" "FAIL" "," "string literal" ")"
-#line 499 "sqlite3_parser.yy"
+#line 507 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "RAISE(FAIL, " + yystack_[1].value.as < std::string > () + ")"; }
 #line 2415 "sqlite3_parser.cpp"
     break;
 
   case 161: // expr: literalvalue
-#line 503 "sqlite3_parser.yy"
+#line 511 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2421 "sqlite3_parser.cpp"
     break;
 
   case 162: // expr: allowed_keywords_as_identifier
-#line 504 "sqlite3_parser.yy"
+#line 512 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2427 "sqlite3_parser.cpp"
     break;
 
   case 163: // expr: "bind parameter"
-#line 505 "sqlite3_parser.yy"
+#line 513 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2433 "sqlite3_parser.cpp"
     break;
 
   case 164: // expr: id "." id "." id
-#line 506 "sqlite3_parser.yy"
+#line 514 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2439 "sqlite3_parser.cpp"
     break;
 
   case 165: // expr: id "." id
-#line 507 "sqlite3_parser.yy"
+#line 515 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2445 "sqlite3_parser.cpp"
     break;
 
   case 166: // expr: id
-#line 508 "sqlite3_parser.yy"
+#line 516 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
 #line 2451 "sqlite3_parser.cpp"
     break;
 
   case 167: // expr: unary_expr
-#line 509 "sqlite3_parser.yy"
+#line 517 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2457 "sqlite3_parser.cpp"
     break;
 
   case 168: // expr: binary_expr
-#line 510 "sqlite3_parser.yy"
+#line 518 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2463 "sqlite3_parser.cpp"
     break;
 
   case 169: // expr: function_expr
-#line 511 "sqlite3_parser.yy"
+#line 519 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2469 "sqlite3_parser.cpp"
     break;
 
   case 170: // expr: "(" exprlist_expr ")"
-#line 512 "sqlite3_parser.yy"
+#line 520 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "(" + yystack_[1].value.as < std::string > () + ")"; }
 #line 2475 "sqlite3_parser.cpp"
     break;
 
   case 171: // expr: "CAST" "(" expr "AS" type_name ")"
-#line 513 "sqlite3_parser.yy"
+#line 521 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "CAST(" + yystack_[3].value.as < std::string > () + " AS " + yystack_[1].value.as < std::string > () + ")"; }
 #line 2481 "sqlite3_parser.cpp"
     break;
 
   case 172: // expr: expr "COLLATE" id
-#line 514 "sqlite3_parser.yy"
+#line 522 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " COLLATE " + yystack_[0].value.as < std::string > (); }
 #line 2487 "sqlite3_parser.cpp"
     break;
 
   case 173: // expr: like_expr
-#line 515 "sqlite3_parser.yy"
+#line 523 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2493 "sqlite3_parser.cpp"
     break;
 
   case 174: // expr: isnull_expr
-#line 516 "sqlite3_parser.yy"
+#line 524 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2499 "sqlite3_parser.cpp"
     break;
 
   case 175: // expr: between_expr
-#line 517 "sqlite3_parser.yy"
+#line 525 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2505 "sqlite3_parser.cpp"
     break;
 
   case 176: // expr: in_expr
-#line 518 "sqlite3_parser.yy"
+#line 526 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2511 "sqlite3_parser.cpp"
     break;
 
   case 177: // expr: case_expr
-#line 519 "sqlite3_parser.yy"
+#line 527 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2517 "sqlite3_parser.cpp"
     break;
 
   case 178: // expr: raise_expr
-#line 520 "sqlite3_parser.yy"
+#line 528 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2523 "sqlite3_parser.cpp"
     break;
 
   case 179: // select_stmt: "SELECT"
-#line 529 "sqlite3_parser.yy"
+#line 537 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "SELECT"; }
 #line 2529 "sqlite3_parser.cpp"
     break;
 
   case 180: // optional_if_not_exists: %empty
-#line 537 "sqlite3_parser.yy"
+#line 545 "sqlite3_parser.yy"
                                                 { yylhs.value.as < bool > () = false; }
 #line 2535 "sqlite3_parser.cpp"
     break;
 
   case 181: // optional_if_not_exists: "IF" "NOT" "EXISTS"
-#line 538 "sqlite3_parser.yy"
+#line 546 "sqlite3_parser.yy"
                                                 { yylhs.value.as < bool > () = true; }
 #line 2541 "sqlite3_parser.cpp"
     break;
 
   case 182: // optional_sort_order: %empty
-#line 542 "sqlite3_parser.yy"
+#line 550 "sqlite3_parser.yy"
                                                 { }
 #line 2547 "sqlite3_parser.cpp"
     break;
 
   case 183: // optional_sort_order: "ASC"
-#line 543 "sqlite3_parser.yy"
+#line 551 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "ASC"; }
 #line 2553 "sqlite3_parser.cpp"
     break;
 
   case 184: // optional_sort_order: "DESC"
-#line 544 "sqlite3_parser.yy"
+#line 552 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "DESC"; }
 #line 2559 "sqlite3_parser.cpp"
     break;
 
   case 185: // optional_unique: %empty
-#line 552 "sqlite3_parser.yy"
+#line 560 "sqlite3_parser.yy"
                                                 { yylhs.value.as < bool > () = false; }
 #line 2565 "sqlite3_parser.cpp"
     break;
 
   case 186: // optional_unique: "UNIQUE"
-#line 553 "sqlite3_parser.yy"
+#line 561 "sqlite3_parser.yy"
                                                 { yylhs.value.as < bool > () = true; }
 #line 2571 "sqlite3_parser.cpp"
     break;
 
   case 187: // optional_where: %empty
-#line 557 "sqlite3_parser.yy"
+#line 565 "sqlite3_parser.yy"
                                                 { }
 #line 2577 "sqlite3_parser.cpp"
     break;
 
   case 188: // optional_where: "WHERE" expr
-#line 558 "sqlite3_parser.yy"
+#line 566 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2583 "sqlite3_parser.cpp"
     break;
 
   case 189: // tableid_with_uninteresting_schema: id "." tableid
-#line 562 "sqlite3_parser.yy"
+#line 570 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2589 "sqlite3_parser.cpp"
     break;
 
   case 190: // tableid_with_uninteresting_schema: "TEMP" "." tableid
-#line 563 "sqlite3_parser.yy"
+#line 571 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2595 "sqlite3_parser.cpp"
     break;
 
   case 191: // tableid_with_uninteresting_schema: tableid
-#line 564 "sqlite3_parser.yy"
+#line 572 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2601 "sqlite3_parser.cpp"
     break;
 
   case 192: // indexed_column: expr optional_sort_order
-#line 568 "sqlite3_parser.yy"
+#line 576 "sqlite3_parser.yy"
                                                 {
 							// If the expression is only one column name and nothing else, treat it as a column name; otherwise as an expression.
 							char quote = getIdentifierQuoteChar();
@@ -2620,19 +2620,19 @@ namespace  sqlb { namespace parser  {
     break;
 
   case 193: // indexed_column_list: indexed_column
-#line 585 "sqlite3_parser.yy"
+#line 593 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::IndexedColumnVector > () = sqlb::IndexedColumnVector(1, yystack_[0].value.as < sqlb::IndexedColumn > ()); }
 #line 2626 "sqlite3_parser.cpp"
     break;
 
   case 194: // indexed_column_list: indexed_column_list "," indexed_column
-#line 586 "sqlite3_parser.yy"
+#line 594 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::IndexedColumnVector > () = yystack_[2].value.as < sqlb::IndexedColumnVector > (); yylhs.value.as < sqlb::IndexedColumnVector > ().push_back(yystack_[0].value.as < sqlb::IndexedColumn > ()); }
 #line 2632 "sqlite3_parser.cpp"
     break;
 
   case 195: // createindex_stmt: "CREATE" optional_unique "INDEX" optional_if_not_exists tableid_with_uninteresting_schema "ON" tableid "(" indexed_column_list ")" optional_where
-#line 590 "sqlite3_parser.yy"
+#line 598 "sqlite3_parser.yy"
                                                                                                                                                                 {
 													yylhs.value.as < sqlb::IndexPtr > () = std::make_shared<sqlb::Index>(yystack_[6].value.as < std::string > ());
 													yylhs.value.as < sqlb::IndexPtr > ()->setTable(yystack_[4].value.as < std::string > ());
@@ -2645,25 +2645,25 @@ namespace  sqlb { namespace parser  {
     break;
 
   case 196: // optional_exprlist_with_paren: %empty
-#line 605 "sqlite3_parser.yy"
+#line 613 "sqlite3_parser.yy"
                                                 { }
 #line 2651 "sqlite3_parser.cpp"
     break;
 
   case 197: // optional_exprlist_with_paren: "(" ")"
-#line 606 "sqlite3_parser.yy"
+#line 614 "sqlite3_parser.yy"
                                                 { }
 #line 2657 "sqlite3_parser.cpp"
     break;
 
   case 198: // optional_exprlist_with_paren: "(" exprlist_expr ")"
-#line 607 "sqlite3_parser.yy"
+#line 615 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > (); }
 #line 2663 "sqlite3_parser.cpp"
     break;
 
   case 199: // createvirtualtable_stmt: "CREATE" "VIRTUAL" "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "USING" id optional_exprlist_with_paren
-#line 611 "sqlite3_parser.yy"
+#line 619 "sqlite3_parser.yy"
                                                                                                                                 {
 													yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[3].value.as < std::string > ());
 													yylhs.value.as < sqlb::TablePtr > ()->setVirtualUsing(yystack_[1].value.as < std::string > ());
@@ -2673,168 +2673,168 @@ namespace  sqlb { namespace parser  {
     break;
 
   case 200: // optional_temporary: %empty
-#line 623 "sqlite3_parser.yy"
+#line 631 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = false; }
 #line 2679 "sqlite3_parser.cpp"
     break;
 
   case 201: // optional_temporary: "TEMP"
-#line 624 "sqlite3_parser.yy"
+#line 632 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = true; }
 #line 2685 "sqlite3_parser.cpp"
     break;
 
   case 202: // optional_temporary: "TEMPORARY"
-#line 625 "sqlite3_parser.yy"
+#line 633 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = true; }
 #line 2691 "sqlite3_parser.cpp"
     break;
 
   case 203: // tableoption: "WITHOUT" "ROWID"
-#line 629 "sqlite3_parser.yy"
+#line 637 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::WithoutRowid, true); }
 #line 2697 "sqlite3_parser.cpp"
     break;
 
   case 204: // tableoption: "STRICT"
-#line 630 "sqlite3_parser.yy"
+#line 638 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::Strict, true); }
 #line 2703 "sqlite3_parser.cpp"
     break;
 
   case 205: // tableoptions_list: tableoption
-#line 634 "sqlite3_parser.yy"
+#line 642 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
 #line 2709 "sqlite3_parser.cpp"
     break;
 
   case 206: // tableoptions_list: tableoptions_list "," tableoption
-#line 635 "sqlite3_parser.yy"
+#line 643 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[2].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
 #line 2715 "sqlite3_parser.cpp"
     break;
 
   case 207: // tableoptions_list: tableoptions_list tableoption
-#line 636 "sqlite3_parser.yy"
+#line 644 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[1].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
 #line 2721 "sqlite3_parser.cpp"
     break;
 
   case 208: // optional_tableoptions_list: %empty
-#line 640 "sqlite3_parser.yy"
+#line 648 "sqlite3_parser.yy"
                                                         { }
 #line 2727 "sqlite3_parser.cpp"
     break;
 
   case 209: // optional_tableoptions_list: tableoptions_list
-#line 641 "sqlite3_parser.yy"
+#line 649 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
 #line 2733 "sqlite3_parser.cpp"
     break;
 
   case 210: // optional_conflictclause: %empty
-#line 645 "sqlite3_parser.yy"
+#line 653 "sqlite3_parser.yy"
                                                         { }
 #line 2739 "sqlite3_parser.cpp"
     break;
 
   case 211: // optional_conflictclause: "ON" "CONFLICT" "ROLLBACK"
-#line 646 "sqlite3_parser.yy"
+#line 654 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2745 "sqlite3_parser.cpp"
     break;
 
   case 212: // optional_conflictclause: "ON" "CONFLICT" "ABORT"
-#line 647 "sqlite3_parser.yy"
+#line 655 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2751 "sqlite3_parser.cpp"
     break;
 
   case 213: // optional_conflictclause: "ON" "CONFLICT" "FAIL"
-#line 648 "sqlite3_parser.yy"
+#line 656 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2757 "sqlite3_parser.cpp"
     break;
 
   case 214: // optional_conflictclause: "ON" "CONFLICT" "IGNORE"
-#line 649 "sqlite3_parser.yy"
+#line 657 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2763 "sqlite3_parser.cpp"
     break;
 
   case 215: // optional_conflictclause: "ON" "CONFLICT" "REPLACE"
-#line 650 "sqlite3_parser.yy"
+#line 658 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2769 "sqlite3_parser.cpp"
     break;
 
   case 216: // optional_typename: %empty
-#line 654 "sqlite3_parser.yy"
+#line 662 "sqlite3_parser.yy"
                                                 { }
 #line 2775 "sqlite3_parser.cpp"
     break;
 
   case 217: // optional_typename: type_name
-#line 655 "sqlite3_parser.yy"
+#line 663 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
 #line 2781 "sqlite3_parser.cpp"
     break;
 
   case 218: // optional_storage_identifier: %empty
-#line 659 "sqlite3_parser.yy"
+#line 667 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "VIRTUAL"; }
 #line 2787 "sqlite3_parser.cpp"
     break;
 
   case 219: // optional_storage_identifier: "STORED"
-#line 660 "sqlite3_parser.yy"
+#line 668 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "STORED"; }
 #line 2793 "sqlite3_parser.cpp"
     break;
 
   case 220: // optional_storage_identifier: "VIRTUAL"
-#line 661 "sqlite3_parser.yy"
+#line 669 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = "VIRTUAL"; }
 #line 2799 "sqlite3_parser.cpp"
     break;
 
   case 221: // optional_always_generated: %empty
-#line 665 "sqlite3_parser.yy"
+#line 673 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = false; }
 #line 2805 "sqlite3_parser.cpp"
     break;
 
   case 222: // optional_always_generated: "GENERATED" "ALWAYS"
-#line 666 "sqlite3_parser.yy"
+#line 674 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = true; }
 #line 2811 "sqlite3_parser.cpp"
     break;
 
   case 223: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause
-#line 670 "sqlite3_parser.yy"
+#line 678 "sqlite3_parser.yy"
                                                                                         {
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName(yystack_[4].value.as < std::string > ());
 												pk->setConflictAction(yystack_[0].value.as < std::string > ());
-												yylhs.value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().first = pk;
+												yylhs.value.as < ColumnConstraint > ().pk = pk;
 											}
 #line 2822 "sqlite3_parser.cpp"
     break;
 
   case 224: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause "AUTOINCREMENT"
-#line 676 "sqlite3_parser.yy"
+#line 684 "sqlite3_parser.yy"
                                                                                                         {
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName(yystack_[5].value.as < std::string > ());
 												pk->setConflictAction(yystack_[1].value.as < std::string > ());
 												pk->setAutoIncrement(true);
-												yylhs.value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().first = pk;
+												yylhs.value.as < ColumnConstraint > ().pk = pk;
 											}
 #line 2834 "sqlite3_parser.cpp"
     break;
 
   case 225: // columnconstraint: optional_constraintname "NOT" "NULL" optional_conflictclause
-#line 683 "sqlite3_parser.yy"
+#line 691 "sqlite3_parser.yy"
                                                                                         {
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setName(yystack_[3].value.as < std::string > ());
@@ -2845,14 +2845,14 @@ namespace  sqlb { namespace parser  {
     break;
 
   case 226: // columnconstraint: optional_constraintname "NULL" optional_conflictclause
-#line 689 "sqlite3_parser.yy"
+#line 697 "sqlite3_parser.yy"
                                                                                         {	// A conflict clause is allowed here but has no effect
 											}
 #line 2852 "sqlite3_parser.cpp"
     break;
 
   case 227: // columnconstraint: optional_constraintname "UNIQUE" optional_conflictclause
-#line 691 "sqlite3_parser.yy"
+#line 699 "sqlite3_parser.yy"
                                                                                         {
 												auto u = std::make_shared<sqlb::UniqueConstraint>();
 												u->setName(yystack_[2].value.as < std::string > ());
@@ -2863,146 +2863,149 @@ namespace  sqlb { namespace parser  {
     break;
 
   case 228: // columnconstraint: optional_constraintname "CHECK" "(" expr ")"
-#line 697 "sqlite3_parser.yy"
+#line 705 "sqlite3_parser.yy"
                                                                                         {
 												auto c = std::make_shared<sqlb::CheckConstraint>(yystack_[1].value.as < std::string > ());
 												c->setName(yystack_[4].value.as < std::string > ());
-												drv.last_table_column->setCheck(c);
+												if(drv.last_table_column->checkConstraint())
+													yylhs.value.as < ColumnConstraint > ().check = c;
+												else
+													drv.last_table_column->setCheck(c);
 											}
-#line 2873 "sqlite3_parser.cpp"
+#line 2876 "sqlite3_parser.cpp"
     break;
 
   case 229: // columnconstraint: optional_constraintname "DEFAULT" signednumber
-#line 702 "sqlite3_parser.yy"
+#line 713 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2883 "sqlite3_parser.cpp"
+#line 2886 "sqlite3_parser.cpp"
     break;
 
   case 230: // columnconstraint: optional_constraintname "DEFAULT" literalvalue
-#line 707 "sqlite3_parser.yy"
+#line 718 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2893 "sqlite3_parser.cpp"
+#line 2896 "sqlite3_parser.cpp"
     break;
 
   case 231: // columnconstraint: optional_constraintname "DEFAULT" "identifier"
-#line 712 "sqlite3_parser.yy"
+#line 723 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2903 "sqlite3_parser.cpp"
+#line 2906 "sqlite3_parser.cpp"
     break;
 
   case 232: // columnconstraint: optional_constraintname "DEFAULT" "quoted literal"
-#line 717 "sqlite3_parser.yy"
+#line 728 "sqlite3_parser.yy"
                                                                                         {	// A double-quoted default value is a string literal: keep it quoted so
 												// the value survives being written out again, e.g. when exporting to SQL.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(sqlb::escapeString(yystack_[0].value.as < std::string > ()));
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2914 "sqlite3_parser.cpp"
+#line 2917 "sqlite3_parser.cpp"
     break;
 
   case 233: // columnconstraint: optional_constraintname "DEFAULT" allowed_keywords_as_identifier
-#line 723 "sqlite3_parser.yy"
+#line 734 "sqlite3_parser.yy"
                                                                                         {	// We must allow the same keywords as unquoted default values as in the columnid context.
 												// But we do not use columnid here in order to avoid reduce/reduce conflicts.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2925 "sqlite3_parser.cpp"
+#line 2928 "sqlite3_parser.cpp"
     break;
 
   case 234: // columnconstraint: optional_constraintname "DEFAULT" "IF"
-#line 729 "sqlite3_parser.yy"
+#line 740 "sqlite3_parser.yy"
                                                                                         {	// Same as above.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2935 "sqlite3_parser.cpp"
+#line 2938 "sqlite3_parser.cpp"
     break;
 
   case 235: // columnconstraint: optional_constraintname "DEFAULT" "(" expr ")"
-#line 734 "sqlite3_parser.yy"
+#line 745 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>("(" + yystack_[1].value.as < std::string > () + ")");
 												d->setName(yystack_[4].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2945 "sqlite3_parser.cpp"
+#line 2948 "sqlite3_parser.cpp"
     break;
 
   case 236: // columnconstraint: optional_constraintname "COLLATE" id
-#line 739 "sqlite3_parser.yy"
+#line 750 "sqlite3_parser.yy"
                                                                                         {
 												auto c = std::make_shared<sqlb::CollateConstraint>(yystack_[0].value.as < std::string > ());
 												c->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setCollation(c);
 											}
-#line 2955 "sqlite3_parser.cpp"
+#line 2958 "sqlite3_parser.cpp"
     break;
 
   case 237: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
-#line 744 "sqlite3_parser.yy"
+#line 755 "sqlite3_parser.yy"
                                                                                                                 {	// TODO Solve shift/reduce conflict. It is not super important though as shifting seems to be right here.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
 												fk->setName(yystack_[4].value.as < std::string > ());
 												fk->setTable(yystack_[2].value.as < std::string > ());
 												fk->setColumns(yystack_[1].value.as < sqlb::StringVector > ());
 												fk->setConstraint(yystack_[0].value.as < std::string > ());
-												yylhs.value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().second = fk;
+												yylhs.value.as < ColumnConstraint > ().fk = fk;
 											}
-#line 2968 "sqlite3_parser.cpp"
+#line 2971 "sqlite3_parser.cpp"
     break;
 
   case 238: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list "NOT" "NULL" optional_conflictclause
-#line 752 "sqlite3_parser.yy"
+#line 763 "sqlite3_parser.yy"
                                                                                                                         {	// The NOT after a foreign key clause is always shifted because it might start a NOT DEFERRABLE.
 												// So a NOT NULL which follows a foreign key clause needs to be parsed here.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
 												fk->setName(yystack_[6].value.as < std::string > ());
 												fk->setTable(yystack_[4].value.as < std::string > ());
 												fk->setColumns(yystack_[3].value.as < sqlb::StringVector > ());
-												yylhs.value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().second = fk;
+												yylhs.value.as < ColumnConstraint > ().fk = fk;
 
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setNotNull(nn);
 											}
-#line 2985 "sqlite3_parser.cpp"
+#line 2988 "sqlite3_parser.cpp"
     break;
 
   case 239: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list fk_clause_part_list "NOT" "NULL" optional_conflictclause
-#line 764 "sqlite3_parser.yy"
+#line 775 "sqlite3_parser.yy"
                                                                                                                                                 {	// Same as above.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
 												fk->setName(yystack_[7].value.as < std::string > ());
 												fk->setTable(yystack_[5].value.as < std::string > ());
 												fk->setColumns(yystack_[4].value.as < sqlb::StringVector > ());
 												fk->setConstraint(yystack_[3].value.as < std::string > ());
-												yylhs.value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().second = fk;
+												yylhs.value.as < ColumnConstraint > ().fk = fk;
 
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setNotNull(nn);
 											}
-#line 3002 "sqlite3_parser.cpp"
+#line 3005 "sqlite3_parser.cpp"
     break;
 
   case 240: // columnconstraint: optional_constraintname optional_always_generated "AS" "(" expr ")" optional_storage_identifier
-#line 776 "sqlite3_parser.yy"
+#line 787 "sqlite3_parser.yy"
                                                                                                         {		// TODO Solve shift/reduce conflict.
 												auto g = std::make_shared<sqlb::GeneratedColumnConstraint>(yystack_[2].value.as < std::string > (), yystack_[0].value.as < std::string > ());
 												g->setName(yystack_[6].value.as < std::string > ());
@@ -3021,295 +3024,299 @@ namespace  sqlb { namespace parser  {
 													drv.last_table_column->setType(type);
 												}
 											}
-#line 3025 "sqlite3_parser.cpp"
+#line 3028 "sqlite3_parser.cpp"
     break;
 
   case 241: // columnconstraint_list: %empty
-#line 797 "sqlite3_parser.yy"
+#line 808 "sqlite3_parser.yy"
                                                         { }
-#line 3031 "sqlite3_parser.cpp"
+#line 3034 "sqlite3_parser.cpp"
     break;
 
   case 242: // columnconstraint_list: columnconstraint_list columnconstraint
-#line 798 "sqlite3_parser.yy"
+#line 809 "sqlite3_parser.yy"
                                                         {
 								yylhs.value.as < TableConstraints > () = yystack_[1].value.as < TableConstraints > ();
 
 								// Primary key and foreign key constraints are converted to table constraints
 								// because we cannot store them as column constraints at the moment.
-								if(yystack_[0].value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().first)
-									yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(sqlb::IndexedColumnVector{sqlb::IndexedColumn(drv.last_table_column->name(), false)}, yystack_[0].value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().first));
-								if(yystack_[0].value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().second)
-									yylhs.value.as < TableConstraints > ().fk.insert(std::make_pair(sqlb::StringVector{drv.last_table_column->name()}, yystack_[0].value.as < std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ().second));
+								if(yystack_[0].value.as < ColumnConstraint > ().pk)
+									yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(sqlb::IndexedColumnVector{sqlb::IndexedColumn(drv.last_table_column->name(), false)}, yystack_[0].value.as < ColumnConstraint > ().pk));
+								if(yystack_[0].value.as < ColumnConstraint > ().fk)
+									yylhs.value.as < TableConstraints > ().fk.insert(std::make_pair(sqlb::StringVector{drv.last_table_column->name()}, yystack_[0].value.as < ColumnConstraint > ().fk));
+
+								// We can only store one check constraint per column. Any further ones are converted to table constraints, too.
+								if(yystack_[0].value.as < ColumnConstraint > ().check)
+									yylhs.value.as < TableConstraints > ().check.push_back(yystack_[0].value.as < ColumnConstraint > ().check);
 							}
-#line 3046 "sqlite3_parser.cpp"
+#line 3053 "sqlite3_parser.cpp"
     break;
 
   case 243: // columndef: columnid optional_typename
-#line 811 "sqlite3_parser.yy"
+#line 826 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::shared_ptr<sqlb::Field> > () = std::make_shared<sqlb::Field>(yystack_[1].value.as < std::string > (), yystack_[0].value.as < std::string > ()); drv.last_table_column = yylhs.value.as < std::shared_ptr<sqlb::Field> > (); }
-#line 3052 "sqlite3_parser.cpp"
+#line 3059 "sqlite3_parser.cpp"
     break;
 
   case 244: // columndef_list: columndef columnconstraint_list
-#line 815 "sqlite3_parser.yy"
+#line 830 "sqlite3_parser.yy"
                                                                 { yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second = yystack_[0].value.as < TableConstraints > (); }
-#line 3058 "sqlite3_parser.cpp"
+#line 3065 "sqlite3_parser.cpp"
     break;
 
   case 245: // columndef_list: columndef_list "," columndef columnconstraint_list
-#line 816 "sqlite3_parser.yy"
-                                                                { yylhs.value.as < ColumnList > () = yystack_[3].value.as < ColumnList > (); yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second.index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < ColumnList > ().second.fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); }
-#line 3064 "sqlite3_parser.cpp"
+#line 831 "sqlite3_parser.yy"
+                                                                { yylhs.value.as < ColumnList > () = yystack_[3].value.as < ColumnList > (); yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second.index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < ColumnList > ().second.fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < ColumnList > ().second.check)); }
+#line 3071 "sqlite3_parser.cpp"
     break;
 
   case 246: // optional_constraintname: %empty
-#line 820 "sqlite3_parser.yy"
+#line 835 "sqlite3_parser.yy"
                                                         { }
-#line 3070 "sqlite3_parser.cpp"
+#line 3077 "sqlite3_parser.cpp"
     break;
 
   case 247: // optional_constraintname: "CONSTRAINT" id
-#line 821 "sqlite3_parser.yy"
+#line 836 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3076 "sqlite3_parser.cpp"
+#line 3083 "sqlite3_parser.cpp"
     break;
 
   case 248: // optional_constraintname: "CONSTRAINT" "string literal"
-#line 822 "sqlite3_parser.yy"
+#line 837 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3082 "sqlite3_parser.cpp"
+#line 3089 "sqlite3_parser.cpp"
     break;
 
   case 249: // columnid_list: columnid
-#line 826 "sqlite3_parser.yy"
+#line 841 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::StringVector > () = sqlb::StringVector(1, yystack_[0].value.as < std::string > ()); }
-#line 3088 "sqlite3_parser.cpp"
+#line 3095 "sqlite3_parser.cpp"
     break;
 
   case 250: // columnid_list: columnid_list "," columnid
-#line 827 "sqlite3_parser.yy"
+#line 842 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::StringVector > () = yystack_[2].value.as < sqlb::StringVector > (); yylhs.value.as < sqlb::StringVector > ().push_back(yystack_[0].value.as < std::string > ()); }
-#line 3094 "sqlite3_parser.cpp"
+#line 3101 "sqlite3_parser.cpp"
     break;
 
   case 251: // optional_columnid_with_paren_list: %empty
-#line 831 "sqlite3_parser.yy"
+#line 846 "sqlite3_parser.yy"
                                                         { }
-#line 3100 "sqlite3_parser.cpp"
+#line 3107 "sqlite3_parser.cpp"
     break;
 
   case 252: // optional_columnid_with_paren_list: "(" columnid_list ")"
-#line 832 "sqlite3_parser.yy"
+#line 847 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::StringVector > () = yystack_[1].value.as < sqlb::StringVector > (); }
-#line 3106 "sqlite3_parser.cpp"
+#line 3113 "sqlite3_parser.cpp"
     break;
 
   case 253: // fk_clause_part: "ON" "DELETE" "SET" "NULL"
-#line 836 "sqlite3_parser.yy"
+#line 851 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3112 "sqlite3_parser.cpp"
+#line 3119 "sqlite3_parser.cpp"
     break;
 
   case 254: // fk_clause_part: "ON" "DELETE" "SET" "DEFAULT"
-#line 837 "sqlite3_parser.yy"
+#line 852 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3118 "sqlite3_parser.cpp"
+#line 3125 "sqlite3_parser.cpp"
     break;
 
   case 255: // fk_clause_part: "ON" "DELETE" "CASCADE"
-#line 838 "sqlite3_parser.yy"
+#line 853 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3124 "sqlite3_parser.cpp"
+#line 3131 "sqlite3_parser.cpp"
     break;
 
   case 256: // fk_clause_part: "ON" "DELETE" "RESTRICT"
-#line 839 "sqlite3_parser.yy"
+#line 854 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3130 "sqlite3_parser.cpp"
+#line 3137 "sqlite3_parser.cpp"
     break;
 
   case 257: // fk_clause_part: "ON" "DELETE" "NO" "ACTION"
-#line 840 "sqlite3_parser.yy"
+#line 855 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3136 "sqlite3_parser.cpp"
+#line 3143 "sqlite3_parser.cpp"
     break;
 
   case 258: // fk_clause_part: "ON" "UPDATE" "SET" "NULL"
-#line 841 "sqlite3_parser.yy"
+#line 856 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3142 "sqlite3_parser.cpp"
+#line 3149 "sqlite3_parser.cpp"
     break;
 
   case 259: // fk_clause_part: "ON" "UPDATE" "SET" "DEFAULT"
-#line 842 "sqlite3_parser.yy"
+#line 857 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3148 "sqlite3_parser.cpp"
+#line 3155 "sqlite3_parser.cpp"
     break;
 
   case 260: // fk_clause_part: "ON" "UPDATE" "CASCADE"
-#line 843 "sqlite3_parser.yy"
+#line 858 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3154 "sqlite3_parser.cpp"
+#line 3161 "sqlite3_parser.cpp"
     break;
 
   case 261: // fk_clause_part: "ON" "UPDATE" "RESTRICT"
-#line 844 "sqlite3_parser.yy"
+#line 859 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3160 "sqlite3_parser.cpp"
+#line 3167 "sqlite3_parser.cpp"
     break;
 
   case 262: // fk_clause_part: "ON" "UPDATE" "NO" "ACTION"
-#line 845 "sqlite3_parser.yy"
+#line 860 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3166 "sqlite3_parser.cpp"
+#line 3173 "sqlite3_parser.cpp"
     break;
 
   case 263: // fk_clause_part: "ON" "INSERT" "SET" "NULL"
-#line 846 "sqlite3_parser.yy"
+#line 861 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3172 "sqlite3_parser.cpp"
+#line 3179 "sqlite3_parser.cpp"
     break;
 
   case 264: // fk_clause_part: "ON" "INSERT" "SET" "DEFAULT"
-#line 847 "sqlite3_parser.yy"
+#line 862 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3178 "sqlite3_parser.cpp"
+#line 3185 "sqlite3_parser.cpp"
     break;
 
   case 265: // fk_clause_part: "ON" "INSERT" "CASCADE"
-#line 848 "sqlite3_parser.yy"
+#line 863 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3184 "sqlite3_parser.cpp"
+#line 3191 "sqlite3_parser.cpp"
     break;
 
   case 266: // fk_clause_part: "ON" "INSERT" "RESTRICT"
-#line 849 "sqlite3_parser.yy"
+#line 864 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3190 "sqlite3_parser.cpp"
+#line 3197 "sqlite3_parser.cpp"
     break;
 
   case 267: // fk_clause_part: "ON" "INSERT" "NO" "ACTION"
-#line 850 "sqlite3_parser.yy"
+#line 865 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3196 "sqlite3_parser.cpp"
+#line 3203 "sqlite3_parser.cpp"
     break;
 
   case 268: // fk_clause_part: "MATCH" id
-#line 851 "sqlite3_parser.yy"
+#line 866 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3202 "sqlite3_parser.cpp"
+#line 3209 "sqlite3_parser.cpp"
     break;
 
   case 269: // fk_clause_part_list: fk_clause_part
-#line 855 "sqlite3_parser.yy"
+#line 870 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3208 "sqlite3_parser.cpp"
+#line 3215 "sqlite3_parser.cpp"
     break;
 
   case 270: // fk_clause_part_list: fk_clause_part_list fk_clause_part
-#line 856 "sqlite3_parser.yy"
+#line 871 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3214 "sqlite3_parser.cpp"
+#line 3221 "sqlite3_parser.cpp"
     break;
 
   case 271: // optional_fk_clause: %empty
-#line 860 "sqlite3_parser.yy"
+#line 875 "sqlite3_parser.yy"
                                                                         { }
-#line 3220 "sqlite3_parser.cpp"
+#line 3227 "sqlite3_parser.cpp"
     break;
 
   case 272: // optional_fk_clause: fk_clause_part_list
-#line 861 "sqlite3_parser.yy"
+#line 876 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3226 "sqlite3_parser.cpp"
+#line 3233 "sqlite3_parser.cpp"
     break;
 
   case 273: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "DEFERRED"
-#line 862 "sqlite3_parser.yy"
+#line 877 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3232 "sqlite3_parser.cpp"
+#line 3239 "sqlite3_parser.cpp"
     break;
 
   case 274: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "IMMEDIATE"
-#line 863 "sqlite3_parser.yy"
+#line 878 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3238 "sqlite3_parser.cpp"
+#line 3245 "sqlite3_parser.cpp"
     break;
 
   case 275: // optional_fk_clause: fk_clause_part_list "DEFERRABLE"
-#line 864 "sqlite3_parser.yy"
+#line 879 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3244 "sqlite3_parser.cpp"
+#line 3251 "sqlite3_parser.cpp"
     break;
 
   case 276: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
-#line 865 "sqlite3_parser.yy"
+#line 880 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3250 "sqlite3_parser.cpp"
+#line 3257 "sqlite3_parser.cpp"
     break;
 
   case 277: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
-#line 866 "sqlite3_parser.yy"
+#line 881 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3256 "sqlite3_parser.cpp"
+#line 3263 "sqlite3_parser.cpp"
     break;
 
   case 278: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE"
-#line 867 "sqlite3_parser.yy"
+#line 882 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3262 "sqlite3_parser.cpp"
+#line 3269 "sqlite3_parser.cpp"
     break;
 
   case 279: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "DEFERRED"
-#line 868 "sqlite3_parser.yy"
+#line 883 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3268 "sqlite3_parser.cpp"
+#line 3275 "sqlite3_parser.cpp"
     break;
 
   case 280: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "IMMEDIATE"
-#line 869 "sqlite3_parser.yy"
+#line 884 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3274 "sqlite3_parser.cpp"
+#line 3281 "sqlite3_parser.cpp"
     break;
 
   case 281: // optional_fk_clause: "DEFERRABLE"
-#line 870 "sqlite3_parser.yy"
+#line 885 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3280 "sqlite3_parser.cpp"
+#line 3287 "sqlite3_parser.cpp"
     break;
 
   case 282: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
-#line 871 "sqlite3_parser.yy"
+#line 886 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3286 "sqlite3_parser.cpp"
+#line 3293 "sqlite3_parser.cpp"
     break;
 
   case 283: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
-#line 872 "sqlite3_parser.yy"
+#line 887 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3292 "sqlite3_parser.cpp"
+#line 3299 "sqlite3_parser.cpp"
     break;
 
   case 284: // optional_fk_clause: "NOT" "DEFERRABLE"
-#line 873 "sqlite3_parser.yy"
+#line 888 "sqlite3_parser.yy"
                                                                         { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3298 "sqlite3_parser.cpp"
+#line 3305 "sqlite3_parser.cpp"
     break;
 
   case 285: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list ")" optional_conflictclause
-#line 877 "sqlite3_parser.yy"
+#line 892 "sqlite3_parser.yy"
                                                                                                         {
 														auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 														pk->setName(yystack_[6].value.as < std::string > ());
 														pk->setConflictAction(yystack_[0].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[2].value.as < sqlb::IndexedColumnVector > (), pk));
 													}
-#line 3309 "sqlite3_parser.cpp"
+#line 3316 "sqlite3_parser.cpp"
     break;
 
   case 286: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list "AUTOINCREMENT" ")" optional_conflictclause
-#line 883 "sqlite3_parser.yy"
+#line 898 "sqlite3_parser.yy"
                                                                                                                 {
 														auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 														pk->setName(yystack_[7].value.as < std::string > ());
@@ -3317,11 +3324,11 @@ namespace  sqlb { namespace parser  {
 														pk->setAutoIncrement(true);
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[3].value.as < sqlb::IndexedColumnVector > (), pk));
 													}
-#line 3321 "sqlite3_parser.cpp"
+#line 3328 "sqlite3_parser.cpp"
     break;
 
   case 287: // tableconstraint: optional_constraintname "UNIQUE" "(" indexed_column_list ")" optional_conflictclause
-#line 890 "sqlite3_parser.yy"
+#line 905 "sqlite3_parser.yy"
                                                                                                         {
 														auto u = std::make_shared<sqlb::UniqueConstraint>();
 														u->setName(yystack_[5].value.as < std::string > ());
@@ -3329,71 +3336,71 @@ namespace  sqlb { namespace parser  {
 														sqlb::StringVector columns;
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[2].value.as < sqlb::IndexedColumnVector > (), u));
 													}
-#line 3333 "sqlite3_parser.cpp"
+#line 3340 "sqlite3_parser.cpp"
     break;
 
   case 288: // tableconstraint: optional_constraintname "CHECK" "(" expr ")" optional_conflictclause
-#line 897 "sqlite3_parser.yy"
+#line 912 "sqlite3_parser.yy"
                                                                                                         {
 														auto c = std::make_shared<sqlb::CheckConstraint>(yystack_[2].value.as < std::string > ());
 														c->setName(yystack_[5].value.as < std::string > ());
 														c->setConflictAction(yystack_[0].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().check.push_back(c);
 													}
-#line 3344 "sqlite3_parser.cpp"
+#line 3351 "sqlite3_parser.cpp"
     break;
 
   case 289: // tableconstraint: optional_constraintname "FOREIGN" "KEY" "(" columnid_list ")" "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
-#line 903 "sqlite3_parser.yy"
+#line 918 "sqlite3_parser.yy"
                                                                                                                                                 {
 														auto f = std::make_shared<sqlb::ForeignKeyClause>(yystack_[2].value.as < std::string > (), yystack_[1].value.as < sqlb::StringVector > (), yystack_[0].value.as < std::string > ());
 														f->setName(yystack_[9].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().fk.insert(std::make_pair(yystack_[5].value.as < sqlb::StringVector > (), f));
 													}
-#line 3354 "sqlite3_parser.cpp"
+#line 3361 "sqlite3_parser.cpp"
     break;
 
   case 290: // tableconstraint_list: tableconstraint
-#line 911 "sqlite3_parser.yy"
+#line 926 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[0].value.as < TableConstraints > (); }
-#line 3360 "sqlite3_parser.cpp"
+#line 3367 "sqlite3_parser.cpp"
     break;
 
   case 291: // tableconstraint_list: tableconstraint_list "," tableconstraint
-#line 912 "sqlite3_parser.yy"
+#line 927 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[2].value.as < TableConstraints > (); yylhs.value.as < TableConstraints > ().index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < TableConstraints > ().fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < TableConstraints > ().check)); }
-#line 3366 "sqlite3_parser.cpp"
+#line 3373 "sqlite3_parser.cpp"
     break;
 
   case 292: // tableconstraint_list: tableconstraint_list tableconstraint
-#line 913 "sqlite3_parser.yy"
+#line 928 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[1].value.as < TableConstraints > (); yylhs.value.as < TableConstraints > ().index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < TableConstraints > ().fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < TableConstraints > ().check)); }
-#line 3372 "sqlite3_parser.cpp"
+#line 3379 "sqlite3_parser.cpp"
     break;
 
   case 293: // optional_tableconstraint_list: %empty
-#line 917 "sqlite3_parser.yy"
+#line 932 "sqlite3_parser.yy"
                                                         { }
-#line 3378 "sqlite3_parser.cpp"
+#line 3385 "sqlite3_parser.cpp"
     break;
 
   case 294: // optional_tableconstraint_list: "," tableconstraint_list
-#line 918 "sqlite3_parser.yy"
+#line 933 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[0].value.as < TableConstraints > (); }
-#line 3384 "sqlite3_parser.cpp"
+#line 3391 "sqlite3_parser.cpp"
     break;
 
   case 295: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "AS" select_stmt
-#line 922 "sqlite3_parser.yy"
+#line 937 "sqlite3_parser.yy"
                                                                                                                         {
 										yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[2].value.as < std::string > ());
 										yylhs.value.as < sqlb::TablePtr > ()->setFullyParsed(false);
 									}
-#line 3393 "sqlite3_parser.cpp"
+#line 3400 "sqlite3_parser.cpp"
     break;
 
   case 296: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "(" columndef_list optional_tableconstraint_list ")" optional_tableoptions_list
-#line 926 "sqlite3_parser.yy"
+#line 941 "sqlite3_parser.yy"
                                                                                                                                                                                                 {
 										yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[5].value.as < std::string > ());
 										yylhs.value.as < sqlb::TablePtr > ()->setWithoutRowidTable(yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > ().test(sqlb::Table::WithoutRowid));
@@ -3402,6 +3409,8 @@ namespace  sqlb { namespace parser  {
 											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(i.first, i.second);
 										for(const auto& i : yystack_[2].value.as < TableConstraints > ().fk)
 											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(i.first, i.second);
+										for(const auto& i : yystack_[3].value.as < ColumnList > ().second.check)
+											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(i);
 										for(const auto& i : yystack_[2].value.as < TableConstraints > ().check)
 											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(i);
 										yylhs.value.as < sqlb::TablePtr > ()->setFullyParsed(true);
@@ -3413,11 +3422,11 @@ namespace  sqlb { namespace parser  {
 										for(const auto& fk : yystack_[3].value.as < ColumnList > ().second.fk)
 											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(fk.first, fk.second);
 									}
-#line 3417 "sqlite3_parser.cpp"
+#line 3426 "sqlite3_parser.cpp"
     break;
 
 
-#line 3421 "sqlite3_parser.cpp"
+#line 3430 "sqlite3_parser.cpp"
 
             default:
               break;
@@ -4855,36 +4864,36 @@ namespace  sqlb { namespace parser  {
   const short
   parser::yyrline_[] =
   {
-       0,   273,   273,   274,   278,   279,   280,   288,   289,   290,
-     291,   292,   293,   294,   295,   296,   300,   301,   306,   307,
-     308,   309,   310,   311,   312,   313,   314,   315,   316,   317,
-     318,   319,   320,   321,   322,   323,   324,   325,   326,   327,
-     328,   329,   330,   331,   332,   333,   334,   335,   336,   337,
-     338,   339,   340,   341,   342,   343,   344,   345,   346,   350,
-     351,   352,   353,   354,   355,   359,   360,   361,   362,   363,
-     364,   365,   369,   370,   374,   375,   379,   380,   384,   385,
-     386,   390,   391,   392,   393,   397,   398,   399,   400,   401,
-     402,   403,   404,   405,   406,   407,   408,   409,   410,   411,
-     412,   413,   414,   415,   416,   417,   418,   419,   423,   424,
-     425,   426,   427,   428,   429,   430,   431,   432,   433,   434,
-     435,   436,   437,   438,   442,   443,   447,   448,   449,   450,
-     454,   455,   456,   460,   461,   465,   466,   467,   468,   469,
-     470,   471,   472,   473,   474,   475,   476,   477,   478,   479,
-     480,   484,   485,   489,   490,   491,   492,   496,   497,   498,
-     499,   503,   504,   505,   506,   507,   508,   509,   510,   511,
-     512,   513,   514,   515,   516,   517,   518,   519,   520,   529,
-     537,   538,   542,   543,   544,   552,   553,   557,   558,   562,
-     563,   564,   568,   585,   586,   590,   605,   606,   607,   611,
-     623,   624,   625,   629,   630,   634,   635,   636,   640,   641,
-     645,   646,   647,   648,   649,   650,   654,   655,   659,   660,
-     661,   665,   666,   670,   676,   683,   689,   691,   697,   702,
-     707,   712,   717,   723,   729,   734,   739,   744,   752,   764,
-     776,   797,   798,   811,   815,   816,   820,   821,   822,   826,
-     827,   831,   832,   836,   837,   838,   839,   840,   841,   842,
-     843,   844,   845,   846,   847,   848,   849,   850,   851,   855,
-     856,   860,   861,   862,   863,   864,   865,   866,   867,   868,
-     869,   870,   871,   872,   873,   877,   883,   890,   897,   903,
-     911,   912,   913,   917,   918,   922,   926
+       0,   281,   281,   282,   286,   287,   288,   296,   297,   298,
+     299,   300,   301,   302,   303,   304,   308,   309,   314,   315,
+     316,   317,   318,   319,   320,   321,   322,   323,   324,   325,
+     326,   327,   328,   329,   330,   331,   332,   333,   334,   335,
+     336,   337,   338,   339,   340,   341,   342,   343,   344,   345,
+     346,   347,   348,   349,   350,   351,   352,   353,   354,   358,
+     359,   360,   361,   362,   363,   367,   368,   369,   370,   371,
+     372,   373,   377,   378,   382,   383,   387,   388,   392,   393,
+     394,   398,   399,   400,   401,   405,   406,   407,   408,   409,
+     410,   411,   412,   413,   414,   415,   416,   417,   418,   419,
+     420,   421,   422,   423,   424,   425,   426,   427,   431,   432,
+     433,   434,   435,   436,   437,   438,   439,   440,   441,   442,
+     443,   444,   445,   446,   450,   451,   455,   456,   457,   458,
+     462,   463,   464,   468,   469,   473,   474,   475,   476,   477,
+     478,   479,   480,   481,   482,   483,   484,   485,   486,   487,
+     488,   492,   493,   497,   498,   499,   500,   504,   505,   506,
+     507,   511,   512,   513,   514,   515,   516,   517,   518,   519,
+     520,   521,   522,   523,   524,   525,   526,   527,   528,   537,
+     545,   546,   550,   551,   552,   560,   561,   565,   566,   570,
+     571,   572,   576,   593,   594,   598,   613,   614,   615,   619,
+     631,   632,   633,   637,   638,   642,   643,   644,   648,   649,
+     653,   654,   655,   656,   657,   658,   662,   663,   667,   668,
+     669,   673,   674,   678,   684,   691,   697,   699,   705,   713,
+     718,   723,   728,   734,   740,   745,   750,   755,   763,   775,
+     787,   808,   809,   826,   830,   831,   835,   836,   837,   841,
+     842,   846,   847,   851,   852,   853,   854,   855,   856,   857,
+     858,   859,   860,   861,   862,   863,   864,   865,   866,   870,
+     871,   875,   876,   877,   878,   879,   880,   881,   882,   883,
+     884,   885,   886,   887,   888,   892,   898,   905,   912,   918,
+     926,   927,   928,   932,   933,   937,   941
   };
 
   void
@@ -4917,9 +4926,9 @@ namespace  sqlb { namespace parser  {
 
 #line 10 "sqlite3_parser.yy"
 } } //  sqlb::parser 
-#line 4921 "sqlite3_parser.cpp"
+#line 4930 "sqlite3_parser.cpp"
 
-#line 947 "sqlite3_parser.yy"
+#line 964 "sqlite3_parser.yy"
 
 
 void sqlb::parser::parser::error(const location_type& l, const std::string& m)

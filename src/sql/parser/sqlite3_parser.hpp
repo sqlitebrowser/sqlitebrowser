@@ -61,9 +61,17 @@
 		std::vector<std::shared_ptr<sqlb::CheckConstraint>> check;
 	};
 
+	// Column constraints which are stored in the table instead of the column
+	struct ColumnConstraint
+	{
+		std::shared_ptr<sqlb::PrimaryKeyConstraint> pk;
+		std::shared_ptr<sqlb::ForeignKeyClause> fk;
+		std::shared_ptr<sqlb::CheckConstraint> check;
+	};
+
 	using ColumnList = std::pair<std::vector<std::shared_ptr<sqlb::Field>>, TableConstraints>;
 
-#line 67 "sqlite3_parser.hpp"
+#line 75 "sqlite3_parser.hpp"
 
 # include <cassert>
 # include <cstdlib> // std::abort
@@ -204,7 +212,7 @@
 
 #line 10 "sqlite3_parser.yy"
 namespace  sqlb { namespace parser  {
-#line 208 "sqlite3_parser.hpp"
+#line 216 "sqlite3_parser.hpp"
 
 
 
@@ -423,45 +431,45 @@ namespace  sqlb { namespace parser  {
     /// An auxiliary type to compute the largest semantic type.
     union union_type
     {
+      // columnconstraint
+      char dummy1[sizeof (ColumnConstraint)];
+
       // columndef_list
-      char dummy1[sizeof (ColumnList)];
+      char dummy2[sizeof (ColumnList)];
 
       // columnconstraint_list
       // tableconstraint
       // tableconstraint_list
       // optional_tableconstraint_list
-      char dummy2[sizeof (TableConstraints)];
+      char dummy3[sizeof (TableConstraints)];
 
       // optional_if_not_exists
       // optional_unique
       // optional_temporary
       // optional_always_generated
-      char dummy3[sizeof (bool)];
+      char dummy4[sizeof (bool)];
 
       // createindex_stmt
-      char dummy4[sizeof (sqlb::IndexPtr)];
+      char dummy5[sizeof (sqlb::IndexPtr)];
 
       // indexed_column
-      char dummy5[sizeof (sqlb::IndexedColumn)];
+      char dummy6[sizeof (sqlb::IndexedColumn)];
 
       // indexed_column_list
-      char dummy6[sizeof (sqlb::IndexedColumnVector)];
+      char dummy7[sizeof (sqlb::IndexedColumnVector)];
 
       // columnid_list
       // optional_columnid_with_paren_list
-      char dummy7[sizeof (sqlb::StringVector)];
+      char dummy8[sizeof (sqlb::StringVector)];
 
       // createvirtualtable_stmt
       // createtable_stmt
-      char dummy8[sizeof (sqlb::TablePtr)];
+      char dummy9[sizeof (sqlb::TablePtr)];
 
       // tableoption
       // tableoptions_list
       // optional_tableoptions_list
-      char dummy9[sizeof (std::bitset<sqlb::Table::NumOptions>)];
-
-      // columnconstraint
-      char dummy10[sizeof (std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>>)];
+      char dummy10[sizeof (std::bitset<sqlb::Table::NumOptions>)];
 
       // columndef
       char dummy11[sizeof (std::shared_ptr<sqlb::Field>)];
@@ -993,6 +1001,10 @@ namespace  sqlb { namespace parser  {
       {
         switch (this->kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.move< ColumnConstraint > (std::move (that.value));
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.move< ColumnList > (std::move (that.value));
         break;
@@ -1037,10 +1049,6 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.move< std::bitset<sqlb::Table::NumOptions> > (std::move (that.value));
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.move< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (std::move (that.value));
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -1200,6 +1208,20 @@ namespace  sqlb { namespace parser  {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, ColumnConstraint&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const ColumnConstraint& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, ColumnList&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1326,20 +1348,6 @@ namespace  sqlb { namespace parser  {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
-      basic_symbol (typename Base::kind_type t, std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>>&& v, location_type&& l)
-        : Base (t)
-        , value (std::move (v))
-        , location (std::move (l))
-      {}
-#else
-      basic_symbol (typename Base::kind_type t, const std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>>& v, const location_type& l)
-        : Base (t)
-        , value (v)
-        , location (l)
-      {}
-#endif
-
-#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, std::shared_ptr<sqlb::Field>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1391,6 +1399,10 @@ namespace  sqlb { namespace parser  {
         // Value type destructor.
 switch (yykind)
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.template destroy< ColumnConstraint > ();
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.template destroy< ColumnList > ();
         break;
@@ -1435,10 +1447,6 @@ switch (yykind)
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.template destroy< std::bitset<sqlb::Table::NumOptions> > ();
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.template destroy< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > ();
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -3946,6 +3954,10 @@ switch (yykind)
   {
     switch (this->kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.copy< ColumnConstraint > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.copy< ColumnList > (YY_MOVE (that.value));
         break;
@@ -3990,10 +4002,6 @@ switch (yykind)
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.copy< std::bitset<sqlb::Table::NumOptions> > (YY_MOVE (that.value));
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.copy< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -4160,6 +4168,10 @@ switch (yykind)
     super_type::move (s);
     switch (this->kind ())
     {
+      case symbol_kind::S_columnconstraint: // columnconstraint
+        value.move< ColumnConstraint > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_columndef_list: // columndef_list
         value.move< ColumnList > (YY_MOVE (s.value));
         break;
@@ -4204,10 +4216,6 @@ switch (yykind)
       case symbol_kind::S_tableoptions_list: // tableoptions_list
       case symbol_kind::S_optional_tableoptions_list: // optional_tableoptions_list
         value.move< std::bitset<sqlb::Table::NumOptions> > (YY_MOVE (s.value));
-        break;
-
-      case symbol_kind::S_columnconstraint: // columnconstraint
-        value.move< std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>> > (YY_MOVE (s.value));
         break;
 
       case symbol_kind::S_columndef: // columndef
@@ -4410,7 +4418,7 @@ switch (yykind)
 
 #line 10 "sqlite3_parser.yy"
 } } //  sqlb::parser 
-#line 4414 "sqlite3_parser.hpp"
+#line 4422 "sqlite3_parser.hpp"
 
 
 
