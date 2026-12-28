@@ -37,6 +37,7 @@ EditTableDialog::EditTableDialog(DBBrowserDB& db, const sqlb::ObjectIdentifier& 
       curTable(tableName),
       m_table(tableName.name()),
       m_bNewTable(createTable),
+      m_bRenaming(false),
       m_sRestorePointName(pdb.generateSavepointName("edittable"))
 {
     // Create UI
@@ -476,18 +477,31 @@ void EditTableDialog::checkInput()
     if(ui->treeWidget->topLevelItemCount() == 0)
         valid = false;
     if (normTableName != m_table.name()) {
-        const std::string oldTableName = m_table.name();
-        m_table.setName(normTableName);
-
-        // update fk's that refer to table itself recursively
-        const auto& fields = m_table.fields;
-        for(const sqlb::Field& f : fields) {
-            auto fk = m_table.foreignKey({f.name()});
-            if(fk && oldTableName == fk->table())
-                fk->setTable(normTableName);
+        // This is called for each character typed, and an incomplete name can be the name of another table. So the foreign keys which
+        // refer to the table itself are only determined once, before the first change to the name.
+        if(!m_bRenaming)
+        {
+            m_bRenaming = true;
+            m_selfReferences.clear();
+            if(!m_table.name().empty())
+            {
+                for(const auto& it : m_table.foreignKeys())
+                {
+                    if(it.second->table() == m_table.name())
+                        m_selfReferences.push_back(it.second);
+                }
+            }
         }
 
+        m_table.setName(normTableName);
+        for(const auto& fk : m_selfReferences)
+            fk->setTable(normTableName);
+
         populateFields();
+        populateForeignKeys();
+    } else if(!normTableName.empty()) {
+        // Something else than the name has changed, and this can include the foreign keys
+        m_bRenaming = false;
     }
 
     updateSqlText();
