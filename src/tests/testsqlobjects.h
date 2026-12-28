@@ -24,6 +24,7 @@ private slots:
     void parseSQLSquareBrackets();
     void parseSQLdefaultexpr();
     void parseSQLMultiPk();
+    void parseSQLSortOrderInConstraints();
     void parseSQLForeignKey();
     void parseSQLSingleQuotes();
     void parseSQLKeywordInIdentifier();
@@ -39,16 +40,19 @@ private slots:
     void parseSQLForeignKeys();
     void parseSQLForeignKeyNotNull();
     void parseSQLCheckConstraint();
+    void parseSQLMultipleCheckConstraints();
     void renameColumnInCheckConstraints();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
     void createTableWithIn();
     void createTableWithNotLikeConstraint();
+    void createTableWithNotLikeEscapeConstraint();
     void rowValues();
     void complexExpressions();
     void datetimeExpression();
     void extraParentheses();
     void moduloOperator();
+    void doubleNegation();
     void complexExpression();
     void parseIdentifierWithDollar();
 
