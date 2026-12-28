@@ -108,6 +108,7 @@ void ExportSqlDialog::accept()
     bool keepSchema = ui->comboOldSchema->currentIndex() == 0;
 
     // Perform actual export
+    QStringList incompleteTables;
     bool dumpOk = pdb->dump(fileName,
                             tables,
                             ui->checkColNames->isChecked(),
@@ -115,9 +116,18 @@ void ExportSqlDialog::accept()
                             ui->checkOriginal->isChecked(),
                             exportSchema,
                             exportData,
-                            keepSchema);
+                            keepSchema,
+                            &incompleteTables);
     if (dumpOk)
         QMessageBox::information(this, QApplication::applicationName(), tr("Export completed."));
+    else if (!incompleteTables.isEmpty())
+    {
+        QMessageBox msgBox(QMessageBox::Warning, QApplication::applicationName(),
+                           tr("Export finished with errors. Not all rows could be read, so the exported data is incomplete."),
+                           QMessageBox::Ok, this);
+        msgBox.setDetailedText(incompleteTables.join('\n'));
+        msgBox.exec();
+    }
     else
         QMessageBox::warning(this, QApplication::applicationName(), tr("Export cancelled or failed."));
 

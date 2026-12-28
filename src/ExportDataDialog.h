@@ -51,6 +51,7 @@ private:
     ExportFormats m_format;
 
     std::string m_sQuery;
+    QStringList m_readErrors;
 };
 
 #endif

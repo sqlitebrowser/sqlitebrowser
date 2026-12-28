@@ -148,6 +148,61 @@ void TestTableModel::returningClause()
     QCOMPARE(QString(f.db.querySingleValueFromDb("SELECT COUNT(*) FROM t;")), QString::number(rowCount));
 }
 
+void TestTableModel::dumpDamagedDatabase()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString dbFile = dir.filePath("damaged.db");
+    const QString sqlFile = dir.filePath("dump.sql");
+    const std::vector<std::string> tables = {"big", "small"};
+    const int bigRows = 1000;
+
+    int pageSize = 0;
+    int bigPages = 0;
+    {
+        DBBrowserDB db;
+        QVERIFY(QFile(dbFile).open(QIODevice::WriteOnly));    // see Fixture for why this doesn't use create()
+        QVERIFY(db.open(dbFile));
+        QVERIFY(db.executeSQL("CREATE TABLE big(id INTEGER PRIMARY KEY, val TEXT);"));
+        QVERIFY(db.executeSQL("WITH RECURSIVE c(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM c WHERE i < " + std::to_string(bigRows) + ") "
+                              "INSERT INTO big SELECT i, printf('%0500d', i) FROM c;"));
+        QVERIFY(db.releaseAllSavepoints());
+        pageSize = db.querySingleValueFromDb("PRAGMA page_size;").toInt();
+        bigPages = db.querySingleValueFromDb("PRAGMA page_count;").toInt();
+        QVERIFY(db.executeSQL("CREATE TABLE small(id INTEGER PRIMARY KEY);"));
+        QVERIFY(db.executeSQL("INSERT INTO small VALUES(1), (2);"));
+        QVERIFY(db.releaseAllSavepoints());
+        db.updateSchema();
+
+        QStringList incompleteTables;
+        QVERIFY(db.dump(sqlFile, tables, false, false, false, true, true, true, &incompleteTables));
+        QVERIFY(incompleteTables.isEmpty());
+        QVERIFY(db.close());
+    }
+
+    QFile file(dbFile);
+    QVERIFY(file.open(QIODevice::ReadWrite));
+    QVERIFY(file.seek(static_cast<qint64>(pageSize) * (bigPages / 2)));
+    QCOMPARE(file.write(QByteArray(pageSize, '\xff')), static_cast<qint64>(pageSize));
+    file.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QStringList incompleteTables;
+    QVERIFY(!db.dump(sqlFile, tables, false, false, false, true, true, true, &incompleteTables));
+    QCOMPARE(incompleteTables.size(), 1);
+    QVERIFY(incompleteTables.at(0).startsWith("big: "));
+
+    // Everything that can be read is still exported
+    QFile dump(sqlFile);
+    QVERIFY(dump.open(QIODevice::ReadOnly));
+    const QByteArray sql = dump.readAll();
+    const int exported = sql.count("INSERT INTO \"big\"");
+    QVERIFY(exported > 0 && exported < bigRows);
+    QCOMPARE(sql.count("INSERT INTO \"small\""), 2);
+    QVERIFY(sql.endsWith("COMMIT;\n"));
+}
+
 int main(int argc, char* argv[])
 {
     // The model needs a QApplication, but the tests must also run on machines without a display (e.g. CI)
