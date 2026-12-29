@@ -31,11 +31,11 @@ void TestEditTableDialog::cleanupTestCase()
     m_editor.reset();
 }
 
-// Select the table in the editor for foreign keys, which is the last column
-static void selectReferencedTable(QTreeWidget* fields, const QString& table)
+// Select the table, and optionally its field, in the editor for foreign keys, which is the last column
+static void selectReferencedTable(QTreeWidget* fields, const QString& table, int row = 0, const QString& field = QString())
 {
     const int column = fields->columnCount() - 1;
-    const QModelIndex index = fields->model()->index(0, column);
+    const QModelIndex index = fields->model()->index(row, column);
     QAbstractItemDelegate* delegate = fields->itemDelegateForColumn(column);
     QVERIFY(delegate);
     QWidget* editor = delegate->createEditor(fields->viewport(), QStyleOptionViewItem(), index);
@@ -45,6 +45,13 @@ static void selectReferencedTable(QTreeWidget* fields, const QString& table)
     QVERIFY(tables);
     tables->setCurrentIndex(tables->findText(table));
     QCOMPARE(tables->currentText(), table);
+    if(!field.isEmpty())
+    {
+        const auto boxes = editor->findChildren<QComboBox*>();
+        QCOMPARE(boxes.size(), 2);
+        boxes.last()->setCurrentText(field);
+        QCOMPARE(boxes.last()->currentText(), field);
+    }
     delegate->setModelData(editor, fields->model(), index);
     delete editor;
 }
@@ -147,4 +154,53 @@ void TestEditTableDialog::foreignKeyChangedWhileNameIsEmpty()
     QTest::keyClicks(name, "Node");
     QCOMPARE(name->text(), QString("Node"));
     QVERIFY2(sql->text().contains("REFERENCES \"Route\""), qPrintable(sql->text()));
+}
+
+void TestEditTableDialog::foreignKeyToItselfWhileNameIsEmpty_data()
+{
+    QTest::addColumn<QString>("nameBefore");    // Typed and removed again before the foreign key is added
+
+    QTest::newRow("no name yet") << "";
+    QTest::newRow("name removed") << "Tree";
+}
+
+void TestEditTableDialog::foreignKeyToItselfWhileNameIsEmpty()
+{
+    QFETCH(QString, nameBefore);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+
+    EditTableDialog dialog(db, sqlb::ObjectIdentifier("main", ""), true);
+    QLineEdit* name = dialog.findChild<QLineEdit*>("editTableName");
+    QTreeWidget* fields = dialog.findChild<QTreeWidget*>("treeWidget");
+    SqlTextEdit* sql = dialog.findChild<SqlTextEdit*>("sqlTextEdit");
+    QVERIFY(name && fields && sql);
+
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "addField"));
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "addField"));
+    QCOMPARE(fields->topLevelItemCount(), 2);
+
+    QTest::keyClicks(name, nameBefore);
+    name->selectAll();
+    QTest::keyClick(name, Qt::Key_Backspace);
+    QVERIFY(name->text().isEmpty());
+
+    // The first entry is the table itself, which has no name yet
+    selectReferencedTable(fields, "", 1, fields->topLevelItem(0)->text(0));
+    if(QTest::currentTestFailed())
+        return;
+
+    QTest::keyClicks(name, "Node");
+    QCOMPARE(name->text(), QString("Node"));
+    QVERIFY2(sql->text().contains("REFERENCES \"Node\""), qPrintable(sql->text()));
 }

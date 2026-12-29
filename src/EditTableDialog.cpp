@@ -478,24 +478,17 @@ void EditTableDialog::checkInput()
         valid = false;
     if (normTableName != m_table.name()) {
         // This is called for each character typed, and an incomplete name can be the name of another table. So the foreign keys which
-        // refer to the table itself are only determined once, before the first change to the name.
-        if(!m_bRenaming)
+        // refer to the table itself are only determined once, before the first change to the name. An empty name cannot be the name of
+        // another table, and foreign keys can be added or changed while it is empty. So they are determined again in that case.
+        if(!m_bRenaming || m_table.name().empty())
         {
             m_bRenaming = true;
             m_selfReferences.clear();
-            if(!m_table.name().empty())
+            for(const auto& it : m_table.foreignKeys())
             {
-                for(const auto& it : m_table.foreignKeys())
-                {
-                    if(it.second->table() == m_table.name())
-                        m_selfReferences.push_back(it.second);
-                }
+                if(it.second->table() == m_table.name())
+                    m_selfReferences.push_back(it.second);
             }
-        } else {
-            // While the name is empty, the foreign keys can be changed without ending the renaming. Keep the table selected there.
-            m_selfReferences.erase(std::remove_if(m_selfReferences.begin(), m_selfReferences.end(), [this](const auto& fk) {
-                return fk->table() != m_table.name();
-            }), m_selfReferences.end());
         }
 
         m_table.setName(normTableName);
@@ -504,7 +497,7 @@ void EditTableDialog::checkInput()
 
         populateFields();
         populateForeignKeys();
-    } else if(!normTableName.empty()) {
+    } else {
         // Something else than the name has changed, and this can include the foreign keys
         m_bRenaming = false;
     }
