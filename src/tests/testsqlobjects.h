@@ -53,6 +53,9 @@ private slots:
     void extraParentheses();
     void moduloOperator();
     void doubleNegation();
+    void jsonOperators();
+    void keywordsAsFunctionNames();
+    void generatedColumnTypes();
     void complexExpression();
     void caseExpressions();
     void parseIdentifierWithDollar();

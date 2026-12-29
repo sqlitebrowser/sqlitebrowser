@@ -232,6 +232,8 @@ WS			[ \t\f]
 "<>"		return sqlb::parser::parser::make_UNEQUAL2(loc);
 "<<"		return sqlb::parser::parser::make_BITWISELEFT(loc);
 ">>"		return sqlb::parser::parser::make_BITWISERIGHT(loc);
+"->"		return sqlb::parser::parser::make_JSONEXTRACT(loc);
+"->>"		return sqlb::parser::parser::make_JSONEXTRACT2(loc);
 
 .		throw sqlb::parser::parser::syntax_error(loc, "Invalid character: " + std::string(yytext));
 
