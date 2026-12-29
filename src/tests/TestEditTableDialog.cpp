@@ -31,6 +31,24 @@ void TestEditTableDialog::cleanupTestCase()
     m_editor.reset();
 }
 
+// Select the table in the editor for foreign keys, which is the last column
+static void selectReferencedTable(QTreeWidget* fields, const QString& table)
+{
+    const int column = fields->columnCount() - 1;
+    const QModelIndex index = fields->model()->index(0, column);
+    QAbstractItemDelegate* delegate = fields->itemDelegateForColumn(column);
+    QVERIFY(delegate);
+    QWidget* editor = delegate->createEditor(fields->viewport(), QStyleOptionViewItem(), index);
+    QVERIFY(editor);
+    delegate->setEditorData(editor, index);
+    QComboBox* tables = editor->findChild<QComboBox*>();
+    QVERIFY(tables);
+    tables->setCurrentIndex(tables->findText(table));
+    QCOMPARE(tables->currentText(), table);
+    delegate->setModelData(editor, fields->model(), index);
+    delete editor;
+}
+
 void TestEditTableDialog::foreignKeyWhileTypingName_data()
 {
     QTest::addColumn<QString>("nameBefore");    // Typed before the foreign key is added
@@ -78,24 +96,55 @@ void TestEditTableDialog::foreignKeyWhileTypingName()
     QVERIFY(QMetaObject::invokeMethod(&dialog, "addField"));
     QCOMPARE(fields->topLevelItemCount(), 1);
 
-    // Select the table in the editor for foreign keys, which is the last column
-    const int column = fields->columnCount() - 1;
-    const QModelIndex index = fields->model()->index(0, column);
-    QAbstractItemDelegate* delegate = fields->itemDelegateForColumn(column);
-    QVERIFY(delegate);
-    QWidget* editor = delegate->createEditor(fields->viewport(), QStyleOptionViewItem(), index);
-    QVERIFY(editor);
-    delegate->setEditorData(editor, index);
-    QComboBox* tables = editor->findChild<QComboBox*>();
-    QVERIFY(tables);
-    tables->setCurrentIndex(tables->findText(references));
-    QCOMPARE(tables->currentText(), references);
-    delegate->setModelData(editor, fields->model(), index);
-    delete editor;
+    selectReferencedTable(fields, references);
+    if(QTest::currentTestFailed())
+        return;
     QVERIFY2(sql->text().contains("REFERENCES \"" + references + "\""), qPrintable(sql->text()));
 
     name->end(false);
     QTest::keyClicks(name, nameAfter);
     QCOMPARE(name->text(), nameBefore + nameAfter);
     QVERIFY2(sql->text().contains("REFERENCES \"" + expected + "\""), qPrintable(sql->text()));
+}
+
+void TestEditTableDialog::foreignKeyChangedWhileNameIsEmpty()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QVERIFY(db.executeSQL("CREATE TABLE Route(id INTEGER PRIMARY KEY);"));
+    db.updateSchema();
+
+    EditTableDialog dialog(db, sqlb::ObjectIdentifier("main", ""), true);
+    QLineEdit* name = dialog.findChild<QLineEdit*>("editTableName");
+    QTreeWidget* fields = dialog.findChild<QTreeWidget*>("treeWidget");
+    SqlTextEdit* sql = dialog.findChild<SqlTextEdit*>("sqlTextEdit");
+    QVERIFY(name && fields && sql);
+
+    QTest::keyClicks(name, "Tree");
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "addField"));
+    QCOMPARE(fields->topLevelItemCount(), 1);
+    selectReferencedTable(fields, "Tree");
+    if(QTest::currentTestFailed())
+        return;
+
+    name->selectAll();
+    QTest::keyClick(name, Qt::Key_Backspace);
+    QVERIFY(name->text().isEmpty());
+    selectReferencedTable(fields, "Route");
+    if(QTest::currentTestFailed())
+        return;
+
+    // The foreign key does not refer to the table itself any more
+    QTest::keyClicks(name, "Node");
+    QCOMPARE(name->text(), QString("Node"));
+    QVERIFY2(sql->text().contains("REFERENCES \"Route\""), qPrintable(sql->text()));
 }

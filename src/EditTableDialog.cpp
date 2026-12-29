@@ -491,6 +491,11 @@ void EditTableDialog::checkInput()
                         m_selfReferences.push_back(it.second);
                 }
             }
+        } else {
+            // While the name is empty, the foreign keys can be changed without ending the renaming. Keep the table selected there.
+            m_selfReferences.erase(std::remove_if(m_selfReferences.begin(), m_selfReferences.end(), [this](const auto& fk) {
+                return fk->table() != m_table.name();
+            }), m_selfReferences.end());
         }
 
         m_table.setName(normTableName);

@@ -16,6 +16,7 @@ private slots:
 
     void foreignKeyWhileTypingName_data();
     void foreignKeyWhileTypingName();
+    void foreignKeyChangedWhileNameIsEmpty();
 
 private:
     QTemporaryDir m_dir;
