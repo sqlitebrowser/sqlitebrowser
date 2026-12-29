@@ -1,4 +1,5 @@
 #include <QtTest/QTest>
+#include <QtTest/QSignalSpy>
 #include <QApplication>
 #include <QTemporaryDir>
 #include <QFile>
@@ -6,6 +7,7 @@
 #include "TestTableModel.h"
 #include "../sqlitedb.h"
 #include "../sqlitetablemodel.h"
+#include "../RunSql.h"
 #include "../Settings.h"
 #include "../sql/ObjectIdentifier.h"
 
@@ -67,6 +69,63 @@ void TestTableModel::setDataOnUncachedRowLoadsRowAndUpdates()
         QFAIL(qPrintable(QString("setData threw: ") + e.what()));
     }
     QCOMPARE(f.model->data(idx, Qt::EditRole).toString(), QString("changed"));
+}
+
+void TestTableModel::returningClause_data()
+{
+    QTest::addColumn<QString>("sql");
+    QTest::addColumn<bool>("modifies");
+    QTest::addColumn<QString>("returned");
+    QTest::addColumn<QString>("valueAfterwards");   // Of the row with id 1
+
+    QTest::newRow("insert") << "INSERT INTO t VALUES(1000, 'x') RETURNING id;" << true << "1000" << "v1";
+    QTest::newRow("replace") << "REPLACE INTO t VALUES(1, 'x') RETURNING id;" << true << "1" << "x";
+    QTest::newRow("with insert") << "WITH c(v) AS (VALUES('x')) INSERT INTO t SELECT 1000, v FROM c RETURNING id;" << true << "1000" << "v1";
+    QTest::newRow("with update") << "WITH c(v) AS (VALUES('x')) UPDATE t SET val = (SELECT v FROM c) WHERE id = 1 RETURNING val;" << true << "x" << "x";
+    QTest::newRow("with delete") << "WITH c(v) AS (VALUES(1)) DELETE FROM t WHERE id IN (SELECT v FROM c) RETURNING id;" << true << "1" << "";
+    QTest::newRow("comment") << "-- Comment\nUPDATE t SET val = 'x' WHERE id = 1 RETURNING val;" << true << "x" << "x";
+
+    QTest::newRow("select") << "SELECT val FROM t WHERE id = 1;" << false << "v1" << "v1";
+    QTest::newRow("with select") << "WITH c(v) AS (VALUES('x')) SELECT v FROM c;" << false << "x" << "v1";
+    QTest::newRow("explain query plan") << "EXPLAIN QUERY PLAN DELETE FROM t WHERE id = 1;" << false << QString() << "v1";
+    QTest::newRow("explain query plan returning") << "EXPLAIN QUERY PLAN DELETE FROM t WHERE id = 1 RETURNING id;" << false << QString() << "v1";
+    QTest::newRow("pragma") << "PRAGMA journal_mode;" << false << "delete" << "v1";
+    QTest::newRow("pragma comment") << "-- Comment\nPRAGMA journal_mode;" << false << "delete" << "v1";
+}
+
+void TestTableModel::returningClause()
+{
+    QFETCH(QString, sql);
+    QFETCH(bool, modifies);
+    QFETCH(QString, returned);
+    QFETCH(QString, valueAfterwards);
+
+    Fixture f;
+    QVERIFY(f.db.releaseAllSavepoints());
+    QVERIFY(!f.db.getDirty());
+
+    // Like in the main window, the statement is first handed to RunSql. This doesn't execute statements which return data but
+    // it needs to keep the savepoint if the statement is going to modify the database, so the changes can be reverted.
+    RunSql run(f.db, sql, 0, sql.size());
+    QSignalSpy spy(&run, &RunSql::statementReturnsRows);
+    run.start();
+    QVERIFY(run.wait(5000));
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(f.db.getDirty(), modifies);
+
+    // The model then executes the statement and loads the returned rows
+    f.model->setQuery(sql);
+    QTRY_COMPARE_WITH_TIMEOUT(f.model->rowCount(), 1, 5000);
+    f.model->waitUntilIdle();
+    QVERIFY(!f.model->hasError());
+    if(!returned.isNull())
+        QCOMPARE(f.model->data(f.model->index(0, 0), Qt::EditRole).toString(), returned);
+    QCOMPARE(QString(f.db.querySingleValueFromDb("SELECT val FROM t WHERE id = 1;")), valueAfterwards);
+
+    // It can be reverted
+    QVERIFY(f.db.revertAll());
+    QCOMPARE(QString(f.db.querySingleValueFromDb("SELECT val FROM t WHERE id = 1;")), QString("v1"));
+    QCOMPARE(QString(f.db.querySingleValueFromDb("SELECT COUNT(*) FROM t;")), QString::number(rowCount));
 }
 
 int main(int argc, char* argv[])

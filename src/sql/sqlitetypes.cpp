@@ -29,7 +29,7 @@ std::string joinStringVector(const StringVector& vec, const std::string& delim)
 std::string joinStringVector(const IndexedColumnVector& vec, const std::string& delim)
 {
     return std::accumulate(vec.begin(), vec.end(), std::string(), [delim](const std::string& so_far, const IndexedColumn& c) {
-        return so_far.empty() ? c.toString("", " ") : so_far + delim + c.toString("", "");
+        return so_far.empty() ? c.toString("", " ") : so_far + delim + c.toString("", " ");
     });
 }
 

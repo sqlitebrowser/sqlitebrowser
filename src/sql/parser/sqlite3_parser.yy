@@ -24,6 +24,14 @@
 		std::vector<std::shared_ptr<sqlb::CheckConstraint>> check;
 	};
 
+	// Column constraints which are stored in the table instead of the column
+	struct ColumnConstraint
+	{
+		std::shared_ptr<sqlb::PrimaryKeyConstraint> pk;
+		std::shared_ptr<sqlb::ForeignKeyClause> fk;
+		std::shared_ptr<sqlb::CheckConstraint> check;
+	};
+
 	using ColumnList = std::pair<std::vector<std::shared_ptr<sqlb::Field>>, TableConstraints>;
 }
 
@@ -231,7 +239,7 @@
 %type <std::string> optional_storage_identifier
 %type <bool> optional_always_generated
 %type <TableConstraints> columnconstraint_list
-%type <std::pair<std::shared_ptr<sqlb::PrimaryKeyConstraint>, std::shared_ptr<sqlb::ForeignKeyClause>>> columnconstraint
+%type <ColumnConstraint> columnconstraint
 %type <std::shared_ptr<sqlb::Field>> columndef
 %type <ColumnList> columndef_list
 %type <sqlb::StringVector> columnid_list
@@ -387,7 +395,7 @@ type_name:
 	;
 
 unary_expr:
-	"-" expr %prec TILDE			{ $$ = "-" + $2; }
+	"-" expr %prec TILDE			{ $$ = ($2.front() == '-' ? "- " : "-") + $2; }	// Two minus signs in a row would start a comment
 	| "+" expr %prec TILDE			{ $$ = "+" + $2; }
 	| "~" expr				{ $$ = "~" + $2; }
 	| NOT expr				{ $$ = "NOT " + $2; }
@@ -432,10 +440,10 @@ like_expr:
 	| expr GLOB expr ESCAPE expr %prec GLOB		{ $$ = $1 + " GLOB " + $3 + " ESCAPE " + $5; }
 	| expr MATCH expr ESCAPE expr %prec MATCH	{ $$ = $1 + " MATCH " + $3 + " ESCAPE " + $5; }
 	| expr REGEXP expr ESCAPE expr %prec REGEXP	{ $$ = $1 + " REGEXP " + $3 + " ESCAPE " + $5; }
-	| expr NOT LIKE expr ESCAPE expr %prec LIKE	{ $$ = $1 + " NOT LIKE " + $3 + " ESCAPE " + $6; }
-	| expr NOT GLOB expr ESCAPE expr %prec GLOB	{ $$ = $1 + " NOT GLOB " + $3 + " ESCAPE " + $6; }
-	| expr NOT MATCH expr ESCAPE expr %prec MATCH	{ $$ = $1 + " NOT MATCH " + $3 + " ESCAPE " + $6; }
-	| expr NOT REGEXP expr ESCAPE expr %prec REGEXP	{ $$ = $1 + " NOT REGEXP " + $3 + " ESCAPE " + $6; }
+	| expr NOT LIKE expr ESCAPE expr %prec LIKE	{ $$ = $1 + " NOT LIKE " + $4 + " ESCAPE " + $6; }
+	| expr NOT GLOB expr ESCAPE expr %prec GLOB	{ $$ = $1 + " NOT GLOB " + $4 + " ESCAPE " + $6; }
+	| expr NOT MATCH expr ESCAPE expr %prec MATCH	{ $$ = $1 + " NOT MATCH " + $4 + " ESCAPE " + $6; }
+	| expr NOT REGEXP expr ESCAPE expr %prec REGEXP	{ $$ = $1 + " NOT REGEXP " + $4 + " ESCAPE " + $6; }
 	;
 
 exprlist_expr:
@@ -671,14 +679,14 @@ columnconstraint:
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName($1);
 												pk->setConflictAction($5);
-												$$.first = pk;
+												$$.pk = pk;
 											}
 	| optional_constraintname PRIMARY KEY optional_sort_order optional_conflictclause AUTOINCREMENT	{
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName($1);
 												pk->setConflictAction($5);
 												pk->setAutoIncrement(true);
-												$$.first = pk;
+												$$.pk = pk;
 											}
 	| optional_constraintname NOT NULL optional_conflictclause			{
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
@@ -697,7 +705,10 @@ columnconstraint:
 	| optional_constraintname CHECK "(" expr ")"					{
 												auto c = std::make_shared<sqlb::CheckConstraint>($4);
 												c->setName($1);
-												drv.last_table_column->setCheck(c);
+												if(drv.last_table_column->checkConstraint())
+													$$.check = c;
+												else
+													drv.last_table_column->setCheck(c);
 											}
 	| optional_constraintname DEFAULT signednumber					{
 												auto d = std::make_shared<sqlb::DefaultConstraint>($3);
@@ -747,7 +758,7 @@ columnconstraint:
 												fk->setTable($3);
 												fk->setColumns($4);
 												fk->setConstraint($5);
-												$$.second = fk;
+												$$.fk = fk;
 											}
 	| optional_constraintname REFERENCES tableid optional_columnid_with_paren_list NOT NULL optional_conflictclause	{	// The NOT after a foreign key clause is always shifted because it might start a NOT DEFERRABLE.
 												// So a NOT NULL which follows a foreign key clause needs to be parsed here.
@@ -755,7 +766,7 @@ columnconstraint:
 												fk->setName($1);
 												fk->setTable($3);
 												fk->setColumns($4);
-												$$.second = fk;
+												$$.fk = fk;
 
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setConflictAction($7);
@@ -767,7 +778,7 @@ columnconstraint:
 												fk->setTable($3);
 												fk->setColumns($4);
 												fk->setConstraint($5);
-												$$.second = fk;
+												$$.fk = fk;
 
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setConflictAction($8);
@@ -800,10 +811,14 @@ columnconstraint_list:
 
 								// Primary key and foreign key constraints are converted to table constraints
 								// because we cannot store them as column constraints at the moment.
-								if($2.first)
-									$$.index.insert(std::make_pair(sqlb::IndexedColumnVector{sqlb::IndexedColumn(drv.last_table_column->name(), false)}, $2.first));
-								if($2.second)
-									$$.fk.insert(std::make_pair(sqlb::StringVector{drv.last_table_column->name()}, $2.second));
+								if($2.pk)
+									$$.index.insert(std::make_pair(sqlb::IndexedColumnVector{sqlb::IndexedColumn(drv.last_table_column->name(), false)}, $2.pk));
+								if($2.fk)
+									$$.fk.insert(std::make_pair(sqlb::StringVector{drv.last_table_column->name()}, $2.fk));
+
+								// We can only store one check constraint per column. Any further ones are converted to table constraints, too.
+								if($2.check)
+									$$.check.push_back($2.check);
 							}
 	;
 
@@ -813,7 +828,7 @@ columndef:
 
 columndef_list:
 	columndef columnconstraint_list				{ $$.first.push_back($1); $$.second = $2; }
-	| columndef_list "," columndef columnconstraint_list	{ $$ = $1; $$.first.push_back($3); $$.second.index.insert($4.index.begin(), $4.index.end()); $$.second.fk.insert($4.fk.begin(), $4.fk.end()); }
+	| columndef_list "," columndef columnconstraint_list	{ $$ = $1; $$.first.push_back($3); $$.second.index.insert($4.index.begin(), $4.index.end()); $$.second.fk.insert($4.fk.begin(), $4.fk.end()); std::copy($4.check.begin(), $4.check.end(), std::back_inserter($$.second.check)); }
 	;
 
 optional_constraintname:
@@ -931,6 +946,8 @@ createtable_stmt:
 											$$->addConstraint(i.first, i.second);
 										for(const auto& i : $8.fk)
 											$$->addConstraint(i.first, i.second);
+										for(const auto& i : $7.second.check)
+											$$->addConstraint(i);
 										for(const auto& i : $8.check)
 											$$->addConstraint(i);
 										$$->setFullyParsed(true);
