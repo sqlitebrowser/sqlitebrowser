@@ -163,6 +163,33 @@ void TestImport::csvImport_data()
                                 << 3
                                 << result;
 
+    // A quote inside an unquoted field does not start a quoted section
+    result.clear();
+    result = {
+        {"TV 32\"", "100"},
+        {"6\" x 4\"", "20"},
+        {"a", "b,c"}
+    };
+    QTest::newRow("quote_inside_unquoted_field") << "TV 32\",100\n6\" x 4\",20\na, \"b,c\"\n"
+                                                 << ','
+                                                 << '"'
+                                                 << "UTF-8"
+                                                 << 2
+                                                 << result;
+
+    // The same applies to text after a closing quote. The stray quote which closed the field is lost but the following rows are kept.
+    result.clear();
+    result = {
+        {"330 EAST SOUTH H' STREET\"", "GAS CITY"},
+        {"a", "b"}
+    };
+    QTest::newRow("quote_inside_quoted_field") << "\"330 EAST SOUTH \"H' STREET\",\"GAS CITY\"\n\"a\",\"b\"\n"
+                                               << ','
+                                               << '"'
+                                               << "UTF-8"
+                                               << 2
+                                               << result;
+
     // RFC 4180: fields containing line breaks, quotes and separators are enclosed in quotes. A quote inside a quoted field is escaped by
     // a second quote.
     result.clear();

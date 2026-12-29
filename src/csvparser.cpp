@@ -3,6 +3,9 @@
 #include <QString>
 #include <QTextStream>
 
+#include <algorithm>
+#include <cctype>
+
 CSVParser::CSVParser(bool trimfields, char32_t fieldseparator, char32_t quotechar)
     : m_bTrimFields(trimfields)
     , m_iNumExtraBytesFieldSeparator(0)
@@ -40,6 +43,12 @@ inline void addChar(CSVField* field, char c)
 
     // Add char to the end of the buffer and increase length by one
     field->buffer[field->buffer_length++] = c;
+}
+
+// This function returns true if there is nothing but whitespace in the field so far, i.e. an opening quote character can still follow
+inline bool isBlank(const CSVField* field)
+{
+    return std::all_of(field->buffer, field->buffer + field->buffer_length, [](unsigned char c) { return std::isspace(c); });
 }
 
 // This function increases the size of the field list of an existing row. However, it only does so if the field list is currently full.
@@ -186,7 +195,7 @@ CSVParser::ParserResult CSVParser::parse(csvRowFunction insertFunction, QTextStr
                         addChar(field, c);
                     }
                 }
-                else if(c == m_cQuoteChar[0])
+                else if(c == m_cQuoteChar[0] && isBlank(field))  // A stray quote character inside a field is a normal character
                 {
                     if(!m_iNumExtraBytesQuoteChar ||
                        look_ahead(stream, sBuffer, &it, &sBufferEnd, m_cQuoteChar,
