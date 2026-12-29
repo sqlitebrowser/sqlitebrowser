@@ -211,6 +211,13 @@ bool RunSql::executeNextStatement()
                     sql3status = SQLITE_ROW;
           }
         }
+
+        // Statements which return data can modify the database, too, if they have a RETURNING clause. Ask SQLite about this because the
+        // statement doesn't need to start with INSERT, UPDATE or DELETE. Checking for the keyword is still required because SQLite doesn't
+        // consider all PRAGMA statements to be read-only, even if they only query a value. The same is true for EXPLAIN.
+        const bool returning_modifies_database = executed_query.contains("RETURNING", Qt::CaseInsensitive) &&
+                !sqlite3_stmt_isexplain(vm) && !sqlite3_stmt_readonly(vm);
+
         // Destroy statement
         sqlite3_finalize(vm);
 
@@ -219,15 +226,14 @@ bool RunSql::executeNextStatement()
         case SQLITE_ROW:
         {
             // If we get here, the SQL statement returns some sort of data. So hand it over to the model for display. Don't set the modified flag
-            // because statements that display data don't change data as well, except if the statement are one of INSERT/UPDATE/DELETE that could
-            // return data with the RETURNING keyword.
+            // because statements that display data don't change data as well, except for modifying statements that return data with the
+            // RETURNING keyword.
 
             releaseDbAccess();
 
             lk.lock();
 
-            // Set the modified flag to true if the statement was one of INSERT/UPDATE/DELETE triggered by a possible RETURNING keyword.
-            if (query_type == InsertStatement || query_type == UpdateStatement || query_type == DeleteStatement)
+            if(returning_modifies_database)
                 modified = true;
 
             may_continue_with_execution = false;
