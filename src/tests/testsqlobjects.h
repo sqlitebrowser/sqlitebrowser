@@ -54,6 +54,7 @@ private slots:
     void moduloOperator();
     void doubleNegation();
     void complexExpression();
+    void caseExpressions();
     void parseIdentifierWithDollar();
 
     void onConflictAccessors();
