@@ -311,12 +311,19 @@ void EditTableDialog::populateIndexConstraints()
             {
                 auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
                 pk->setName(it.second->name());
+                pk->setConflictAction(it.second->conflictAction());
                 m_table.addConstraint(it.first, pk);
             } else if(type->itemData(index).toString() == "u") {
                 auto u = std::make_shared<sqlb::UniqueConstraint>();
                 u->setName(it.second->name());
+                u->setConflictAction(it.second->conflictAction());
                 m_table.addConstraint(it.first, u);
             }
+
+            // The conflict action is carried over to the new constraint, so make sure the primary key's combo box shows the current one
+            ui->comboOnConflict->blockSignals(true);
+            ui->comboOnConflict->setCurrentText(m_table.primaryKey() ? QString::fromStdString(m_table.primaryKey()->conflictAction()).toUpper() : QString());
+            ui->comboOnConflict->blockSignals(false);
 
             // Update SQL and view
             populateFields();
@@ -614,6 +621,12 @@ void EditTableDialog::fieldItemChanged(QTreeWidgetItem *item, int column)
             // Update the constraints view
             populateIndexConstraints();
             populateForeignKeys();
+
+            ui->treeWidget->blockSignals(true);
+            for(size_t i = 0; i < m_table.fields.size() && static_cast<int>(i) < ui->treeWidget->topLevelItemCount(); ++i)
+                ui->treeWidget->topLevelItem(static_cast<int>(i))->setText(kCheck, QString::fromStdString(m_table.fields[i].check()));
+            ui->treeWidget->blockSignals(false);
+            populateCheckConstraints();
             } break;
         case kType:
         case kCollation:

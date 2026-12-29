@@ -212,6 +212,33 @@ void TestTable::addAndRemoveKeyInConstraint()
     QCOMPARE(tt.indexConstraints().size(), size_t(0));
 }
 
+void TestTable::renameKeyInForeignKeys()
+{
+    Table tt("testtable");
+    tt.fields.emplace_back("a", "integer");
+    tt.fields.emplace_back("b", "integer");
+    tt.addConstraint(sqlb::StringVector{"a"}, std::make_shared<sqlb::ForeignKeyClause>("x", sqlb::StringVector{"id"}));
+    tt.addConstraint(sqlb::StringVector{"a", "b"}, std::make_shared<sqlb::ForeignKeyClause>("y", sqlb::StringVector{"id", "id2"}));
+    tt.addConstraint(sqlb::StringVector{"b"}, std::make_shared<sqlb::ForeignKeyClause>("z", sqlb::StringVector{"id"}));
+
+    // The renamed entries are re-inserted behind the old ones, so none of the following entries may be skipped
+    tt.renameKeyInAllConstraints("a", "c");
+
+    QCOMPARE(tt.foreignKeys().size(), size_t(3));
+    QVERIFY(tt.foreignKey({"c"}));
+    QVERIFY(tt.foreignKey({"c", "b"}));
+    QVERIFY(tt.foreignKey({"b"}));
+    QVERIFY(!tt.foreignKey({"a"}));
+    QVERIFY(!tt.foreignKey({"a", "b"}));
+
+    // Renaming the last entry must not run past the end of the container
+    tt.renameKeyInAllConstraints("b", "d");
+    QCOMPARE(tt.foreignKeys().size(), size_t(3));
+    QVERIFY(tt.foreignKey({"c", "d"}));
+    QVERIFY(tt.foreignKey({"d"}));
+    QVERIFY(!tt.foreignKey({"b"}));
+}
+
 void TestTable::uniqueConstraint()
 {
     Table tt("testtable");
@@ -243,7 +270,7 @@ void TestTable::parseSQL()
     Table tab(*Table::parseSQL(sSQL));
 
     QCOMPARE(tab.name(), "hero");
-    QCOMPARE(tab.rowidColumns(), {"_rowid_"});
+    QCOMPARE(tab.rowidColumns(), sqlb::StringVector({"_rowid_"}));
     QCOMPARE(tab.fields.at(0).name(), "id");
     QCOMPARE(tab.fields.at(1).name(), "name");
     QCOMPARE(tab.fields.at(2).name(), "info");
@@ -320,6 +347,16 @@ void TestTable::parseSQLMultiPk()
     QCOMPARE(pk.at(1).name(), tab.fields.at(1).name());
 }
 
+void TestTable::parseSQLSortOrderInConstraints()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(a TEXT, b TEXT, PRIMARY KEY(a, b COLLATE NOCASE DESC), UNIQUE(a ASC, b DESC));");
+    QVERIFY(tab->fullyParsed());
+
+    const std::string sql = tab->sql();
+    QVERIFY(sql.find("PRIMARY KEY(\"a\",\"b\" COLLATE NOCASE DESC)") != std::string::npos);
+    QVERIFY(sql.find("UNIQUE(\"a\" ASC,\"b\" DESC)") != std::string::npos);
+}
+
 void TestTable::parseSQLForeignKey()
 {
     std::string sSQL = "CREATE TABLE grammar_test(id, test, FOREIGN KEY(test) REFERENCES other_table);";
@@ -386,7 +423,7 @@ void TestTable::parseSQLWithoutRowid()
     Table tab(*Table::parseSQL(sSQL));
 
     QCOMPARE(tab.primaryKeyColumns().at(0).name(), "a");
-    QCOMPARE(tab.rowidColumns(), {"a"});
+    QCOMPARE(tab.rowidColumns(), sqlb::StringVector({"a"}));
     QCOMPARE(tab.withoutRowidTable(), true);
     QCOMPARE(tab.isStrict(), false);
 }
@@ -450,6 +487,49 @@ void TestTable::parseSQLEscapedQuotes()
     QCOMPARE(tab.fields.at(0).defaultValue(), "'a''a'");
 }
 
+void TestTable::parseSQLMultiLineQuotedStrings()
+{
+    // SQLite allows line breaks inside string literals and quoted identifiers
+    std::string sql = "CREATE TABLE \"multi\nline\"(\n"
+                      "\t\"a\nb\" text DEFAULT 'first line\nsecond line',\n"
+                      "\t[c\nd] text CHECK([c\nd] <> 'x\ny'),\n"
+                      "\t`e\nf` text DEFAULT \"g\nh\"\n"
+                      ");";
+
+    Table tab(*Table::parseSQL(sql));
+
+    QVERIFY(tab.fullyParsed());
+    QCOMPARE(tab.name(), "multi\nline");
+    QCOMPARE(tab.fields.size(), 3);
+    QCOMPARE(tab.fields.at(0).name(), "a\nb");
+    QCOMPARE(tab.fields.at(0).defaultValue(), "'first line\nsecond line'");
+    QCOMPARE(tab.fields.at(1).name(), "c\nd");
+    QCOMPARE(tab.fields.at(1).check(), "\"c\nd\" <> 'x\ny'");
+    QCOMPARE(tab.fields.at(2).name(), "e\nf");
+    QCOMPARE(tab.fields.at(2).defaultValue(), "'g\nh'");
+}
+
+void TestTable::parseSQLMultiLineQuotedStringsCRLF()
+{
+    // Same with Windows line breaks. The schema SQL is passed to the parser as is,
+    // so the \r must be kept inside quoted names and strings
+    std::string sql = "CREATE TABLE \"multi\r\nline\"(\r\n"
+                      "\t\"a\r\nb\" text DEFAULT 'first line\r\nsecond line',\r\n"
+                      "\t[c\r\nd] text CHECK([c\r\nd] <> 'x\r\ny'),\r\n"
+                      "\t`e\r\nf` text DEFAULT \"g\r\nh\"\r\n"
+                      ");";
+    Table tab(*Table::parseSQL(sql));
+    QVERIFY(tab.fullyParsed());
+    QCOMPARE(tab.name(), "multi\r\nline");
+    QCOMPARE(tab.fields.size(), 3);
+    QCOMPARE(tab.fields.at(0).name(), "a\r\nb");
+    QCOMPARE(tab.fields.at(0).defaultValue(), "'first line\r\nsecond line'");
+    QCOMPARE(tab.fields.at(1).name(), "c\r\nd");
+    QCOMPARE(tab.fields.at(1).check(), "\"c\r\nd\" <> 'x\r\ny'");
+    QCOMPARE(tab.fields.at(2).name(), "e\r\nf");
+    QCOMPARE(tab.fields.at(2).defaultValue(), "'g\r\nh'");
+}
+
 void TestTable::parseSQLForeignKeys()
 {
     std::string sql = "CREATE TABLE foreign_key_test(a int, b int, foreign key (a) references x, foreign key (b) references w(y,z) on delete set null);";
@@ -504,6 +584,95 @@ void TestTable::parseSQLCheckConstraint()
     QCOMPARE(tab.fields.at(0).name(), "b");
     QCOMPARE(tab.fields.at(0).type(), "text");
     QCOMPARE(tab.fields.at(0).check(), "\"b\" = 'A' OR \"b\" = 'B'");
+}
+
+void TestTable::parseSQLMultipleCheckConstraints()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(a INTEGER CHECK(a > 0) CONSTRAINT small CHECK(a < 10), b TEXT CHECK(b <> '') NOT NULL CHECK(b <> 'x'), CHECK(a <> 5));");
+    QVERIFY(tab->fullyParsed());
+
+    // Only the first check constraint is stored in the column. The other ones must not get lost
+    QCOMPARE(tab->fields.at(0).check(), "\"a\" > 0");
+    QCOMPARE(tab->fields.at(1).check(), "\"b\" <> ''");
+    QVERIFY(tab->fields.at(1).notnull());
+
+    const auto checks = tab->checkConstraints();
+    QCOMPARE(checks.size(), static_cast<size_t>(3));
+    QCOMPARE(checks.at(0)->expression(), "\"a\" < 10");
+    QCOMPARE(checks.at(0)->name(), "small");
+    QCOMPARE(checks.at(1)->expression(), "\"b\" <> 'x'");
+    QCOMPARE(checks.at(2)->expression(), "\"a\" <> 5");
+}
+
+void TestTable::renameColumnInCheckConstraints()
+{
+    // Renaming a column must also update column names referenced in column and table CHECK constraints
+    std::string sql = "CREATE TABLE t (a INTEGER CHECK(a > 0), b INTEGER CHECK(\"b\" < 10 AND b <> a), c TEXT, CONSTRAINT cc CHECK(a < b AND length(c) > 1), CHECK(c <> 'a' AND [a] <> `a` + 1));";
+
+    Table orig(*Table::parseSQL(sql));
+    Table tab(orig);
+    tab.fields.at(0).setName("x");
+    tab.renameKeyInAllConstraints("a", "x");
+
+    QCOMPARE(tab.fields.at(0).check(), "\"x\" > 0");
+    QCOMPARE(tab.fields.at(1).check(), "\"b\" < 10 AND \"b\" <> \"x\"");
+    QCOMPARE(tab.fields.at(2).check(), "");
+    QCOMPARE(tab.checkConstraints().size(), static_cast<size_t>(2));
+    QCOMPARE(tab.checkConstraints().at(0)->expression(), "\"x\" < \"b\" AND length(\"c\") > 1");
+    QCOMPARE(tab.checkConstraints().at(0)->name(), "cc");
+    // String literals must be left alone, other quoting styles of the identifier are handled
+    QCOMPARE(tab.checkConstraints().at(1)->expression(), "\"c\" <> 'a' AND \"x\" <> \"x\" + 1");
+
+    // Functions, columns with other names and string literals must not be touched
+    Table tab2(*Table::parseSQL("CREATE TABLE t2 (abs INTEGER, c INTEGER CHECK(abs(abs) > 0 AND c > 1), CHECK(c IN ('abs', 'c')));"));
+    tab2.fields.at(0).setName("y");
+    tab2.renameKeyInAllConstraints("abs", "y");
+    QCOMPARE(tab2.fields.at(1).check(), "abs(\"y\") > 0 AND \"c\" > 1");
+    QCOMPARE(tab2.checkConstraints().at(0)->expression(), "\"c\" IN ('abs', 'c')");
+
+    // The new name needs quoting
+    Table tab3(*Table::parseSQL("CREATE TABLE t3 (a INTEGER CHECK(a > 0));"));
+    tab3.fields.at(0).setName("my col");
+    tab3.renameKeyInAllConstraints("a", "my col");
+    QCOMPARE(tab3.fields.at(0).check(), "\"my col\" > 0");
+
+    // The generated SQL must be parseable again and reflect the new name
+    Table tab4(*Table::parseSQL(tab.sql()));
+    QCOMPARE(tab4.fields.at(0).check(), "\"x\" > 0");
+
+    Table tab5(*Table::parseSQL("CREATE TABLE t5(\"start\" INT, \"end\" INT, \"like\" TEXT, \"null\" INT, \"text\" TEXT, nocase TEXT, "
+                                "CHECK(CASE WHEN \"start\" < \"end\" THEN 1 ELSE 0 END), "
+                                "CHECK(\"like\" LIKE 'a%' AND \"null\" IS NOT NULL AND CAST(\"start\" AS TEXT) <> '' AND nocase = 'A' COLLATE nocase));"));
+    tab5.fields.at(1).setName("finish");
+    tab5.renameKeyInAllConstraints("end", "finish");
+    QCOMPARE(tab5.checkConstraints().at(0)->expression(), "CASE WHEN \"start\" < \"finish\" THEN 1 ELSE 0 END");
+    tab5.renameKeyInAllConstraints("like", "l");
+    tab5.renameKeyInAllConstraints("null", "n");
+    tab5.renameKeyInAllConstraints("text", "body");
+    tab5.renameKeyInAllConstraints("nocase", "q");
+    QCOMPARE(tab5.checkConstraints().at(1)->expression(),
+             "\"l\" LIKE 'a%' AND \"n\" IS NOT NULL AND CAST(\"start\" AS TEXT) <> '' AND \"q\" = 'A' COLLATE nocase");
+
+    Table tab6(*Table::parseSQL("CREATE TABLE a(a INT, b INT);"));
+    tab6.fields.at(0).setCheck("a > 0 AND a.a < 5 AND abs(a) AND CAST(b AS a) AND b COLLATE a AND :a = a /* a */ AND x'0a' <> a AND [A] <> \"a\"");
+    tab6.fields.at(0).setName("x");
+    tab6.renameKeyInAllConstraints("a", "x");
+    QCOMPARE(tab6.fields.at(0).check(), "\"x\" > 0 AND a.\"x\" < 5 AND abs(\"x\") AND CAST(b AS a) AND b COLLATE a AND :a = \"x\" /* a */ AND x'0a' <> \"x\" AND [x] <> \"x\"");
+
+    Table tab7(*Table::parseSQL("CREATE TABLE t7(a INTEGER CONSTRAINT ck_a CHECK(a > 0), b INTEGER);"));
+    Table tab7b(tab7);
+    tab7b.fields.at(1).setName("y");
+    tab7b.renameKeyInAllConstraints("b", "y");
+    QCOMPARE(tab7b.fields.at(0).checkConstraint()->name(), "ck_a");
+    QVERIFY(tab7b.sql().find("CONSTRAINT \"ck_a\" CHECK(\"a\" > 0)") != std::string::npos);
+    tab7.fields.at(0).setName("x");
+    tab7.renameKeyInAllConstraints("a", "x");
+    QCOMPARE(tab7.fields.at(0).checkConstraint()->name(), "ck_a");
+    QCOMPARE(tab7.fields.at(0).check(), "\"x\" > 0");
+
+    // The original table, which shares data with the copy, must not have been modified
+    QCOMPARE(orig.fields.at(0).check(), "\"a\" > 0");
+    QCOMPARE(orig.checkConstraints().at(0)->expression(), "\"a\" < \"b\" AND length(\"c\") > 1");
 }
 
 void TestTable::parseDefaultValues()
@@ -583,6 +752,23 @@ void TestTable::createTableWithNotLikeConstraint()
     QCOMPARE(tab.fields.at(5).check(), "\"value6\" NOT BETWEEN 1 AND 100");
 }
 
+void TestTable::createTableWithNotLikeEscapeConstraint()
+{
+    std::string sSQL = "CREATE TABLE t(\n"
+                       "a TEXT CHECK(a NOT LIKE '10!%' ESCAPE '!'),\n"
+                       "b TEXT CHECK(b NOT GLOB 'x' ESCAPE '!'),\n"
+                       "c TEXT CHECK(c NOT MATCH 'x' ESCAPE '!'),\n"
+                       "d TEXT CHECK(d NOT REGEXP 'x' ESCAPE '!')\n"
+                       ");";
+
+    Table tab(*Table::parseSQL(sSQL));
+
+    QCOMPARE(tab.fields.at(0).check(), "\"a\" NOT LIKE '10!%' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(1).check(), "\"b\" NOT GLOB 'x' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(2).check(), "\"c\" NOT MATCH 'x' ESCAPE '!'");
+    QCOMPARE(tab.fields.at(3).check(), "\"d\" NOT REGEXP 'x' ESCAPE '!'");
+}
+
 void TestTable::rowValues()
 {
     std::string sql = "CREATE TABLE test(\n"
@@ -659,6 +845,15 @@ void TestTable::moduloOperator()
     QCOMPARE(tab.fields.at(0).defaultValue(), "(7 % 2)");
 }
 
+void TestTable::doubleNegation()
+{
+    // Without the space the rest of the line would be a comment
+    Table tab(*Table::parseSQL("CREATE TABLE t(a INTEGER CHECK(- -a > 1 - -1), b INTEGER DEFAULT (-(-5)));"));
+
+    QCOMPARE(tab.fields.at(0).check(), "- -\"a\" > 1 - -1");
+    QCOMPARE(tab.fields.at(1).defaultValue(), "(-(-5))");
+}
+
 void TestTable::complexExpression()
 {
     std::string sql = "CREATE TABLE test(\n"
@@ -689,6 +884,206 @@ void TestTable::parseIdentifierWithDollar()
 
     QCOMPARE(tab.fields.at(0).name(), "te$st$");
     QCOMPARE(tab.fields.at(0).type(), "INTEGER");
+}
+
+void TestTable::onConflictAccessors()
+{
+    TablePtr tab = Table::parseSQL("CREATE TABLE t(a INTEGER, b TEXT, c TEXT, PRIMARY KEY(a) ON CONFLICT replace, UNIQUE(b) ON CONFLICT Fail, UNIQUE(c))");
+    QVERIFY(tab->fullyParsed());
+
+    // The conflict action of the primary key and of the unique constraints is available through the model, case insensitive
+    QVERIFY(tab->primaryKey());
+    QCOMPARE(QString::fromStdString(tab->primaryKey()->conflictAction()).toUpper(), QString("REPLACE"));
+
+    const auto constraints = tab->indexConstraints();
+    QCOMPARE(constraints.size(), size_t(3));
+    for(const auto& it : constraints)
+    {
+        if(it.second->isPrimaryKey())
+            continue;
+        if(it.first.front().name() == "b")
+            QCOMPARE(QString::fromStdString(it.second->conflictAction()).toUpper(), QString("FAIL"));
+        else
+            QVERIFY(it.second->conflictAction().empty());       // No ON CONFLICT clause means no conflict action
+    }
+}
+
+void TestTable::onConflictRoundTrip()
+{
+    QFETCH(std::string, sql);
+    QFETCH(std::string, expected);
+
+    // Parsing a table definition with ON CONFLICT clauses must not lose them when writing the table out again
+    TablePtr parsed = Table::parseSQL(sql);
+    QVERIFY(parsed->fullyParsed());
+    QCOMPARE(QString::fromStdString(parsed->sql()), QString::fromStdString(expected));
+
+    // The same goes for a copy of the table which is what the Edit Table dialog works on
+    Table copy(*parsed);
+    QCOMPARE(QString::fromStdString(copy.sql()), QString::fromStdString(expected));
+
+    // And the output must be parseable again and describe the same table
+    TablePtr reparsed = Table::parseSQL(parsed->sql());
+    QVERIFY(reparsed->fullyParsed());
+    QCOMPARE(QString::fromStdString(reparsed->sql()), QString::fromStdString(expected));
+}
+
+void TestTable::onConflictRoundTrip_data()
+{
+    QTest::addColumn<std::string>("sql");
+    QTest::addColumn<std::string>("expected");
+
+    // Column constraints. Primary keys are converted to table constraints when parsing.
+    QTest::newRow("column constraints")
+        << std::string("CREATE TABLE t(a INTEGER PRIMARY KEY ON CONFLICT REPLACE, b TEXT NOT NULL ON CONFLICT IGNORE, c TEXT UNIQUE ON CONFLICT FAIL)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\t\"b\"\tTEXT NOT NULL ON CONFLICT IGNORE,\n"
+                       "\t\"c\"\tTEXT UNIQUE ON CONFLICT FAIL,\n"
+                       "\tPRIMARY KEY(\"a\") ON CONFLICT REPLACE\n"
+                       ");");
+
+    // Table constraints
+    QTest::newRow("table constraints")
+        << std::string("CREATE TABLE t(a INTEGER, b TEXT, c TEXT, PRIMARY KEY(a) ON CONFLICT ROLLBACK, UNIQUE(b) ON CONFLICT ABORT, UNIQUE(b, c) ON CONFLICT REPLACE)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\t\"b\"\tTEXT,\n"
+                       "\t\"c\"\tTEXT,\n"
+                       "\tPRIMARY KEY(\"a\") ON CONFLICT ROLLBACK,\n"
+                       "\tUNIQUE(\"b\") ON CONFLICT ABORT,\n"
+                       "\tUNIQUE(\"b\",\"c\") ON CONFLICT REPLACE\n"
+                       ");");
+
+    QTest::newRow("named constraints")
+        << std::string("CREATE TABLE t(a INTEGER CONSTRAINT nn NOT NULL ON CONFLICT FAIL, b TEXT CONSTRAINT u UNIQUE ON CONFLICT IGNORE, CONSTRAINT pk PRIMARY KEY(a, b) ON CONFLICT REPLACE)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER CONSTRAINT \"nn\" NOT NULL ON CONFLICT FAIL,\n"
+                       "\t\"b\"\tTEXT CONSTRAINT \"u\" UNIQUE ON CONFLICT IGNORE,\n"
+                       "\tCONSTRAINT \"pk\" PRIMARY KEY(\"a\",\"b\") ON CONFLICT REPLACE\n"
+                       ");");
+
+    QTest::newRow("autoincrement")
+        << std::string("CREATE TABLE t(a INTEGER PRIMARY KEY ON CONFLICT REPLACE AUTOINCREMENT, b TEXT)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\t\"b\"\tTEXT,\n"
+                       "\tPRIMARY KEY(\"a\" AUTOINCREMENT) ON CONFLICT REPLACE\n"
+                       ");");
+
+    QTest::newRow("autoincrement table constraint")
+        << std::string("CREATE TABLE t(a INTEGER, b TEXT, PRIMARY KEY(a AUTOINCREMENT) ON CONFLICT FAIL)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\t\"b\"\tTEXT,\n"
+                       "\tPRIMARY KEY(\"a\" AUTOINCREMENT) ON CONFLICT FAIL\n"
+                       ");");
+
+    QTest::newRow("combined with other column constraints")
+        << std::string("CREATE TABLE t(a TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'x' UNIQUE ON CONFLICT IGNORE COLLATE NOCASE)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tTEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'x' UNIQUE ON CONFLICT IGNORE COLLATE NOCASE\n"
+                       ");");
+
+    QTest::newRow("without rowid")
+        << std::string("CREATE TABLE t(a TEXT PRIMARY KEY ON CONFLICT IGNORE, b TEXT) WITHOUT ROWID")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tTEXT,\n"
+                       "\t\"b\"\tTEXT,\n"
+                       "\tPRIMARY KEY(\"a\") ON CONFLICT IGNORE\n"
+                       ") WITHOUT ROWID;");
+
+    // SQLite also accepts a conflict clause on a table CHECK constraint (it is a no-op there) and on the NULL column constraint.
+    // The parser must not reject these definitions because it would then no longer understand the table at all.
+    QTest::newRow("table check constraint")
+        << std::string("CREATE TABLE t(a INTEGER, CONSTRAINT ck CHECK(a > 0) ON CONFLICT IGNORE)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\tCONSTRAINT \"ck\" CHECK(\"a\" > 0) ON CONFLICT IGNORE\n"
+                       ");");
+
+    QTest::newRow("null column constraint")
+        << std::string("CREATE TABLE t(a INTEGER NULL ON CONFLICT IGNORE, b TEXT NOT NULL ON CONFLICT FAIL)")
+        << std::string("CREATE TABLE \"t\" (\n"
+                       "\t\"a\"\tINTEGER,\n"
+                       "\t\"b\"\tTEXT NOT NULL ON CONFLICT FAIL\n"
+                       ");");
+
+    // Every conflict action for every kind of constraint
+    const char* const actions[] = {"ROLLBACK", "ABORT", "FAIL", "IGNORE", "REPLACE"};
+    for(const char* action : actions)
+    {
+        const std::string a = action;
+        const std::string head = "CREATE TABLE \"t\" (\n";
+
+        QTest::newRow(("column primary key " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER PRIMARY KEY ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER,\n\tPRIMARY KEY(\"a\") ON CONFLICT " + a + "\n);");
+        QTest::newRow(("column not null " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER NOT NULL ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER NOT NULL ON CONFLICT " + a + "\n);");
+        QTest::newRow(("column unique " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER UNIQUE ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER UNIQUE ON CONFLICT " + a + "\n);");
+        QTest::newRow(("table primary key " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER, PRIMARY KEY(a) ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER,\n\tPRIMARY KEY(\"a\") ON CONFLICT " + a + "\n);");
+        QTest::newRow(("table unique " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER, UNIQUE(a) ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER,\n\tUNIQUE(\"a\") ON CONFLICT " + a + "\n);");
+        QTest::newRow(("table check " + a).c_str())
+            << std::string("CREATE TABLE t(a INTEGER, CHECK(a > 0) ON CONFLICT " + a + ")")
+            << std::string(head + "\t\"a\"\tINTEGER,\n\tCHECK(\"a\" > 0) ON CONFLICT " + a + "\n);");
+    }
+}
+
+void TestTable::onConflictSurvivesTableEdits()
+{
+    // The Edit Table dialog works on a copy of the parsed table, changes it using the functions of the model and then the table is
+    // recreated from the SQL statement of the changed copy (see DBBrowserDB::alterTable()). Check that editing a table does not strip
+    // any of its ON CONFLICT clauses.
+    TablePtr parsed = Table::parseSQL("CREATE TABLE t(a INTEGER PRIMARY KEY ON CONFLICT REPLACE, b TEXT NOT NULL ON CONFLICT IGNORE, "
+                                      "c TEXT UNIQUE ON CONFLICT FAIL, d TEXT, UNIQUE(c, d) ON CONFLICT ROLLBACK)");
+    QVERIFY(parsed->fullyParsed());
+    const std::string original_sql = parsed->sql();
+
+    Table edited(*parsed);
+
+    // Rename the table and a column which is part of a constraint
+    edited.setName("t_new");
+    findField(edited, "c")->setName("c2");
+    edited.renameKeyInAllConstraints("c", "c2");
+
+    // Modify other properties of the columns which carry a conflict clause
+    findField(edited, "b")->setType("VARCHAR");
+    findField(edited, "b")->setDefaultValue("'x'");
+    findField(edited, "c2")->setCheck("c2 <> ''");
+
+    // Extend and shrink the primary key again
+    edited.addKeyToConstraint(edited.primaryKey(), "d");
+    edited.removeKeyFromConstraint(edited.primaryKey(), "d");
+
+    // Add a new column and remove the column d which is also used in the unique constraint
+    edited.fields.emplace_back("e", "TEXT");
+    removeField(edited, "d");
+    edited.removeKeyFromAllConstraints("d");
+
+    QCOMPARE(QString::fromStdString(edited.sql()),
+             QString("CREATE TABLE \"t_new\" (\n"
+                     "\t\"a\"\tINTEGER,\n"
+                     "\t\"b\"\tVARCHAR NOT NULL ON CONFLICT IGNORE DEFAULT 'x',\n"
+                     "\t\"c2\"\tTEXT CHECK(c2 <> '') UNIQUE ON CONFLICT FAIL,\n"
+                     "\t\"e\"\tTEXT,\n"
+                     "\tPRIMARY KEY(\"a\") ON CONFLICT REPLACE,\n"
+                     "\tUNIQUE(\"c2\") ON CONFLICT ROLLBACK\n"
+                     ");"));
+
+    // The table which was edited must not have been touched
+    QCOMPARE(QString::fromStdString(parsed->sql()), QString::fromStdString(original_sql));
+
+    // Changing the conflict action of the primary key (what the combo box in the dialog does) must show up in the SQL
+    edited.primaryKey()->setConflictAction("ABORT");
+    QVERIFY(edited.sql().find("PRIMARY KEY(\"a\") ON CONFLICT ABORT") != std::string::npos);
 }
 
 void TestTable::parseTest()

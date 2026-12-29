@@ -11,6 +11,8 @@ private slots:
     void setDataOnCachedRow();
     void setDataOnUncachedRowLoadsRowAndUpdates();
     void dumpViewWithTrailingComment();
+    void returningClause_data();
+    void returningClause();
 };
 
 #endif // TESTTABLEMODEL_H
