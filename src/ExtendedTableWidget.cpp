@@ -776,12 +776,14 @@ void ExtendedTableWidget::paste()
     }
 
     // If the selection doesn't match the clipboard dimensions, check if all the cells we are going to overwrite are selected and visible. The
-    // selection might have gaps or include hidden columns, e.g. the rowid column when selecting entire rows. We check for a width of 0 here
-    // because the view for the frozen columns gives a hidden rowid column that width without hiding it, so isColumnHidden() would miss it.
+    // selection might have gaps or include hidden columns, e.g. the rowid column when selecting entire rows. The view for the frozen columns
+    // hides all the other columns, so when pasting from its context menu we need to ask the main view which columns are hidden.
+    const ExtendedTableWidget* parentView = qobject_cast<ExtendedTableWidget*>(parentWidget());
+    const ExtendedTableWidget* mainView = parentView ? parentView : this;
     const auto isOverwritten = [&](const QModelIndex& index) {
         return index.row() >= firstRow && index.row() < firstRow + rows &&
                 index.column() >= firstColumn && index.column() < firstColumn + columns &&
-                columnWidth(index.column()) > 0;
+                !mainView->isColumnHidden(index.column());
     };
     if((selectedRows != rows || selectedColumns != columns) &&
             std::count_if(indices.cbegin(), indices.cend(), isOverwritten) != rows * columns)
