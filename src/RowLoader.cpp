@@ -201,14 +201,26 @@ void RowLoader::run ()
     }
 }
 
+bool RowLoader::modifiesDatabase (const QString& statement) const
+{
+    // Let SQLite decide this instead of looking at the first keyword because that can also be WITH or REPLACE
+    QByteArray utf8Statement = statement.toUtf8();
+    sqlite3_stmt* stmt;
+    if(sqlite3_prepare_v2(pDb.get(), utf8Statement, utf8Statement.size(), &stmt, nullptr) != SQLITE_OK)
+        return false;
+
+    const bool modifies = !sqlite3_stmt_readonly(stmt);
+    sqlite3_finalize(stmt);
+    return modifies;
+}
+
 void RowLoader::process (Task & t)
 {
     QString sLimitQuery;
     if(query.startsWith("PRAGMA", Qt::CaseInsensitive) || query.startsWith("EXPLAIN", Qt::CaseInsensitive) ||
-        // With RETURNING keyword DELETE,INSERT,UPDATE can return rows
+        // With the RETURNING keyword statements which modify the database can return rows, too. But they don't accept a LIMIT clause.
         // https://www.sqlite.org/lang_returning.html
-        query.startsWith("DELETE", Qt::CaseInsensitive) || query.startsWith("INSERT", Qt::CaseInsensitive) ||
-        query.startsWith("UPDATE", Qt::CaseInsensitive))
+        modifiesDatabase(query))
     {
         sLimitQuery = query;
     } else {

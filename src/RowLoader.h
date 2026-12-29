@@ -115,6 +115,9 @@ private:
 
     int countRows () const;
 
+    /// check if executing the statement can change the database, e.g. an INSERT statement with a RETURNING clause
+    bool modifiesDatabase (const QString& statement) const;
+
     void process (Task &);
 
     void nosync_ensureDbAccess ();

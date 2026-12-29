@@ -18,11 +18,13 @@ private slots:
     void foreignKeys();
     void uniqueConstraint();
     void addAndRemoveKeyInConstraint();
+    void renameKeyInForeignKeys();
 
     void parseSQL();
     void parseSQLSquareBrackets();
     void parseSQLdefaultexpr();
     void parseSQLMultiPk();
+    void parseSQLSortOrderInConstraints();
     void parseSQLForeignKey();
     void parseSQLSingleQuotes();
     void parseSQLKeywordInIdentifier();
@@ -33,20 +35,32 @@ private slots:
     void parseNonASCIIChars();
     void parseNonASCIICharsEs();
     void parseSQLEscapedQuotes();
+    void parseSQLMultiLineQuotedStrings();
+    void parseSQLMultiLineQuotedStringsCRLF();
     void parseSQLForeignKeys();
     void parseSQLForeignKeyNotNull();
     void parseSQLCheckConstraint();
+    void parseSQLMultipleCheckConstraints();
+    void renameColumnInCheckConstraints();
     void parseDefaultValues();
     void parseDoubleQuotedDefaultValues();
     void createTableWithIn();
     void createTableWithNotLikeConstraint();
+    void createTableWithNotLikeEscapeConstraint();
     void rowValues();
     void complexExpressions();
     void datetimeExpression();
     void extraParentheses();
     void moduloOperator();
+    void doubleNegation();
     void complexExpression();
+    void caseExpressions();
     void parseIdentifierWithDollar();
+
+    void onConflictAccessors();
+    void onConflictRoundTrip();
+    void onConflictRoundTrip_data();
+    void onConflictSurvivesTableEdits();
 
     void parseTest();
     void parseTest_data();
