@@ -2184,9 +2184,10 @@ bool DBBrowserDB::checkSchema(const std::string& schema, bool allow_double_quote
 #endif
 
     // SQLite checks the entire schema when any of its tables is renamed. So do this with a table which is only created for the check.
+    // If the user has enabled the legacy_alter_table pragma there is no check, just like when renaming a table.
     const sqlb::ObjectIdentifier table(schema, generateTemporaryTableName(schema));
     const bool ok = executeSQL("CREATE TABLE " + table.toString() + "(x);", false) &&
-            executeSQL("ALTER TABLE " + table.toString() + " RENAME TO " + sqlb::escapeIdentifier(table.name() + "_renamed") + ";", false);
+            executeSQL("ALTER TABLE " + table.toString() + " RENAME TO " + sqlb::escapeIdentifier(generateTemporaryTableName(schema)) + ";", false);
 
 #ifdef SQLITE_DBCONFIG_DQS_DDL
     sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DDL, dqs_ddl, nullptr);

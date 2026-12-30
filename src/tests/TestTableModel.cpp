@@ -167,6 +167,11 @@ void TestTableModel::alterTableUsedByOtherObjects_data()
         << "INSERT INTO p(id) VALUES(3); SELECT max(x) FROM c;" << "3" << "0";
     QTest::newRow("foreign keys") << "CREATE TABLE f(pid INTEGER REFERENCES p(id)); INSERT INTO f VALUES(1); CREATE VIEW v AS SELECT val FROM p;"
         << "SELECT (SELECT \"table\" FROM pragma_foreign_key_list('f')) || (SELECT \"table\" FROM pragma_foreign_key_list('p'));" << "pp" << "0";
+
+    QString similarNames;
+    for(int i=1;i<=500;i++)
+        similarNames += QString("CREATE TABLE sqlb_temp_table_%1_renamed(x);").arg(i);
+    QTest::newRow("tables named like temporary ones") << similarNames << "SELECT count(*) FROM p;" << "2" << "0";
 }
 
 void TestTableModel::alterTableUsedByOtherObjects()
@@ -220,26 +225,33 @@ void TestTableModel::alterTableRemoveColumn_data()
 {
     QTest::addColumn<QString>("objects");
     QTest::addColumn<QString>("error");     // Empty if the column can be removed
+    QTest::addColumn<QString>("legacyAlterTable");
 
-    QTest::newRow("view not using the column") << "CREATE VIEW v AS SELECT id FROM p;" << "";
-    QTest::newRow("view selecting all columns") << "CREATE VIEW v AS SELECT * FROM p;" << "";
-    QTest::newRow("view") << "CREATE VIEW v AS SELECT val FROM p;" << "error in view v";
-    QTest::newRow("trigger of another table") << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE val = new.x; END;" << "error in trigger tr";
-    QTest::newRow("view, quoted column") << "CREATE VIEW v AS SELECT \"id\", \"val\" FROM \"p\";" << "error in view v";
+    QTest::newRow("view not using the column") << "CREATE VIEW v AS SELECT id FROM p;" << "" << "0";
+    QTest::newRow("view selecting all columns") << "CREATE VIEW v AS SELECT * FROM p;" << "" << "0";
+    QTest::newRow("view") << "CREATE VIEW v AS SELECT val FROM p;" << "error in view v" << "0";
+    QTest::newRow("trigger of another table") << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE val = new.x; END;" << "error in trigger tr" << "0";
+    QTest::newRow("view, quoted column") << "CREATE VIEW v AS SELECT \"id\", \"val\" FROM \"p\";" << "error in view v" << "0";
     QTest::newRow("trigger of another table, quoted column")
-        << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE \"val\" = new.x; END;" << "error in trigger tr";
-    QTest::newRow("view with double-quoted string") << "CREATE VIEW v AS SELECT id, \"text\" FROM p;" << "";
-    QTest::newRow("view which is broken already") << "CREATE VIEW v AS SELECT x FROM missing;" << "error in view v";
+        << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE \"val\" = new.x; END;" << "error in trigger tr" << "0";
+    QTest::newRow("view with double-quoted string") << "CREATE VIEW v AS SELECT id, \"text\" FROM p;" << "" << "0";
+    QTest::newRow("view which is broken already") << "CREATE VIEW v AS SELECT x FROM missing;" << "error in view v" << "0";
+
+    // Without the check the column can be removed, even if this breaks a view
+    QTest::newRow("view, legacy setting enabled") << "CREATE VIEW v AS SELECT val FROM p;" << "" << "1";
+    QTest::newRow("view which is broken already, legacy setting enabled") << "CREATE VIEW v AS SELECT x FROM missing;" << "" << "1";
 }
 
 void TestTableModel::alterTableRemoveColumn()
 {
     QFETCH(QString, objects);
     QFETCH(QString, error);
+    QFETCH(QString, legacyAlterTable);
 
     DBBrowserDB db;
     QVERIFY(db.open(":memory:"));
     QVERIFY(db.setPragma("foreign_keys", "0"));
+    QVERIFY(db.setPragma("legacy_alter_table", legacyAlterTable));
     QVERIFY(db.executeSQL("CREATE TABLE p(id INTEGER PRIMARY KEY, val);"));
     QVERIFY(db.executeSQL("CREATE TABLE c(x INTEGER);"));
     QVERIFY(db.executeSQL("INSERT INTO p VALUES(1, 'one');"));
@@ -262,7 +274,7 @@ void TestTableModel::alterTableRemoveColumn()
     }
     QCOMPARE(QString(db.querySingleValueFromDb("SELECT count(*) FROM pragma_table_info('p');")), QString(ok ? "1" : "2"));
     QCOMPARE(QString(db.querySingleValueFromDb("SELECT id FROM p;")), QString("1"));
-    QCOMPARE(db.getPragma("legacy_alter_table"), QString("0"));
+    QCOMPARE(db.getPragma("legacy_alter_table"), legacyAlterTable);
 
     // Nothing is left over from the checks, and strings in double quotes are still accepted
     QCOMPARE(QString(db.querySingleValueFromDb("SELECT \"text\";")), QString("text"));
