@@ -299,3 +299,43 @@ void TestEditTableDialog::moveTable()
     QCOMPARE(db.querySingleValueFromDb("SELECT count(*) FROM temp.Route"), QByteArray("1"));
     QCOMPARE(db.querySingleValueFromDb("SELECT count(*) FROM main.sqlite_master WHERE name = 'Route'"), QByteArray("0"));
 }
+
+void TestEditTableDialog::replaceColumn_data()
+{
+    QTest::addColumn<QString>("definition");
+    QTest::addColumn<QString>("newName");
+
+    QTest::newRow("plain") << "id INTEGER, name TEXT" << "Route";
+    QTest::newRow("primary key") << "id INTEGER PRIMARY KEY, name TEXT" << "Route";
+    QTest::newRow("primary key, rename table") << "id INTEGER PRIMARY KEY, name TEXT" << "Path";
+}
+
+// Deleting a column and adding a new one with the same name must delete the data, also if the definition of the table stays the same
+void TestEditTableDialog::replaceColumn()
+{
+    QFETCH(QString, definition);
+    QFETCH(QString, newName);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QVERIFY(db.executeSQL("CREATE TABLE Route(" + definition.toStdString() + ");"));
+    QVERIFY(db.executeSQL("INSERT INTO Route VALUES(1, 'a'), (2, 'b');"));
+    db.updateSchema();
+
+    sqlb::Table table(*db.getTableByName(sqlb::ObjectIdentifier("main", "Route")));
+    table.setName(newName.toStdString());
+    QVERIFY2(db.alterTable(sqlb::ObjectIdentifier("main", "Route"), table, {{"name", QString()}, {QString(), "name"}}), qPrintable(db.lastError()));
+
+    const std::string from = " FROM " + newName.toStdString();
+    QCOMPARE(db.querySingleValueFromDb("SELECT count(*) || ',' || sum(id)" + from), QByteArray("2,3"));
+    QCOMPARE(db.querySingleValueFromDb("SELECT count(name)" + from), QByteArray("0"));
+}

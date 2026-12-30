@@ -1838,8 +1838,12 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
         }
     }
 
-    // Check if any changes were made to the table schema
-    if(tablename.schema() == newSchemaName && old_table == new_table)
+    // Check if any changes were made to the table schema or to the columns. A column which was deleted and added again doesn't change the schema
+    // but its old data must not be kept.
+    const bool same_columns = std::all_of(track_columns.begin(), track_columns.end(), [](const std::pair<QString, QString>& p) {
+        return p.first == p.second;
+    });
+    if(tablename.schema() == newSchemaName && same_columns && old_table == new_table)
         return true;
 
     // Create savepoint to be able to go back to it in case of any error
@@ -1881,8 +1885,9 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
         // this step.
         if(std::any_of(track_columns.begin(), track_columns.end(), [&field](const std::pair<QString, QString>& p) {
                        return p.first.isNull() && p.second.toStdString() == field.name();
-        }))
+        }) && sqlb::findField(old_table, field.name()) == old_table.fields.end())
         {
+            // If there still is an old column with the same name, the new one is added by part 3
             if(!addColumn(sqlb::ObjectIdentifier(tablename.schema(), new_table.name()), field))
             {
                 revertToSavepoint(savepointName);
@@ -1931,8 +1936,11 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
         old_table = *getTableByName(sqlb::ObjectIdentifier(tablename.schema(), new_table.name()));
     }
 
-    // Check if there's still more work to be done or if we are finished now
-    if(tablename.schema() == newSchemaName && old_table == new_table)
+    // Check if there's still more work to be done or if we are finished now. Deleted columns are only removed in the next part.
+    const bool deleted_columns = std::any_of(track_columns.begin(), track_columns.end(), [](const std::pair<QString, QString>& p) {
+        return !p.first.isNull() && p.second.isNull();
+    });
+    if(tablename.schema() == newSchemaName && !deleted_columns && old_table == new_table)
     {
         // Release the savepoint - everything went fine
         if(!releaseSavepoint(savepointName))

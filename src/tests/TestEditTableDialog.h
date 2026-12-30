@@ -23,6 +23,8 @@ private slots:
     void keepTable();
     void moveTable_data();
     void moveTable();
+    void replaceColumn_data();
+    void replaceColumn();
 
 private:
     QTemporaryDir m_dir;
