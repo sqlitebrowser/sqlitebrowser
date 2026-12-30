@@ -379,3 +379,48 @@ void TestEditTableDialog::renameColumnOfGeneratedColumn()
 
     QCOMPARE(db.querySingleValueFromDb("SELECT group_concat(cost || ':' || total) FROM T"), QByteArray("10:20,20:40"));
 }
+
+void TestEditTableDialog::keepRowids_data()
+{
+    QTest::addColumn<QString>("before");
+    QTest::addColumn<QString>("after");
+    QTest::addColumn<QString>("rowid");
+    QTest::addColumn<QByteArray>("expected");
+
+    QTest::newRow("change type") << "(id INTEGER, name)" << "(id INTEGER, name TEXT)" << "rowid" << QByteArray("1:10:a,3:30:c");
+    QTest::newRow("change column order") << "(id INTEGER, name TEXT)" << "(name TEXT, id INTEGER)" << "rowid" << QByteArray("1:10:a,3:30:c");
+    QTest::newRow("add primary key") << "(id INT, name TEXT)" << "(id INT PRIMARY KEY, name TEXT)" << "rowid" << QByteArray("1:10:a,3:30:c");
+    QTest::newRow("composite primary key") << "(id INTEGER, name TEXT)" << "(id INTEGER, name TEXT, PRIMARY KEY(id, name))" << "rowid" << QByteArray("1:10:a,3:30:c");
+    QTest::newRow("remove integer primary key") << "(id INTEGER PRIMARY KEY, name TEXT)" << "(id INTEGER, name TEXT)" << "rowid" << QByteArray("10:10:a,30:30:c");
+
+    // The rowid can be hidden by columns with the same name
+    QTest::newRow("_rowid_ column") << "(id INTEGER, name, _ROWID_ TEXT)" << "(id INTEGER, name TEXT, _ROWID_ TEXT)" << "rowid" << QByteArray("1:10:a,3:30:c");
+    QTest::newRow("all names used") << "(id INTEGER, name, _rowid_, rowid, oid)" << "(id INTEGER, name TEXT, _rowid_, rowid, oid)" << "count(*) OVER ()" << QByteArray("2:10:a,2:30:c");
+
+    // The rowid is not used or replaced by a column
+    QTest::newRow("add integer primary key") << "(id INTEGER, name TEXT)" << "(id integer PRIMARY KEY, name TEXT)" << "rowid" << QByteArray("10:10:a,30:30:c");
+    QTest::newRow("add WITHOUT ROWID") << "(id INT PRIMARY KEY, name TEXT)" << "(id INT PRIMARY KEY, name TEXT) WITHOUT ROWID" << "'-'" << QByteArray("-:10:a,-:30:c");
+    QTest::newRow("remove WITHOUT ROWID") << "(id INT PRIMARY KEY, name TEXT) WITHOUT ROWID" << "(id INT PRIMARY KEY, name TEXT)" << "rowid" << QByteArray("1:10:a,2:30:c");
+}
+
+// Changing a table must not change its rowids because other objects can refer to them
+void TestEditTableDialog::keepRowids()
+{
+    QFETCH(QString, before);
+    QFETCH(QString, after);
+    QFETCH(QString, rowid);
+    QFETCH(QByteArray, expected);
+
+    DBBrowserDB db;
+    QVERIFY(db.open(":memory:"));
+    QVERIFY(db.executeSQL("CREATE TABLE T" + before.toStdString() + ";"));
+    QVERIFY(db.executeSQL("INSERT INTO T(id, name) VALUES(10, 'a'), (20, 'b'), (30, 'c');"));
+    QVERIFY(db.executeSQL("DELETE FROM T WHERE id = 20;"));
+    db.updateSchema();
+
+    const auto table = sqlb::Table::parseSQL("CREATE TABLE T" + after.toStdString() + ";");
+    QVERIFY(table->fullyParsed());
+    QVERIFY2(db.alterTable(sqlb::ObjectIdentifier("main", "T"), *table, {}), qPrintable(db.lastError()));
+
+    QCOMPARE(db.querySingleValueFromDb("SELECT group_concat(r || ':' || id || ':' || name) FROM (SELECT " + rowid.toStdString() + " AS r, id, name FROM T ORDER BY id)"), expected);
+}
