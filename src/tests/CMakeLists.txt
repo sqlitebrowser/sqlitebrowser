@@ -230,6 +230,46 @@ else()
     set_tests_properties(test-import-csv-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
+# test edit table dialog
+
+set(TESTEDITTABLEDIALOG_SRC
+    TestEditTableDialog.cpp
+    ../EditTableDialog.cpp
+    ../ForeignKeyEditorDelegate.cpp
+    ../SelectItemsPopup.cpp
+    ../sqltextedit.cpp
+    ../ExtendedScintilla.cpp
+    ../FindReplaceDialog.cpp
+    ../SqlUiLexer.cpp
+    ../sqlitedb.cpp
+    ../sqlitetablemodel.cpp
+    ../RowLoader.cpp
+    ../CipherDialog.cpp
+    ../CipherSettings.cpp
+    ../CondFormat.cpp
+    ../Data.cpp
+    ../Settings.cpp
+    ../sql/sqlitetypes.cpp
+    ../sql/Query.cpp
+    ../sql/ObjectIdentifier.cpp
+    ../sql/parser/ParserDriver.cpp
+    ../sql/parser/sqlite3_lexer.cpp
+    ../sql/parser/sqlite3_parser.cpp
+)
+
+add_executable(test-edit-table-dialog TestEditTableDialog.h ${TESTEDITTABLEDIALOG_SRC})
+if(QT_MAJOR STREQUAL "Qt6")
+    set_target_properties(test-edit-table-dialog PROPERTIES AUTOUIC_OPTIONS "--connections=string")
+endif()
+target_link_libraries(test-edit-table-dialog ${QT_MAJOR}::Test ${QT_MAJOR}::Widgets ${QT_MAJOR}::Concurrent ${QT_MAJOR}::PrintSupport QScintilla::QScintilla ${LIBSQLITE_NAME} ${QT5_COMPAT})
+add_test(NAME test-edit-table-dialog COMMAND $<TARGET_FILE:test-edit-table-dialog>)
+if(WIN32)
+    # Like test-import-csv-dialog, this needs to find the SQLite DLL built by the CI jobs
+    set_tests_properties(test-edit-table-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PATH=${TESTIMPORTCSVDIALOG_PATH}")
+else()
+    set_tests_properties(test-edit-table-dialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
 # test row loader
 
 set(TESTROWLOADER_SRC
