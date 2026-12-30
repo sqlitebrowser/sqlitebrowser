@@ -704,7 +704,7 @@ void Table::renameKeyInAllConstraints(const std::string& key, const std::string&
     for(auto it=m_foreignKeys.begin();it!=m_foreignKeys.end();)
         match_and_rename(m_foreignKeys, it, [key, to](const std::string& c) { return c == key ? to : c; });
 
-    // The expressions of check constraints reference columns by name, too. For column constraints we need to set a new constraint object because
+    // The expressions of check constraints and generated columns reference columns by name, too. For column constraints we need to set a new constraint object because
     // the old one might be shared with other copies of this table. The new object is a copy of the old one in order to keep its name etc.
     for(auto& field : fields)
     {
@@ -717,6 +717,18 @@ void Table::renameKeyInAllConstraints(const std::string& key, const std::string&
                 auto new_check = std::make_shared<CheckConstraint>(*check);
                 new_check->setExpression(new_expression);
                 field.setCheck(new_check);
+            }
+        }
+
+        const auto generated = field.generated();
+        if(generated)
+        {
+            const std::string new_expression = renameColumnInExpression(generated->expression(), key, to);
+            if(new_expression != generated->expression())
+            {
+                auto new_generated = std::make_shared<GeneratedColumnConstraint>(*generated);
+                new_generated->setExpression(new_expression);
+                field.setGenerated(new_generated);
             }
         }
     }

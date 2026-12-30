@@ -339,3 +339,43 @@ void TestEditTableDialog::replaceColumn()
     QCOMPARE(db.querySingleValueFromDb("SELECT count(*) || ',' || sum(id)" + from), QByteArray("2,3"));
     QCOMPARE(db.querySingleValueFromDb("SELECT count(name)" + from), QByteArray("0"));
 }
+
+void TestEditTableDialog::renameColumnOfGeneratedColumn_data()
+{
+    QTest::addColumn<QString>("definition");
+
+    QTest::newRow("stored") << "a INTEGER, price INTEGER, total INTEGER GENERATED ALWAYS AS (price * 2) STORED";
+    QTest::newRow("virtual") << "a INTEGER, price INTEGER, total INTEGER GENERATED ALWAYS AS (price * 2) VIRTUAL";
+    QTest::newRow("stored, primary key") << "a INTEGER PRIMARY KEY, price INTEGER, total INTEGER GENERATED ALWAYS AS (price * 2) STORED";
+}
+
+// Renaming a column must not change the values of the generated columns which use it
+void TestEditTableDialog::renameColumnOfGeneratedColumn()
+{
+    QFETCH(QString, definition);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QVERIFY(db.executeSQL("CREATE TABLE T(" + definition.toStdString() + ");"));
+    QVERIFY(db.executeSQL("INSERT INTO T(a, price) VALUES(1, 10), (2, 20);"));
+    db.updateSchema();
+
+    EditTableDialog dialog(db, sqlb::ObjectIdentifier("main", "T"), false);
+    QTreeWidget* fields = dialog.findChild<QTreeWidget*>("treeWidget");
+    QVERIFY(fields);
+    QCOMPARE(fields->topLevelItem(1)->text(0), QString("price"));
+    fields->topLevelItem(1)->setText(0, "cost");
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "accept"));
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+
+    QCOMPARE(db.querySingleValueFromDb("SELECT group_concat(cost || ':' || total) FROM T"), QByteArray("10:20,20:40"));
+}

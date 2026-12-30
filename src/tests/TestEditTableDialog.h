@@ -25,6 +25,8 @@ private slots:
     void moveTable();
     void replaceColumn_data();
     void replaceColumn();
+    void renameColumnOfGeneratedColumn_data();
+    void renameColumnOfGeneratedColumn();
 
 private:
     QTemporaryDir m_dir;
