@@ -303,20 +303,8 @@ bool Table::operator==(const Table& rhs) const
     if(!Object::operator==(rhs))
         return false;
 
-    if(m_options != rhs.m_options)
-        return false;
-    if(m_virtual != rhs.m_virtual)
-        return false;
-    if(fields != rhs.fields)
-        return false;
-    if(m_indexConstraints != rhs.m_indexConstraints)
-        return false;
-    if(m_foreignKeys != rhs.m_foreignKeys)
-        return false;
-    if(m_checkConstraints != rhs.m_checkConstraints)
-        return false;
-
-    return true;
+    // Compare the definitions, not the pointers to the constraints: these are different for each copy of a table
+    return sql() == rhs.sql();
 }
 
 StringVector Table::fieldList() const

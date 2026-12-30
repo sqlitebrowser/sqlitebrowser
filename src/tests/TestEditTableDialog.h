@@ -19,6 +19,10 @@ private slots:
     void foreignKeyChangedWhileNameIsEmpty();
     void foreignKeyToItselfWhileNameIsEmpty_data();
     void foreignKeyToItselfWhileNameIsEmpty();
+    void keepTable_data();
+    void keepTable();
+    void moveTable_data();
+    void moveTable();
 
 private:
     QTemporaryDir m_dir;

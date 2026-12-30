@@ -204,3 +204,98 @@ void TestEditTableDialog::foreignKeyToItselfWhileNameIsEmpty()
     QCOMPARE(name->text(), QString("Node"));
     QVERIFY2(sql->text().contains("REFERENCES \"Node\""), qPrintable(sql->text()));
 }
+
+void TestEditTableDialog::keepTable_data()
+{
+    QTest::addColumn<QString>("definition");
+    QTest::addColumn<QString>("newName");
+
+    const QString plain = "id INTEGER, name TEXT";
+    const QString constraints = "id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT 'x' COLLATE NOCASE UNIQUE CHECK(name <> ''), "
+                                "parent INTEGER REFERENCES Route(id), UNIQUE(name, parent), CHECK(parent > 0)";
+
+    QTest::newRow("no change") << plain << "Route";
+    QTest::newRow("no change, constraints") << constraints << "Route";
+    QTest::newRow("rename") << plain << "Path";
+    QTest::newRow("rename, constraints") << constraints << "Path";
+}
+
+// The table must not be created again if nothing or only its name is changed
+void TestEditTableDialog::keepTable()
+{
+    QFETCH(QString, definition);
+    QFETCH(QString, newName);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QVERIFY(db.executeSQL("CREATE TABLE Route(" + definition.toStdString() + ");"));
+    QVERIFY(db.executeSQL("CREATE TABLE Other(id INTEGER);"));
+    QVERIFY(db.executeSQL("INSERT INTO Route(id, name) VALUES(1, 'a'), (2, 'b');"));
+    QVERIFY(db.executeSQL("DELETE FROM Route WHERE id = 2;"));
+    db.updateSchema();
+
+    const std::string rootPage = "SELECT rootpage FROM sqlite_master WHERE type = 'table' AND name = ";
+    const QByteArray before = db.querySingleValueFromDb(rootPage + "'Route'");
+    QVERIFY(!before.isEmpty());
+
+    EditTableDialog dialog(db, sqlb::ObjectIdentifier("main", "Route"), false);
+    QLineEdit* name = dialog.findChild<QLineEdit*>("editTableName");
+    QVERIFY(name);
+    name->setText(newName);
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "accept"));
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+
+    QCOMPARE(db.querySingleValueFromDb(rootPage + "'" + newName.toStdString() + "'"), before);
+    if(definition.contains("AUTOINCREMENT"))
+        QCOMPARE(db.querySingleValueFromDb("SELECT seq FROM sqlite_sequence WHERE name = '" + newName.toStdString() + "'"), QByteArray("2"));
+}
+
+void TestEditTableDialog::moveTable_data()
+{
+    QTest::addColumn<QString>("definition");
+
+    QTest::newRow("plain") << "id INTEGER, name TEXT";
+    QTest::newRow("primary key") << "id INTEGER PRIMARY KEY, name TEXT";
+}
+
+// Moving a table to another database is a change, also if its definition stays the same
+void TestEditTableDialog::moveTable()
+{
+    QFETCH(QString, definition);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    // An empty file is a valid empty database
+    const QString dbFile = dir.filePath("test.db");
+    QFile dbFileCreator(dbFile);
+    QVERIFY(dbFileCreator.open(QIODevice::WriteOnly));
+    dbFileCreator.close();
+
+    DBBrowserDB db;
+    QVERIFY(db.open(dbFile));
+    QVERIFY(db.executeSQL("CREATE TABLE Route(" + definition.toStdString() + ");"));
+    QVERIFY(db.executeSQL("INSERT INTO Route VALUES(1, 'a');"));
+    QVERIFY(db.executeSQL("CREATE TEMP TABLE Other(id INTEGER);"));
+    db.updateSchema();
+
+    EditTableDialog dialog(db, sqlb::ObjectIdentifier("main", "Route"), false);
+    QComboBox* schema = dialog.findChild<QComboBox*>("comboSchema");
+    QVERIFY(schema);
+    schema->setCurrentText("temp");
+    QCOMPARE(schema->currentText(), QString("temp"));
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "accept"));
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+
+    QCOMPARE(db.querySingleValueFromDb("SELECT count(*) FROM temp.Route"), QByteArray("1"));
+    QCOMPARE(db.querySingleValueFromDb("SELECT count(*) FROM main.sqlite_master WHERE name = 'Route'"), QByteArray("0"));
+}
