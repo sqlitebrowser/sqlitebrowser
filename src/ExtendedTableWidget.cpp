@@ -331,7 +331,7 @@ ExtendedTableWidget::ExtendedTableWidget(QWidget* parent) :
     });
 
     connect(nullAction, &QAction::triggered, this, [&]() {
-       setToNull(selectedIndexes());
+       setToNull(mainView()->selectedIndexes());
     });
     connect(copyAction, &QAction::triggered, this, [&]() {
        copy(false, false);
@@ -443,6 +443,14 @@ void ExtendedTableWidget::reloadSettings()
     setWordWrap(Settings::getValue("databrowser", "cell_word_wrap").toBool());
 }
 
+const ExtendedTableWidget* ExtendedTableWidget::mainView() const
+{
+    // The view for the frozen columns shares the selection with the main view but hides all the columns which aren't frozen. So the actions in
+    // its context menu need to ask the main view which columns are hidden.
+    const ExtendedTableWidget* parentView = qobject_cast<ExtendedTableWidget*>(parentWidget());
+    return parentView ? parentView : this;
+}
+
 bool ExtendedTableWidget::copyMimeData(const QModelIndexList& fromIndices, QMimeData* mimeData, const bool withHeaders, const bool inSQL)
 {
     QModelIndexList indices = fromIndices;
@@ -451,7 +459,7 @@ bool ExtendedTableWidget::copyMimeData(const QModelIndexList& fromIndices, QMime
     // unintuitive; especially copying the rowid column when selecting all columns of a table is a problem because pasting the data
     // won't work as expected.
     indices.erase(std::remove_if(indices.begin(), indices.end(),
-                                 [this](const QModelIndex& index) { return isColumnHidden(index.column()); }),
+                                 [this](const QModelIndex& index) { return mainView()->isColumnHidden(index.column()); }),
                   indices.end());
 
     // Abort if there's nothing to copy
@@ -778,14 +786,11 @@ void ExtendedTableWidget::paste()
     }
 
     // If the selection doesn't match the clipboard dimensions, check if all the cells we are going to overwrite are selected and visible. The
-    // selection might have gaps or include hidden columns, e.g. the rowid column when selecting entire rows. The view for the frozen columns
-    // hides all the other columns, so when pasting from its context menu we need to ask the main view which columns are hidden.
-    const ExtendedTableWidget* parentView = qobject_cast<ExtendedTableWidget*>(parentWidget());
-    const ExtendedTableWidget* mainView = parentView ? parentView : this;
+    // selection might have gaps or include hidden columns, e.g. the rowid column when selecting entire rows.
     const auto isOverwritten = [&](const QModelIndex& index) {
         return index.row() >= firstRow && index.row() < firstRow + rows &&
                 index.column() >= firstColumn && index.column() < firstColumn + columns &&
-                !mainView->isColumnHidden(index.column());
+                !mainView()->isColumnHidden(index.column());
     };
     if((selectedRows != rows || selectedColumns != columns) &&
             std::count_if(indices.cbegin(), indices.cend(), isOverwritten) != rows * columns)
@@ -825,7 +830,8 @@ void ExtendedTableWidget::paste()
 
 void ExtendedTableWidget::cut()
 {
-    const QModelIndexList& indices = selectionModel()->selectedIndexes();
+    // Unlike the selection model, this leaves out the cells in hidden columns. These aren't copied, so clearing them would lose their data.
+    const QModelIndexList indices = mainView()->selectedIndexes();
     SqliteTableModel* m = qobject_cast<SqliteTableModel*>(model());
     sqlb::TablePtr currentTable = m->db().getTableByName(m->currentTableName());
 

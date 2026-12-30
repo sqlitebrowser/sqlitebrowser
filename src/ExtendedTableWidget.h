@@ -128,6 +128,8 @@ signals:
     void requestUrlOrFileOpen(const QString& urlString);
 
 private:
+    const ExtendedTableWidget* mainView() const;
+
     bool copyMimeData(const QModelIndexList& fromIndices, QMimeData* mimeData, const bool withHeaders, const bool inSQL);
     void copy(const bool withHeaders, const bool inSQL);
     void paste();
