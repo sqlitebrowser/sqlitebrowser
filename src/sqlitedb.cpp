@@ -1995,6 +1995,28 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
         copy_values_to.push_back(to.toStdString());
     }
 
+    // Keep the rowids because other objects like full-text search tables might refer to them. This isn't possible when one of the tables has no rowid,
+    // or necessary when a column of the new table takes the role of the rowid. A column can also have the same name as the rowid and hide it, so look
+    // for a name which isn't used by any column.
+    const auto rowid_name = [](const sqlb::Table& table) {
+        for(const std::string name : {"_rowid_", "rowid", "oid"})
+        {
+            if(sqlb::findField(table, name) == table.fields.end())
+                return name;
+        }
+        return std::string();
+    };
+    const auto new_pk = new_table.primaryKeyColumns();
+    const bool new_table_has_rowid_column = new_pk.size() == 1 &&
+            QString::fromStdString(sqlb::findField(new_table, new_pk.front().name())->type()).compare("INTEGER", Qt::CaseInsensitive) == 0;
+    const std::string old_rowid = rowid_name(old_table);
+    const std::string new_rowid = rowid_name(new_table);
+    if(!old_table.withoutRowidTable() && !new_table.withoutRowidTable() && !new_table_has_rowid_column && !old_rowid.empty() && !new_rowid.empty())
+    {
+        copy_values_from.push_back(old_rowid);
+        copy_values_to.push_back(new_rowid);
+    }
+
     // Copy the data from the old table to the new one
     if(!executeSQL("INSERT INTO " + sqlb::escapeIdentifier(newSchemaName) + "." + sqlb::escapeIdentifier(new_table_with_random_name.name()) +
                    " (" + sqlb::joinStringVector(sqlb::escapeIdentifier(copy_values_to), ",") + ") SELECT " +

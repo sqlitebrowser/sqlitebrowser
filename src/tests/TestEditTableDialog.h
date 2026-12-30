@@ -27,6 +27,8 @@ private slots:
     void replaceColumn();
     void renameColumnOfGeneratedColumn_data();
     void renameColumnOfGeneratedColumn();
+    void keepRowids_data();
+    void keepRowids();
 
 private:
     QTemporaryDir m_dir;
