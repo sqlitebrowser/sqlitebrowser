@@ -670,6 +670,15 @@ void TestTable::renameColumnInCheckConstraints()
     QCOMPARE(tab7.fields.at(0).checkConstraint()->name(), "ck_a");
     QCOMPARE(tab7.fields.at(0).check(), "\"x\" > 0");
 
+    // Generated columns reference other columns, too
+    Table tab8(*Table::parseSQL("CREATE TABLE t8(a INTEGER, b INTEGER, c INTEGER GENERATED ALWAYS AS (a * 2 + b) STORED);"));
+    Table tab8b(tab8);
+    tab8b.fields.at(0).setName("x");
+    tab8b.renameKeyInAllConstraints("a", "x");
+    QCOMPARE(tab8b.fields.at(2).generated()->expression(), "\"x\" * 2 + \"b\"");
+    QCOMPARE(tab8b.fields.at(2).generated()->storage(), "STORED");
+    QCOMPARE(tab8.fields.at(2).generated()->expression(), "\"a\" * 2 + \"b\"");
+
     // The original table, which shares data with the copy, must not have been modified
     QCOMPARE(orig.fields.at(0).check(), "\"a\" > 0");
     QCOMPARE(orig.checkConstraints().at(0)->expression(), "\"a\" < \"b\" AND length(\"c\") > 1");
