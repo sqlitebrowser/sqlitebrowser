@@ -46,6 +46,9 @@
 
 %code {
 	#include "ParserDriver.h"
+
+	#include <algorithm>
+	#include <cctype>
 	
 	static std::string unquote_text(std::string str, char quote_char)
 	{
@@ -101,6 +104,8 @@
 	UNEQUAL2	"<>"
 	BITWISELEFT	"<<"
 	BITWISERIGHT	">>"
+	JSONEXTRACT	"->"
+	JSONEXTRACT2	"->>"
 ;
 
 %token <std::string> ABORT "ABORT"
@@ -211,6 +216,7 @@
 %type <std::string> binary_expr
 %type <std::string> like_expr
 %type <std::string> exprlist_expr
+%type <std::string> function_name
 %type <std::string> function_expr
 %type <std::string> isnull_expr
 %type <std::string> between_expr
@@ -266,7 +272,7 @@
 %left AMPERSAND BITOR BITWISELEFT BITWISERIGHT;
 %left PLUS MINUS;
 %left STAR SLASH PERCENT;
-%left OROP;
+%left OROP JSONEXTRACT JSONEXTRACT2;
 %left COLLATE;
 %right TILDE;
 %nonassoc ON;
@@ -403,6 +409,8 @@ unary_expr:
 
 binary_expr:
 	expr "||" expr					{ $$ = $1 + " || " + $3; }
+	| expr "->" expr				{ $$ = $1 + " -> " + $3; }
+	| expr "->>" expr				{ $$ = $1 + " ->> " + $3; }
 	| expr "*" expr					{ $$ = $1 + " * " + $3; }
 	| expr "/" expr					{ $$ = $1 + " / " + $3; }
 	| expr "%" expr					{ $$ = $1 + " % " + $3; }
@@ -451,11 +459,22 @@ exprlist_expr:
 	| exprlist_expr "," expr		{ $$ = $1 + ", " + $3; }
 	;
 
+function_name:
+	id
+	// These keywords are names of functions, too
+	| GLOB
+	| IF
+	| LIKE
+	| MATCH
+	| REGEXP
+	| REPLACE
+	;
+
 function_expr:
-	id "(" exprlist_expr ")"		{ $$ = $1 + "(" + $3 + ")"; }
-	| id "(" DISTINCT exprlist_expr ")"	{ $$ = $1 + "(DISTINCT " + $4 + ")"; }
-	| id "(" ")"				{ $$ = $1 + "()"; }
-	| id "(" "*" ")"			{ $$ = $1 + "(*)"; }
+	function_name "(" exprlist_expr ")"		{ $$ = $1 + "(" + $3 + ")"; }
+	| function_name "(" DISTINCT exprlist_expr ")"	{ $$ = $1 + "(DISTINCT " + $4 + ")"; }
+	| function_name "(" ")"				{ $$ = $1 + "()"; }
+	| function_name "(" "*" ")"			{ $$ = $1 + "(*)"; }
 	;
 
 isnull_expr:
@@ -794,10 +813,12 @@ columnconstraint:
 												// As of now these are shifted to the type instead of reducing the type when seeing the GENERATED identifier.
 												// TODO Remove this once the grammar is conflict free
 												const std::string generated_always = "GENERATED ALWAYS";
-												if(drv.last_table_column->type().size() >= generated_always.size() && drv.last_table_column->type().compare(drv.last_table_column->type().size() - generated_always.size(), generated_always.size(), generated_always) == 0)
+												const std::string& full_type = drv.last_table_column->type();
+												if(full_type.size() >= generated_always.size() && std::equal(generated_always.rbegin(), generated_always.rend(), full_type.rbegin(),
+														[](char x, char y) { return x == std::toupper(static_cast<unsigned char>(y)); }))
 												{
-													std::string type = drv.last_table_column->type().substr(0, drv.last_table_column->type().size()-generated_always.size());
-													if(type.back() == ' ')
+													std::string type = full_type.substr(0, full_type.size()-generated_always.size());
+													if(!type.empty() && type.back() == ' ')
 														type.pop_back();
 													drv.last_table_column->setType(type);
 												}

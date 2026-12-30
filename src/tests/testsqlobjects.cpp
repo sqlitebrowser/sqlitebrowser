@@ -854,6 +854,50 @@ void TestTable::doubleNegation()
     QCOMPARE(tab.fields.at(1).defaultValue(), "(-(-5))");
 }
 
+void TestTable::jsonOperators()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(data TEXT CHECK(data->>'$.id' > 0), title TEXT GENERATED ALWAYS AS (data -> 'a' ->> 'title' || '!') VIRTUAL);");
+    QVERIFY(tab->fullyParsed());
+
+    QCOMPARE(tab->fields.at(0).check(), "\"data\" ->> '$.id' > 0");
+    QCOMPARE(tab->fields.at(1).type(), "TEXT");
+    QCOMPARE(tab->fields.at(1).generated()->expression(), "\"data\" -> 'a' ->> 'title' || '!'");
+
+    auto index = Index::parseSQL("CREATE INDEX i ON t(data->>'$.title' DESC, title) WHERE data->'$.x' IS NOT NULL;");
+    QVERIFY(index->fullyParsed());
+    QCOMPARE(index->fields.at(0).name(), "\"data\" ->> '$.title'");
+    QCOMPARE(index->fields.at(0).order(), "DESC");
+    QCOMPARE(index->whereExpr(), "\"data\" -> '$.x' IS NOT NULL");
+}
+
+void TestTable::keywordsAsFunctionNames()
+{
+    auto tab = Table::parseSQL("CREATE TABLE t(a TEXT CHECK(like('x%', a) OR NOT glob('y*', a)), b TEXT AS (replace(a, '-', '')), c AS (if(a, 1, 2)), CHECK(a NOT LIKE ('z')));");
+    QVERIFY(tab->fullyParsed());
+
+    QCOMPARE(tab->fields.at(0).check(), "like('x%', \"a\") OR NOT glob('y*', \"a\")");
+    QCOMPARE(tab->fields.at(1).generated()->expression(), "replace(\"a\", '-', '')");
+    QCOMPARE(tab->fields.at(2).generated()->expression(), "if(\"a\", 1, 2)");
+    QCOMPARE(tab->checkConstraints().at(0)->expression(), "\"a\" NOT LIKE ('z')");
+}
+
+void TestTable::generatedColumnTypes()
+{
+    // The GENERATED ALWAYS must not become a part of the data type, no matter how it is written
+    auto tab = Table::parseSQL("create table t(a int, b text generated always as (a), c Generated Always as (a) stored, d varchar(5) GENERATED ALWAYS AS (a));");
+    QVERIFY(tab->fullyParsed());
+
+    QCOMPARE(tab->fields.at(1).type(), "text");
+    QCOMPARE(tab->fields.at(2).type(), "");
+    QCOMPARE(tab->fields.at(3).type(), "varchar(5)");
+    QCOMPARE(tab->sql(), "CREATE TABLE \"t\" (\n"
+                         "\t\"a\"\tint,\n"
+                         "\t\"b\"\ttext GENERATED ALWAYS AS (\"a\") VIRTUAL,\n"
+                         "\t\"c\"\t GENERATED ALWAYS AS (\"a\") STORED,\n"
+                         "\t\"d\"\tvarchar(5) GENERATED ALWAYS AS (\"a\") VIRTUAL\n"
+                         ");");
+}
+
 void TestTable::complexExpression()
 {
     std::string sql = "CREATE TABLE test(\n"
