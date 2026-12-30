@@ -278,6 +278,9 @@ public:
 private:
     std::vector<std::pair<std::string, std::string> > queryColumnInformation(const std::string& schema_name, const std::string& object_name) const;
 
+    // This function checks if SQLite can resolve all names used in a schema, e.g. in its views and triggers. If not, the error message is set
+    bool checkSchema(const std::string& schema, bool allow_double_quoted_strings);
+
 public:
     std::string generateSavepointName(const std::string& identifier = std::string()) const;
 
