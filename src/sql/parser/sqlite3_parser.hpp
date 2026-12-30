@@ -580,6 +580,7 @@ namespace  sqlb { namespace parser  {
       // binary_expr
       // like_expr
       // exprlist_expr
+      // function_name
       // function_expr
       // isnull_expr
       // between_expr
@@ -677,99 +678,101 @@ namespace  sqlb { namespace parser  {
     TOK_UNEQUAL2 = 279,            // "<>"
     TOK_BITWISELEFT = 280,         // "<<"
     TOK_BITWISERIGHT = 281,        // ">>"
-    TOK_ABORT = 282,               // "ABORT"
-    TOK_ACTION = 283,              // "ACTION"
-    TOK_ALWAYS = 284,              // "ALWAYS"
-    TOK_AND = 285,                 // "AND"
-    TOK_AND_BETWEEN = 286,         // "AND BETWEEN"
-    TOK_AS = 287,                  // "AS"
-    TOK_ASC = 288,                 // "ASC"
-    TOK_AUTOINCREMENT = 289,       // "AUTOINCREMENT"
-    TOK_BETWEEN = 290,             // "BETWEEN"
-    TOK_CASCADE = 291,             // "CASCADE"
-    TOK_CASE = 292,                // "CASE"
-    TOK_CAST = 293,                // "CAST"
-    TOK_CHECK = 294,               // "CHECK"
-    TOK_COLLATE = 295,             // "COLLATE"
-    TOK_CONFLICT = 296,            // "CONFLICT"
-    TOK_CONSTRAINT = 297,          // "CONSTRAINT"
-    TOK_CREATE = 298,              // "CREATE"
-    TOK_CURRENT_DATE = 299,        // "CURRENT_DATE"
-    TOK_CURRENT_TIME = 300,        // "CURRENT_TIME"
-    TOK_CURRENT_TIMESTAMP = 301,   // "CURRENT_TIMESTAMP"
-    TOK_DEFAULT = 302,             // "DEFAULT"
-    TOK_DEFERRABLE = 303,          // "DEFERRABLE"
-    TOK_DEFERRED = 304,            // "DEFERRED"
-    TOK_DELETE = 305,              // "DELETE"
-    TOK_DESC = 306,                // "DESC"
-    TOK_DISTINCT = 307,            // "DISTINCT"
-    TOK_ELSE = 308,                // "ELSE"
-    TOK_END = 309,                 // "END"
-    TOK_ESCAPE = 310,              // "ESCAPE"
-    TOK_EXISTS = 311,              // "EXISTS"
-    TOK_FAIL = 312,                // "FAIL"
-    TOK_FALSE = 313,               // "FALSE"
-    TOK_FILTER = 314,              // "FILTER"
-    TOK_FOLLOWING = 315,           // "FOLLOWING"
-    TOK_FOREIGN = 316,             // "FOREIGN"
-    TOK_FROM = 317,                // "FROM"
-    TOK_GENERATED = 318,           // "GENERATED"
-    TOK_GLOB = 319,                // "GLOB"
-    TOK_IF = 320,                  // "IF"
-    TOK_IGNORE = 321,              // "IGNORE"
-    TOK_IMMEDIATE = 322,           // "IMMEDIATE"
-    TOK_IN = 323,                  // "IN"
-    TOK_INDEX = 324,               // "INDEX"
-    TOK_INITIALLY = 325,           // "INITIALLY"
-    TOK_INSERT = 326,              // "INSERT"
-    TOK_IS = 327,                  // "IS"
-    TOK_ISNULL = 328,              // "ISNULL"
-    TOK_KEY = 329,                 // "KEY"
-    TOK_LIKE = 330,                // "LIKE"
-    TOK_MATCH = 331,               // "MATCH"
-    TOK_NO = 332,                  // "NO"
-    TOK_NOT = 333,                 // "NOT"
-    TOK_NOTNULL = 334,             // "NOTNULL"
-    TOK_NULL = 335,                // "NULL"
-    TOK_ON = 336,                  // "ON"
-    TOK_OR = 337,                  // "OR"
-    TOK_OVER = 338,                // "OVER"
-    TOK_PARTITION = 339,           // "PARTITION"
-    TOK_PRECEDING = 340,           // "PRECEDING"
-    TOK_PRIMARY = 341,             // "PRIMARY"
-    TOK_RAISE = 342,               // "RAISE"
-    TOK_RANGE = 343,               // "RANGE"
-    TOK_REFERENCES = 344,          // "REFERENCES"
-    TOK_REGEXP = 345,              // "REGEXP"
-    TOK_REPLACE = 346,             // "REPLACE"
-    TOK_RESTRICT = 347,            // "RESTRICT"
-    TOK_RETURNING = 348,           // "RETURNING"
-    TOK_ROLLBACK = 349,            // "ROLLBACK"
-    TOK_ROWID = 350,               // "ROWID"
-    TOK_ROWS = 351,                // "ROWS"
-    TOK_SELECT = 352,              // "SELECT"
-    TOK_SET = 353,                 // "SET"
-    TOK_STORED = 354,              // "STORED"
-    TOK_STRICT = 355,              // "STRICT"
-    TOK_TABLE = 356,               // "TABLE"
-    TOK_TEMP = 357,                // "TEMP"
-    TOK_TEMPORARY = 358,           // "TEMPORARY"
-    TOK_THEN = 359,                // "THEN"
-    TOK_TRUE = 360,                // "TRUE"
-    TOK_UNBOUNDED = 361,           // "UNBOUNDED"
-    TOK_UNIQUE = 362,              // "UNIQUE"
-    TOK_UPDATE = 363,              // "UPDATE"
-    TOK_USING = 364,               // "USING"
-    TOK_VIRTUAL = 365,             // "VIRTUAL"
-    TOK_WHEN = 366,                // "WHEN"
-    TOK_WHERE = 367,               // "WHERE"
-    TOK_WITHOUT = 368,             // "WITHOUT"
-    TOK_IDENTIFIER = 369,          // "identifier"
-    TOK_NUMERIC = 370,             // "numeric"
-    TOK_STRINGLITERAL = 371,       // "string literal"
-    TOK_QUOTEDLITERAL = 372,       // "quoted literal"
-    TOK_BLOBLITERAL = 373,         // "blob literal"
-    TOK_BINDPARAMETER = 374        // "bind parameter"
+    TOK_JSONEXTRACT = 282,         // "->"
+    TOK_JSONEXTRACT2 = 283,        // "->>"
+    TOK_ABORT = 284,               // "ABORT"
+    TOK_ACTION = 285,              // "ACTION"
+    TOK_ALWAYS = 286,              // "ALWAYS"
+    TOK_AND = 287,                 // "AND"
+    TOK_AND_BETWEEN = 288,         // "AND BETWEEN"
+    TOK_AS = 289,                  // "AS"
+    TOK_ASC = 290,                 // "ASC"
+    TOK_AUTOINCREMENT = 291,       // "AUTOINCREMENT"
+    TOK_BETWEEN = 292,             // "BETWEEN"
+    TOK_CASCADE = 293,             // "CASCADE"
+    TOK_CASE = 294,                // "CASE"
+    TOK_CAST = 295,                // "CAST"
+    TOK_CHECK = 296,               // "CHECK"
+    TOK_COLLATE = 297,             // "COLLATE"
+    TOK_CONFLICT = 298,            // "CONFLICT"
+    TOK_CONSTRAINT = 299,          // "CONSTRAINT"
+    TOK_CREATE = 300,              // "CREATE"
+    TOK_CURRENT_DATE = 301,        // "CURRENT_DATE"
+    TOK_CURRENT_TIME = 302,        // "CURRENT_TIME"
+    TOK_CURRENT_TIMESTAMP = 303,   // "CURRENT_TIMESTAMP"
+    TOK_DEFAULT = 304,             // "DEFAULT"
+    TOK_DEFERRABLE = 305,          // "DEFERRABLE"
+    TOK_DEFERRED = 306,            // "DEFERRED"
+    TOK_DELETE = 307,              // "DELETE"
+    TOK_DESC = 308,                // "DESC"
+    TOK_DISTINCT = 309,            // "DISTINCT"
+    TOK_ELSE = 310,                // "ELSE"
+    TOK_END = 311,                 // "END"
+    TOK_ESCAPE = 312,              // "ESCAPE"
+    TOK_EXISTS = 313,              // "EXISTS"
+    TOK_FAIL = 314,                // "FAIL"
+    TOK_FALSE = 315,               // "FALSE"
+    TOK_FILTER = 316,              // "FILTER"
+    TOK_FOLLOWING = 317,           // "FOLLOWING"
+    TOK_FOREIGN = 318,             // "FOREIGN"
+    TOK_FROM = 319,                // "FROM"
+    TOK_GENERATED = 320,           // "GENERATED"
+    TOK_GLOB = 321,                // "GLOB"
+    TOK_IF = 322,                  // "IF"
+    TOK_IGNORE = 323,              // "IGNORE"
+    TOK_IMMEDIATE = 324,           // "IMMEDIATE"
+    TOK_IN = 325,                  // "IN"
+    TOK_INDEX = 326,               // "INDEX"
+    TOK_INITIALLY = 327,           // "INITIALLY"
+    TOK_INSERT = 328,              // "INSERT"
+    TOK_IS = 329,                  // "IS"
+    TOK_ISNULL = 330,              // "ISNULL"
+    TOK_KEY = 331,                 // "KEY"
+    TOK_LIKE = 332,                // "LIKE"
+    TOK_MATCH = 333,               // "MATCH"
+    TOK_NO = 334,                  // "NO"
+    TOK_NOT = 335,                 // "NOT"
+    TOK_NOTNULL = 336,             // "NOTNULL"
+    TOK_NULL = 337,                // "NULL"
+    TOK_ON = 338,                  // "ON"
+    TOK_OR = 339,                  // "OR"
+    TOK_OVER = 340,                // "OVER"
+    TOK_PARTITION = 341,           // "PARTITION"
+    TOK_PRECEDING = 342,           // "PRECEDING"
+    TOK_PRIMARY = 343,             // "PRIMARY"
+    TOK_RAISE = 344,               // "RAISE"
+    TOK_RANGE = 345,               // "RANGE"
+    TOK_REFERENCES = 346,          // "REFERENCES"
+    TOK_REGEXP = 347,              // "REGEXP"
+    TOK_REPLACE = 348,             // "REPLACE"
+    TOK_RESTRICT = 349,            // "RESTRICT"
+    TOK_RETURNING = 350,           // "RETURNING"
+    TOK_ROLLBACK = 351,            // "ROLLBACK"
+    TOK_ROWID = 352,               // "ROWID"
+    TOK_ROWS = 353,                // "ROWS"
+    TOK_SELECT = 354,              // "SELECT"
+    TOK_SET = 355,                 // "SET"
+    TOK_STORED = 356,              // "STORED"
+    TOK_STRICT = 357,              // "STRICT"
+    TOK_TABLE = 358,               // "TABLE"
+    TOK_TEMP = 359,                // "TEMP"
+    TOK_TEMPORARY = 360,           // "TEMPORARY"
+    TOK_THEN = 361,                // "THEN"
+    TOK_TRUE = 362,                // "TRUE"
+    TOK_UNBOUNDED = 363,           // "UNBOUNDED"
+    TOK_UNIQUE = 364,              // "UNIQUE"
+    TOK_UPDATE = 365,              // "UPDATE"
+    TOK_USING = 366,               // "USING"
+    TOK_VIRTUAL = 367,             // "VIRTUAL"
+    TOK_WHEN = 368,                // "WHEN"
+    TOK_WHERE = 369,               // "WHERE"
+    TOK_WITHOUT = 370,             // "WITHOUT"
+    TOK_IDENTIFIER = 371,          // "identifier"
+    TOK_NUMERIC = 372,             // "numeric"
+    TOK_STRINGLITERAL = 373,       // "string literal"
+    TOK_QUOTEDLITERAL = 374,       // "quoted literal"
+    TOK_BLOBLITERAL = 375,         // "blob literal"
+    TOK_BINDPARAMETER = 376        // "bind parameter"
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -786,7 +789,7 @@ namespace  sqlb { namespace parser  {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 120, ///< Number of tokens.
+        YYNTOKENS = 122, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // "end of file"
         S_YYerror = 1,                           // error
@@ -815,156 +818,159 @@ namespace  sqlb { namespace parser  {
         S_UNEQUAL2 = 24,                         // "<>"
         S_BITWISELEFT = 25,                      // "<<"
         S_BITWISERIGHT = 26,                     // ">>"
-        S_ABORT = 27,                            // "ABORT"
-        S_ACTION = 28,                           // "ACTION"
-        S_ALWAYS = 29,                           // "ALWAYS"
-        S_AND = 30,                              // "AND"
-        S_AND_BETWEEN = 31,                      // "AND BETWEEN"
-        S_AS = 32,                               // "AS"
-        S_ASC = 33,                              // "ASC"
-        S_AUTOINCREMENT = 34,                    // "AUTOINCREMENT"
-        S_BETWEEN = 35,                          // "BETWEEN"
-        S_CASCADE = 36,                          // "CASCADE"
-        S_CASE = 37,                             // "CASE"
-        S_CAST = 38,                             // "CAST"
-        S_CHECK = 39,                            // "CHECK"
-        S_COLLATE = 40,                          // "COLLATE"
-        S_CONFLICT = 41,                         // "CONFLICT"
-        S_CONSTRAINT = 42,                       // "CONSTRAINT"
-        S_CREATE = 43,                           // "CREATE"
-        S_CURRENT_DATE = 44,                     // "CURRENT_DATE"
-        S_CURRENT_TIME = 45,                     // "CURRENT_TIME"
-        S_CURRENT_TIMESTAMP = 46,                // "CURRENT_TIMESTAMP"
-        S_DEFAULT = 47,                          // "DEFAULT"
-        S_DEFERRABLE = 48,                       // "DEFERRABLE"
-        S_DEFERRED = 49,                         // "DEFERRED"
-        S_DELETE = 50,                           // "DELETE"
-        S_DESC = 51,                             // "DESC"
-        S_DISTINCT = 52,                         // "DISTINCT"
-        S_ELSE = 53,                             // "ELSE"
-        S_END = 54,                              // "END"
-        S_ESCAPE = 55,                           // "ESCAPE"
-        S_EXISTS = 56,                           // "EXISTS"
-        S_FAIL = 57,                             // "FAIL"
-        S_FALSE = 58,                            // "FALSE"
-        S_FILTER = 59,                           // "FILTER"
-        S_FOLLOWING = 60,                        // "FOLLOWING"
-        S_FOREIGN = 61,                          // "FOREIGN"
-        S_FROM = 62,                             // "FROM"
-        S_GENERATED = 63,                        // "GENERATED"
-        S_GLOB = 64,                             // "GLOB"
-        S_IF = 65,                               // "IF"
-        S_IGNORE = 66,                           // "IGNORE"
-        S_IMMEDIATE = 67,                        // "IMMEDIATE"
-        S_IN = 68,                               // "IN"
-        S_INDEX = 69,                            // "INDEX"
-        S_INITIALLY = 70,                        // "INITIALLY"
-        S_INSERT = 71,                           // "INSERT"
-        S_IS = 72,                               // "IS"
-        S_ISNULL = 73,                           // "ISNULL"
-        S_KEY = 74,                              // "KEY"
-        S_LIKE = 75,                             // "LIKE"
-        S_MATCH = 76,                            // "MATCH"
-        S_NO = 77,                               // "NO"
-        S_NOT = 78,                              // "NOT"
-        S_NOTNULL = 79,                          // "NOTNULL"
-        S_NULL = 80,                             // "NULL"
-        S_ON = 81,                               // "ON"
-        S_OR = 82,                               // "OR"
-        S_OVER = 83,                             // "OVER"
-        S_PARTITION = 84,                        // "PARTITION"
-        S_PRECEDING = 85,                        // "PRECEDING"
-        S_PRIMARY = 86,                          // "PRIMARY"
-        S_RAISE = 87,                            // "RAISE"
-        S_RANGE = 88,                            // "RANGE"
-        S_REFERENCES = 89,                       // "REFERENCES"
-        S_REGEXP = 90,                           // "REGEXP"
-        S_REPLACE = 91,                          // "REPLACE"
-        S_RESTRICT = 92,                         // "RESTRICT"
-        S_RETURNING = 93,                        // "RETURNING"
-        S_ROLLBACK = 94,                         // "ROLLBACK"
-        S_ROWID = 95,                            // "ROWID"
-        S_ROWS = 96,                             // "ROWS"
-        S_SELECT = 97,                           // "SELECT"
-        S_SET = 98,                              // "SET"
-        S_STORED = 99,                           // "STORED"
-        S_STRICT = 100,                          // "STRICT"
-        S_TABLE = 101,                           // "TABLE"
-        S_TEMP = 102,                            // "TEMP"
-        S_TEMPORARY = 103,                       // "TEMPORARY"
-        S_THEN = 104,                            // "THEN"
-        S_TRUE = 105,                            // "TRUE"
-        S_UNBOUNDED = 106,                       // "UNBOUNDED"
-        S_UNIQUE = 107,                          // "UNIQUE"
-        S_UPDATE = 108,                          // "UPDATE"
-        S_USING = 109,                           // "USING"
-        S_VIRTUAL = 110,                         // "VIRTUAL"
-        S_WHEN = 111,                            // "WHEN"
-        S_WHERE = 112,                           // "WHERE"
-        S_WITHOUT = 113,                         // "WITHOUT"
-        S_IDENTIFIER = 114,                      // "identifier"
-        S_NUMERIC = 115,                         // "numeric"
-        S_STRINGLITERAL = 116,                   // "string literal"
-        S_QUOTEDLITERAL = 117,                   // "quoted literal"
-        S_BLOBLITERAL = 118,                     // "blob literal"
-        S_BINDPARAMETER = 119,                   // "bind parameter"
-        S_YYACCEPT = 120,                        // $accept
-        S_sql = 121,                             // sql
-        S_statement = 122,                       // statement
-        S_literalvalue = 123,                    // literalvalue
-        S_id = 124,                              // id
-        S_allowed_keywords_as_identifier = 125,  // allowed_keywords_as_identifier
-        S_tableid = 126,                         // tableid
-        S_columnid = 127,                        // columnid
-        S_signednumber = 128,                    // signednumber
-        S_signednumber_or_numeric = 129,         // signednumber_or_numeric
-        S_typename_namelist = 130,               // typename_namelist
-        S_type_name = 131,                       // type_name
-        S_unary_expr = 132,                      // unary_expr
-        S_binary_expr = 133,                     // binary_expr
-        S_like_expr = 134,                       // like_expr
-        S_exprlist_expr = 135,                   // exprlist_expr
-        S_function_expr = 136,                   // function_expr
-        S_isnull_expr = 137,                     // isnull_expr
-        S_between_expr = 138,                    // between_expr
-        S_in_expr = 139,                         // in_expr
-        S_whenthenlist_expr = 140,               // whenthenlist_expr
-        S_case_expr = 141,                       // case_expr
-        S_raise_expr = 142,                      // raise_expr
-        S_expr = 143,                            // expr
-        S_select_stmt = 144,                     // select_stmt
-        S_optional_if_not_exists = 145,          // optional_if_not_exists
-        S_optional_sort_order = 146,             // optional_sort_order
-        S_optional_unique = 147,                 // optional_unique
-        S_optional_where = 148,                  // optional_where
-        S_tableid_with_uninteresting_schema = 149, // tableid_with_uninteresting_schema
-        S_indexed_column = 150,                  // indexed_column
-        S_indexed_column_list = 151,             // indexed_column_list
-        S_createindex_stmt = 152,                // createindex_stmt
-        S_optional_exprlist_with_paren = 153,    // optional_exprlist_with_paren
-        S_createvirtualtable_stmt = 154,         // createvirtualtable_stmt
-        S_optional_temporary = 155,              // optional_temporary
-        S_tableoption = 156,                     // tableoption
-        S_tableoptions_list = 157,               // tableoptions_list
-        S_optional_tableoptions_list = 158,      // optional_tableoptions_list
-        S_optional_conflictclause = 159,         // optional_conflictclause
-        S_optional_typename = 160,               // optional_typename
-        S_optional_storage_identifier = 161,     // optional_storage_identifier
-        S_optional_always_generated = 162,       // optional_always_generated
-        S_columnconstraint = 163,                // columnconstraint
-        S_columnconstraint_list = 164,           // columnconstraint_list
-        S_columndef = 165,                       // columndef
-        S_columndef_list = 166,                  // columndef_list
-        S_optional_constraintname = 167,         // optional_constraintname
-        S_columnid_list = 168,                   // columnid_list
-        S_optional_columnid_with_paren_list = 169, // optional_columnid_with_paren_list
-        S_fk_clause_part = 170,                  // fk_clause_part
-        S_fk_clause_part_list = 171,             // fk_clause_part_list
-        S_optional_fk_clause = 172,              // optional_fk_clause
-        S_tableconstraint = 173,                 // tableconstraint
-        S_tableconstraint_list = 174,            // tableconstraint_list
-        S_optional_tableconstraint_list = 175,   // optional_tableconstraint_list
-        S_createtable_stmt = 176                 // createtable_stmt
+        S_JSONEXTRACT = 27,                      // "->"
+        S_JSONEXTRACT2 = 28,                     // "->>"
+        S_ABORT = 29,                            // "ABORT"
+        S_ACTION = 30,                           // "ACTION"
+        S_ALWAYS = 31,                           // "ALWAYS"
+        S_AND = 32,                              // "AND"
+        S_AND_BETWEEN = 33,                      // "AND BETWEEN"
+        S_AS = 34,                               // "AS"
+        S_ASC = 35,                              // "ASC"
+        S_AUTOINCREMENT = 36,                    // "AUTOINCREMENT"
+        S_BETWEEN = 37,                          // "BETWEEN"
+        S_CASCADE = 38,                          // "CASCADE"
+        S_CASE = 39,                             // "CASE"
+        S_CAST = 40,                             // "CAST"
+        S_CHECK = 41,                            // "CHECK"
+        S_COLLATE = 42,                          // "COLLATE"
+        S_CONFLICT = 43,                         // "CONFLICT"
+        S_CONSTRAINT = 44,                       // "CONSTRAINT"
+        S_CREATE = 45,                           // "CREATE"
+        S_CURRENT_DATE = 46,                     // "CURRENT_DATE"
+        S_CURRENT_TIME = 47,                     // "CURRENT_TIME"
+        S_CURRENT_TIMESTAMP = 48,                // "CURRENT_TIMESTAMP"
+        S_DEFAULT = 49,                          // "DEFAULT"
+        S_DEFERRABLE = 50,                       // "DEFERRABLE"
+        S_DEFERRED = 51,                         // "DEFERRED"
+        S_DELETE = 52,                           // "DELETE"
+        S_DESC = 53,                             // "DESC"
+        S_DISTINCT = 54,                         // "DISTINCT"
+        S_ELSE = 55,                             // "ELSE"
+        S_END = 56,                              // "END"
+        S_ESCAPE = 57,                           // "ESCAPE"
+        S_EXISTS = 58,                           // "EXISTS"
+        S_FAIL = 59,                             // "FAIL"
+        S_FALSE = 60,                            // "FALSE"
+        S_FILTER = 61,                           // "FILTER"
+        S_FOLLOWING = 62,                        // "FOLLOWING"
+        S_FOREIGN = 63,                          // "FOREIGN"
+        S_FROM = 64,                             // "FROM"
+        S_GENERATED = 65,                        // "GENERATED"
+        S_GLOB = 66,                             // "GLOB"
+        S_IF = 67,                               // "IF"
+        S_IGNORE = 68,                           // "IGNORE"
+        S_IMMEDIATE = 69,                        // "IMMEDIATE"
+        S_IN = 70,                               // "IN"
+        S_INDEX = 71,                            // "INDEX"
+        S_INITIALLY = 72,                        // "INITIALLY"
+        S_INSERT = 73,                           // "INSERT"
+        S_IS = 74,                               // "IS"
+        S_ISNULL = 75,                           // "ISNULL"
+        S_KEY = 76,                              // "KEY"
+        S_LIKE = 77,                             // "LIKE"
+        S_MATCH = 78,                            // "MATCH"
+        S_NO = 79,                               // "NO"
+        S_NOT = 80,                              // "NOT"
+        S_NOTNULL = 81,                          // "NOTNULL"
+        S_NULL = 82,                             // "NULL"
+        S_ON = 83,                               // "ON"
+        S_OR = 84,                               // "OR"
+        S_OVER = 85,                             // "OVER"
+        S_PARTITION = 86,                        // "PARTITION"
+        S_PRECEDING = 87,                        // "PRECEDING"
+        S_PRIMARY = 88,                          // "PRIMARY"
+        S_RAISE = 89,                            // "RAISE"
+        S_RANGE = 90,                            // "RANGE"
+        S_REFERENCES = 91,                       // "REFERENCES"
+        S_REGEXP = 92,                           // "REGEXP"
+        S_REPLACE = 93,                          // "REPLACE"
+        S_RESTRICT = 94,                         // "RESTRICT"
+        S_RETURNING = 95,                        // "RETURNING"
+        S_ROLLBACK = 96,                         // "ROLLBACK"
+        S_ROWID = 97,                            // "ROWID"
+        S_ROWS = 98,                             // "ROWS"
+        S_SELECT = 99,                           // "SELECT"
+        S_SET = 100,                             // "SET"
+        S_STORED = 101,                          // "STORED"
+        S_STRICT = 102,                          // "STRICT"
+        S_TABLE = 103,                           // "TABLE"
+        S_TEMP = 104,                            // "TEMP"
+        S_TEMPORARY = 105,                       // "TEMPORARY"
+        S_THEN = 106,                            // "THEN"
+        S_TRUE = 107,                            // "TRUE"
+        S_UNBOUNDED = 108,                       // "UNBOUNDED"
+        S_UNIQUE = 109,                          // "UNIQUE"
+        S_UPDATE = 110,                          // "UPDATE"
+        S_USING = 111,                           // "USING"
+        S_VIRTUAL = 112,                         // "VIRTUAL"
+        S_WHEN = 113,                            // "WHEN"
+        S_WHERE = 114,                           // "WHERE"
+        S_WITHOUT = 115,                         // "WITHOUT"
+        S_IDENTIFIER = 116,                      // "identifier"
+        S_NUMERIC = 117,                         // "numeric"
+        S_STRINGLITERAL = 118,                   // "string literal"
+        S_QUOTEDLITERAL = 119,                   // "quoted literal"
+        S_BLOBLITERAL = 120,                     // "blob literal"
+        S_BINDPARAMETER = 121,                   // "bind parameter"
+        S_YYACCEPT = 122,                        // $accept
+        S_sql = 123,                             // sql
+        S_statement = 124,                       // statement
+        S_literalvalue = 125,                    // literalvalue
+        S_id = 126,                              // id
+        S_allowed_keywords_as_identifier = 127,  // allowed_keywords_as_identifier
+        S_tableid = 128,                         // tableid
+        S_columnid = 129,                        // columnid
+        S_signednumber = 130,                    // signednumber
+        S_signednumber_or_numeric = 131,         // signednumber_or_numeric
+        S_typename_namelist = 132,               // typename_namelist
+        S_type_name = 133,                       // type_name
+        S_unary_expr = 134,                      // unary_expr
+        S_binary_expr = 135,                     // binary_expr
+        S_like_expr = 136,                       // like_expr
+        S_exprlist_expr = 137,                   // exprlist_expr
+        S_function_name = 138,                   // function_name
+        S_function_expr = 139,                   // function_expr
+        S_isnull_expr = 140,                     // isnull_expr
+        S_between_expr = 141,                    // between_expr
+        S_in_expr = 142,                         // in_expr
+        S_whenthenlist_expr = 143,               // whenthenlist_expr
+        S_case_expr = 144,                       // case_expr
+        S_raise_expr = 145,                      // raise_expr
+        S_expr = 146,                            // expr
+        S_select_stmt = 147,                     // select_stmt
+        S_optional_if_not_exists = 148,          // optional_if_not_exists
+        S_optional_sort_order = 149,             // optional_sort_order
+        S_optional_unique = 150,                 // optional_unique
+        S_optional_where = 151,                  // optional_where
+        S_tableid_with_uninteresting_schema = 152, // tableid_with_uninteresting_schema
+        S_indexed_column = 153,                  // indexed_column
+        S_indexed_column_list = 154,             // indexed_column_list
+        S_createindex_stmt = 155,                // createindex_stmt
+        S_optional_exprlist_with_paren = 156,    // optional_exprlist_with_paren
+        S_createvirtualtable_stmt = 157,         // createvirtualtable_stmt
+        S_optional_temporary = 158,              // optional_temporary
+        S_tableoption = 159,                     // tableoption
+        S_tableoptions_list = 160,               // tableoptions_list
+        S_optional_tableoptions_list = 161,      // optional_tableoptions_list
+        S_optional_conflictclause = 162,         // optional_conflictclause
+        S_optional_typename = 163,               // optional_typename
+        S_optional_storage_identifier = 164,     // optional_storage_identifier
+        S_optional_always_generated = 165,       // optional_always_generated
+        S_columnconstraint = 166,                // columnconstraint
+        S_columnconstraint_list = 167,           // columnconstraint_list
+        S_columndef = 168,                       // columndef
+        S_columndef_list = 169,                  // columndef_list
+        S_optional_constraintname = 170,         // optional_constraintname
+        S_columnid_list = 171,                   // columnid_list
+        S_optional_columnid_with_paren_list = 172, // optional_columnid_with_paren_list
+        S_fk_clause_part = 173,                  // fk_clause_part
+        S_fk_clause_part_list = 174,             // fk_clause_part_list
+        S_optional_fk_clause = 175,              // optional_fk_clause
+        S_tableconstraint = 176,                 // tableconstraint
+        S_tableconstraint_list = 177,            // tableconstraint_list
+        S_optional_tableconstraint_list = 178,   // optional_tableconstraint_list
+        S_createtable_stmt = 179                 // createtable_stmt
       };
     };
 
@@ -1161,6 +1167,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -1559,6 +1566,7 @@ switch (yykind)
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -1680,7 +1688,7 @@ switch (yykind)
       {
 #if !defined _MSC_VER || defined __clang__
         YY_ASSERT (tok == token::TOK_EOF
-                   || (token::TOK_YYerror <= tok && tok <= token::TOK_BITWISERIGHT));
+                   || (token::TOK_YYerror <= tok && tok <= token::TOK_JSONEXTRACT2));
 #endif
       }
 #if 201103L <= YY_CPLUSPLUS
@@ -2146,6 +2154,36 @@ switch (yykind)
       make_BITWISERIGHT (const location_type& l)
       {
         return symbol_type (token::TOK_BITWISERIGHT, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_JSONEXTRACT (location_type l)
+      {
+        return symbol_type (token::TOK_JSONEXTRACT, std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_JSONEXTRACT (const location_type& l)
+      {
+        return symbol_type (token::TOK_JSONEXTRACT, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_JSONEXTRACT2 (location_type l)
+      {
+        return symbol_type (token::TOK_JSONEXTRACT2, std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_JSONEXTRACT2 (const location_type& l)
+      {
+        return symbol_type (token::TOK_JSONEXTRACT2, l);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -3873,8 +3911,8 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 3738,     ///< Last index in yytable_.
-      yynnts_ = 57,  ///< Number of nonterminal symbols.
+      yylast_ = 3547,     ///< Last index in yytable_.
+      yynnts_ = 58,  ///< Number of nonterminal symbols.
       yyfinal_ = 13 ///< Termination state number.
     };
 
@@ -3932,10 +3970,10 @@ switch (yykind)
       85,    86,    87,    88,    89,    90,    91,    92,    93,    94,
       95,    96,    97,    98,    99,   100,   101,   102,   103,   104,
      105,   106,   107,   108,   109,   110,   111,   112,   113,   114,
-     115,   116,   117,   118,   119
+     115,   116,   117,   118,   119,   120,   121
     };
     // Last valid token kind.
-    const int code_max = 374;
+    const int code_max = 376;
 
     if (t <= 0)
       return symbol_kind::S_YYEOF;
@@ -4114,6 +4152,7 @@ switch (yykind)
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -4328,6 +4367,7 @@ switch (yykind)
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -4418,7 +4458,7 @@ switch (yykind)
 
 #line 10 "sqlite3_parser.yy"
 } } //  sqlb::parser 
-#line 4422 "sqlite3_parser.hpp"
+#line 4462 "sqlite3_parser.hpp"
 
 
 

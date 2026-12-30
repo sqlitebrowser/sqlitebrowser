@@ -119,6 +119,8 @@ private:
     std::map<QString, QString> trackColumns;
     sqlb::Table m_table;
     bool m_bNewTable;
+    bool m_bRenaming;                                                       // True while only the table name is being changed
+    std::vector<std::shared_ptr<sqlb::ForeignKeyClause>> m_selfReferences;  // Foreign keys which referred to this table before that
     std::string m_sRestorePointName;
     QStringList m_collationList;
 };

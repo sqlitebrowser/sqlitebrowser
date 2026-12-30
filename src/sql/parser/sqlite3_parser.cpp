@@ -45,6 +45,9 @@
 #line 47 "sqlite3_parser.yy"
 
 	#include "ParserDriver.h"
+
+	#include <algorithm>
+	#include <cctype>
 	
 	static std::string unquote_text(std::string str, char quote_char)
 	{
@@ -72,7 +75,7 @@
 		}
 	}
 
-#line 76 "sqlite3_parser.cpp"
+#line 79 "sqlite3_parser.cpp"
 
 
 #ifndef YY_
@@ -165,7 +168,7 @@
 
 #line 10 "sqlite3_parser.yy"
 namespace  sqlb { namespace parser  {
-#line 169 "sqlite3_parser.cpp"
+#line 172 "sqlite3_parser.cpp"
 
   /// Build a parser object.
   parser::parser (yyscan_t yyscanner_yyarg, ParserDriver& drv_yyarg)
@@ -394,6 +397,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -592,6 +596,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -790,6 +795,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -987,6 +993,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -1429,6 +1436,7 @@ namespace  sqlb { namespace parser  {
       case symbol_kind::S_binary_expr: // binary_expr
       case symbol_kind::S_like_expr: // like_expr
       case symbol_kind::S_exprlist_expr: // exprlist_expr
+      case symbol_kind::S_function_name: // function_name
       case symbol_kind::S_function_expr: // function_expr
       case symbol_kind::S_isnull_expr: // isnull_expr
       case symbol_kind::S_between_expr: // between_expr
@@ -1473,1135 +1481,1189 @@ namespace  sqlb { namespace parser  {
           switch (yyn)
             {
   case 4: // statement: createindex_stmt
-#line 286 "sqlite3_parser.yy"
+#line 292 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::IndexPtr > (); }
-#line 1479 "sqlite3_parser.cpp"
+#line 1487 "sqlite3_parser.cpp"
     break;
 
   case 5: // statement: createvirtualtable_stmt
-#line 287 "sqlite3_parser.yy"
+#line 293 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::TablePtr > (); }
-#line 1485 "sqlite3_parser.cpp"
+#line 1493 "sqlite3_parser.cpp"
     break;
 
   case 6: // statement: createtable_stmt
-#line 288 "sqlite3_parser.yy"
+#line 294 "sqlite3_parser.yy"
                                         { drv.result = yystack_[0].value.as < sqlb::TablePtr > (); }
-#line 1491 "sqlite3_parser.cpp"
+#line 1499 "sqlite3_parser.cpp"
     break;
 
   case 7: // literalvalue: "numeric"
-#line 296 "sqlite3_parser.yy"
+#line 302 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1497 "sqlite3_parser.cpp"
+#line 1505 "sqlite3_parser.cpp"
     break;
 
   case 8: // literalvalue: "string literal"
-#line 297 "sqlite3_parser.yy"
+#line 303 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1503 "sqlite3_parser.cpp"
+#line 1511 "sqlite3_parser.cpp"
     break;
 
   case 9: // literalvalue: "blob literal"
-#line 298 "sqlite3_parser.yy"
+#line 304 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1509 "sqlite3_parser.cpp"
+#line 1517 "sqlite3_parser.cpp"
     break;
 
   case 10: // literalvalue: "NULL"
-#line 299 "sqlite3_parser.yy"
+#line 305 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1515 "sqlite3_parser.cpp"
+#line 1523 "sqlite3_parser.cpp"
     break;
 
   case 11: // literalvalue: "TRUE"
-#line 300 "sqlite3_parser.yy"
+#line 306 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1521 "sqlite3_parser.cpp"
+#line 1529 "sqlite3_parser.cpp"
     break;
 
   case 12: // literalvalue: "FALSE"
-#line 301 "sqlite3_parser.yy"
+#line 307 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1527 "sqlite3_parser.cpp"
+#line 1535 "sqlite3_parser.cpp"
     break;
 
   case 13: // literalvalue: "CURRENT_TIME"
-#line 302 "sqlite3_parser.yy"
+#line 308 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1533 "sqlite3_parser.cpp"
+#line 1541 "sqlite3_parser.cpp"
     break;
 
   case 14: // literalvalue: "CURRENT_DATE"
-#line 303 "sqlite3_parser.yy"
+#line 309 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1539 "sqlite3_parser.cpp"
+#line 1547 "sqlite3_parser.cpp"
     break;
 
   case 15: // literalvalue: "CURRENT_TIMESTAMP"
-#line 304 "sqlite3_parser.yy"
+#line 310 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1545 "sqlite3_parser.cpp"
+#line 1553 "sqlite3_parser.cpp"
     break;
 
   case 16: // id: "identifier"
-#line 308 "sqlite3_parser.yy"
+#line 314 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1551 "sqlite3_parser.cpp"
+#line 1559 "sqlite3_parser.cpp"
     break;
 
   case 17: // id: "quoted literal"
-#line 309 "sqlite3_parser.yy"
+#line 315 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1557 "sqlite3_parser.cpp"
+#line 1565 "sqlite3_parser.cpp"
     break;
 
   case 18: // allowed_keywords_as_identifier: "ABORT"
-#line 314 "sqlite3_parser.yy"
+#line 320 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1563 "sqlite3_parser.cpp"
+#line 1571 "sqlite3_parser.cpp"
     break;
 
   case 19: // allowed_keywords_as_identifier: "ACTION"
-#line 315 "sqlite3_parser.yy"
+#line 321 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1569 "sqlite3_parser.cpp"
+#line 1577 "sqlite3_parser.cpp"
     break;
 
   case 20: // allowed_keywords_as_identifier: "ALWAYS"
-#line 316 "sqlite3_parser.yy"
+#line 322 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1575 "sqlite3_parser.cpp"
+#line 1583 "sqlite3_parser.cpp"
     break;
 
   case 21: // allowed_keywords_as_identifier: "ASC"
-#line 317 "sqlite3_parser.yy"
+#line 323 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1581 "sqlite3_parser.cpp"
+#line 1589 "sqlite3_parser.cpp"
     break;
 
   case 22: // allowed_keywords_as_identifier: "CASCADE"
-#line 318 "sqlite3_parser.yy"
+#line 324 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1587 "sqlite3_parser.cpp"
+#line 1595 "sqlite3_parser.cpp"
     break;
 
   case 23: // allowed_keywords_as_identifier: "CAST"
-#line 319 "sqlite3_parser.yy"
+#line 325 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1593 "sqlite3_parser.cpp"
+#line 1601 "sqlite3_parser.cpp"
     break;
 
   case 24: // allowed_keywords_as_identifier: "CONFLICT"
-#line 320 "sqlite3_parser.yy"
+#line 326 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1599 "sqlite3_parser.cpp"
+#line 1607 "sqlite3_parser.cpp"
     break;
 
   case 25: // allowed_keywords_as_identifier: "DEFERRED"
-#line 321 "sqlite3_parser.yy"
+#line 327 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1605 "sqlite3_parser.cpp"
+#line 1613 "sqlite3_parser.cpp"
     break;
 
   case 26: // allowed_keywords_as_identifier: "DESC"
-#line 322 "sqlite3_parser.yy"
+#line 328 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1611 "sqlite3_parser.cpp"
+#line 1619 "sqlite3_parser.cpp"
     break;
 
   case 27: // allowed_keywords_as_identifier: "END"
-#line 323 "sqlite3_parser.yy"
+#line 329 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1617 "sqlite3_parser.cpp"
+#line 1625 "sqlite3_parser.cpp"
     break;
 
   case 28: // allowed_keywords_as_identifier: "FAIL"
-#line 324 "sqlite3_parser.yy"
+#line 330 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1623 "sqlite3_parser.cpp"
+#line 1631 "sqlite3_parser.cpp"
     break;
 
   case 29: // allowed_keywords_as_identifier: "FILTER"
-#line 325 "sqlite3_parser.yy"
+#line 331 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1629 "sqlite3_parser.cpp"
+#line 1637 "sqlite3_parser.cpp"
     break;
 
   case 30: // allowed_keywords_as_identifier: "FOLLOWING"
-#line 326 "sqlite3_parser.yy"
+#line 332 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1635 "sqlite3_parser.cpp"
+#line 1643 "sqlite3_parser.cpp"
     break;
 
   case 31: // allowed_keywords_as_identifier: "GENERATED"
-#line 327 "sqlite3_parser.yy"
+#line 333 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1641 "sqlite3_parser.cpp"
+#line 1649 "sqlite3_parser.cpp"
     break;
 
   case 32: // allowed_keywords_as_identifier: "GLOB"
-#line 328 "sqlite3_parser.yy"
+#line 334 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1647 "sqlite3_parser.cpp"
+#line 1655 "sqlite3_parser.cpp"
     break;
 
   case 33: // allowed_keywords_as_identifier: "KEY"
-#line 329 "sqlite3_parser.yy"
+#line 335 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1653 "sqlite3_parser.cpp"
+#line 1661 "sqlite3_parser.cpp"
     break;
 
   case 34: // allowed_keywords_as_identifier: "LIKE"
-#line 330 "sqlite3_parser.yy"
+#line 336 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1659 "sqlite3_parser.cpp"
+#line 1667 "sqlite3_parser.cpp"
     break;
 
   case 35: // allowed_keywords_as_identifier: "IGNORE"
-#line 331 "sqlite3_parser.yy"
+#line 337 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1665 "sqlite3_parser.cpp"
+#line 1673 "sqlite3_parser.cpp"
     break;
 
   case 36: // allowed_keywords_as_identifier: "INITIALLY"
-#line 332 "sqlite3_parser.yy"
+#line 338 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1671 "sqlite3_parser.cpp"
+#line 1679 "sqlite3_parser.cpp"
     break;
 
   case 37: // allowed_keywords_as_identifier: "IMMEDIATE"
-#line 333 "sqlite3_parser.yy"
+#line 339 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1677 "sqlite3_parser.cpp"
+#line 1685 "sqlite3_parser.cpp"
     break;
 
   case 38: // allowed_keywords_as_identifier: "MATCH"
-#line 334 "sqlite3_parser.yy"
+#line 340 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1683 "sqlite3_parser.cpp"
+#line 1691 "sqlite3_parser.cpp"
     break;
 
   case 39: // allowed_keywords_as_identifier: "NO"
-#line 335 "sqlite3_parser.yy"
+#line 341 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1689 "sqlite3_parser.cpp"
+#line 1697 "sqlite3_parser.cpp"
     break;
 
   case 40: // allowed_keywords_as_identifier: "OVER"
-#line 336 "sqlite3_parser.yy"
+#line 342 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1695 "sqlite3_parser.cpp"
+#line 1703 "sqlite3_parser.cpp"
     break;
 
   case 41: // allowed_keywords_as_identifier: "PARTITION"
-#line 337 "sqlite3_parser.yy"
+#line 343 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1701 "sqlite3_parser.cpp"
+#line 1709 "sqlite3_parser.cpp"
     break;
 
   case 42: // allowed_keywords_as_identifier: "PRECEDING"
-#line 338 "sqlite3_parser.yy"
+#line 344 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1707 "sqlite3_parser.cpp"
+#line 1715 "sqlite3_parser.cpp"
     break;
 
   case 43: // allowed_keywords_as_identifier: "RAISE"
-#line 339 "sqlite3_parser.yy"
+#line 345 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1713 "sqlite3_parser.cpp"
+#line 1721 "sqlite3_parser.cpp"
     break;
 
   case 44: // allowed_keywords_as_identifier: "RANGE"
-#line 340 "sqlite3_parser.yy"
+#line 346 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1719 "sqlite3_parser.cpp"
+#line 1727 "sqlite3_parser.cpp"
     break;
 
   case 45: // allowed_keywords_as_identifier: "REGEXP"
-#line 341 "sqlite3_parser.yy"
+#line 347 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1725 "sqlite3_parser.cpp"
+#line 1733 "sqlite3_parser.cpp"
     break;
 
   case 46: // allowed_keywords_as_identifier: "REPLACE"
-#line 342 "sqlite3_parser.yy"
+#line 348 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1731 "sqlite3_parser.cpp"
+#line 1739 "sqlite3_parser.cpp"
     break;
 
   case 47: // allowed_keywords_as_identifier: "RESTRICT"
-#line 343 "sqlite3_parser.yy"
+#line 349 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1737 "sqlite3_parser.cpp"
+#line 1745 "sqlite3_parser.cpp"
     break;
 
   case 48: // allowed_keywords_as_identifier: "RETURNING"
-#line 344 "sqlite3_parser.yy"
+#line 350 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1743 "sqlite3_parser.cpp"
+#line 1751 "sqlite3_parser.cpp"
     break;
 
   case 49: // allowed_keywords_as_identifier: "ROLLBACK"
-#line 345 "sqlite3_parser.yy"
+#line 351 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1749 "sqlite3_parser.cpp"
+#line 1757 "sqlite3_parser.cpp"
     break;
 
   case 50: // allowed_keywords_as_identifier: "ROWID"
-#line 346 "sqlite3_parser.yy"
+#line 352 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1755 "sqlite3_parser.cpp"
+#line 1763 "sqlite3_parser.cpp"
     break;
 
   case 51: // allowed_keywords_as_identifier: "ROWS"
-#line 347 "sqlite3_parser.yy"
+#line 353 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1761 "sqlite3_parser.cpp"
+#line 1769 "sqlite3_parser.cpp"
     break;
 
   case 52: // allowed_keywords_as_identifier: "STORED"
-#line 348 "sqlite3_parser.yy"
+#line 354 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1767 "sqlite3_parser.cpp"
+#line 1775 "sqlite3_parser.cpp"
     break;
 
   case 53: // allowed_keywords_as_identifier: "STRICT"
-#line 349 "sqlite3_parser.yy"
+#line 355 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1773 "sqlite3_parser.cpp"
+#line 1781 "sqlite3_parser.cpp"
     break;
 
   case 54: // allowed_keywords_as_identifier: "TEMPORARY"
-#line 350 "sqlite3_parser.yy"
+#line 356 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1779 "sqlite3_parser.cpp"
+#line 1787 "sqlite3_parser.cpp"
     break;
 
   case 55: // allowed_keywords_as_identifier: "TEMP"
-#line 351 "sqlite3_parser.yy"
+#line 357 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1785 "sqlite3_parser.cpp"
+#line 1793 "sqlite3_parser.cpp"
     break;
 
   case 56: // allowed_keywords_as_identifier: "UNBOUNDED"
-#line 352 "sqlite3_parser.yy"
+#line 358 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1791 "sqlite3_parser.cpp"
+#line 1799 "sqlite3_parser.cpp"
     break;
 
   case 57: // allowed_keywords_as_identifier: "VIRTUAL"
-#line 353 "sqlite3_parser.yy"
+#line 359 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1797 "sqlite3_parser.cpp"
+#line 1805 "sqlite3_parser.cpp"
     break;
 
   case 58: // allowed_keywords_as_identifier: "WITHOUT"
-#line 354 "sqlite3_parser.yy"
+#line 360 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1803 "sqlite3_parser.cpp"
+#line 1811 "sqlite3_parser.cpp"
     break;
 
   case 59: // tableid: allowed_keywords_as_identifier
-#line 358 "sqlite3_parser.yy"
+#line 364 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1809 "sqlite3_parser.cpp"
+#line 1817 "sqlite3_parser.cpp"
     break;
 
   case 60: // tableid: "CURRENT_TIME"
-#line 359 "sqlite3_parser.yy"
+#line 365 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1815 "sqlite3_parser.cpp"
+#line 1823 "sqlite3_parser.cpp"
     break;
 
   case 61: // tableid: "CURRENT_DATE"
-#line 360 "sqlite3_parser.yy"
+#line 366 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1821 "sqlite3_parser.cpp"
+#line 1829 "sqlite3_parser.cpp"
     break;
 
   case 62: // tableid: "CURRENT_TIMESTAMP"
-#line 361 "sqlite3_parser.yy"
+#line 367 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1827 "sqlite3_parser.cpp"
+#line 1835 "sqlite3_parser.cpp"
     break;
 
   case 63: // tableid: id
-#line 362 "sqlite3_parser.yy"
+#line 368 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1833 "sqlite3_parser.cpp"
+#line 1841 "sqlite3_parser.cpp"
     break;
 
   case 64: // tableid: "string literal"
-#line 363 "sqlite3_parser.yy"
+#line 369 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = unquote_text(yystack_[0].value.as < std::string > (), '\''); }
-#line 1839 "sqlite3_parser.cpp"
+#line 1847 "sqlite3_parser.cpp"
     break;
 
   case 65: // columnid: allowed_keywords_as_identifier
-#line 367 "sqlite3_parser.yy"
+#line 373 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1845 "sqlite3_parser.cpp"
+#line 1853 "sqlite3_parser.cpp"
     break;
 
   case 66: // columnid: "CURRENT_TIME"
-#line 368 "sqlite3_parser.yy"
+#line 374 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1851 "sqlite3_parser.cpp"
+#line 1859 "sqlite3_parser.cpp"
     break;
 
   case 67: // columnid: "CURRENT_DATE"
-#line 369 "sqlite3_parser.yy"
+#line 375 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1857 "sqlite3_parser.cpp"
+#line 1865 "sqlite3_parser.cpp"
     break;
 
   case 68: // columnid: "CURRENT_TIMESTAMP"
-#line 370 "sqlite3_parser.yy"
+#line 376 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1863 "sqlite3_parser.cpp"
+#line 1871 "sqlite3_parser.cpp"
     break;
 
   case 69: // columnid: "IF"
-#line 371 "sqlite3_parser.yy"
+#line 377 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1869 "sqlite3_parser.cpp"
+#line 1877 "sqlite3_parser.cpp"
     break;
 
   case 70: // columnid: id
-#line 372 "sqlite3_parser.yy"
+#line 378 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1875 "sqlite3_parser.cpp"
+#line 1883 "sqlite3_parser.cpp"
     break;
 
   case 71: // columnid: "string literal"
-#line 373 "sqlite3_parser.yy"
+#line 379 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = unquote_text(yystack_[0].value.as < std::string > (), '\''); }
-#line 1881 "sqlite3_parser.cpp"
+#line 1889 "sqlite3_parser.cpp"
     break;
 
   case 72: // signednumber: "+" "numeric"
-#line 377 "sqlite3_parser.yy"
+#line 383 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "+" + yystack_[0].value.as < std::string > (); }
-#line 1887 "sqlite3_parser.cpp"
+#line 1895 "sqlite3_parser.cpp"
     break;
 
   case 73: // signednumber: "-" "numeric"
-#line 378 "sqlite3_parser.yy"
+#line 384 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "-" + yystack_[0].value.as < std::string > (); }
-#line 1893 "sqlite3_parser.cpp"
+#line 1901 "sqlite3_parser.cpp"
     break;
 
   case 74: // signednumber_or_numeric: signednumber
-#line 382 "sqlite3_parser.yy"
+#line 388 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1899 "sqlite3_parser.cpp"
+#line 1907 "sqlite3_parser.cpp"
     break;
 
   case 75: // signednumber_or_numeric: "numeric"
-#line 383 "sqlite3_parser.yy"
+#line 389 "sqlite3_parser.yy"
           { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1905 "sqlite3_parser.cpp"
+#line 1913 "sqlite3_parser.cpp"
     break;
 
   case 76: // typename_namelist: tableid
-#line 387 "sqlite3_parser.yy"
+#line 393 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1911 "sqlite3_parser.cpp"
+#line 1919 "sqlite3_parser.cpp"
     break;
 
   case 77: // typename_namelist: typename_namelist tableid
-#line 388 "sqlite3_parser.yy"
+#line 394 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 1917 "sqlite3_parser.cpp"
+#line 1925 "sqlite3_parser.cpp"
     break;
 
   case 78: // type_name: typename_namelist
-#line 392 "sqlite3_parser.yy"
+#line 398 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 1923 "sqlite3_parser.cpp"
+#line 1931 "sqlite3_parser.cpp"
     break;
 
   case 79: // type_name: typename_namelist "(" signednumber_or_numeric ")"
-#line 393 "sqlite3_parser.yy"
+#line 399 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 1929 "sqlite3_parser.cpp"
+#line 1937 "sqlite3_parser.cpp"
     break;
 
   case 80: // type_name: typename_namelist "(" signednumber_or_numeric "," signednumber_or_numeric ")"
-#line 394 "sqlite3_parser.yy"
+#line 400 "sqlite3_parser.yy"
                                                                                         { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + "(" + yystack_[3].value.as < std::string > () + ", " + yystack_[1].value.as < std::string > () + ")"; }
-#line 1935 "sqlite3_parser.cpp"
+#line 1943 "sqlite3_parser.cpp"
     break;
 
   case 81: // unary_expr: "-" expr
-#line 398 "sqlite3_parser.yy"
+#line 404 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = (yystack_[0].value.as < std::string > ().front() == '-' ? "- " : "-") + yystack_[0].value.as < std::string > (); }
-#line 1941 "sqlite3_parser.cpp"
+#line 1949 "sqlite3_parser.cpp"
     break;
 
   case 82: // unary_expr: "+" expr
-#line 399 "sqlite3_parser.yy"
+#line 405 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "+" + yystack_[0].value.as < std::string > (); }
-#line 1947 "sqlite3_parser.cpp"
+#line 1955 "sqlite3_parser.cpp"
     break;
 
   case 83: // unary_expr: "~" expr
-#line 400 "sqlite3_parser.yy"
+#line 406 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "~" + yystack_[0].value.as < std::string > (); }
-#line 1953 "sqlite3_parser.cpp"
+#line 1961 "sqlite3_parser.cpp"
     break;
 
   case 84: // unary_expr: "NOT" expr
-#line 401 "sqlite3_parser.yy"
+#line 407 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = "NOT " + yystack_[0].value.as < std::string > (); }
-#line 1959 "sqlite3_parser.cpp"
+#line 1967 "sqlite3_parser.cpp"
     break;
 
   case 85: // binary_expr: expr "||" expr
-#line 405 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " || " + yystack_[0].value.as < std::string > (); }
-#line 1965 "sqlite3_parser.cpp"
-    break;
-
-  case 86: // binary_expr: expr "*" expr
-#line 406 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " * " + yystack_[0].value.as < std::string > (); }
-#line 1971 "sqlite3_parser.cpp"
-    break;
-
-  case 87: // binary_expr: expr "/" expr
-#line 407 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " / " + yystack_[0].value.as < std::string > (); }
-#line 1977 "sqlite3_parser.cpp"
-    break;
-
-  case 88: // binary_expr: expr "%" expr
-#line 408 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " % " + yystack_[0].value.as < std::string > (); }
-#line 1983 "sqlite3_parser.cpp"
-    break;
-
-  case 89: // binary_expr: expr "+" expr
-#line 409 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " + " + yystack_[0].value.as < std::string > (); }
-#line 1989 "sqlite3_parser.cpp"
-    break;
-
-  case 90: // binary_expr: expr "-" expr
-#line 410 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " - " + yystack_[0].value.as < std::string > (); }
-#line 1995 "sqlite3_parser.cpp"
-    break;
-
-  case 91: // binary_expr: expr "<<" expr
 #line 411 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " << " + yystack_[0].value.as < std::string > (); }
-#line 2001 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " || " + yystack_[0].value.as < std::string > (); }
+#line 1973 "sqlite3_parser.cpp"
     break;
 
-  case 92: // binary_expr: expr ">>" expr
+  case 86: // binary_expr: expr "->" expr
 #line 412 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >> " + yystack_[0].value.as < std::string > (); }
-#line 2007 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " -> " + yystack_[0].value.as < std::string > (); }
+#line 1979 "sqlite3_parser.cpp"
     break;
 
-  case 93: // binary_expr: expr "&" expr
+  case 87: // binary_expr: expr "->>" expr
 #line 413 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " & " + yystack_[0].value.as < std::string > (); }
-#line 2013 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " ->> " + yystack_[0].value.as < std::string > (); }
+#line 1985 "sqlite3_parser.cpp"
     break;
 
-  case 94: // binary_expr: expr "|" expr
+  case 88: // binary_expr: expr "*" expr
 #line 414 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " | " + yystack_[0].value.as < std::string > (); }
-#line 2019 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " * " + yystack_[0].value.as < std::string > (); }
+#line 1991 "sqlite3_parser.cpp"
     break;
 
-  case 95: // binary_expr: expr "<" expr
+  case 89: // binary_expr: expr "/" expr
 #line 415 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " < " + yystack_[0].value.as < std::string > (); }
-#line 2025 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " / " + yystack_[0].value.as < std::string > (); }
+#line 1997 "sqlite3_parser.cpp"
     break;
 
-  case 96: // binary_expr: expr "<=" expr
+  case 90: // binary_expr: expr "%" expr
 #line 416 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <= " + yystack_[0].value.as < std::string > (); }
-#line 2031 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " % " + yystack_[0].value.as < std::string > (); }
+#line 2003 "sqlite3_parser.cpp"
     break;
 
-  case 97: // binary_expr: expr ">" expr
+  case 91: // binary_expr: expr "+" expr
 #line 417 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " > " + yystack_[0].value.as < std::string > (); }
-#line 2037 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " + " + yystack_[0].value.as < std::string > (); }
+#line 2009 "sqlite3_parser.cpp"
     break;
 
-  case 98: // binary_expr: expr ">=" expr
+  case 92: // binary_expr: expr "-" expr
 #line 418 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >= " + yystack_[0].value.as < std::string > (); }
-#line 2043 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " - " + yystack_[0].value.as < std::string > (); }
+#line 2015 "sqlite3_parser.cpp"
     break;
 
-  case 99: // binary_expr: expr "=" expr
+  case 93: // binary_expr: expr "<<" expr
 #line 419 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " = " + yystack_[0].value.as < std::string > (); }
-#line 2049 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " << " + yystack_[0].value.as < std::string > (); }
+#line 2021 "sqlite3_parser.cpp"
     break;
 
-  case 100: // binary_expr: expr "==" expr
+  case 94: // binary_expr: expr ">>" expr
 #line 420 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " == " + yystack_[0].value.as < std::string > (); }
-#line 2055 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >> " + yystack_[0].value.as < std::string > (); }
+#line 2027 "sqlite3_parser.cpp"
     break;
 
-  case 101: // binary_expr: expr "!=" expr
+  case 95: // binary_expr: expr "&" expr
 #line 421 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " != " + yystack_[0].value.as < std::string > (); }
-#line 2061 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " & " + yystack_[0].value.as < std::string > (); }
+#line 2033 "sqlite3_parser.cpp"
     break;
 
-  case 102: // binary_expr: expr "<>" expr
+  case 96: // binary_expr: expr "|" expr
 #line 422 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <> " + yystack_[0].value.as < std::string > (); }
-#line 2067 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " | " + yystack_[0].value.as < std::string > (); }
+#line 2039 "sqlite3_parser.cpp"
     break;
 
-  case 103: // binary_expr: expr "IS" expr
+  case 97: // binary_expr: expr "<" expr
 #line 423 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IS " + yystack_[0].value.as < std::string > (); }
-#line 2073 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " < " + yystack_[0].value.as < std::string > (); }
+#line 2045 "sqlite3_parser.cpp"
     break;
 
-  case 104: // binary_expr: expr "IS" "DISTINCT" "FROM" expr
+  case 98: // binary_expr: expr "<=" expr
 #line 424 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IS DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
-#line 2079 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <= " + yystack_[0].value.as < std::string > (); }
+#line 2051 "sqlite3_parser.cpp"
     break;
 
-  case 105: // binary_expr: expr "IS" "NOT" "DISTINCT" "FROM" expr
+  case 99: // binary_expr: expr ">" expr
 #line 425 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IS NOT DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
-#line 2085 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " > " + yystack_[0].value.as < std::string > (); }
+#line 2057 "sqlite3_parser.cpp"
     break;
 
-  case 106: // binary_expr: expr "AND" expr
+  case 100: // binary_expr: expr ">=" expr
 #line 426 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
-#line 2091 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " >= " + yystack_[0].value.as < std::string > (); }
+#line 2063 "sqlite3_parser.cpp"
     break;
 
-  case 107: // binary_expr: expr "OR" expr
+  case 101: // binary_expr: expr "=" expr
 #line 427 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " OR " + yystack_[0].value.as < std::string > (); }
-#line 2097 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " = " + yystack_[0].value.as < std::string > (); }
+#line 2069 "sqlite3_parser.cpp"
     break;
 
-  case 108: // like_expr: expr "LIKE" expr
+  case 102: // binary_expr: expr "==" expr
+#line 428 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " == " + yystack_[0].value.as < std::string > (); }
+#line 2075 "sqlite3_parser.cpp"
+    break;
+
+  case 103: // binary_expr: expr "!=" expr
+#line 429 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " != " + yystack_[0].value.as < std::string > (); }
+#line 2081 "sqlite3_parser.cpp"
+    break;
+
+  case 104: // binary_expr: expr "<>" expr
+#line 430 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " <> " + yystack_[0].value.as < std::string > (); }
+#line 2087 "sqlite3_parser.cpp"
+    break;
+
+  case 105: // binary_expr: expr "IS" expr
 #line 431 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " LIKE " + yystack_[0].value.as < std::string > (); }
-#line 2103 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IS " + yystack_[0].value.as < std::string > (); }
+#line 2093 "sqlite3_parser.cpp"
     break;
 
-  case 109: // like_expr: expr "GLOB" expr
+  case 106: // binary_expr: expr "IS" "DISTINCT" "FROM" expr
 #line 432 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " GLOB " + yystack_[0].value.as < std::string > (); }
-#line 2109 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IS DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
+#line 2099 "sqlite3_parser.cpp"
     break;
 
-  case 110: // like_expr: expr "MATCH" expr
+  case 107: // binary_expr: expr "IS" "NOT" "DISTINCT" "FROM" expr
 #line 433 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " MATCH " + yystack_[0].value.as < std::string > (); }
-#line 2115 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IS NOT DISTINCT FROM " + yystack_[0].value.as < std::string > (); }
+#line 2105 "sqlite3_parser.cpp"
     break;
 
-  case 111: // like_expr: expr "REGEXP" expr
+  case 108: // binary_expr: expr "AND" expr
 #line 434 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " REGEXP " + yystack_[0].value.as < std::string > (); }
-#line 2121 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
+#line 2111 "sqlite3_parser.cpp"
     break;
 
-  case 112: // like_expr: expr "NOT" "LIKE" expr
+  case 109: // binary_expr: expr "OR" expr
 #line 435 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT LIKE " + yystack_[0].value.as < std::string > (); }
-#line 2127 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " OR " + yystack_[0].value.as < std::string > (); }
+#line 2117 "sqlite3_parser.cpp"
     break;
 
-  case 113: // like_expr: expr "NOT" "GLOB" expr
-#line 436 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT GLOB " + yystack_[0].value.as < std::string > (); }
-#line 2133 "sqlite3_parser.cpp"
-    break;
-
-  case 114: // like_expr: expr "NOT" "MATCH" expr
-#line 437 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT MATCH " + yystack_[0].value.as < std::string > (); }
-#line 2139 "sqlite3_parser.cpp"
-    break;
-
-  case 115: // like_expr: expr "NOT" "REGEXP" expr
-#line 438 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT REGEXP " + yystack_[0].value.as < std::string > (); }
-#line 2145 "sqlite3_parser.cpp"
-    break;
-
-  case 116: // like_expr: expr "LIKE" expr "ESCAPE" expr
+  case 110: // like_expr: expr "LIKE" expr
 #line 439 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2151 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " LIKE " + yystack_[0].value.as < std::string > (); }
+#line 2123 "sqlite3_parser.cpp"
     break;
 
-  case 117: // like_expr: expr "GLOB" expr "ESCAPE" expr
+  case 111: // like_expr: expr "GLOB" expr
 #line 440 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2157 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " GLOB " + yystack_[0].value.as < std::string > (); }
+#line 2129 "sqlite3_parser.cpp"
     break;
 
-  case 118: // like_expr: expr "MATCH" expr "ESCAPE" expr
+  case 112: // like_expr: expr "MATCH" expr
 #line 441 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2163 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " MATCH " + yystack_[0].value.as < std::string > (); }
+#line 2135 "sqlite3_parser.cpp"
     break;
 
-  case 119: // like_expr: expr "REGEXP" expr "ESCAPE" expr
+  case 113: // like_expr: expr "REGEXP" expr
 #line 442 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2169 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " REGEXP " + yystack_[0].value.as < std::string > (); }
+#line 2141 "sqlite3_parser.cpp"
     break;
 
-  case 120: // like_expr: expr "NOT" "LIKE" expr "ESCAPE" expr
+  case 114: // like_expr: expr "NOT" "LIKE" expr
 #line 443 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2175 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT LIKE " + yystack_[0].value.as < std::string > (); }
+#line 2147 "sqlite3_parser.cpp"
     break;
 
-  case 121: // like_expr: expr "NOT" "GLOB" expr "ESCAPE" expr
+  case 115: // like_expr: expr "NOT" "GLOB" expr
 #line 444 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2181 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT GLOB " + yystack_[0].value.as < std::string > (); }
+#line 2153 "sqlite3_parser.cpp"
     break;
 
-  case 122: // like_expr: expr "NOT" "MATCH" expr "ESCAPE" expr
+  case 116: // like_expr: expr "NOT" "MATCH" expr
 #line 445 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2187 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT MATCH " + yystack_[0].value.as < std::string > (); }
+#line 2159 "sqlite3_parser.cpp"
     break;
 
-  case 123: // like_expr: expr "NOT" "REGEXP" expr "ESCAPE" expr
+  case 117: // like_expr: expr "NOT" "REGEXP" expr
 #line 446 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
-#line 2193 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT REGEXP " + yystack_[0].value.as < std::string > (); }
+#line 2165 "sqlite3_parser.cpp"
     break;
 
-  case 124: // exprlist_expr: expr
+  case 118: // like_expr: expr "LIKE" expr "ESCAPE" expr
+#line 447 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2171 "sqlite3_parser.cpp"
+    break;
+
+  case 119: // like_expr: expr "GLOB" expr "ESCAPE" expr
+#line 448 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2177 "sqlite3_parser.cpp"
+    break;
+
+  case 120: // like_expr: expr "MATCH" expr "ESCAPE" expr
+#line 449 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2183 "sqlite3_parser.cpp"
+    break;
+
+  case 121: // like_expr: expr "REGEXP" expr "ESCAPE" expr
 #line 450 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2199 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2189 "sqlite3_parser.cpp"
     break;
 
-  case 125: // exprlist_expr: exprlist_expr "," expr
+  case 122: // like_expr: expr "NOT" "LIKE" expr "ESCAPE" expr
 #line 451 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + ", " + yystack_[0].value.as < std::string > (); }
-#line 2205 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT LIKE " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2195 "sqlite3_parser.cpp"
     break;
 
-  case 126: // function_expr: id "(" exprlist_expr ")"
-#line 455 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2211 "sqlite3_parser.cpp"
+  case 123: // like_expr: expr "NOT" "GLOB" expr "ESCAPE" expr
+#line 452 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT GLOB " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2201 "sqlite3_parser.cpp"
     break;
 
-  case 127: // function_expr: id "(" "DISTINCT" exprlist_expr ")"
-#line 456 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + "(DISTINCT " + yystack_[1].value.as < std::string > () + ")"; }
-#line 2217 "sqlite3_parser.cpp"
+  case 124: // like_expr: expr "NOT" "MATCH" expr "ESCAPE" expr
+#line 453 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT MATCH " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2207 "sqlite3_parser.cpp"
     break;
 
-  case 128: // function_expr: id "(" ")"
-#line 457 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + "()"; }
-#line 2223 "sqlite3_parser.cpp"
+  case 125: // like_expr: expr "NOT" "REGEXP" expr "ESCAPE" expr
+#line 454 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT REGEXP " + yystack_[2].value.as < std::string > () + " ESCAPE " + yystack_[0].value.as < std::string > (); }
+#line 2213 "sqlite3_parser.cpp"
     break;
 
-  case 129: // function_expr: id "(" "*" ")"
+  case 126: // exprlist_expr: expr
 #line 458 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(*)"; }
-#line 2229 "sqlite3_parser.cpp"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2219 "sqlite3_parser.cpp"
     break;
 
-  case 130: // isnull_expr: expr "ISNULL"
-#line 462 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " ISNULL"; }
-#line 2235 "sqlite3_parser.cpp"
+  case 127: // exprlist_expr: exprlist_expr "," expr
+#line 459 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + ", " + yystack_[0].value.as < std::string > (); }
+#line 2225 "sqlite3_parser.cpp"
     break;
 
-  case 131: // isnull_expr: expr "NOTNULL"
+  case 128: // function_name: id
 #line 463 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " NOTNULL"; }
-#line 2241 "sqlite3_parser.cpp"
-    break;
-
-  case 132: // isnull_expr: expr "NOT" "NULL"
-#line 464 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " NOT NULL"; }
-#line 2247 "sqlite3_parser.cpp"
-    break;
-
-  case 133: // between_expr: expr "BETWEEN" expr "AND BETWEEN" expr
-#line 468 "sqlite3_parser.yy"
-                                                                { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
-#line 2253 "sqlite3_parser.cpp"
-    break;
-
-  case 134: // between_expr: expr "NOT" "BETWEEN" expr "AND BETWEEN" expr
-#line 469 "sqlite3_parser.yy"
-                                                                { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
-#line 2259 "sqlite3_parser.cpp"
-    break;
-
-  case 135: // in_expr: expr "IN" "(" ")"
-#line 473 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " IN ()"; }
-#line 2265 "sqlite3_parser.cpp"
-    break;
-
-  case 136: // in_expr: expr "IN" "(" select_stmt ")"
-#line 474 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2271 "sqlite3_parser.cpp"
-    break;
-
-  case 137: // in_expr: expr "IN" "(" exprlist_expr ")"
-#line 475 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2277 "sqlite3_parser.cpp"
-    break;
-
-  case 138: // in_expr: expr "IN" id "." tableid
-#line 476 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2283 "sqlite3_parser.cpp"
-    break;
-
-  case 139: // in_expr: expr "IN" tableid
-#line 477 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2289 "sqlite3_parser.cpp"
-    break;
-
-  case 140: // in_expr: expr "IN" id "." id "(" ")"
-#line 478 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
-#line 2295 "sqlite3_parser.cpp"
-    break;
-
-  case 141: // in_expr: expr "IN" id "." id "(" exprlist_expr ")"
-#line 479 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2301 "sqlite3_parser.cpp"
-    break;
-
-  case 142: // in_expr: expr "IN" id "(" exprlist_expr ")"
-#line 480 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2307 "sqlite3_parser.cpp"
-    break;
-
-  case 143: // in_expr: expr "NOT" "IN" "(" ")"
-#line 481 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " NOT IN ()"; }
-#line 2313 "sqlite3_parser.cpp"
-    break;
-
-  case 144: // in_expr: expr "NOT" "IN" "(" select_stmt ")"
-#line 482 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2319 "sqlite3_parser.cpp"
-    break;
-
-  case 145: // in_expr: expr "NOT" "IN" "(" exprlist_expr ")"
-#line 483 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2325 "sqlite3_parser.cpp"
-    break;
-
-  case 146: // in_expr: expr "NOT" "IN" id "." tableid
-#line 484 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2331 "sqlite3_parser.cpp"
-    break;
-
-  case 147: // in_expr: expr "NOT" "IN" tableid
-#line 485 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2337 "sqlite3_parser.cpp"
-    break;
-
-  case 148: // in_expr: expr "NOT" "IN" id "." id "(" ")"
-#line 486 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
-#line 2343 "sqlite3_parser.cpp"
-    break;
-
-  case 149: // in_expr: expr "NOT" "IN" id "." id "(" exprlist_expr ")"
-#line 487 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[8].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2349 "sqlite3_parser.cpp"
-    break;
-
-  case 150: // in_expr: expr "NOT" "IN" id "(" exprlist_expr ")"
-#line 488 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " NOT IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2355 "sqlite3_parser.cpp"
-    break;
-
-  case 151: // whenthenlist_expr: "WHEN" expr "THEN" expr
-#line 492 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
-#line 2361 "sqlite3_parser.cpp"
-    break;
-
-  case 152: // whenthenlist_expr: whenthenlist_expr "WHEN" expr "THEN" expr
-#line 493 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
-#line 2367 "sqlite3_parser.cpp"
-    break;
-
-  case 153: // case_expr: "CASE" expr whenthenlist_expr "ELSE" expr "END"
-#line 497 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
-#line 2373 "sqlite3_parser.cpp"
-    break;
-
-  case 154: // case_expr: "CASE" expr whenthenlist_expr "END"
-#line 498 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " END"; }
-#line 2379 "sqlite3_parser.cpp"
-    break;
-
-  case 155: // case_expr: "CASE" whenthenlist_expr "ELSE" expr "END"
-#line 499 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
-#line 2385 "sqlite3_parser.cpp"
-    break;
-
-  case 156: // case_expr: "CASE" whenthenlist_expr "END"
-#line 500 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[1].value.as < std::string > () + " END"; }
-#line 2391 "sqlite3_parser.cpp"
-    break;
-
-  case 157: // raise_expr: "RAISE" "(" "IGNORE" ")"
-#line 504 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "RAISE(IGNORE)"; }
-#line 2397 "sqlite3_parser.cpp"
-    break;
-
-  case 158: // raise_expr: "RAISE" "(" "ROLLBACK" "," "string literal" ")"
-#line 505 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "RAISE(ROLLBACK, " + yystack_[1].value.as < std::string > () + ")"; }
-#line 2403 "sqlite3_parser.cpp"
-    break;
-
-  case 159: // raise_expr: "RAISE" "(" "ABORT" "," "string literal" ")"
-#line 506 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "RAISE(ABORT, " + yystack_[1].value.as < std::string > () + ")"; }
-#line 2409 "sqlite3_parser.cpp"
-    break;
-
-  case 160: // raise_expr: "RAISE" "(" "FAIL" "," "string literal" ")"
-#line 507 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "RAISE(FAIL, " + yystack_[1].value.as < std::string > () + ")"; }
-#line 2415 "sqlite3_parser.cpp"
-    break;
-
-  case 161: // expr: literalvalue
-#line 511 "sqlite3_parser.yy"
         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2421 "sqlite3_parser.cpp"
+#line 2231 "sqlite3_parser.cpp"
     break;
 
-  case 162: // expr: allowed_keywords_as_identifier
+  case 129: // function_name: "GLOB"
+#line 465 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2237 "sqlite3_parser.cpp"
+    break;
+
+  case 130: // function_name: "IF"
+#line 466 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2243 "sqlite3_parser.cpp"
+    break;
+
+  case 131: // function_name: "LIKE"
+#line 467 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2249 "sqlite3_parser.cpp"
+    break;
+
+  case 132: // function_name: "MATCH"
+#line 468 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2255 "sqlite3_parser.cpp"
+    break;
+
+  case 133: // function_name: "REGEXP"
+#line 469 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2261 "sqlite3_parser.cpp"
+    break;
+
+  case 134: // function_name: "REPLACE"
+#line 470 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2267 "sqlite3_parser.cpp"
+    break;
+
+  case 135: // function_expr: function_name "(" exprlist_expr ")"
+#line 474 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2273 "sqlite3_parser.cpp"
+    break;
+
+  case 136: // function_expr: function_name "(" "DISTINCT" exprlist_expr ")"
+#line 475 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + "(DISTINCT " + yystack_[1].value.as < std::string > () + ")"; }
+#line 2279 "sqlite3_parser.cpp"
+    break;
+
+  case 137: // function_expr: function_name "(" ")"
+#line 476 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + "()"; }
+#line 2285 "sqlite3_parser.cpp"
+    break;
+
+  case 138: // function_expr: function_name "(" "*" ")"
+#line 477 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + "(*)"; }
+#line 2291 "sqlite3_parser.cpp"
+    break;
+
+  case 139: // isnull_expr: expr "ISNULL"
+#line 481 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " ISNULL"; }
+#line 2297 "sqlite3_parser.cpp"
+    break;
+
+  case 140: // isnull_expr: expr "NOTNULL"
+#line 482 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " NOTNULL"; }
+#line 2303 "sqlite3_parser.cpp"
+    break;
+
+  case 141: // isnull_expr: expr "NOT" "NULL"
+#line 483 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " NOT NULL"; }
+#line 2309 "sqlite3_parser.cpp"
+    break;
+
+  case 142: // between_expr: expr "BETWEEN" expr "AND BETWEEN" expr
+#line 487 "sqlite3_parser.yy"
+                                                                { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
+#line 2315 "sqlite3_parser.cpp"
+    break;
+
+  case 143: // between_expr: expr "NOT" "BETWEEN" expr "AND BETWEEN" expr
+#line 488 "sqlite3_parser.yy"
+                                                                { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT BETWEEN " + yystack_[2].value.as < std::string > () + " AND " + yystack_[0].value.as < std::string > (); }
+#line 2321 "sqlite3_parser.cpp"
+    break;
+
+  case 144: // in_expr: expr "IN" "(" ")"
+#line 492 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " IN ()"; }
+#line 2327 "sqlite3_parser.cpp"
+    break;
+
+  case 145: // in_expr: expr "IN" "(" select_stmt ")"
+#line 493 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2333 "sqlite3_parser.cpp"
+    break;
+
+  case 146: // in_expr: expr "IN" "(" exprlist_expr ")"
+#line 494 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN (" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2339 "sqlite3_parser.cpp"
+    break;
+
+  case 147: // in_expr: expr "IN" id "." tableid
+#line 495 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2345 "sqlite3_parser.cpp"
+    break;
+
+  case 148: // in_expr: expr "IN" tableid
+#line 496 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2351 "sqlite3_parser.cpp"
+    break;
+
+  case 149: // in_expr: expr "IN" id "." id "(" ")"
+#line 497 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
+#line 2357 "sqlite3_parser.cpp"
+    break;
+
+  case 150: // in_expr: expr "IN" id "." id "(" exprlist_expr ")"
+#line 498 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2363 "sqlite3_parser.cpp"
+    break;
+
+  case 151: // in_expr: expr "IN" id "(" exprlist_expr ")"
+#line 499 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2369 "sqlite3_parser.cpp"
+    break;
+
+  case 152: // in_expr: expr "NOT" "IN" "(" ")"
+#line 500 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " NOT IN ()"; }
+#line 2375 "sqlite3_parser.cpp"
+    break;
+
+  case 153: // in_expr: expr "NOT" "IN" "(" select_stmt ")"
+#line 501 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2381 "sqlite3_parser.cpp"
+    break;
+
+  case 154: // in_expr: expr "NOT" "IN" "(" exprlist_expr ")"
+#line 502 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN (" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2387 "sqlite3_parser.cpp"
+    break;
+
+  case 155: // in_expr: expr "NOT" "IN" id "." tableid
+#line 503 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[5].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2393 "sqlite3_parser.cpp"
+    break;
+
+  case 156: // in_expr: expr "NOT" "IN" tableid
+#line 504 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2399 "sqlite3_parser.cpp"
+    break;
+
+  case 157: // in_expr: expr "NOT" "IN" id "." id "(" ")"
+#line 505 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[7].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + yystack_[2].value.as < std::string > () + "()"; }
+#line 2405 "sqlite3_parser.cpp"
+    break;
+
+  case 158: // in_expr: expr "NOT" "IN" id "." id "(" exprlist_expr ")"
+#line 506 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[8].value.as < std::string > () + " NOT IN " + sqlb::escapeIdentifier(yystack_[5].value.as < std::string > ()) + "." + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2411 "sqlite3_parser.cpp"
+    break;
+
+  case 159: // in_expr: expr "NOT" "IN" id "(" exprlist_expr ")"
+#line 507 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[6].value.as < std::string > () + " NOT IN " + yystack_[3].value.as < std::string > () + "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2417 "sqlite3_parser.cpp"
+    break;
+
+  case 160: // whenthenlist_expr: "WHEN" expr "THEN" expr
+#line 511 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = "WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
+#line 2423 "sqlite3_parser.cpp"
+    break;
+
+  case 161: // whenthenlist_expr: whenthenlist_expr "WHEN" expr "THEN" expr
 #line 512 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2427 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " WHEN " + yystack_[2].value.as < std::string > () + " THEN " + yystack_[0].value.as < std::string > (); }
+#line 2429 "sqlite3_parser.cpp"
     break;
 
-  case 163: // expr: "bind parameter"
-#line 513 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2433 "sqlite3_parser.cpp"
-    break;
-
-  case 164: // expr: id "." id "." id
-#line 514 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2439 "sqlite3_parser.cpp"
-    break;
-
-  case 165: // expr: id "." id
-#line 515 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2445 "sqlite3_parser.cpp"
-    break;
-
-  case 166: // expr: id
+  case 162: // case_expr: "CASE" expr whenthenlist_expr "ELSE" expr "END"
 #line 516 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
-#line 2451 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
+#line 2435 "sqlite3_parser.cpp"
     break;
 
-  case 167: // expr: unary_expr
+  case 163: // case_expr: "CASE" expr whenthenlist_expr "END"
 #line 517 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2457 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " END"; }
+#line 2441 "sqlite3_parser.cpp"
     break;
 
-  case 168: // expr: binary_expr
+  case 164: // case_expr: "CASE" whenthenlist_expr "ELSE" expr "END"
 #line 518 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2463 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[3].value.as < std::string > () + " ELSE " + yystack_[1].value.as < std::string > () + " END"; }
+#line 2447 "sqlite3_parser.cpp"
     break;
 
-  case 169: // expr: function_expr
+  case 165: // case_expr: "CASE" whenthenlist_expr "END"
 #line 519 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2469 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "CASE " + yystack_[1].value.as < std::string > () + " END"; }
+#line 2453 "sqlite3_parser.cpp"
     break;
 
-  case 170: // expr: "(" exprlist_expr ")"
-#line 520 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "(" + yystack_[1].value.as < std::string > () + ")"; }
-#line 2475 "sqlite3_parser.cpp"
-    break;
-
-  case 171: // expr: "CAST" "(" expr "AS" type_name ")"
-#line 521 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "CAST(" + yystack_[3].value.as < std::string > () + " AS " + yystack_[1].value.as < std::string > () + ")"; }
-#line 2481 "sqlite3_parser.cpp"
-    break;
-
-  case 172: // expr: expr "COLLATE" id
-#line 522 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " COLLATE " + yystack_[0].value.as < std::string > (); }
-#line 2487 "sqlite3_parser.cpp"
-    break;
-
-  case 173: // expr: like_expr
+  case 166: // raise_expr: "RAISE" "(" "IGNORE" ")"
 #line 523 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2493 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "RAISE(IGNORE)"; }
+#line 2459 "sqlite3_parser.cpp"
     break;
 
-  case 174: // expr: isnull_expr
+  case 167: // raise_expr: "RAISE" "(" "ROLLBACK" "," "string literal" ")"
 #line 524 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2499 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "RAISE(ROLLBACK, " + yystack_[1].value.as < std::string > () + ")"; }
+#line 2465 "sqlite3_parser.cpp"
     break;
 
-  case 175: // expr: between_expr
+  case 168: // raise_expr: "RAISE" "(" "ABORT" "," "string literal" ")"
 #line 525 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2505 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "RAISE(ABORT, " + yystack_[1].value.as < std::string > () + ")"; }
+#line 2471 "sqlite3_parser.cpp"
     break;
 
-  case 176: // expr: in_expr
+  case 169: // raise_expr: "RAISE" "(" "FAIL" "," "string literal" ")"
 #line 526 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2511 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = "RAISE(FAIL, " + yystack_[1].value.as < std::string > () + ")"; }
+#line 2477 "sqlite3_parser.cpp"
     break;
 
-  case 177: // expr: case_expr
-#line 527 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2517 "sqlite3_parser.cpp"
+  case 170: // expr: literalvalue
+#line 530 "sqlite3_parser.yy"
+        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2483 "sqlite3_parser.cpp"
     break;
 
-  case 178: // expr: raise_expr
-#line 528 "sqlite3_parser.yy"
-          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2523 "sqlite3_parser.cpp"
+  case 171: // expr: allowed_keywords_as_identifier
+#line 531 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2489 "sqlite3_parser.cpp"
     break;
 
-  case 179: // select_stmt: "SELECT"
+  case 172: // expr: "bind parameter"
+#line 532 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2495 "sqlite3_parser.cpp"
+    break;
+
+  case 173: // expr: id "." id "." id
+#line 533 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[4].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2501 "sqlite3_parser.cpp"
+    break;
+
+  case 174: // expr: id "." id
+#line 534 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[2].value.as < std::string > ()) + "." + sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2507 "sqlite3_parser.cpp"
+    break;
+
+  case 175: // expr: id
+#line 535 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = sqlb::escapeIdentifier(yystack_[0].value.as < std::string > ()); }
+#line 2513 "sqlite3_parser.cpp"
+    break;
+
+  case 176: // expr: unary_expr
+#line 536 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2519 "sqlite3_parser.cpp"
+    break;
+
+  case 177: // expr: binary_expr
 #line 537 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "SELECT"; }
-#line 2529 "sqlite3_parser.cpp"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2525 "sqlite3_parser.cpp"
     break;
 
-  case 180: // optional_if_not_exists: %empty
+  case 178: // expr: function_expr
+#line 538 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2531 "sqlite3_parser.cpp"
+    break;
+
+  case 179: // expr: "(" exprlist_expr ")"
+#line 539 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = "(" + yystack_[1].value.as < std::string > () + ")"; }
+#line 2537 "sqlite3_parser.cpp"
+    break;
+
+  case 180: // expr: "CAST" "(" expr "AS" type_name ")"
+#line 540 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = "CAST(" + yystack_[3].value.as < std::string > () + " AS " + yystack_[1].value.as < std::string > () + ")"; }
+#line 2543 "sqlite3_parser.cpp"
+    break;
+
+  case 181: // expr: expr "COLLATE" id
+#line 541 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " COLLATE " + yystack_[0].value.as < std::string > (); }
+#line 2549 "sqlite3_parser.cpp"
+    break;
+
+  case 182: // expr: like_expr
+#line 542 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2555 "sqlite3_parser.cpp"
+    break;
+
+  case 183: // expr: isnull_expr
+#line 543 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2561 "sqlite3_parser.cpp"
+    break;
+
+  case 184: // expr: between_expr
+#line 544 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2567 "sqlite3_parser.cpp"
+    break;
+
+  case 185: // expr: in_expr
 #line 545 "sqlite3_parser.yy"
-                                                { yylhs.value.as < bool > () = false; }
-#line 2535 "sqlite3_parser.cpp"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2573 "sqlite3_parser.cpp"
     break;
 
-  case 181: // optional_if_not_exists: "IF" "NOT" "EXISTS"
+  case 186: // expr: case_expr
 #line 546 "sqlite3_parser.yy"
-                                                { yylhs.value.as < bool > () = true; }
-#line 2541 "sqlite3_parser.cpp"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2579 "sqlite3_parser.cpp"
     break;
 
-  case 182: // optional_sort_order: %empty
-#line 550 "sqlite3_parser.yy"
-                                                { }
-#line 2547 "sqlite3_parser.cpp"
+  case 187: // expr: raise_expr
+#line 547 "sqlite3_parser.yy"
+          { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2585 "sqlite3_parser.cpp"
     break;
 
-  case 183: // optional_sort_order: "ASC"
-#line 551 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "ASC"; }
-#line 2553 "sqlite3_parser.cpp"
+  case 188: // select_stmt: "SELECT"
+#line 556 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = "SELECT"; }
+#line 2591 "sqlite3_parser.cpp"
     break;
 
-  case 184: // optional_sort_order: "DESC"
-#line 552 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = "DESC"; }
-#line 2559 "sqlite3_parser.cpp"
-    break;
-
-  case 185: // optional_unique: %empty
-#line 560 "sqlite3_parser.yy"
+  case 189: // optional_if_not_exists: %empty
+#line 564 "sqlite3_parser.yy"
                                                 { yylhs.value.as < bool > () = false; }
-#line 2565 "sqlite3_parser.cpp"
+#line 2597 "sqlite3_parser.cpp"
     break;
 
-  case 186: // optional_unique: "UNIQUE"
-#line 561 "sqlite3_parser.yy"
-                                                { yylhs.value.as < bool > () = true; }
-#line 2571 "sqlite3_parser.cpp"
-    break;
-
-  case 187: // optional_where: %empty
+  case 190: // optional_if_not_exists: "IF" "NOT" "EXISTS"
 #line 565 "sqlite3_parser.yy"
+                                                { yylhs.value.as < bool > () = true; }
+#line 2603 "sqlite3_parser.cpp"
+    break;
+
+  case 191: // optional_sort_order: %empty
+#line 569 "sqlite3_parser.yy"
                                                 { }
-#line 2577 "sqlite3_parser.cpp"
+#line 2609 "sqlite3_parser.cpp"
     break;
 
-  case 188: // optional_where: "WHERE" expr
-#line 566 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2583 "sqlite3_parser.cpp"
-    break;
-
-  case 189: // tableid_with_uninteresting_schema: id "." tableid
+  case 192: // optional_sort_order: "ASC"
 #line 570 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2589 "sqlite3_parser.cpp"
+                                                { yylhs.value.as < std::string > () = "ASC"; }
+#line 2615 "sqlite3_parser.cpp"
     break;
 
-  case 190: // tableid_with_uninteresting_schema: "TEMP" "." tableid
+  case 193: // optional_sort_order: "DESC"
 #line 571 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2595 "sqlite3_parser.cpp"
+                                                { yylhs.value.as < std::string > () = "DESC"; }
+#line 2621 "sqlite3_parser.cpp"
     break;
 
-  case 191: // tableid_with_uninteresting_schema: tableid
-#line 572 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2601 "sqlite3_parser.cpp"
+  case 194: // optional_unique: %empty
+#line 579 "sqlite3_parser.yy"
+                                                { yylhs.value.as < bool > () = false; }
+#line 2627 "sqlite3_parser.cpp"
     break;
 
-  case 192: // indexed_column: expr optional_sort_order
-#line 576 "sqlite3_parser.yy"
+  case 195: // optional_unique: "UNIQUE"
+#line 580 "sqlite3_parser.yy"
+                                                { yylhs.value.as < bool > () = true; }
+#line 2633 "sqlite3_parser.cpp"
+    break;
+
+  case 196: // optional_where: %empty
+#line 584 "sqlite3_parser.yy"
+                                                { }
+#line 2639 "sqlite3_parser.cpp"
+    break;
+
+  case 197: // optional_where: "WHERE" expr
+#line 585 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2645 "sqlite3_parser.cpp"
+    break;
+
+  case 198: // tableid_with_uninteresting_schema: id "." tableid
+#line 589 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2651 "sqlite3_parser.cpp"
+    break;
+
+  case 199: // tableid_with_uninteresting_schema: "TEMP" "." tableid
+#line 590 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2657 "sqlite3_parser.cpp"
+    break;
+
+  case 200: // tableid_with_uninteresting_schema: tableid
+#line 591 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2663 "sqlite3_parser.cpp"
+    break;
+
+  case 201: // indexed_column: expr optional_sort_order
+#line 595 "sqlite3_parser.yy"
                                                 {
 							// If the expression is only one column name and nothing else, treat it as a column name; otherwise as an expression.
 							char quote = getIdentifierQuoteChar();
@@ -2616,23 +2678,23 @@ namespace  sqlb { namespace parser  {
 								yylhs.value.as < sqlb::IndexedColumn > () = sqlb::IndexedColumn(yystack_[1].value.as < std::string > (), true, yystack_[0].value.as < std::string > ());
 							}
 						}
-#line 2620 "sqlite3_parser.cpp"
+#line 2682 "sqlite3_parser.cpp"
     break;
 
-  case 193: // indexed_column_list: indexed_column
-#line 593 "sqlite3_parser.yy"
+  case 202: // indexed_column_list: indexed_column
+#line 612 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::IndexedColumnVector > () = sqlb::IndexedColumnVector(1, yystack_[0].value.as < sqlb::IndexedColumn > ()); }
-#line 2626 "sqlite3_parser.cpp"
+#line 2688 "sqlite3_parser.cpp"
     break;
 
-  case 194: // indexed_column_list: indexed_column_list "," indexed_column
-#line 594 "sqlite3_parser.yy"
+  case 203: // indexed_column_list: indexed_column_list "," indexed_column
+#line 613 "sqlite3_parser.yy"
                                                         { yylhs.value.as < sqlb::IndexedColumnVector > () = yystack_[2].value.as < sqlb::IndexedColumnVector > (); yylhs.value.as < sqlb::IndexedColumnVector > ().push_back(yystack_[0].value.as < sqlb::IndexedColumn > ()); }
-#line 2632 "sqlite3_parser.cpp"
+#line 2694 "sqlite3_parser.cpp"
     break;
 
-  case 195: // createindex_stmt: "CREATE" optional_unique "INDEX" optional_if_not_exists tableid_with_uninteresting_schema "ON" tableid "(" indexed_column_list ")" optional_where
-#line 598 "sqlite3_parser.yy"
+  case 204: // createindex_stmt: "CREATE" optional_unique "INDEX" optional_if_not_exists tableid_with_uninteresting_schema "ON" tableid "(" indexed_column_list ")" optional_where
+#line 617 "sqlite3_parser.yy"
                                                                                                                                                                 {
 													yylhs.value.as < sqlb::IndexPtr > () = std::make_shared<sqlb::Index>(yystack_[6].value.as < std::string > ());
 													yylhs.value.as < sqlb::IndexPtr > ()->setTable(yystack_[4].value.as < std::string > ());
@@ -2641,188 +2703,188 @@ namespace  sqlb { namespace parser  {
 													yylhs.value.as < sqlb::IndexPtr > ()->fields = yystack_[2].value.as < sqlb::IndexedColumnVector > ();
 													yylhs.value.as < sqlb::IndexPtr > ()->setFullyParsed(true);
 												}
-#line 2645 "sqlite3_parser.cpp"
+#line 2707 "sqlite3_parser.cpp"
     break;
 
-  case 196: // optional_exprlist_with_paren: %empty
-#line 613 "sqlite3_parser.yy"
+  case 205: // optional_exprlist_with_paren: %empty
+#line 632 "sqlite3_parser.yy"
                                                 { }
-#line 2651 "sqlite3_parser.cpp"
+#line 2713 "sqlite3_parser.cpp"
     break;
 
-  case 197: // optional_exprlist_with_paren: "(" ")"
-#line 614 "sqlite3_parser.yy"
+  case 206: // optional_exprlist_with_paren: "(" ")"
+#line 633 "sqlite3_parser.yy"
                                                 { }
-#line 2657 "sqlite3_parser.cpp"
+#line 2719 "sqlite3_parser.cpp"
     break;
 
-  case 198: // optional_exprlist_with_paren: "(" exprlist_expr ")"
-#line 615 "sqlite3_parser.yy"
+  case 207: // optional_exprlist_with_paren: "(" exprlist_expr ")"
+#line 634 "sqlite3_parser.yy"
                                                 { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > (); }
-#line 2663 "sqlite3_parser.cpp"
+#line 2725 "sqlite3_parser.cpp"
     break;
 
-  case 199: // createvirtualtable_stmt: "CREATE" "VIRTUAL" "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "USING" id optional_exprlist_with_paren
-#line 619 "sqlite3_parser.yy"
+  case 208: // createvirtualtable_stmt: "CREATE" "VIRTUAL" "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "USING" id optional_exprlist_with_paren
+#line 638 "sqlite3_parser.yy"
                                                                                                                                 {
 													yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[3].value.as < std::string > ());
 													yylhs.value.as < sqlb::TablePtr > ()->setVirtualUsing(yystack_[1].value.as < std::string > ());
 													yylhs.value.as < sqlb::TablePtr > ()->setFullyParsed(false);
 												}
-#line 2673 "sqlite3_parser.cpp"
+#line 2735 "sqlite3_parser.cpp"
     break;
 
-  case 200: // optional_temporary: %empty
-#line 631 "sqlite3_parser.yy"
+  case 209: // optional_temporary: %empty
+#line 650 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = false; }
-#line 2679 "sqlite3_parser.cpp"
+#line 2741 "sqlite3_parser.cpp"
     break;
 
-  case 201: // optional_temporary: "TEMP"
-#line 632 "sqlite3_parser.yy"
+  case 210: // optional_temporary: "TEMP"
+#line 651 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = true; }
-#line 2685 "sqlite3_parser.cpp"
+#line 2747 "sqlite3_parser.cpp"
     break;
 
-  case 202: // optional_temporary: "TEMPORARY"
-#line 633 "sqlite3_parser.yy"
+  case 211: // optional_temporary: "TEMPORARY"
+#line 652 "sqlite3_parser.yy"
                                                         { yylhs.value.as < bool > () = true; }
-#line 2691 "sqlite3_parser.cpp"
+#line 2753 "sqlite3_parser.cpp"
     break;
 
-  case 203: // tableoption: "WITHOUT" "ROWID"
-#line 637 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::WithoutRowid, true); }
-#line 2697 "sqlite3_parser.cpp"
-    break;
-
-  case 204: // tableoption: "STRICT"
-#line 638 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::Strict, true); }
-#line 2703 "sqlite3_parser.cpp"
-    break;
-
-  case 205: // tableoptions_list: tableoption
-#line 642 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
-#line 2709 "sqlite3_parser.cpp"
-    break;
-
-  case 206: // tableoptions_list: tableoptions_list "," tableoption
-#line 643 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[2].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
-#line 2715 "sqlite3_parser.cpp"
-    break;
-
-  case 207: // tableoptions_list: tableoptions_list tableoption
-#line 644 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[1].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
-#line 2721 "sqlite3_parser.cpp"
-    break;
-
-  case 208: // optional_tableoptions_list: %empty
-#line 648 "sqlite3_parser.yy"
-                                                        { }
-#line 2727 "sqlite3_parser.cpp"
-    break;
-
-  case 209: // optional_tableoptions_list: tableoptions_list
-#line 649 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
-#line 2733 "sqlite3_parser.cpp"
-    break;
-
-  case 210: // optional_conflictclause: %empty
-#line 653 "sqlite3_parser.yy"
-                                                        { }
-#line 2739 "sqlite3_parser.cpp"
-    break;
-
-  case 211: // optional_conflictclause: "ON" "CONFLICT" "ROLLBACK"
-#line 654 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2745 "sqlite3_parser.cpp"
-    break;
-
-  case 212: // optional_conflictclause: "ON" "CONFLICT" "ABORT"
-#line 655 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2751 "sqlite3_parser.cpp"
-    break;
-
-  case 213: // optional_conflictclause: "ON" "CONFLICT" "FAIL"
+  case 212: // tableoption: "WITHOUT" "ROWID"
 #line 656 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2757 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::WithoutRowid, true); }
+#line 2759 "sqlite3_parser.cpp"
     break;
 
-  case 214: // optional_conflictclause: "ON" "CONFLICT" "IGNORE"
+  case 213: // tableoption: "STRICT"
 #line 657 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2763 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > ().set(sqlb::Table::Strict, true); }
+#line 2765 "sqlite3_parser.cpp"
     break;
 
-  case 215: // optional_conflictclause: "ON" "CONFLICT" "REPLACE"
-#line 658 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2769 "sqlite3_parser.cpp"
+  case 214: // tableoptions_list: tableoption
+#line 661 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
+#line 2771 "sqlite3_parser.cpp"
     break;
 
-  case 216: // optional_typename: %empty
+  case 215: // tableoptions_list: tableoptions_list "," tableoption
 #line 662 "sqlite3_parser.yy"
-                                                { }
-#line 2775 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[2].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
+#line 2777 "sqlite3_parser.cpp"
     break;
 
-  case 217: // optional_typename: type_name
+  case 216: // tableoptions_list: tableoptions_list tableoption
 #line 663 "sqlite3_parser.yy"
-                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2781 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[1].value.as < std::bitset<sqlb::Table::NumOptions> > () | yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
+#line 2783 "sqlite3_parser.cpp"
     break;
 
-  case 218: // optional_storage_identifier: %empty
+  case 217: // optional_tableoptions_list: %empty
 #line 667 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "VIRTUAL"; }
-#line 2787 "sqlite3_parser.cpp"
+                                                        { }
+#line 2789 "sqlite3_parser.cpp"
     break;
 
-  case 219: // optional_storage_identifier: "STORED"
+  case 218: // optional_tableoptions_list: tableoptions_list
 #line 668 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "STORED"; }
-#line 2793 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::bitset<sqlb::Table::NumOptions> > () = yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > (); }
+#line 2795 "sqlite3_parser.cpp"
     break;
 
-  case 220: // optional_storage_identifier: "VIRTUAL"
-#line 669 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = "VIRTUAL"; }
-#line 2799 "sqlite3_parser.cpp"
+  case 219: // optional_conflictclause: %empty
+#line 672 "sqlite3_parser.yy"
+                                                        { }
+#line 2801 "sqlite3_parser.cpp"
     break;
 
-  case 221: // optional_always_generated: %empty
+  case 220: // optional_conflictclause: "ON" "CONFLICT" "ROLLBACK"
 #line 673 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < bool > () = false; }
-#line 2805 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2807 "sqlite3_parser.cpp"
     break;
 
-  case 222: // optional_always_generated: "GENERATED" "ALWAYS"
+  case 221: // optional_conflictclause: "ON" "CONFLICT" "ABORT"
 #line 674 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < bool > () = true; }
-#line 2811 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2813 "sqlite3_parser.cpp"
     break;
 
-  case 223: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause
-#line 678 "sqlite3_parser.yy"
+  case 222: // optional_conflictclause: "ON" "CONFLICT" "FAIL"
+#line 675 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2819 "sqlite3_parser.cpp"
+    break;
+
+  case 223: // optional_conflictclause: "ON" "CONFLICT" "IGNORE"
+#line 676 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2825 "sqlite3_parser.cpp"
+    break;
+
+  case 224: // optional_conflictclause: "ON" "CONFLICT" "REPLACE"
+#line 677 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2831 "sqlite3_parser.cpp"
+    break;
+
+  case 225: // optional_typename: %empty
+#line 681 "sqlite3_parser.yy"
+                                                { }
+#line 2837 "sqlite3_parser.cpp"
+    break;
+
+  case 226: // optional_typename: type_name
+#line 682 "sqlite3_parser.yy"
+                                                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 2843 "sqlite3_parser.cpp"
+    break;
+
+  case 227: // optional_storage_identifier: %empty
+#line 686 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = "VIRTUAL"; }
+#line 2849 "sqlite3_parser.cpp"
+    break;
+
+  case 228: // optional_storage_identifier: "STORED"
+#line 687 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = "STORED"; }
+#line 2855 "sqlite3_parser.cpp"
+    break;
+
+  case 229: // optional_storage_identifier: "VIRTUAL"
+#line 688 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = "VIRTUAL"; }
+#line 2861 "sqlite3_parser.cpp"
+    break;
+
+  case 230: // optional_always_generated: %empty
+#line 692 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < bool > () = false; }
+#line 2867 "sqlite3_parser.cpp"
+    break;
+
+  case 231: // optional_always_generated: "GENERATED" "ALWAYS"
+#line 693 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < bool > () = true; }
+#line 2873 "sqlite3_parser.cpp"
+    break;
+
+  case 232: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause
+#line 697 "sqlite3_parser.yy"
                                                                                         {
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName(yystack_[4].value.as < std::string > ());
 												pk->setConflictAction(yystack_[0].value.as < std::string > ());
 												yylhs.value.as < ColumnConstraint > ().pk = pk;
 											}
-#line 2822 "sqlite3_parser.cpp"
+#line 2884 "sqlite3_parser.cpp"
     break;
 
-  case 224: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause "AUTOINCREMENT"
-#line 684 "sqlite3_parser.yy"
+  case 233: // columnconstraint: optional_constraintname "PRIMARY" "KEY" optional_sort_order optional_conflictclause "AUTOINCREMENT"
+#line 703 "sqlite3_parser.yy"
                                                                                                         {
 												auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 												pk->setName(yystack_[5].value.as < std::string > ());
@@ -2830,40 +2892,40 @@ namespace  sqlb { namespace parser  {
 												pk->setAutoIncrement(true);
 												yylhs.value.as < ColumnConstraint > ().pk = pk;
 											}
-#line 2834 "sqlite3_parser.cpp"
+#line 2896 "sqlite3_parser.cpp"
     break;
 
-  case 225: // columnconstraint: optional_constraintname "NOT" "NULL" optional_conflictclause
-#line 691 "sqlite3_parser.yy"
+  case 234: // columnconstraint: optional_constraintname "NOT" "NULL" optional_conflictclause
+#line 710 "sqlite3_parser.yy"
                                                                                         {
 												auto nn = std::make_shared<sqlb::NotNullConstraint>();
 												nn->setName(yystack_[3].value.as < std::string > ());
 												nn->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setNotNull(nn);
 											}
-#line 2845 "sqlite3_parser.cpp"
+#line 2907 "sqlite3_parser.cpp"
     break;
 
-  case 226: // columnconstraint: optional_constraintname "NULL" optional_conflictclause
-#line 697 "sqlite3_parser.yy"
+  case 235: // columnconstraint: optional_constraintname "NULL" optional_conflictclause
+#line 716 "sqlite3_parser.yy"
                                                                                         {	// A conflict clause is allowed here but has no effect
 											}
-#line 2852 "sqlite3_parser.cpp"
+#line 2914 "sqlite3_parser.cpp"
     break;
 
-  case 227: // columnconstraint: optional_constraintname "UNIQUE" optional_conflictclause
-#line 699 "sqlite3_parser.yy"
+  case 236: // columnconstraint: optional_constraintname "UNIQUE" optional_conflictclause
+#line 718 "sqlite3_parser.yy"
                                                                                         {
 												auto u = std::make_shared<sqlb::UniqueConstraint>();
 												u->setName(yystack_[2].value.as < std::string > ());
 												u->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setUnique(u);
 											}
-#line 2863 "sqlite3_parser.cpp"
+#line 2925 "sqlite3_parser.cpp"
     break;
 
-  case 228: // columnconstraint: optional_constraintname "CHECK" "(" expr ")"
-#line 705 "sqlite3_parser.yy"
+  case 237: // columnconstraint: optional_constraintname "CHECK" "(" expr ")"
+#line 724 "sqlite3_parser.yy"
                                                                                         {
 												auto c = std::make_shared<sqlb::CheckConstraint>(yystack_[1].value.as < std::string > ());
 												c->setName(yystack_[4].value.as < std::string > ());
@@ -2872,93 +2934,93 @@ namespace  sqlb { namespace parser  {
 												else
 													drv.last_table_column->setCheck(c);
 											}
-#line 2876 "sqlite3_parser.cpp"
+#line 2938 "sqlite3_parser.cpp"
     break;
 
-  case 229: // columnconstraint: optional_constraintname "DEFAULT" signednumber
-#line 713 "sqlite3_parser.yy"
+  case 238: // columnconstraint: optional_constraintname "DEFAULT" signednumber
+#line 732 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2886 "sqlite3_parser.cpp"
+#line 2948 "sqlite3_parser.cpp"
     break;
 
-  case 230: // columnconstraint: optional_constraintname "DEFAULT" literalvalue
-#line 718 "sqlite3_parser.yy"
+  case 239: // columnconstraint: optional_constraintname "DEFAULT" literalvalue
+#line 737 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2896 "sqlite3_parser.cpp"
+#line 2958 "sqlite3_parser.cpp"
     break;
 
-  case 231: // columnconstraint: optional_constraintname "DEFAULT" "identifier"
-#line 723 "sqlite3_parser.yy"
+  case 240: // columnconstraint: optional_constraintname "DEFAULT" "identifier"
+#line 742 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2906 "sqlite3_parser.cpp"
+#line 2968 "sqlite3_parser.cpp"
     break;
 
-  case 232: // columnconstraint: optional_constraintname "DEFAULT" "quoted literal"
-#line 728 "sqlite3_parser.yy"
+  case 241: // columnconstraint: optional_constraintname "DEFAULT" "quoted literal"
+#line 747 "sqlite3_parser.yy"
                                                                                         {	// A double-quoted default value is a string literal: keep it quoted so
 												// the value survives being written out again, e.g. when exporting to SQL.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(sqlb::escapeString(yystack_[0].value.as < std::string > ()));
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2917 "sqlite3_parser.cpp"
+#line 2979 "sqlite3_parser.cpp"
     break;
 
-  case 233: // columnconstraint: optional_constraintname "DEFAULT" allowed_keywords_as_identifier
-#line 734 "sqlite3_parser.yy"
+  case 242: // columnconstraint: optional_constraintname "DEFAULT" allowed_keywords_as_identifier
+#line 753 "sqlite3_parser.yy"
                                                                                         {	// We must allow the same keywords as unquoted default values as in the columnid context.
 												// But we do not use columnid here in order to avoid reduce/reduce conflicts.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2928 "sqlite3_parser.cpp"
+#line 2990 "sqlite3_parser.cpp"
     break;
 
-  case 234: // columnconstraint: optional_constraintname "DEFAULT" "IF"
-#line 740 "sqlite3_parser.yy"
+  case 243: // columnconstraint: optional_constraintname "DEFAULT" "IF"
+#line 759 "sqlite3_parser.yy"
                                                                                         {	// Same as above.
 												auto d = std::make_shared<sqlb::DefaultConstraint>(yystack_[0].value.as < std::string > ());
 												d->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2938 "sqlite3_parser.cpp"
+#line 3000 "sqlite3_parser.cpp"
     break;
 
-  case 235: // columnconstraint: optional_constraintname "DEFAULT" "(" expr ")"
-#line 745 "sqlite3_parser.yy"
+  case 244: // columnconstraint: optional_constraintname "DEFAULT" "(" expr ")"
+#line 764 "sqlite3_parser.yy"
                                                                                         {
 												auto d = std::make_shared<sqlb::DefaultConstraint>("(" + yystack_[1].value.as < std::string > () + ")");
 												d->setName(yystack_[4].value.as < std::string > ());
 												drv.last_table_column->setDefaultValue(d);
 											}
-#line 2948 "sqlite3_parser.cpp"
+#line 3010 "sqlite3_parser.cpp"
     break;
 
-  case 236: // columnconstraint: optional_constraintname "COLLATE" id
-#line 750 "sqlite3_parser.yy"
+  case 245: // columnconstraint: optional_constraintname "COLLATE" id
+#line 769 "sqlite3_parser.yy"
                                                                                         {
 												auto c = std::make_shared<sqlb::CollateConstraint>(yystack_[0].value.as < std::string > ());
 												c->setName(yystack_[2].value.as < std::string > ());
 												drv.last_table_column->setCollation(c);
 											}
-#line 2958 "sqlite3_parser.cpp"
+#line 3020 "sqlite3_parser.cpp"
     break;
 
-  case 237: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
-#line 755 "sqlite3_parser.yy"
+  case 246: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
+#line 774 "sqlite3_parser.yy"
                                                                                                                 {	// TODO Solve shift/reduce conflict. It is not super important though as shifting seems to be right here.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
 												fk->setName(yystack_[4].value.as < std::string > ());
@@ -2967,11 +3029,11 @@ namespace  sqlb { namespace parser  {
 												fk->setConstraint(yystack_[0].value.as < std::string > ());
 												yylhs.value.as < ColumnConstraint > ().fk = fk;
 											}
-#line 2971 "sqlite3_parser.cpp"
+#line 3033 "sqlite3_parser.cpp"
     break;
 
-  case 238: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list "NOT" "NULL" optional_conflictclause
-#line 763 "sqlite3_parser.yy"
+  case 247: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list "NOT" "NULL" optional_conflictclause
+#line 782 "sqlite3_parser.yy"
                                                                                                                         {	// The NOT after a foreign key clause is always shifted because it might start a NOT DEFERRABLE.
 												// So a NOT NULL which follows a foreign key clause needs to be parsed here.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
@@ -2984,11 +3046,11 @@ namespace  sqlb { namespace parser  {
 												nn->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setNotNull(nn);
 											}
-#line 2988 "sqlite3_parser.cpp"
+#line 3050 "sqlite3_parser.cpp"
     break;
 
-  case 239: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list fk_clause_part_list "NOT" "NULL" optional_conflictclause
-#line 775 "sqlite3_parser.yy"
+  case 248: // columnconstraint: optional_constraintname "REFERENCES" tableid optional_columnid_with_paren_list fk_clause_part_list "NOT" "NULL" optional_conflictclause
+#line 794 "sqlite3_parser.yy"
                                                                                                                                                 {	// Same as above.
 												auto fk = std::make_shared<sqlb::ForeignKeyClause>();
 												fk->setName(yystack_[7].value.as < std::string > ());
@@ -3001,11 +3063,11 @@ namespace  sqlb { namespace parser  {
 												nn->setConflictAction(yystack_[0].value.as < std::string > ());
 												drv.last_table_column->setNotNull(nn);
 											}
-#line 3005 "sqlite3_parser.cpp"
+#line 3067 "sqlite3_parser.cpp"
     break;
 
-  case 240: // columnconstraint: optional_constraintname optional_always_generated "AS" "(" expr ")" optional_storage_identifier
-#line 787 "sqlite3_parser.yy"
+  case 249: // columnconstraint: optional_constraintname optional_always_generated "AS" "(" expr ")" optional_storage_identifier
+#line 806 "sqlite3_parser.yy"
                                                                                                         {		// TODO Solve shift/reduce conflict.
 												auto g = std::make_shared<sqlb::GeneratedColumnConstraint>(yystack_[2].value.as < std::string > (), yystack_[0].value.as < std::string > ());
 												g->setName(yystack_[6].value.as < std::string > ());
@@ -3016,25 +3078,27 @@ namespace  sqlb { namespace parser  {
 												// As of now these are shifted to the type instead of reducing the type when seeing the GENERATED identifier.
 												// TODO Remove this once the grammar is conflict free
 												const std::string generated_always = "GENERATED ALWAYS";
-												if(drv.last_table_column->type().size() >= generated_always.size() && drv.last_table_column->type().compare(drv.last_table_column->type().size() - generated_always.size(), generated_always.size(), generated_always) == 0)
+												const std::string& full_type = drv.last_table_column->type();
+												if(full_type.size() >= generated_always.size() && std::equal(generated_always.rbegin(), generated_always.rend(), full_type.rbegin(),
+														[](char x, char y) { return x == std::toupper(static_cast<unsigned char>(y)); }))
 												{
-													std::string type = drv.last_table_column->type().substr(0, drv.last_table_column->type().size()-generated_always.size());
-													if(type.back() == ' ')
+													std::string type = full_type.substr(0, full_type.size()-generated_always.size());
+													if(!type.empty() && type.back() == ' ')
 														type.pop_back();
 													drv.last_table_column->setType(type);
 												}
 											}
-#line 3028 "sqlite3_parser.cpp"
+#line 3092 "sqlite3_parser.cpp"
     break;
 
-  case 241: // columnconstraint_list: %empty
-#line 808 "sqlite3_parser.yy"
+  case 250: // columnconstraint_list: %empty
+#line 829 "sqlite3_parser.yy"
                                                         { }
-#line 3034 "sqlite3_parser.cpp"
+#line 3098 "sqlite3_parser.cpp"
     break;
 
-  case 242: // columnconstraint_list: columnconstraint_list columnconstraint
-#line 809 "sqlite3_parser.yy"
+  case 251: // columnconstraint_list: columnconstraint_list columnconstraint
+#line 830 "sqlite3_parser.yy"
                                                         {
 								yylhs.value.as < TableConstraints > () = yystack_[1].value.as < TableConstraints > ();
 
@@ -3049,274 +3113,274 @@ namespace  sqlb { namespace parser  {
 								if(yystack_[0].value.as < ColumnConstraint > ().check)
 									yylhs.value.as < TableConstraints > ().check.push_back(yystack_[0].value.as < ColumnConstraint > ().check);
 							}
-#line 3053 "sqlite3_parser.cpp"
+#line 3117 "sqlite3_parser.cpp"
     break;
 
-  case 243: // columndef: columnid optional_typename
-#line 826 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::shared_ptr<sqlb::Field> > () = std::make_shared<sqlb::Field>(yystack_[1].value.as < std::string > (), yystack_[0].value.as < std::string > ()); drv.last_table_column = yylhs.value.as < std::shared_ptr<sqlb::Field> > (); }
-#line 3059 "sqlite3_parser.cpp"
-    break;
-
-  case 244: // columndef_list: columndef columnconstraint_list
-#line 830 "sqlite3_parser.yy"
-                                                                { yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second = yystack_[0].value.as < TableConstraints > (); }
-#line 3065 "sqlite3_parser.cpp"
-    break;
-
-  case 245: // columndef_list: columndef_list "," columndef columnconstraint_list
-#line 831 "sqlite3_parser.yy"
-                                                                { yylhs.value.as < ColumnList > () = yystack_[3].value.as < ColumnList > (); yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second.index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < ColumnList > ().second.fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < ColumnList > ().second.check)); }
-#line 3071 "sqlite3_parser.cpp"
-    break;
-
-  case 246: // optional_constraintname: %empty
-#line 835 "sqlite3_parser.yy"
-                                                        { }
-#line 3077 "sqlite3_parser.cpp"
-    break;
-
-  case 247: // optional_constraintname: "CONSTRAINT" id
-#line 836 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3083 "sqlite3_parser.cpp"
-    break;
-
-  case 248: // optional_constraintname: "CONSTRAINT" "string literal"
-#line 837 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3089 "sqlite3_parser.cpp"
-    break;
-
-  case 249: // columnid_list: columnid
-#line 841 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < sqlb::StringVector > () = sqlb::StringVector(1, yystack_[0].value.as < std::string > ()); }
-#line 3095 "sqlite3_parser.cpp"
-    break;
-
-  case 250: // columnid_list: columnid_list "," columnid
-#line 842 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < sqlb::StringVector > () = yystack_[2].value.as < sqlb::StringVector > (); yylhs.value.as < sqlb::StringVector > ().push_back(yystack_[0].value.as < std::string > ()); }
-#line 3101 "sqlite3_parser.cpp"
-    break;
-
-  case 251: // optional_columnid_with_paren_list: %empty
-#line 846 "sqlite3_parser.yy"
-                                                        { }
-#line 3107 "sqlite3_parser.cpp"
-    break;
-
-  case 252: // optional_columnid_with_paren_list: "(" columnid_list ")"
+  case 252: // columndef: columnid optional_typename
 #line 847 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < sqlb::StringVector > () = yystack_[1].value.as < sqlb::StringVector > (); }
-#line 3113 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::shared_ptr<sqlb::Field> > () = std::make_shared<sqlb::Field>(yystack_[1].value.as < std::string > (), yystack_[0].value.as < std::string > ()); drv.last_table_column = yylhs.value.as < std::shared_ptr<sqlb::Field> > (); }
+#line 3123 "sqlite3_parser.cpp"
     break;
 
-  case 253: // fk_clause_part: "ON" "DELETE" "SET" "NULL"
+  case 253: // columndef_list: columndef columnconstraint_list
 #line 851 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3119 "sqlite3_parser.cpp"
+                                                                { yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second = yystack_[0].value.as < TableConstraints > (); }
+#line 3129 "sqlite3_parser.cpp"
     break;
 
-  case 254: // fk_clause_part: "ON" "DELETE" "SET" "DEFAULT"
+  case 254: // columndef_list: columndef_list "," columndef columnconstraint_list
 #line 852 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3125 "sqlite3_parser.cpp"
+                                                                { yylhs.value.as < ColumnList > () = yystack_[3].value.as < ColumnList > (); yylhs.value.as < ColumnList > ().first.push_back(yystack_[1].value.as < std::shared_ptr<sqlb::Field> > ()); yylhs.value.as < ColumnList > ().second.index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < ColumnList > ().second.fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < ColumnList > ().second.check)); }
+#line 3135 "sqlite3_parser.cpp"
     break;
 
-  case 255: // fk_clause_part: "ON" "DELETE" "CASCADE"
-#line 853 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3131 "sqlite3_parser.cpp"
-    break;
-
-  case 256: // fk_clause_part: "ON" "DELETE" "RESTRICT"
-#line 854 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3137 "sqlite3_parser.cpp"
-    break;
-
-  case 257: // fk_clause_part: "ON" "DELETE" "NO" "ACTION"
-#line 855 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3143 "sqlite3_parser.cpp"
-    break;
-
-  case 258: // fk_clause_part: "ON" "UPDATE" "SET" "NULL"
+  case 255: // optional_constraintname: %empty
 #line 856 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3149 "sqlite3_parser.cpp"
+                                                        { }
+#line 3141 "sqlite3_parser.cpp"
     break;
 
-  case 259: // fk_clause_part: "ON" "UPDATE" "SET" "DEFAULT"
+  case 256: // optional_constraintname: "CONSTRAINT" id
 #line 857 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3155 "sqlite3_parser.cpp"
-    break;
-
-  case 260: // fk_clause_part: "ON" "UPDATE" "CASCADE"
-#line 858 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3161 "sqlite3_parser.cpp"
-    break;
-
-  case 261: // fk_clause_part: "ON" "UPDATE" "RESTRICT"
-#line 859 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3167 "sqlite3_parser.cpp"
-    break;
-
-  case 262: // fk_clause_part: "ON" "UPDATE" "NO" "ACTION"
-#line 860 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3173 "sqlite3_parser.cpp"
-    break;
-
-  case 263: // fk_clause_part: "ON" "INSERT" "SET" "NULL"
-#line 861 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3179 "sqlite3_parser.cpp"
-    break;
-
-  case 264: // fk_clause_part: "ON" "INSERT" "SET" "DEFAULT"
-#line 862 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3185 "sqlite3_parser.cpp"
-    break;
-
-  case 265: // fk_clause_part: "ON" "INSERT" "CASCADE"
-#line 863 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3191 "sqlite3_parser.cpp"
-    break;
-
-  case 266: // fk_clause_part: "ON" "INSERT" "RESTRICT"
-#line 864 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3197 "sqlite3_parser.cpp"
-    break;
-
-  case 267: // fk_clause_part: "ON" "INSERT" "NO" "ACTION"
-#line 865 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3203 "sqlite3_parser.cpp"
-    break;
-
-  case 268: // fk_clause_part: "MATCH" id
-#line 866 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3209 "sqlite3_parser.cpp"
-    break;
-
-  case 269: // fk_clause_part_list: fk_clause_part
-#line 870 "sqlite3_parser.yy"
                                                         { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3215 "sqlite3_parser.cpp"
+#line 3147 "sqlite3_parser.cpp"
     break;
 
-  case 270: // fk_clause_part_list: fk_clause_part_list fk_clause_part
-#line 871 "sqlite3_parser.yy"
-                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3221 "sqlite3_parser.cpp"
+  case 257: // optional_constraintname: "CONSTRAINT" "string literal"
+#line 858 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 3153 "sqlite3_parser.cpp"
     break;
 
-  case 271: // optional_fk_clause: %empty
+  case 258: // columnid_list: columnid
+#line 862 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < sqlb::StringVector > () = sqlb::StringVector(1, yystack_[0].value.as < std::string > ()); }
+#line 3159 "sqlite3_parser.cpp"
+    break;
+
+  case 259: // columnid_list: columnid_list "," columnid
+#line 863 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < sqlb::StringVector > () = yystack_[2].value.as < sqlb::StringVector > (); yylhs.value.as < sqlb::StringVector > ().push_back(yystack_[0].value.as < std::string > ()); }
+#line 3165 "sqlite3_parser.cpp"
+    break;
+
+  case 260: // optional_columnid_with_paren_list: %empty
+#line 867 "sqlite3_parser.yy"
+                                                        { }
+#line 3171 "sqlite3_parser.cpp"
+    break;
+
+  case 261: // optional_columnid_with_paren_list: "(" columnid_list ")"
+#line 868 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < sqlb::StringVector > () = yystack_[1].value.as < sqlb::StringVector > (); }
+#line 3177 "sqlite3_parser.cpp"
+    break;
+
+  case 262: // fk_clause_part: "ON" "DELETE" "SET" "NULL"
+#line 872 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3183 "sqlite3_parser.cpp"
+    break;
+
+  case 263: // fk_clause_part: "ON" "DELETE" "SET" "DEFAULT"
+#line 873 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3189 "sqlite3_parser.cpp"
+    break;
+
+  case 264: // fk_clause_part: "ON" "DELETE" "CASCADE"
+#line 874 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3195 "sqlite3_parser.cpp"
+    break;
+
+  case 265: // fk_clause_part: "ON" "DELETE" "RESTRICT"
 #line 875 "sqlite3_parser.yy"
-                                                                        { }
-#line 3227 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3201 "sqlite3_parser.cpp"
     break;
 
-  case 272: // optional_fk_clause: fk_clause_part_list
+  case 266: // fk_clause_part: "ON" "DELETE" "NO" "ACTION"
 #line 876 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3233 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3207 "sqlite3_parser.cpp"
     break;
 
-  case 273: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "DEFERRED"
+  case 267: // fk_clause_part: "ON" "UPDATE" "SET" "NULL"
 #line 877 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3239 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3213 "sqlite3_parser.cpp"
     break;
 
-  case 274: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+  case 268: // fk_clause_part: "ON" "UPDATE" "SET" "DEFAULT"
 #line 878 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3245 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3219 "sqlite3_parser.cpp"
     break;
 
-  case 275: // optional_fk_clause: fk_clause_part_list "DEFERRABLE"
+  case 269: // fk_clause_part: "ON" "UPDATE" "CASCADE"
 #line 879 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3251 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3225 "sqlite3_parser.cpp"
     break;
 
-  case 276: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
+  case 270: // fk_clause_part: "ON" "UPDATE" "RESTRICT"
 #line 880 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3257 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3231 "sqlite3_parser.cpp"
     break;
 
-  case 277: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+  case 271: // fk_clause_part: "ON" "UPDATE" "NO" "ACTION"
 #line 881 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3263 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3237 "sqlite3_parser.cpp"
     break;
 
-  case 278: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE"
+  case 272: // fk_clause_part: "ON" "INSERT" "SET" "NULL"
 #line 882 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3269 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3243 "sqlite3_parser.cpp"
     break;
 
-  case 279: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "DEFERRED"
+  case 273: // fk_clause_part: "ON" "INSERT" "SET" "DEFAULT"
 #line 883 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3275 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3249 "sqlite3_parser.cpp"
     break;
 
-  case 280: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+  case 274: // fk_clause_part: "ON" "INSERT" "CASCADE"
 #line 884 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3281 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3255 "sqlite3_parser.cpp"
     break;
 
-  case 281: // optional_fk_clause: "DEFERRABLE"
+  case 275: // fk_clause_part: "ON" "INSERT" "RESTRICT"
 #line 885 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3287 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3261 "sqlite3_parser.cpp"
     break;
 
-  case 282: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
+  case 276: // fk_clause_part: "ON" "INSERT" "NO" "ACTION"
 #line 886 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3293 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3267 "sqlite3_parser.cpp"
     break;
 
-  case 283: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+  case 277: // fk_clause_part: "MATCH" id
 #line 887 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3299 "sqlite3_parser.cpp"
+                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3273 "sqlite3_parser.cpp"
     break;
 
-  case 284: // optional_fk_clause: "NOT" "DEFERRABLE"
-#line 888 "sqlite3_parser.yy"
-                                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
-#line 3305 "sqlite3_parser.cpp"
+  case 278: // fk_clause_part_list: fk_clause_part
+#line 891 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 3279 "sqlite3_parser.cpp"
     break;
 
-  case 285: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list ")" optional_conflictclause
+  case 279: // fk_clause_part_list: fk_clause_part_list fk_clause_part
 #line 892 "sqlite3_parser.yy"
+                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3285 "sqlite3_parser.cpp"
+    break;
+
+  case 280: // optional_fk_clause: %empty
+#line 896 "sqlite3_parser.yy"
+                                                                        { }
+#line 3291 "sqlite3_parser.cpp"
+    break;
+
+  case 281: // optional_fk_clause: fk_clause_part_list
+#line 897 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 3297 "sqlite3_parser.cpp"
+    break;
+
+  case 282: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "DEFERRED"
+#line 898 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3303 "sqlite3_parser.cpp"
+    break;
+
+  case 283: // optional_fk_clause: fk_clause_part_list "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+#line 899 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3309 "sqlite3_parser.cpp"
+    break;
+
+  case 284: // optional_fk_clause: fk_clause_part_list "DEFERRABLE"
+#line 900 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3315 "sqlite3_parser.cpp"
+    break;
+
+  case 285: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
+#line 901 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3321 "sqlite3_parser.cpp"
+    break;
+
+  case 286: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+#line 902 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[4].value.as < std::string > () + " " + yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3327 "sqlite3_parser.cpp"
+    break;
+
+  case 287: // optional_fk_clause: fk_clause_part_list "NOT" "DEFERRABLE"
+#line 903 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3333 "sqlite3_parser.cpp"
+    break;
+
+  case 288: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "DEFERRED"
+#line 904 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3339 "sqlite3_parser.cpp"
+    break;
+
+  case 289: // optional_fk_clause: "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+#line 905 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3345 "sqlite3_parser.cpp"
+    break;
+
+  case 290: // optional_fk_clause: "DEFERRABLE"
+#line 906 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
+#line 3351 "sqlite3_parser.cpp"
+    break;
+
+  case 291: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "DEFERRED"
+#line 907 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3357 "sqlite3_parser.cpp"
+    break;
+
+  case 292: // optional_fk_clause: "NOT" "DEFERRABLE" "INITIALLY" "IMMEDIATE"
+#line 908 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[3].value.as < std::string > () + " " + yystack_[2].value.as < std::string > () + " " + yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3363 "sqlite3_parser.cpp"
+    break;
+
+  case 293: // optional_fk_clause: "NOT" "DEFERRABLE"
+#line 909 "sqlite3_parser.yy"
+                                                                        { yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > () + " " + yystack_[0].value.as < std::string > (); }
+#line 3369 "sqlite3_parser.cpp"
+    break;
+
+  case 294: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list ")" optional_conflictclause
+#line 913 "sqlite3_parser.yy"
                                                                                                         {
 														auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 														pk->setName(yystack_[6].value.as < std::string > ());
 														pk->setConflictAction(yystack_[0].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[2].value.as < sqlb::IndexedColumnVector > (), pk));
 													}
-#line 3316 "sqlite3_parser.cpp"
+#line 3380 "sqlite3_parser.cpp"
     break;
 
-  case 286: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list "AUTOINCREMENT" ")" optional_conflictclause
-#line 898 "sqlite3_parser.yy"
+  case 295: // tableconstraint: optional_constraintname "PRIMARY" "KEY" "(" indexed_column_list "AUTOINCREMENT" ")" optional_conflictclause
+#line 919 "sqlite3_parser.yy"
                                                                                                                 {
 														auto pk = std::make_shared<sqlb::PrimaryKeyConstraint>();
 														pk->setName(yystack_[7].value.as < std::string > ());
@@ -3324,11 +3388,11 @@ namespace  sqlb { namespace parser  {
 														pk->setAutoIncrement(true);
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[3].value.as < sqlb::IndexedColumnVector > (), pk));
 													}
-#line 3328 "sqlite3_parser.cpp"
+#line 3392 "sqlite3_parser.cpp"
     break;
 
-  case 287: // tableconstraint: optional_constraintname "UNIQUE" "(" indexed_column_list ")" optional_conflictclause
-#line 905 "sqlite3_parser.yy"
+  case 296: // tableconstraint: optional_constraintname "UNIQUE" "(" indexed_column_list ")" optional_conflictclause
+#line 926 "sqlite3_parser.yy"
                                                                                                         {
 														auto u = std::make_shared<sqlb::UniqueConstraint>();
 														u->setName(yystack_[5].value.as < std::string > ());
@@ -3336,71 +3400,71 @@ namespace  sqlb { namespace parser  {
 														sqlb::StringVector columns;
 														yylhs.value.as < TableConstraints > ().index.insert(std::make_pair(yystack_[2].value.as < sqlb::IndexedColumnVector > (), u));
 													}
-#line 3340 "sqlite3_parser.cpp"
+#line 3404 "sqlite3_parser.cpp"
     break;
 
-  case 288: // tableconstraint: optional_constraintname "CHECK" "(" expr ")" optional_conflictclause
-#line 912 "sqlite3_parser.yy"
+  case 297: // tableconstraint: optional_constraintname "CHECK" "(" expr ")" optional_conflictclause
+#line 933 "sqlite3_parser.yy"
                                                                                                         {
 														auto c = std::make_shared<sqlb::CheckConstraint>(yystack_[2].value.as < std::string > ());
 														c->setName(yystack_[5].value.as < std::string > ());
 														c->setConflictAction(yystack_[0].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().check.push_back(c);
 													}
-#line 3351 "sqlite3_parser.cpp"
+#line 3415 "sqlite3_parser.cpp"
     break;
 
-  case 289: // tableconstraint: optional_constraintname "FOREIGN" "KEY" "(" columnid_list ")" "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
-#line 918 "sqlite3_parser.yy"
+  case 298: // tableconstraint: optional_constraintname "FOREIGN" "KEY" "(" columnid_list ")" "REFERENCES" tableid optional_columnid_with_paren_list optional_fk_clause
+#line 939 "sqlite3_parser.yy"
                                                                                                                                                 {
 														auto f = std::make_shared<sqlb::ForeignKeyClause>(yystack_[2].value.as < std::string > (), yystack_[1].value.as < sqlb::StringVector > (), yystack_[0].value.as < std::string > ());
 														f->setName(yystack_[9].value.as < std::string > ());
 														yylhs.value.as < TableConstraints > ().fk.insert(std::make_pair(yystack_[5].value.as < sqlb::StringVector > (), f));
 													}
-#line 3361 "sqlite3_parser.cpp"
+#line 3425 "sqlite3_parser.cpp"
     break;
 
-  case 290: // tableconstraint_list: tableconstraint
-#line 926 "sqlite3_parser.yy"
+  case 299: // tableconstraint_list: tableconstraint
+#line 947 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[0].value.as < TableConstraints > (); }
-#line 3367 "sqlite3_parser.cpp"
+#line 3431 "sqlite3_parser.cpp"
     break;
 
-  case 291: // tableconstraint_list: tableconstraint_list "," tableconstraint
-#line 927 "sqlite3_parser.yy"
+  case 300: // tableconstraint_list: tableconstraint_list "," tableconstraint
+#line 948 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[2].value.as < TableConstraints > (); yylhs.value.as < TableConstraints > ().index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < TableConstraints > ().fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < TableConstraints > ().check)); }
-#line 3373 "sqlite3_parser.cpp"
+#line 3437 "sqlite3_parser.cpp"
     break;
 
-  case 292: // tableconstraint_list: tableconstraint_list tableconstraint
-#line 928 "sqlite3_parser.yy"
+  case 301: // tableconstraint_list: tableconstraint_list tableconstraint
+#line 949 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[1].value.as < TableConstraints > (); yylhs.value.as < TableConstraints > ().index.insert(yystack_[0].value.as < TableConstraints > ().index.begin(), yystack_[0].value.as < TableConstraints > ().index.end()); yylhs.value.as < TableConstraints > ().fk.insert(yystack_[0].value.as < TableConstraints > ().fk.begin(), yystack_[0].value.as < TableConstraints > ().fk.end()); std::copy(yystack_[0].value.as < TableConstraints > ().check.begin(), yystack_[0].value.as < TableConstraints > ().check.end(), std::back_inserter(yylhs.value.as < TableConstraints > ().check)); }
-#line 3379 "sqlite3_parser.cpp"
+#line 3443 "sqlite3_parser.cpp"
     break;
 
-  case 293: // optional_tableconstraint_list: %empty
-#line 932 "sqlite3_parser.yy"
+  case 302: // optional_tableconstraint_list: %empty
+#line 953 "sqlite3_parser.yy"
                                                         { }
-#line 3385 "sqlite3_parser.cpp"
+#line 3449 "sqlite3_parser.cpp"
     break;
 
-  case 294: // optional_tableconstraint_list: "," tableconstraint_list
-#line 933 "sqlite3_parser.yy"
+  case 303: // optional_tableconstraint_list: "," tableconstraint_list
+#line 954 "sqlite3_parser.yy"
                                                         { yylhs.value.as < TableConstraints > () = yystack_[0].value.as < TableConstraints > (); }
-#line 3391 "sqlite3_parser.cpp"
+#line 3455 "sqlite3_parser.cpp"
     break;
 
-  case 295: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "AS" select_stmt
-#line 937 "sqlite3_parser.yy"
+  case 304: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "AS" select_stmt
+#line 958 "sqlite3_parser.yy"
                                                                                                                         {
 										yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[2].value.as < std::string > ());
 										yylhs.value.as < sqlb::TablePtr > ()->setFullyParsed(false);
 									}
-#line 3400 "sqlite3_parser.cpp"
+#line 3464 "sqlite3_parser.cpp"
     break;
 
-  case 296: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "(" columndef_list optional_tableconstraint_list ")" optional_tableoptions_list
-#line 941 "sqlite3_parser.yy"
+  case 305: // createtable_stmt: "CREATE" optional_temporary "TABLE" optional_if_not_exists tableid_with_uninteresting_schema "(" columndef_list optional_tableconstraint_list ")" optional_tableoptions_list
+#line 962 "sqlite3_parser.yy"
                                                                                                                                                                                                 {
 										yylhs.value.as < sqlb::TablePtr > () = std::make_shared<sqlb::Table>(yystack_[5].value.as < std::string > ());
 										yylhs.value.as < sqlb::TablePtr > ()->setWithoutRowidTable(yystack_[0].value.as < std::bitset<sqlb::Table::NumOptions> > ().test(sqlb::Table::WithoutRowid));
@@ -3422,11 +3486,11 @@ namespace  sqlb { namespace parser  {
 										for(const auto& fk : yystack_[3].value.as < ColumnList > ().second.fk)
 											yylhs.value.as < sqlb::TablePtr > ()->addConstraint(fk.first, fk.second);
 									}
-#line 3426 "sqlite3_parser.cpp"
+#line 3490 "sqlite3_parser.cpp"
     break;
 
 
-#line 3430 "sqlite3_parser.cpp"
+#line 3494 "sqlite3_parser.cpp"
 
             default:
               break;
@@ -3778,997 +3842,963 @@ namespace  sqlb { namespace parser  {
   }
 
 
-  const short parser::yypact_ninf_ = -408;
+  const short parser::yypact_ninf_ = -422;
 
-  const short parser::yytable_ninf_ = -295;
+  const short parser::yytable_ninf_ = -304;
 
   const short
   parser::yypact_[] =
   {
-      -8,   148,    43,    41,  -408,  -408,  -408,  -408,  -408,  -408,
-      38,    51,    54,  -408,  -408,    91,    91,    91,    82,  2539,
-    2539,  2539,   119,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,   180,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-     185,  -408,  -408,    69,   110,   135,  -408,  2630,  2630,    27,
-    2630,  2448,   103,  -408,  -408,  -408,  -408,   209,   212,  -408,
-    -408,  -408,  -408,  -408,  -408,  -408,  2630,  -408,   227,  -408,
-    -408,   998,  -408,  1700,  -408,  1911,  -408,  -408,   117,  2357,
-     230,  1700,  -408,  1700,  1700,  1700,  1115,   236,  -408,  -408,
-    -408,  -408,  1700,  -408,   245,  -408,  -408,  -408,  -408,  -408,
-    -408,   147,  -408,  -408,  -408,  -408,   165,  -408,  -408,  -408,
-    -408,  -408,  -408,  3536,  3068,  -408,   201,    -4,  -408,   106,
-    -408,    -7,  -408,   -16,  -408,   120,   -69,   240,  -408,  -408,
-    -408,  1700,   -24,   520,  1700,  3648,    15,   647,    27,  -408,
-    1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,
-    1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,  1700,
-    1700,    27,  1700,  2005,  1232,  -408,  1700,  1700,    67,  -408,
-    1700,  1700,  -408,  -408,  -408,   131,  1700,   144,   145,  -408,
-    -408,   248,  -408,  -408,   275,    27,  1817,   244,   194,   207,
-     221,  2630,   207,   267,   123,   321,   256,   259,   325,   292,
-    -408,  -408,   241,  -408,     5,  -408,  -408,  2209,  1700,  -408,
-    1700,    -3,  3146,   329,   332,   335,   334,  -408,   337,  1700,
-     263,   338,  3536,   200,   200,     9,     9,   254,     9,   254,
-     304,  2847,  2847,   565,   565,   565,   565,  2847,  2847,   254,
-     254,  3648,  3224,  -408,   173,   764,   272,  -408,   280,  1349,
-    2847,   216,   271,  1700,  1700,  2099,  1700,  1700,  -408,  1700,
-    3614,   380,  1700,  -408,  -408,  -408,  -408,  -408,    -4,  1700,
-    -408,  1700,  -408,  -408,  -408,  -408,  -408,  -408,  -408,   207,
-     306,  -408,     1,   342,  -408,   345,  1700,   346,   348,  1700,
-    -408,  -408,   -69,  -408,  1700,  3302,  2301,  1700,  -408,  2630,
-     237,   238,  -408,   239,  -408,   294,  -408,    27,  1700,  1700,
-    -408,   298,   353,  1700,  2630,  1700,   296,  1700,  1700,  3380,
-     477,   881,   300,  -408,  2243,  2341,  2775,  1700,  3536,   355,
-    2741,  2824,  -408,    19,   207,  2448,    56,  1700,  2907,  2448,
-    1700,   302,  -408,  3536,  -408,  1700,  3458,   356,   357,   358,
-     359,  -408,  -408,  2847,  2847,  -408,  -408,   303,   361,  -408,
-    -408,  1700,  2847,  2847,  1700,  1700,  -408,   308,   362,  1700,
-    2630,  1700,  1700,  1700,  2847,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,  -408,   331,  -408,   309,   297,    27,   -27,     4,
-    -408,    85,  -408,  2990,   207,   313,   111,   207,  3536,  -408,
-    -408,  -408,  -408,  -408,  -408,  1466,  -408,  2847,  2847,  -408,
-    -408,   316,   365,  -408,  2847,  2847,  2847,  -408,  -408,  2448,
-      87,  -408,   299,   207,   -14,     3,    30,   305,    68,  -408,
-     -63,  -408,   281,   207,   368,  -408,  -408,   317,  -408,  1583,
-    -408,  -408,  -408,    97,  -408,  -408,   349,  -408,   -23,  -408,
-     350,  -408,    -6,  -408,   351,  -408,     8,   130,   310,   207,
-    -408,  -408,  -408,  2630,  -408,   207,  -408,  -408,   323,  -408,
-    -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,  -408,
-    -408,  -408,   152,  -408,   342,  -408,  -408,  -408,  -408,    92,
-     326,   128,  -408,   328
+      44,   111,    27,   121,  -422,  -422,  -422,  -422,  -422,  -422,
+      42,    79,    61,  -422,  -422,   103,   103,   103,   104,  2472,
+    2472,  2472,   136,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+    -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+    -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+    -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+    -422,  -422,   201,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+     208,  -422,  -422,   107,   138,   145,  -422,  2563,  2563,   -76,
+    2563,  2381,   128,  -422,  -422,  -422,  -422,   238,   253,  -422,
+    -422,  -422,  -422,  -422,  -422,  -422,  2563,  -422,   260,  -422,
+    -422,   971,  -422,  1685,  -422,  1900,  -422,  -422,    40,  2290,
+     240,  1685,  -422,  1685,  1685,  1685,  1090,   257,  -422,  -422,
+    -422,  -422,   268,  -422,   275,   294,  1685,  -422,   310,   321,
+     326,  -422,  -422,  -422,  -422,  -422,  -422,   231,  -422,  -422,
+    -422,  -422,   241,   328,  -422,  -422,  -422,  -422,  -422,  -422,
+    3281,  2901,  -422,   245,     5,  -422,   114,  -422,   -10,  -422,
+     -15,  -422,    41,   -77,   246,  -422,  -422,  -422,  1685,   -26,
+     493,  1685,  3391,     7,   -76,  -422,  1685,   614,  1685,  1685,
+    1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,
+    1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,  1685,
+     -76,  1685,  1996,  1209,  -422,  1685,  1685,    39,  -422,  1685,
+    1685,  -422,  -422,  -422,   171,  1685,   202,   216,  -422,  -422,
+     249,  -422,  -422,   331,   -76,  1804,   309,   259,   252,   263,
+    2563,   252,   311,    76,   341,   270,   276,   348,   312,  -422,
+    -422,   256,  -422,    -1,  -422,  -422,  2204,  1685,  -422,  1685,
+      -6,  2981,   349,   352,   350,   353,   357,  3281,  -422,   360,
+    1685,   255,   215,   215,   158,   158,   130,   158,   130,   323,
+     369,   369,   290,   290,   290,   290,   369,   369,   130,   130,
+     323,   323,  3391,  3011,  -422,   182,   733,   232,  -422,   302,
+    1328,   369,   254,   442,  1685,  1685,  2092,  1685,  1685,  -422,
+    1685,  3311,  2931,  1685,  -422,  -422,  -422,  -422,  -422,     5,
+    1685,  -422,  1685,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+     252,   325,  -422,   -12,   366,  -422,   367,  1685,   368,   370,
+    1685,  -422,  -422,   -77,  -422,  1685,  3091,  2234,  1685,  -422,
+    2563,   258,   269,  -422,   281,   -76,  -422,   282,  -422,  1685,
+    1685,  -422,   285,   371,  1685,  2563,  1685,   317,  1685,  1685,
+    3171,  3116,   852,   235,  -422,  3416,  3466,  3490,  1685,  3281,
+     382,  2676,  2706,  -422,    -5,   252,  2381,    73,  1685,  2791,
+    2381,  1685,   288,  -422,  3281,  -422,  1685,  3201,   389,   396,
+     397,   399,  -422,  -422,   369,   369,  -422,  -422,   289,   401,
+    -422,  -422,  1685,   369,   369,  1685,  1685,  -422,   303,   402,
+    1685,  2563,  1685,  1685,  1685,   369,  -422,  -422,  -422,  -422,
+    -422,  -422,  -422,  -422,   338,  -422,   304,   335,   -76,    50,
+     -31,  -422,    83,  -422,  2821,   252,   308,   163,   252,  3281,
+    -422,  -422,  -422,  -422,  -422,  -422,  1447,  -422,   369,   369,
+    -422,  -422,   316,   405,  -422,   369,   369,   369,  -422,  -422,
+    2381,   -18,  -422,   362,   252,    18,    19,    36,   373,    60,
+    -422,    53,  -422,   347,   252,   438,  -422,  -422,   319,  -422,
+    1566,  -422,  -422,  -422,   -17,  -422,  -422,   416,  -422,    78,
+    -422,   418,  -422,    86,  -422,   424,  -422,   100,   -16,   387,
+     252,  -422,  -422,  -422,  2563,  -422,   252,  -422,  -422,   324,
+    -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,  -422,
+    -422,  -422,  -422,    57,  -422,   366,  -422,  -422,  -422,  -422,
+      93,   410,    97,  -422,   415
   };
 
   const short
   parser::yydefact_[] =
   {
-       0,   185,     0,     2,     4,     5,     6,   201,   202,   186,
-       0,     0,     0,     1,     3,   180,   180,   180,     0,     0,
+       0,   194,     0,     2,     4,     5,     6,   210,   211,   195,
+       0,     0,     0,     1,     3,   189,   189,   189,     0,     0,
        0,     0,     0,    18,    19,    20,    21,    22,    23,    24,
       61,    60,    62,    25,    26,    27,    28,    29,    30,    31,
       32,    35,    37,    36,    33,    34,    38,    39,    40,    41,
       42,    43,    44,    45,    46,    47,    48,    49,    50,    51,
       52,    53,    55,    54,    56,    57,    58,    16,    64,    17,
-      63,    59,   191,     0,     0,     0,   181,     0,     0,     0,
-       0,     0,     0,    55,    63,   190,   189,   196,     0,    67,
-      66,    68,    69,    71,    70,    65,   216,   241,   293,   179,
-     295,     0,   199,     0,    76,    78,   217,   243,   246,   246,
-       0,     0,   197,     0,     0,     0,     0,    23,    14,    13,
-      15,    12,     0,    10,    43,    11,     7,     8,     9,   163,
-     161,   166,   162,   167,   168,   173,     0,   169,   174,   175,
-     176,   177,   178,   124,   182,   193,     0,     0,    77,     0,
-     242,   221,   241,     0,   290,   246,   208,     0,    82,    81,
-      83,     0,     0,     0,     0,    84,     0,     0,     0,   198,
+      63,    59,   200,     0,     0,     0,   190,     0,     0,     0,
+       0,     0,     0,    55,    63,   199,   198,   205,     0,    67,
+      66,    68,    69,    71,    70,    65,   225,   250,   302,   188,
+     304,     0,   208,     0,    76,    78,   226,   252,   255,   255,
+       0,     0,   206,     0,     0,     0,     0,    23,    14,    13,
+      15,    12,    32,   130,    34,    38,     0,    10,    43,    45,
+      46,    11,     7,     8,     9,   172,   170,   175,   171,   176,
+     177,   182,     0,     0,   178,   183,   184,   185,   186,   187,
+     126,   191,   202,     0,     0,    77,     0,   251,   230,   250,
+       0,   299,   255,   217,     0,    82,    81,    83,     0,     0,
+       0,     0,    84,     0,     0,   207,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   130,     0,     0,     0,   131,
-       0,     0,   183,   184,   192,   187,     0,     0,     0,    75,
-      74,     0,   248,   247,     0,     0,     0,     0,     0,   210,
-       0,     0,   210,     0,   246,     0,     0,     0,     0,   246,
-     292,   204,     0,   205,   209,   296,   170,     0,     0,   156,
-       0,     0,     0,     0,     0,     0,     0,   128,     0,     0,
-       0,   165,   125,    89,    90,    86,    87,    93,    88,    94,
-      85,    99,   100,    97,    98,    95,    96,   101,   102,    91,
-      92,   106,     0,   172,   109,     0,    63,   139,     0,     0,
-     103,   108,   110,     0,     0,     0,     0,     0,   132,     0,
-     107,   111,     0,   195,   194,    72,    73,    79,     0,     0,
-     236,     0,   234,   231,   232,   230,   233,   229,   222,   210,
-       0,   226,   182,   251,   227,     0,     0,     0,     0,     0,
-     291,   203,     0,   207,     0,     0,     0,     0,   154,     0,
-       0,     0,   157,     0,   129,     0,   126,     0,     0,     0,
-     135,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     113,     0,    63,   147,   112,   114,   115,     0,   188,     0,
-       0,     0,   225,     0,   210,     0,   271,     0,     0,     0,
-       0,     0,   206,   151,   155,     0,     0,     0,     0,     0,
-       0,   127,   164,   133,   117,   137,   136,     0,    63,   138,
-     104,     0,   116,   118,     0,     0,   143,     0,     0,     0,
-       0,     0,     0,     0,   119,    80,   228,   235,   212,   213,
-     214,   215,   211,   223,   249,     0,   281,     0,     0,     0,
-     269,   272,   237,     0,   210,     0,     0,   210,   152,   153,
-     171,   159,   160,   158,   142,     0,   105,   134,   121,   145,
-     144,     0,    63,   146,   120,   122,   123,   224,   252,     0,
-       0,   268,   284,   210,     0,     0,     0,   275,     0,   270,
-     218,   288,     0,   210,     0,   287,   140,     0,   150,     0,
-     250,   279,   280,     0,   238,   255,     0,   256,     0,   265,
-       0,   266,     0,   260,     0,   261,     0,     0,   278,   210,
-     219,   220,   240,     0,   285,   210,   141,   148,     0,   282,
-     283,   257,   254,   253,   267,   264,   263,   262,   259,   258,
-     273,   274,     0,   239,   251,   286,   149,   276,   277,   271,
-       0,   272,   289,     0
+       0,     0,     0,     0,   139,     0,     0,     0,   140,     0,
+       0,   192,   193,   201,   196,     0,     0,     0,    75,    74,
+       0,   257,   256,     0,     0,     0,     0,     0,   219,     0,
+       0,   219,     0,   255,     0,     0,     0,     0,   255,   301,
+     213,     0,   214,   218,   305,   179,     0,     0,   165,     0,
+       0,     0,     0,     0,     0,     0,   174,   127,   137,     0,
+       0,     0,    91,    92,    88,    89,    95,    90,    96,    85,
+     101,   102,    99,   100,    97,    98,   103,   104,    93,    94,
+      86,    87,   108,     0,   181,   111,     0,    63,   148,     0,
+       0,   105,   110,   112,     0,     0,     0,     0,     0,   141,
+       0,   109,   113,     0,   204,   203,    72,    73,    79,     0,
+       0,   245,     0,   243,   240,   241,   239,   242,   238,   231,
+     219,     0,   235,   191,   260,   236,     0,     0,     0,     0,
+       0,   300,   212,     0,   216,     0,     0,     0,     0,   163,
+       0,     0,     0,   166,     0,     0,   138,     0,   135,     0,
+       0,   144,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   115,     0,    63,   156,   114,   116,   117,     0,   197,
+       0,     0,     0,   234,     0,   219,     0,   280,     0,     0,
+       0,     0,     0,   215,   160,   164,     0,     0,     0,     0,
+       0,     0,   173,   136,   142,   119,   146,   145,     0,    63,
+     147,   106,     0,   118,   120,     0,     0,   152,     0,     0,
+       0,     0,     0,     0,     0,   121,    80,   237,   244,   221,
+     222,   223,   224,   220,   232,   258,     0,   290,     0,     0,
+       0,   278,   281,   246,     0,   219,     0,     0,   219,   161,
+     162,   180,   168,   169,   167,   151,     0,   107,   143,   123,
+     154,   153,     0,    63,   155,   122,   124,   125,   233,   261,
+       0,     0,   277,   293,   219,     0,     0,     0,   284,     0,
+     279,   227,   297,     0,   219,     0,   296,   149,     0,   159,
+       0,   259,   288,   289,     0,   247,   264,     0,   265,     0,
+     274,     0,   275,     0,   269,     0,   270,     0,     0,   287,
+     219,   228,   229,   249,     0,   294,   219,   150,   157,     0,
+     291,   292,   266,   263,   262,   276,   273,   272,   271,   268,
+     267,   282,   283,     0,   248,   260,   295,   158,   285,   286,
+     280,     0,   281,   298,     0
   };
 
   const short
   parser::yypgoto_[] =
   {
-    -408,  -408,  -408,   166,   -19,   -13,   -68,  -350,   181,   105,
-    -408,    75,  -408,  -408,  -408,   -98,  -408,  -408,  -408,  -408,
-     246,  -408,  -408,   270,  -258,    10,    95,  -408,  -408,    77,
-     202,  -281,  -408,  -408,  -408,  -408,  -216,  -408,  -408,  -206,
-    -408,  -408,  -408,  -408,   258,   307,  -408,  -105,    42,  -102,
-    -407,  -106,  -104,  -135,  -408,  -408,  -408
+    -422,  -422,  -422,   247,   -19,   -13,   -68,  -358,   248,   157,
+    -422,   131,  -422,  -422,  -422,  -108,  -422,  -422,  -422,  -422,
+    -422,   305,  -422,  -422,   234,  -269,   108,   151,  -422,  -422,
+     167,   261,  -310,  -422,  -422,  -422,  -422,  -227,  -422,  -422,
+    -216,  -422,  -422,  -422,  -422,   318,   377,  -422,  -104,    98,
+     -46,  -421,   -50,   -48,  -143,  -422,  -422,  -422
   };
 
   const short
   parser::yydefgoto_[] =
   {
-       0,     2,     3,   130,   131,   132,    72,    96,   210,   211,
-     105,   106,   133,   134,   135,   136,   137,   138,   139,   140,
-     162,   141,   142,   143,   100,    19,   204,    11,   293,    73,
-     145,   146,     4,   102,     5,    12,   233,   234,   235,   311,
-     107,   492,   223,   150,   108,    97,    98,   153,   415,   366,
-     420,   421,   422,   154,   155,   110,     6
+       0,     2,     3,   136,   137,   138,    72,    96,   219,   220,
+     105,   106,   139,   140,   141,   142,   143,   144,   145,   146,
+     147,   169,   148,   149,   150,   100,    19,   213,    11,   304,
+      73,   152,   153,     4,   102,     5,    12,   242,   243,   244,
+     322,   107,   503,   232,   157,   108,    97,    98,   160,   426,
+     377,   431,   432,   433,   161,   162,   110,     6
   };
 
   const short
   parser::yytable_[] =
   {
-      70,    70,    70,   151,   207,   208,    71,    71,    71,    85,
-      86,   322,    88,   157,   459,   414,   314,   342,   323,   414,
-     230,   452,   475,   225,   502,   178,    20,    21,   104,   238,
-     239,   231,   214,   215,   202,     1,   490,   148,   371,   479,
-     216,   505,   243,    13,   232,   226,   408,   491,    14,   191,
-     327,   328,   203,   453,   454,   508,   217,   503,    84,    84,
-      87,    84,    94,   476,    71,    71,   483,    71,    95,   250,
-     227,   218,   244,   219,   506,   455,   409,    84,   477,   220,
-     480,   245,   221,    71,   478,   410,    84,   240,   509,   426,
-      94,   228,    71,   398,   320,   481,    95,    74,    75,   470,
-     222,   482,   283,   362,   416,   231,   372,   484,   240,   246,
-     411,   209,   456,   412,   459,   463,   488,   206,   232,   151,
-      16,  -244,   485,  -244,  -294,   277,   229,  -245,   486,  -245,
-     213,   284,   417,   457,   418,   285,   471,   419,    81,    15,
-     416,    67,   286,   287,    69,   464,   499,   288,   489,   251,
-     167,   335,   168,   313,   472,    17,    18,   289,   413,   149,
-      22,   417,   149,   458,   500,   149,   419,    82,   417,   169,
-     520,   170,   273,   419,   276,    76,   457,   341,    79,   510,
-      71,   171,   172,   173,   174,    77,   175,   176,   177,   178,
-      78,    80,   181,   182,   183,   184,   300,   511,   187,   188,
-      99,   517,    84,   306,   417,   205,   523,   206,    71,   419,
-     173,   174,   101,   191,   176,   103,   178,   353,   461,   518,
-      67,   465,   212,    69,   171,   172,   173,   174,   339,   175,
-     176,   177,   178,   109,   156,   181,   182,   183,   184,   164,
-     191,   187,   188,   292,   236,   387,   170,   474,   166,  -200,
-       7,     8,   297,   397,   298,     9,   191,   494,    10,   295,
-     296,   104,   171,   172,   173,   174,   352,   336,   176,   170,
-     178,   347,    71,   308,   309,   343,   389,   344,   299,   171,
-     172,   173,   174,   513,   175,   176,   177,   178,   310,   515,
-     181,   182,   183,   184,   191,   312,   187,   188,   381,   315,
-     170,   441,   385,   399,   170,   400,   427,   434,   206,   170,
-      84,   191,   439,   448,   170,   449,    71,   462,   382,   449,
-     468,   496,   170,   170,   316,   388,   348,   516,   319,   170,
-     317,    71,   443,   318,   149,   330,   321,   467,   331,   332,
-     333,   334,   345,   337,   191,   365,    94,   363,   367,   369,
-      94,   370,    95,   378,   379,   380,    95,   386,   391,   405,
-     430,   431,   432,   433,   435,   447,   440,   450,   469,   473,
-     493,   498,   495,   144,   452,   487,   488,   501,   504,   507,
-     512,   442,   305,   158,   159,   160,   163,    71,   171,   172,
-     173,   174,   165,   175,   176,   177,   178,   307,   451,   181,
-     182,   183,   184,   359,   377,   187,   188,   364,   294,   241,
-     224,   425,   519,   521,     0,   522,   152,     0,     0,     0,
-     191,     0,     0,     0,     0,   514,     0,     0,     0,     0,
-      94,   237,     0,     0,   242,   357,    95,     0,     0,     0,
-     252,   253,   254,   255,   256,   257,   258,   259,   260,   261,
-     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
-     272,     0,   274,     0,   280,     0,   281,   282,     0,     0,
-     290,   291,     0,     0,    84,     0,   144,     0,     0,     0,
-      71,     0,     0,     0,     0,   171,   172,   173,   174,     0,
-     175,   176,   177,   178,     0,     0,   181,   182,   183,   184,
-       0,     0,   187,   188,     0,     0,     0,     0,   325,     0,
-     326,     0,     0,     0,     0,     0,     0,   191,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   171,   172,
-     173,   174,   395,   175,   176,   177,   178,   179,   180,   181,
-     182,   183,   184,   185,   186,   187,   188,     0,     0,   165,
-     189,     0,     0,   349,   350,   190,   354,   355,     0,   356,
-     191,     0,   358,     0,     0,     0,     0,     0,     0,   360,
-       0,   361,     0,   171,   172,   173,   174,     0,   175,   176,
-     177,   178,     0,     0,   192,     0,   368,     0,   193,   144,
-     187,   188,   194,   195,   373,   196,   197,   376,   198,   199,
-       0,     0,   200,     0,     0,   191,     0,     0,   383,   384,
-     201,     0,     0,     0,     0,   390,     0,   392,   393,     0,
-       0,     0,     0,     0,     0,     0,     0,   404,     0,     0,
-       0,   161,     0,     0,     0,     0,     0,   423,     0,     0,
-     144,     0,     0,     0,     0,   428,     0,     0,     0,     0,
-     111,   247,     0,     0,     0,   113,   114,   248,     0,   115,
-       0,   436,     0,     0,   437,   438,     0,     0,     0,     0,
-       0,   444,   445,   446,    23,    24,    25,     0,     0,     0,
-      26,     0,     0,    27,   116,   117,     0,     0,    29,     0,
-       0,   118,   119,   120,     0,     0,    33,     0,    34,   249,
-       0,    35,     0,     0,    36,   121,    37,    38,     0,     0,
-      39,    40,     0,    41,    42,     0,     0,    43,     0,     0,
-       0,    44,    45,    46,    47,   122,     0,   123,     0,     0,
-      48,    49,    50,     0,   124,    52,     0,    53,    54,    55,
-      56,    57,    58,    59,     0,     0,    60,    61,     0,    83,
-      63,     0,   125,    64,     0,     0,     0,    65,     0,     0,
-      66,    67,   126,   127,    69,   128,   129,   111,   340,     0,
-       0,     0,   113,   114,     0,     0,   115,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,    23,    24,    25,     0,     0,     0,    26,     0,     0,
-      27,   116,   117,     0,     0,    29,     0,     0,   118,   119,
-     120,     0,     0,    33,     0,    34,     0,     0,    35,     0,
-       0,    36,   121,    37,    38,     0,     0,    39,    40,     0,
-      41,    42,     0,     0,    43,     0,     0,     0,    44,    45,
-      46,    47,   122,     0,   123,     0,     0,    48,    49,    50,
-       0,   124,    52,     0,    53,    54,    55,    56,    57,    58,
-      59,    99,     0,    60,    61,     0,    83,    63,     0,   125,
-      64,     0,     0,     0,    65,     0,     0,    66,    67,   126,
-     127,    69,   128,   129,   111,   396,     0,     0,     0,   113,
-     114,     0,     0,   115,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    23,    24,
-      25,     0,     0,     0,    26,     0,     0,    27,   116,   117,
-       0,     0,    29,     0,     0,   118,   119,   120,     0,     0,
-      33,     0,    34,     0,     0,    35,     0,     0,    36,   121,
-      37,    38,     0,     0,    39,    40,     0,    41,    42,     0,
-       0,    43,     0,     0,     0,    44,    45,    46,    47,   122,
-       0,   123,     0,     0,    48,    49,    50,     0,   124,    52,
-       0,    53,    54,    55,    56,    57,    58,    59,    99,     0,
-      60,    61,     0,    83,    63,     0,   125,    64,     0,     0,
-       0,    65,     0,     0,    66,    67,   126,   127,    69,   128,
-     129,   111,   112,     0,     0,     0,   113,   114,     0,     0,
-     115,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,    23,    24,    25,     0,     0,
-       0,    26,     0,     0,    27,   116,   117,     0,     0,    29,
-       0,     0,   118,   119,   120,     0,     0,    33,     0,    34,
-       0,     0,    35,     0,     0,    36,   121,    37,    38,     0,
-       0,    39,    40,     0,    41,    42,     0,     0,    43,     0,
-       0,     0,    44,    45,    46,    47,   122,     0,   123,     0,
-       0,    48,    49,    50,     0,   124,    52,     0,    53,    54,
-      55,    56,    57,    58,    59,     0,     0,    60,    61,     0,
-      83,    63,     0,   125,    64,     0,     0,     0,    65,     0,
-       0,    66,    67,   126,   127,    69,   128,   129,   111,     0,
-       0,     0,     0,   113,   114,     0,     0,   115,     0,     0,
+      70,    70,    70,   164,   158,   333,    71,    71,    71,    85,
+      86,   470,    88,   216,   217,   325,   334,   353,   425,   239,
+     382,   465,   425,   211,   419,   240,   234,    13,   104,   247,
+     248,   223,   224,   482,   510,   521,   252,   155,   241,   225,
+      67,   212,   466,    69,  -253,  -303,  -253,   238,   235,   338,
+     339,   483,   511,   522,   420,   226,   486,   490,    84,    84,
+      87,    84,    94,   421,    71,    71,   253,    71,    95,   261,
+     227,   437,   228,   236,   494,   254,   294,    84,   229,   467,
+    -254,   230,  -254,    71,   156,   156,    84,   249,   422,     1,
+      94,   423,    71,   409,   237,   331,    95,   487,   491,   231,
+     463,   240,   481,   255,   373,   295,   383,   249,   528,   296,
+     499,   470,   488,   492,   241,   495,   297,   298,   489,   493,
+     156,   299,   218,   427,    20,    21,   529,   513,    14,   158,
+     496,   300,   464,   468,   288,   516,   497,   222,   178,   179,
+     180,   181,   500,   427,   183,    15,   185,   468,    81,   519,
+      16,   428,   347,   429,   501,   256,   430,   196,   197,   424,
+     514,   428,   324,   469,    17,   502,   430,   474,   517,   215,
+      18,   428,   200,   531,   185,   428,   430,   534,   352,    82,
+     430,   284,   520,   287,    22,   196,   197,    74,    75,    71,
+     178,   179,   180,   181,    76,   182,   183,   184,   185,   475,
+     200,   188,   189,   190,   191,   311,    77,   194,   195,   196,
+     197,    84,   317,    78,  -209,     7,     8,    71,    79,   472,
+       9,    80,   476,    10,   200,   180,   181,    99,   364,   183,
+      67,   185,   221,    69,  -128,   354,   174,   355,   410,   350,
+     411,   101,   196,   197,   163,   175,   398,   176,   485,   214,
+     245,   215,   176,   308,   408,   309,   103,   200,   505,   348,
+     171,   176,   178,   179,   180,   181,   109,   182,   183,   184,
+     185,  -129,   104,   188,   189,   190,   191,   363,  -131,   194,
+     195,   196,   197,    71,   524,   303,   393,   400,   176,   396,
+     526,   176,   438,   445,   215,   176,   200,  -132,   178,   179,
+     180,   181,   452,   182,   183,   184,   185,   450,   459,   176,
+     460,   358,   473,   173,   460,   194,   195,   196,   197,   306,
+     479,    84,   176,   507,  -133,   176,   392,    71,   527,  -134,
+     176,   177,   200,   307,   310,   321,   399,   151,   478,   323,
+     319,   320,    71,   454,   327,   326,   328,   165,   166,   167,
+     170,   330,   329,   332,   343,   341,   156,    94,   342,   344,
+     172,    94,   345,    95,   346,   200,   356,    95,   374,   376,
+     378,   380,   509,   381,   458,   397,   389,   178,   179,   180,
+     181,   402,   182,   183,   184,   185,   416,   390,   188,   189,
+     190,   191,   453,   441,   194,   195,   196,   197,    71,   391,
+     442,   443,   246,   444,   446,   251,   451,   461,   480,   462,
+     257,   200,   262,   263,   264,   265,   266,   267,   268,   269,
+     270,   271,   272,   273,   274,   275,   276,   277,   278,   279,
+     280,   281,   282,   283,   484,   285,   525,   291,   504,   292,
+     293,    94,   506,   301,   302,   498,   512,    95,   515,   151,
+     178,   179,   180,   181,   518,   182,   183,   184,   185,   523,
+     463,   188,   189,   190,   191,   499,   370,   194,   195,   196,
+     197,   388,   316,   318,   375,   250,   305,   233,   436,   530,
+     532,   336,   533,   337,   200,    84,   159,     0,     0,     0,
+       0,    71,     0,     0,     0,     0,     0,     0,     0,   359,
+       0,   178,   179,   180,   181,     0,   182,   183,   184,   185,
+     186,   187,   188,   189,   190,   191,   192,   193,   194,   195,
+     196,   197,     0,     0,   172,   198,     0,     0,   360,   361,
+     199,   365,   366,     0,   367,   200,     0,   369,     0,     0,
+       0,     0,     0,     0,   371,     0,   372,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   201,
+       0,   379,     0,   202,   151,     0,     0,   203,   204,   384,
+     205,   206,   387,   207,   208,     0,     0,   209,     0,     0,
+       0,     0,     0,   394,   395,   210,     0,     0,     0,     0,
+     401,     0,   403,   404,     0,     0,     0,     0,     0,     0,
+       0,     0,   415,     0,     0,     0,   168,     0,     0,     0,
+       0,     0,   434,     0,     0,   151,     0,   111,   258,     0,
+     439,     0,   113,   114,   259,     0,   115,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   447,     0,     0,   448,
+     449,     0,     0,    23,    24,    25,   455,   456,   457,    26,
+       0,     0,    27,   116,   117,     0,     0,    29,     0,     0,
+     118,   119,   120,     0,     0,    33,     0,    34,   260,     0,
+      35,     0,     0,    36,   121,    37,    38,     0,     0,    39,
+     122,   123,    41,    42,     0,     0,    43,     0,     0,     0,
+      44,   124,   125,    47,   126,     0,   127,     0,     0,    48,
+      49,    50,     0,   128,    52,     0,   129,   130,    55,    56,
+      57,    58,    59,     0,     0,    60,    61,     0,    83,    63,
+       0,   131,    64,     0,     0,     0,    65,     0,     0,    66,
+      67,   132,   133,    69,   134,   135,   111,   351,     0,     0,
+       0,   113,   114,     0,     0,   115,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,    23,    24,    25,     0,     0,     0,    26,     0,
        0,    27,   116,   117,     0,     0,    29,     0,     0,   118,
      119,   120,     0,     0,    33,     0,    34,     0,     0,    35,
-       0,     0,    36,   121,    37,    38,     0,     0,    39,    40,
-       0,    41,    42,     0,     0,    43,     0,     0,     0,    44,
-      45,    46,    47,   122,     0,   123,     0,     0,    48,    49,
-      50,     0,   124,    52,     0,    53,    54,    55,    56,    57,
-      58,    59,     0,     0,    60,    61,     0,    83,    63,     0,
-     125,    64,     0,     0,     0,    65,   161,     0,    66,    67,
-     126,   127,    69,   128,   129,   111,     0,     0,     0,     0,
+       0,     0,    36,   121,    37,    38,     0,     0,    39,   122,
+     123,    41,    42,     0,     0,    43,     0,     0,     0,    44,
+     124,   125,    47,   126,     0,   127,     0,     0,    48,    49,
+      50,     0,   128,    52,     0,   129,   130,    55,    56,    57,
+      58,    59,    99,     0,    60,    61,     0,    83,    63,     0,
+     131,    64,     0,     0,     0,    65,     0,     0,    66,    67,
+     132,   133,    69,   134,   135,   111,   407,     0,     0,     0,
      113,   114,     0,     0,   115,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,    23,
-      24,    25,     0,     0,     0,    26,     0,     0,    27,   116,
-     117,     0,     0,    29,     0,     0,   118,   119,   120,     0,
-       0,    33,     0,    34,   278,     0,    35,     0,     0,    36,
-     121,    37,    38,     0,     0,    39,    40,     0,    41,    42,
-       0,     0,    43,     0,     0,     0,    44,    45,    46,    47,
-     279,     0,   123,     0,     0,    48,    49,    50,     0,   124,
-      52,     0,    53,    54,    55,    56,    57,    58,    59,     0,
-       0,    60,    61,     0,    83,    63,     0,   125,    64,     0,
-       0,     0,    65,     0,     0,    66,    67,   126,   127,    69,
-     128,   129,   111,     0,     0,     0,     0,   113,   114,     0,
-       0,   115,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,    23,    24,    25,     0,
-       0,     0,    26,     0,     0,    27,   116,   117,     0,     0,
-      29,     0,     0,   118,   119,   120,     0,     0,    33,     0,
-      34,   346,     0,    35,     0,     0,    36,   121,    37,    38,
-       0,     0,    39,    40,     0,    41,    42,     0,     0,    43,
-       0,     0,     0,    44,    45,    46,    47,   122,     0,   123,
-       0,     0,    48,    49,    50,     0,   124,    52,     0,    53,
-      54,    55,    56,    57,    58,    59,     0,     0,    60,    61,
-       0,    83,    63,     0,   125,    64,     0,     0,     0,    65,
-       0,     0,    66,    67,   126,   127,    69,   128,   129,   111,
-     466,     0,     0,     0,   113,   114,     0,     0,   115,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    23,    24,    25,     0,     0,     0,    26,
-       0,     0,    27,   116,   117,     0,     0,    29,     0,     0,
-     118,   119,   120,     0,     0,    33,     0,    34,     0,     0,
-      35,     0,     0,    36,   121,    37,    38,     0,     0,    39,
-      40,     0,    41,    42,     0,     0,    43,     0,     0,     0,
-      44,    45,    46,    47,   122,     0,   123,     0,     0,    48,
-      49,    50,     0,   124,    52,     0,    53,    54,    55,    56,
-      57,    58,    59,     0,     0,    60,    61,     0,    83,    63,
-       0,   125,    64,     0,     0,     0,    65,     0,     0,    66,
-      67,   126,   127,    69,   128,   129,   111,   497,     0,     0,
-       0,   113,   114,     0,     0,   115,     0,     0,     0,     0,
+       0,    23,    24,    25,     0,     0,     0,    26,     0,     0,
+      27,   116,   117,     0,     0,    29,     0,     0,   118,   119,
+     120,     0,     0,    33,     0,    34,     0,     0,    35,     0,
+       0,    36,   121,    37,    38,     0,     0,    39,   122,   123,
+      41,    42,     0,     0,    43,     0,     0,     0,    44,   124,
+     125,    47,   126,     0,   127,     0,     0,    48,    49,    50,
+       0,   128,    52,     0,   129,   130,    55,    56,    57,    58,
+      59,    99,     0,    60,    61,     0,    83,    63,     0,   131,
+      64,     0,     0,     0,    65,     0,     0,    66,    67,   132,
+     133,    69,   134,   135,   111,   112,     0,     0,     0,   113,
+     114,     0,     0,   115,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
       23,    24,    25,     0,     0,     0,    26,     0,     0,    27,
      116,   117,     0,     0,    29,     0,     0,   118,   119,   120,
        0,     0,    33,     0,    34,     0,     0,    35,     0,     0,
-      36,   121,    37,    38,     0,     0,    39,    40,     0,    41,
-      42,     0,     0,    43,     0,     0,     0,    44,    45,    46,
-      47,   122,     0,   123,     0,     0,    48,    49,    50,     0,
-     124,    52,     0,    53,    54,    55,    56,    57,    58,    59,
-       0,     0,    60,    61,     0,    83,    63,     0,   125,    64,
-       0,     0,     0,    65,     0,     0,    66,    67,   126,   127,
-      69,   128,   129,   111,     0,     0,     0,     0,   113,   114,
+      36,   121,    37,    38,     0,     0,    39,   122,   123,    41,
+      42,     0,     0,    43,     0,     0,     0,    44,   124,   125,
+      47,   126,     0,   127,     0,     0,    48,    49,    50,     0,
+     128,    52,     0,   129,   130,    55,    56,    57,    58,    59,
+       0,     0,    60,    61,     0,    83,    63,     0,   131,    64,
+       0,     0,     0,    65,     0,     0,    66,    67,   132,   133,
+      69,   134,   135,   111,     0,     0,     0,     0,   113,   114,
        0,     0,   115,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,    23,
+      24,    25,     0,     0,     0,    26,     0,     0,    27,   116,
+     117,     0,     0,    29,     0,     0,   118,   119,   120,     0,
+       0,    33,     0,    34,     0,     0,    35,     0,     0,    36,
+     121,    37,    38,     0,     0,    39,   122,   123,    41,    42,
+       0,     0,    43,     0,     0,     0,    44,   124,   125,    47,
+     126,     0,   127,     0,     0,    48,    49,    50,     0,   128,
+      52,     0,   129,   130,    55,    56,    57,    58,    59,     0,
+       0,    60,    61,     0,    83,    63,     0,   131,    64,     0,
+       0,     0,    65,   168,     0,    66,    67,   132,   133,    69,
+     134,   135,   111,     0,     0,     0,     0,   113,   114,     0,
+       0,   115,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,    23,    24,
+      25,     0,     0,     0,    26,     0,     0,    27,   116,   117,
+       0,     0,    29,     0,     0,   118,   119,   120,     0,     0,
+      33,     0,    34,   289,     0,    35,     0,     0,    36,   121,
+      37,    38,     0,     0,    39,   122,   123,    41,    42,     0,
+       0,    43,     0,     0,     0,    44,   124,   125,    47,   290,
+       0,   127,     0,     0,    48,    49,    50,     0,   128,    52,
+       0,   129,   130,    55,    56,    57,    58,    59,     0,     0,
+      60,    61,     0,    83,    63,     0,   131,    64,     0,     0,
+       0,    65,     0,     0,    66,    67,   132,   133,    69,   134,
+     135,   111,     0,     0,     0,     0,   113,   114,     0,     0,
+     115,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,    23,    24,    25,
        0,     0,     0,    26,     0,     0,    27,   116,   117,     0,
        0,    29,     0,     0,   118,   119,   120,     0,     0,    33,
-       0,    34,     0,     0,    35,     0,     0,    36,   121,    37,
-      38,     0,     0,    39,    40,     0,    41,    42,     0,     0,
-      43,     0,     0,     0,    44,    45,    46,    47,   122,     0,
-     123,     0,     0,    48,    49,    50,     0,   124,    52,     0,
-      53,    54,    55,    56,    57,    58,    59,     0,     0,    60,
-      61,     0,    83,    63,     0,   125,    64,     0,     0,     0,
-      65,     0,     0,    66,    67,   126,   127,    69,   128,   129,
-     301,     0,     0,     0,     0,   207,   208,     0,     0,     0,
+       0,    34,   357,     0,    35,     0,     0,    36,   121,    37,
+      38,     0,     0,    39,   122,   123,    41,    42,     0,     0,
+      43,     0,     0,     0,    44,   124,   125,    47,   126,     0,
+     127,     0,     0,    48,    49,    50,     0,   128,    52,     0,
+     129,   130,    55,    56,    57,    58,    59,     0,     0,    60,
+      61,     0,    83,    63,     0,   131,    64,     0,     0,     0,
+      65,     0,     0,    66,    67,   132,   133,    69,   134,   135,
+     111,   477,     0,     0,     0,   113,   114,     0,     0,   115,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,    23,    24,    25,     0,
+       0,     0,    26,     0,     0,    27,   116,   117,     0,     0,
+      29,     0,     0,   118,   119,   120,     0,     0,    33,     0,
+      34,     0,     0,    35,     0,     0,    36,   121,    37,    38,
+       0,     0,    39,   122,   123,    41,    42,     0,     0,    43,
+       0,     0,     0,    44,   124,   125,    47,   126,     0,   127,
+       0,     0,    48,    49,    50,     0,   128,    52,     0,   129,
+     130,    55,    56,    57,    58,    59,     0,     0,    60,    61,
+       0,    83,    63,     0,   131,    64,     0,     0,     0,    65,
+       0,     0,    66,    67,   132,   133,    69,   134,   135,   111,
+     508,     0,     0,     0,   113,   114,     0,     0,   115,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,    23,    24,    25,     0,     0,
+       0,    26,     0,     0,    27,   116,   117,     0,     0,    29,
+       0,     0,   118,   119,   120,     0,     0,    33,     0,    34,
+       0,     0,    35,     0,     0,    36,   121,    37,    38,     0,
+       0,    39,   122,   123,    41,    42,     0,     0,    43,     0,
+       0,     0,    44,   124,   125,    47,   126,     0,   127,     0,
+       0,    48,    49,    50,     0,   128,    52,     0,   129,   130,
+      55,    56,    57,    58,    59,     0,     0,    60,    61,     0,
+      83,    63,     0,   131,    64,     0,     0,     0,    65,     0,
+       0,    66,    67,   132,   133,    69,   134,   135,   111,     0,
+       0,     0,     0,   113,   114,     0,     0,   115,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,    23,    24,    25,     0,     0,     0,
-      26,     0,     0,    27,     0,    28,     0,     0,    29,     0,
+      26,     0,     0,    27,   116,   117,     0,     0,    29,     0,
        0,   118,   119,   120,     0,     0,    33,     0,    34,     0,
        0,    35,     0,     0,    36,   121,    37,    38,     0,     0,
-      39,    40,   302,    41,    42,     0,     0,    43,     0,     0,
-       0,    44,    45,    46,    47,     0,     0,   123,     0,     0,
-      48,    49,    50,     0,    51,    52,     0,    53,    54,    55,
-      56,    57,    58,    59,   147,     0,    60,    61,     0,    83,
-      63,     0,   125,    64,     0,     0,     0,    65,     0,     0,
-      66,   303,   126,   127,   304,   128,     0,     0,    23,    24,
-      25,     0,     0,     0,    26,     0,     0,    27,     0,    28,
-       0,     0,    29,     0,     0,    30,    31,    32,     0,     0,
-      33,     0,    34,     0,     0,    35,     0,     0,    36,     0,
-      37,    38,     0,     0,    39,    40,     0,    41,    42,     0,
-       0,    43,     0,     0,     0,    44,    45,    46,    47,     0,
-       0,     0,     0,     0,    48,    49,    50,     0,    51,    52,
-       0,    53,    54,    55,    56,    57,    58,    59,   275,     0,
-      60,    61,     0,    83,    63,     0,     0,    64,     0,     0,
-       0,    65,     0,     0,    66,    67,     0,    68,    69,     0,
-       0,     0,    23,    24,    25,     0,     0,     0,    26,     0,
+      39,   122,   123,    41,    42,     0,     0,    43,     0,     0,
+       0,    44,   124,   125,    47,   126,     0,   127,     0,     0,
+      48,    49,    50,     0,   128,    52,     0,   129,   130,    55,
+      56,    57,    58,    59,     0,     0,    60,    61,     0,    83,
+      63,     0,   131,    64,     0,     0,     0,    65,     0,     0,
+      66,    67,   132,   133,    69,   134,   135,   312,     0,     0,
+       0,     0,   216,   217,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    23,    24,    25,     0,     0,     0,    26,
+       0,     0,    27,     0,    28,     0,     0,    29,     0,     0,
+     118,   119,   120,     0,     0,    33,     0,    34,     0,     0,
+      35,     0,     0,    36,   121,    37,    38,     0,     0,    39,
+      40,   313,    41,    42,     0,     0,    43,     0,     0,     0,
+      44,    45,    46,    47,     0,     0,   127,     0,     0,    48,
+      49,    50,     0,    51,    52,     0,    53,    54,    55,    56,
+      57,    58,    59,   154,     0,    60,    61,     0,    83,    63,
+       0,   131,    64,     0,     0,     0,    65,     0,     0,    66,
+     314,   132,   133,   315,   134,     0,     0,     0,     0,    23,
+      24,    25,     0,     0,     0,    26,     0,     0,    27,     0,
+      28,     0,     0,    29,     0,     0,    30,    31,    32,     0,
+       0,    33,     0,    34,     0,     0,    35,     0,     0,    36,
+       0,    37,    38,     0,     0,    39,    40,     0,    41,    42,
+       0,     0,    43,     0,     0,     0,    44,    45,    46,    47,
+       0,     0,     0,     0,     0,    48,    49,    50,     0,    51,
+      52,     0,    53,    54,    55,    56,    57,    58,    59,   286,
+       0,    60,    61,     0,    83,    63,     0,     0,    64,     0,
+       0,     0,    65,     0,     0,    66,    67,     0,    68,    69,
+       0,     0,     0,     0,     0,    23,    24,    25,     0,     0,
+       0,    26,     0,     0,    27,     0,    28,     0,     0,    29,
+       0,     0,    30,    31,    32,     0,     0,    33,     0,    34,
+       0,     0,    35,     0,     0,    36,     0,    37,    38,     0,
+       0,    39,    40,     0,    41,    42,     0,     0,    43,     0,
+       0,     0,    44,    45,    46,    47,     0,     0,     0,     0,
+       0,    48,    49,    50,     0,    51,    52,     0,    53,    54,
+      55,    56,    57,    58,    59,   362,     0,    60,    61,     0,
+      83,    63,     0,     0,    64,     0,     0,     0,    65,     0,
+       0,    66,    67,     0,    68,    69,     0,     0,     0,     0,
+       0,    23,    24,    25,     0,     0,     0,    26,     0,     0,
+      27,     0,    28,     0,     0,    29,     0,     0,    30,    31,
+      32,     0,     0,    33,     0,    34,     0,     0,    35,     0,
+       0,    36,     0,    37,    38,     0,     0,    39,    40,     0,
+      41,    42,     0,     0,    43,     0,     0,     0,    44,    45,
+      46,    47,     0,     0,     0,     0,     0,    48,    49,    50,
+       0,    51,    52,     0,    53,    54,    55,    56,    57,    58,
+      59,     0,     0,    60,    61,     0,    83,    63,     0,     0,
+      64,     0,     0,     0,    65,     0,     0,    66,    67,     0,
+      68,    69,   178,   179,   180,   181,     0,   182,   183,   184,
+     185,   186,   187,   188,   189,   190,   191,   192,   193,   194,
+     195,   196,   197,     0,     0,     0,   198,     0,     0,     0,
+       0,   199,   178,   179,   180,   181,   200,   182,   183,   184,
+     185,   186,   187,   188,   189,   190,   191,   192,   193,   194,
+     195,   196,   197,     0,     0,     0,   198,     0,     0,     0,
+     201,   199,     0,     0,   202,     0,   200,     0,   203,   204,
+       0,   205,   206,     0,   207,   208,     0,     0,   209,     0,
+       0,     0,     0,     0,     0,     0,   210,     0,     0,     0,
+     201,     0,     0,     0,   202,     0,     0,     0,   203,   204,
+     335,   205,   206,     0,   207,   208,     0,     0,   209,    23,
+      24,    25,     0,     0,     0,    26,   210,     0,    27,     0,
+      28,     0,     0,    29,   156,     0,    89,    90,    91,     0,
+     386,    33,     0,    34,     0,     0,    35,     0,     0,    36,
+       0,    37,    38,     0,     0,    39,    40,    92,    41,    42,
+       0,     0,    43,     0,     0,     0,    44,    45,    46,    47,
+       0,     0,     0,     0,     0,    48,    49,    50,     0,    51,
+      52,     0,    53,    54,    55,    56,    57,    58,    59,     0,
+       0,    60,    61,     0,    83,    63,     0,     0,    64,     0,
+       0,     0,    65,     0,     0,    66,    67,     0,    93,    69,
+      23,    24,    25,     0,     0,     0,    26,     0,     0,    27,
+       0,    28,     0,     0,    29,     0,     0,    89,    90,    91,
+       0,     0,    33,     0,    34,     0,     0,    35,     0,     0,
+      36,     0,    37,    38,     0,     0,    39,    40,    92,    41,
+      42,     0,     0,    43,     0,     0,     0,    44,    45,    46,
+      47,     0,     0,     0,     0,     0,    48,    49,    50,     0,
+      51,    52,     0,    53,    54,    55,    56,    57,    58,    59,
+       0,     0,    60,    61,     0,    83,    63,     0,     0,    64,
+       0,     0,     0,    65,     0,     0,    66,    67,     0,    93,
+      69,    23,    24,    25,     0,     0,     0,    26,     0,     0,
+      27,     0,    28,     0,     0,    29,     0,     0,    30,    31,
+      32,     0,     0,    33,     0,    34,     0,     0,    35,     0,
+       0,    36,     0,    37,    38,     0,     0,    39,    40,     0,
+      41,    42,     0,     0,    43,     0,     0,     0,    44,    45,
+      46,    47,     0,     0,     0,     0,     0,    48,    49,    50,
+       0,    51,    52,     0,    53,    54,    55,    56,    57,    58,
+      59,     0,     0,    60,    61,     0,    62,    63,     0,     0,
+      64,     0,     0,     0,    65,     0,     0,    66,    67,     0,
+      68,    69,    23,    24,    25,     0,     0,     0,    26,     0,
        0,    27,     0,    28,     0,     0,    29,     0,     0,    30,
       31,    32,     0,     0,    33,     0,    34,     0,     0,    35,
        0,     0,    36,     0,    37,    38,     0,     0,    39,    40,
        0,    41,    42,     0,     0,    43,     0,     0,     0,    44,
       45,    46,    47,     0,     0,     0,     0,     0,    48,    49,
       50,     0,    51,    52,     0,    53,    54,    55,    56,    57,
-      58,    59,   351,     0,    60,    61,     0,    83,    63,     0,
+      58,    59,     0,     0,    60,    61,     0,    83,    63,     0,
        0,    64,     0,     0,     0,    65,     0,     0,    66,    67,
-       0,    68,    69,     0,     0,     0,    23,    24,    25,     0,
-       0,     0,    26,     0,     0,    27,     0,    28,     0,     0,
-      29,     0,     0,    30,    31,    32,     0,     0,    33,     0,
-      34,     0,     0,    35,     0,     0,    36,     0,    37,    38,
-       0,     0,    39,    40,     0,    41,    42,     0,     0,    43,
-       0,     0,     0,    44,    45,    46,    47,     0,     0,     0,
-       0,     0,    48,    49,    50,     0,    51,    52,     0,    53,
-      54,    55,    56,    57,    58,    59,     0,     0,    60,    61,
-       0,    83,    63,     0,     0,    64,     0,     0,     0,    65,
-       0,     0,    66,    67,     0,    68,    69,   171,   172,   173,
-     174,     0,   175,   176,   177,   178,   179,   180,   181,   182,
-     183,   184,   185,   186,   187,   188,     0,     0,     0,   189,
-       0,     0,     0,     0,   190,     0,     0,     0,     0,   191,
-       0,   171,   172,   173,   174,     0,   175,   176,   177,   178,
-       0,     0,   181,   182,   183,   184,     0,     0,   187,   188,
-       0,     0,     0,   192,     0,     0,     0,   193,     0,     0,
-       0,   194,   195,   191,   196,   197,     0,   198,   199,     0,
-       0,   200,     0,     0,     0,     0,     0,     0,   401,   201,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   171,
-     172,   173,   174,   324,   175,   176,   177,   178,   179,   180,
-     181,   182,   183,   184,   185,   186,   187,   188,     0,     0,
-       0,   189,     0,     0,     0,     0,   190,     0,     0,     0,
-       0,   191,     0,     0,     0,     0,     0,     0,     0,   171,
-     172,   173,   174,     0,   175,   176,   177,   178,     0,     0,
-     181,   182,   183,   184,     0,   192,   187,   188,     0,   193,
-       0,     0,     0,   194,   195,     0,   196,   197,     0,   198,
-     199,   191,     0,   200,    23,    24,    25,     0,     0,     0,
-      26,   201,     0,    27,     0,    28,   402,     0,    29,   149,
-       0,    89,    90,    91,     0,   375,    33,     0,    34,     0,
-       0,    35,     0,     0,    36,     0,    37,    38,     0,     0,
-      39,    40,    92,    41,    42,     0,     0,    43,     0,     0,
-       0,    44,    45,    46,    47,     0,     0,     0,     0,     0,
-      48,    49,    50,     0,    51,    52,     0,    53,    54,    55,
-      56,    57,    58,    59,     0,     0,    60,    61,     0,    83,
-      63,     0,     0,    64,     0,     0,     0,    65,     0,     0,
-      66,    67,     0,    93,    69,    23,    24,    25,     0,     0,
-       0,    26,     0,     0,    27,     0,    28,     0,     0,    29,
-       0,     0,    89,    90,    91,     0,     0,    33,     0,    34,
-       0,     0,    35,     0,     0,    36,     0,    37,    38,     0,
-       0,    39,    40,    92,    41,    42,     0,     0,    43,     0,
-       0,     0,    44,    45,    46,    47,     0,     0,     0,     0,
-       0,    48,    49,    50,     0,    51,    52,     0,    53,    54,
-      55,    56,    57,    58,    59,     0,     0,    60,    61,     0,
-      83,    63,     0,     0,    64,     0,     0,     0,    65,     0,
-       0,    66,    67,     0,    93,    69,    23,    24,    25,     0,
-       0,     0,    26,     0,     0,    27,     0,    28,     0,     0,
-      29,     0,     0,    30,    31,    32,     0,     0,    33,     0,
-      34,     0,     0,    35,     0,     0,    36,     0,    37,    38,
-       0,     0,    39,    40,     0,    41,    42,     0,     0,    43,
-       0,     0,     0,    44,    45,    46,    47,     0,     0,     0,
-       0,     0,    48,    49,    50,     0,    51,    52,     0,    53,
-      54,    55,    56,    57,    58,    59,     0,     0,    60,    61,
-       0,    62,    63,     0,     0,    64,     0,     0,     0,    65,
-       0,     0,    66,    67,     0,    68,    69,    23,    24,    25,
-       0,     0,     0,    26,     0,     0,    27,     0,    28,     0,
-       0,    29,     0,     0,    30,    31,    32,     0,     0,    33,
-       0,    34,     0,     0,    35,     0,     0,    36,     0,    37,
-      38,     0,     0,    39,    40,     0,    41,    42,     0,     0,
-      43,     0,     0,     0,    44,    45,    46,    47,     0,     0,
-       0,     0,     0,    48,    49,    50,     0,    51,    52,     0,
-      53,    54,    55,    56,    57,    58,    59,     0,     0,    60,
-      61,     0,    83,    63,     0,     0,    64,     0,     0,     0,
-      65,     0,     0,    66,    67,   406,    68,    69,     0,   171,
-     172,   173,   174,     0,   175,   176,   177,   178,   179,   180,
-     181,   182,   183,   184,   185,   186,   187,   188,     0,     0,
-       0,   189,     0,     0,     0,     0,   190,     0,     0,     0,
-       0,   191,     0,   171,   172,   173,   174,     0,   175,   176,
-     177,   178,     0,     0,   181,   182,   183,   184,     0,     0,
-     187,   188,     0,     0,     0,   192,     0,     0,     0,   193,
-       0,     0,     0,   194,   195,   191,   196,   197,     0,   198,
-     199,     0,     0,   200,     0,     0,     0,     0,   407,     0,
-     403,   201,   171,   172,   173,   174,     0,   175,   176,   177,
-     178,   179,   180,   181,   182,   183,   184,   185,   186,   187,
-     188,     0,     0,     0,   189,   171,   172,   173,   174,   190,
-     175,   176,   177,   178,   191,     0,   181,   182,   183,   184,
-       0,     0,   187,   188,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,   191,   192,     0,
-       0,     0,   193,     0,     0,     0,   194,   195,     0,   196,
-     197,     0,   198,   199,     0,     0,   200,     0,     0,     0,
-       0,   424,     0,     0,   201,   171,   172,   173,   174,     0,
-     175,   176,   177,   178,   179,   180,   181,   182,   183,   184,
-     185,   186,   187,   188,     0,     0,     0,   189,     0,     0,
-       0,     0,   190,     0,     0,     0,     0,   191,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   192,     0,     0,     0,   193,     0,     0,     0,   194,
-     195,     0,   196,   197,     0,   198,   199,     0,     0,   200,
-       0,     0,     0,     0,   460,     0,     0,   201,   171,   172,
-     173,   174,     0,   175,   176,   177,   178,   179,   180,   181,
-     182,   183,   184,   185,   186,   187,   188,     0,     0,     0,
-     189,     0,     0,     0,     0,   190,     0,     0,     0,     0,
-     191,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   192,     0,     0,     0,   193,     0,
-       0,     0,   194,   195,     0,   196,   197,     0,   198,   199,
-       0,     0,   200,     0,     0,     0,   171,   172,   173,   174,
-     201,   175,   176,   177,   178,   179,   180,   181,   182,   183,
-     184,   185,   186,   187,   188,     0,     0,     0,   189,     0,
-       0,   202,     0,   190,     0,     0,     0,     0,   191,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   203,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   192,     0,     0,     0,   193,     0,     0,     0,
-     194,   195,     0,   196,   197,     0,   198,   199,     0,     0,
-     200,     0,     0,     0,   171,   172,   173,   174,   201,   175,
-     176,   177,   178,   179,   180,   181,   182,   183,   184,   185,
-     186,   187,   188,     0,     0,     0,   189,     0,   329,     0,
-       0,   190,     0,     0,     0,     0,   191,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     192,     0,     0,     0,   193,     0,     0,     0,   194,   195,
-       0,   196,   197,     0,   198,   199,     0,     0,   200,     0,
-       0,     0,   171,   172,   173,   174,   201,   175,   176,   177,
-     178,   179,   180,   181,   182,   183,   184,   185,   186,   187,
-     188,     0,     0,     0,   189,   338,     0,     0,     0,   190,
-       0,     0,     0,     0,   191,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   192,     0,
-       0,     0,   193,     0,     0,     0,   194,   195,     0,   196,
-     197,     0,   198,   199,     0,     0,   200,     0,     0,     0,
-     171,   172,   173,   174,   201,   175,   176,   177,   178,   179,
-     180,   181,   182,   183,   184,   185,   186,   187,   188,     0,
-       0,     0,   189,     0,     0,     0,     0,   190,     0,     0,
-       0,     0,   191,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   374,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   192,     0,     0,     0,
-     193,     0,     0,     0,   194,   195,     0,   196,   197,     0,
-     198,   199,     0,     0,   200,     0,     0,     0,   171,   172,
-     173,   174,   201,   175,   176,   177,   178,   179,   180,   181,
-     182,   183,   184,   185,   186,   187,   188,     0,     0,     0,
-     189,   394,     0,     0,     0,   190,     0,     0,     0,     0,
-     191,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   192,     0,     0,     0,   193,     0,
-       0,     0,   194,   195,     0,   196,   197,     0,   198,   199,
-       0,     0,   200,     0,     0,     0,   171,   172,   173,   174,
-     201,   175,   176,   177,   178,   179,   180,   181,   182,   183,
-     184,   185,   186,   187,   188,     0,     0,     0,   189,     0,
-       0,     0,     0,   190,     0,     0,     0,     0,   191,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   429,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   192,     0,     0,     0,   193,     0,     0,     0,
-     194,   195,     0,   196,   197,     0,   198,   199,     0,     0,
-     200,     0,     0,     0,   171,   172,   173,   174,   201,   175,
-     176,   177,   178,   179,   180,   181,   182,   183,   184,   185,
-     186,   187,   188,     0,     0,     0,   189,     0,     0,     0,
-       0,   190,     0,     0,     0,     0,   191,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     192,     0,     0,     0,   193,     0,     0,     0,   194,   195,
-       0,   196,   197,     0,   198,   199,     0,     0,   200,     0,
-       0,     0,   171,   172,   173,   174,   201,   175,   176,   177,
-     178,   179,   180,   181,   182,   183,   184,   185,   186,   187,
-     188,     0,     0,     0,   189,     0,     0,     0,     0,   190,
-       0,     0,     0,     0,   191,     0,   171,   172,   173,   174,
-       0,   175,   176,   177,   178,   179,   180,   181,   182,   183,
-     184,   185,   186,   187,   188,     0,     0,     0,   192,     0,
-       0,     0,   193,   190,     0,     0,   194,   195,   191,   196,
-     197,     0,   198,   199,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   201,     0,     0,     0,     0,     0,
-       0,     0,   192,     0,     0,     0,   193,     0,     0,     0,
-     194,   195,     0,   196,   197,     0,   198,   199,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   201
+     417,    68,    69,     0,   178,   179,   180,   181,     0,   182,
+     183,   184,   185,   186,   187,   188,   189,   190,   191,   192,
+     193,   194,   195,   196,   197,     0,     0,     0,   198,     0,
+     418,     0,     0,   199,   178,   179,   180,   181,   200,   182,
+     183,   184,   185,   186,   187,   188,   189,   190,   191,   192,
+     193,   194,   195,   196,   197,     0,     0,     0,   198,     0,
+       0,     0,   201,   199,     0,     0,   202,     0,   200,     0,
+     203,   204,     0,   205,   206,     0,   207,   208,     0,     0,
+     209,     0,     0,     0,     0,     0,     0,     0,   210,     0,
+       0,     0,   201,     0,     0,     0,   202,     0,     0,     0,
+     203,   204,     0,   205,   206,     0,   207,   208,     0,     0,
+     209,     0,     0,     0,     0,   435,     0,     0,   210,   178,
+     179,   180,   181,     0,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,   471,     0,     0,   199,   178,
+     179,   180,   181,   200,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,     0,     0,   201,   199,     0,
+       0,   202,     0,   200,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,     0,
+       0,     0,     0,   210,     0,     0,     0,   201,     0,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,     0,   211,     0,   199,   178,
+     179,   180,   181,   200,   182,   183,   184,   185,     0,     0,
+     188,   189,   190,   191,   212,     0,   194,   195,   196,   197,
+       0,     0,     0,     0,     0,     0,     0,   201,     0,     0,
+       0,   202,     0,   200,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,   368,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,   340,     0,     0,   199,   178,
+     179,   180,   181,   200,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,   349,     0,     0,   201,   199,     0,
+       0,   202,     0,   200,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,     0,
+       0,     0,     0,   210,     0,     0,     0,   201,     0,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,   178,   179,   180,   181,   199,   182,
+     183,   184,   185,   200,     0,   188,   189,   190,   191,     0,
+       0,   194,   195,   196,   197,     0,     0,   385,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   201,   200,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,   406,     0,   209,     0,     0,     0,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,   405,     0,     0,     0,   199,   178,
+     179,   180,   181,   200,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,     0,     0,   201,   199,     0,
+       0,   202,     0,   200,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,   440,     0,     0,
+       0,     0,     0,   210,     0,     0,     0,   201,     0,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,     0,     0,     0,   199,   178,
+     179,   180,   181,   200,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,   198,     0,     0,     0,   201,   199,     0,
+       0,   202,     0,   200,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,   209,     0,     0,     0,     0,
+       0,     0,     0,   210,     0,     0,     0,   201,     0,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,     0,     0,     0,     0,     0,     0,   178,
+     179,   180,   181,   210,   182,   183,   184,   185,   186,   187,
+     188,   189,   190,   191,   192,   193,   194,   195,   196,   197,
+       0,     0,     0,     0,   178,   179,   180,   181,   199,   182,
+     183,   184,   185,   200,     0,   188,   189,   190,   191,     0,
+       0,   194,   195,   196,   197,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   201,   200,     0,
+       0,   202,     0,     0,     0,   203,   204,     0,   205,   206,
+       0,   207,   208,   412,   178,   179,   180,   181,     0,   182,
+     183,   184,   185,   210,     0,   188,   189,   190,   191,     0,
+       0,   194,   195,   196,   197,     0,     0,     0,   178,   179,
+     180,   181,     0,   182,   183,   184,   185,     0,   200,   188,
+     189,   190,   191,     0,     0,   194,   195,   196,   197,     0,
+       0,     0,     0,   413,     0,     0,     0,     0,     0,     0,
+       0,     0,   200,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   414
   };
 
   const short
   parser::yycheck_[] =
   {
-      19,    20,    21,   108,     8,     9,    19,    20,    21,    77,
-      78,     6,    80,   111,   421,   365,   222,   275,   234,   369,
-     155,    48,    36,    39,    47,    16,    16,    17,    96,    53,
-      54,   100,    39,    40,    33,    43,    99,   105,   319,    36,
-      47,    47,    27,     0,   113,    61,    27,   110,     7,    40,
-      53,    54,    51,    80,    50,    47,    63,    80,    77,    78,
-      79,    80,    81,    77,    77,    78,    36,    80,    81,   167,
-      86,    78,    57,    80,    80,    71,    57,    96,    92,    86,
-      77,    66,    89,    96,    98,    66,   105,   111,    80,   370,
-     109,   107,   105,   351,   229,    92,   109,    20,    21,   449,
-     107,    98,    35,   309,    48,   100,   322,    77,   111,    94,
-      91,   115,   108,    94,   521,     4,    48,     6,   113,   224,
-      69,     4,    92,     6,     4,   193,     6,     4,    98,     6,
-     149,    64,    76,    48,    78,    68,    49,    81,     3,   101,
-      48,   114,    75,    76,   117,    34,    49,    80,    80,   168,
-       3,   249,     5,   221,    67,   101,    65,    90,   364,    42,
-      78,    76,    42,    78,    67,    42,    81,    32,    76,     4,
-      78,     6,   191,    81,   193,    56,    48,   275,   109,    49,
-     193,     8,     9,    10,    11,     5,    13,    14,    15,    16,
-       5,    81,    19,    20,    21,    22,   215,    67,    25,    26,
-      97,    49,   221,   216,    76,     4,    78,     6,   221,    81,
-      10,    11,     3,    40,    14,     3,    16,   285,   424,    67,
-     114,   427,   116,   117,     8,     9,    10,    11,    55,    13,
-      14,    15,    16,     6,     4,    19,    20,    21,    22,     3,
-      40,    25,    26,   112,     4,   343,     6,   453,     3,   101,
-     102,   103,     4,   351,     6,   107,    40,   463,   110,   115,
-     115,   329,     8,     9,    10,    11,   285,     4,    14,     6,
-      16,    55,   285,    29,    80,     3,   344,     5,     3,     8,
-       9,    10,    11,   489,    13,    14,    15,    16,    81,   495,
-      19,    20,    21,    22,    40,    74,    25,    26,     4,    32,
-       6,   399,     4,     3,     6,     5,     4,     4,     6,     6,
-     329,    40,     4,     4,     6,     6,   329,     4,   337,     6,
-       4,     4,     6,     6,     3,   344,    55,     4,     3,     6,
-      74,   344,   400,    74,    42,     6,    95,   435,     6,     4,
-       6,     4,    62,     5,    40,     3,   365,    41,     3,     3,
-     369,     3,   365,   116,   116,   116,   369,     4,    62,     4,
-       4,     4,     4,     4,     3,    34,     4,    70,     3,    70,
-      89,   469,     4,   103,    48,    70,    48,    28,    28,    28,
-      70,   400,   216,   113,   114,   115,   116,   400,     8,     9,
-      10,    11,   122,    13,    14,    15,    16,   216,   417,    19,
-      20,    21,    22,   298,   329,    25,    26,   312,   206,   163,
-     152,   369,   514,   519,    -1,   519,   109,    -1,    -1,    -1,
-      40,    -1,    -1,    -1,    -1,   493,    -1,    -1,    -1,    -1,
-     449,   161,    -1,    -1,   164,    55,   449,    -1,    -1,    -1,
-     170,   171,   172,   173,   174,   175,   176,   177,   178,   179,
-     180,   181,   182,   183,   184,   185,   186,   187,   188,   189,
-     190,    -1,   192,    -1,   194,    -1,   196,   197,    -1,    -1,
-     200,   201,    -1,    -1,   493,    -1,   206,    -1,    -1,    -1,
-     493,    -1,    -1,    -1,    -1,     8,     9,    10,    11,    -1,
-      13,    14,    15,    16,    -1,    -1,    19,    20,    21,    22,
-      -1,    -1,    25,    26,    -1,    -1,    -1,    -1,   238,    -1,
-     240,    -1,    -1,    -1,    -1,    -1,    -1,    40,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     8,     9,
-      10,    11,    55,    13,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,    23,    24,    25,    26,    -1,    -1,   279,
-      30,    -1,    -1,   283,   284,    35,   286,   287,    -1,   289,
-      40,    -1,   292,    -1,    -1,    -1,    -1,    -1,    -1,   299,
-      -1,   301,    -1,     8,     9,    10,    11,    -1,    13,    14,
-      15,    16,    -1,    -1,    64,    -1,   316,    -1,    68,   319,
-      25,    26,    72,    73,   324,    75,    76,   327,    78,    79,
-      -1,    -1,    82,    -1,    -1,    40,    -1,    -1,   338,   339,
-      90,    -1,    -1,    -1,    -1,   345,    -1,   347,   348,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,   357,    -1,    -1,
-      -1,   111,    -1,    -1,    -1,    -1,    -1,   367,    -1,    -1,
-     370,    -1,    -1,    -1,    -1,   375,    -1,    -1,    -1,    -1,
-       3,     4,    -1,    -1,    -1,     8,     9,    10,    -1,    12,
-      -1,   391,    -1,    -1,   394,   395,    -1,    -1,    -1,    -1,
-      -1,   401,   402,   403,    27,    28,    29,    -1,    -1,    -1,
-      33,    -1,    -1,    36,    37,    38,    -1,    -1,    41,    -1,
-      -1,    44,    45,    46,    -1,    -1,    49,    -1,    51,    52,
-      -1,    54,    -1,    -1,    57,    58,    59,    60,    -1,    -1,
-      63,    64,    -1,    66,    67,    -1,    -1,    70,    -1,    -1,
-      -1,    74,    75,    76,    77,    78,    -1,    80,    -1,    -1,
-      83,    84,    85,    -1,    87,    88,    -1,    90,    91,    92,
-      93,    94,    95,    96,    -1,    -1,    99,   100,    -1,   102,
-     103,    -1,   105,   106,    -1,    -1,    -1,   110,    -1,    -1,
-     113,   114,   115,   116,   117,   118,   119,     3,     4,    -1,
-      -1,    -1,     8,     9,    -1,    -1,    12,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    27,    28,    29,    -1,    -1,    -1,    33,    -1,    -1,
-      36,    37,    38,    -1,    -1,    41,    -1,    -1,    44,    45,
-      46,    -1,    -1,    49,    -1,    51,    -1,    -1,    54,    -1,
-      -1,    57,    58,    59,    60,    -1,    -1,    63,    64,    -1,
-      66,    67,    -1,    -1,    70,    -1,    -1,    -1,    74,    75,
-      76,    77,    78,    -1,    80,    -1,    -1,    83,    84,    85,
-      -1,    87,    88,    -1,    90,    91,    92,    93,    94,    95,
-      96,    97,    -1,    99,   100,    -1,   102,   103,    -1,   105,
-     106,    -1,    -1,    -1,   110,    -1,    -1,   113,   114,   115,
-     116,   117,   118,   119,     3,     4,    -1,    -1,    -1,     8,
-       9,    -1,    -1,    12,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    27,    28,
-      29,    -1,    -1,    -1,    33,    -1,    -1,    36,    37,    38,
-      -1,    -1,    41,    -1,    -1,    44,    45,    46,    -1,    -1,
-      49,    -1,    51,    -1,    -1,    54,    -1,    -1,    57,    58,
-      59,    60,    -1,    -1,    63,    64,    -1,    66,    67,    -1,
-      -1,    70,    -1,    -1,    -1,    74,    75,    76,    77,    78,
-      -1,    80,    -1,    -1,    83,    84,    85,    -1,    87,    88,
-      -1,    90,    91,    92,    93,    94,    95,    96,    97,    -1,
-      99,   100,    -1,   102,   103,    -1,   105,   106,    -1,    -1,
-      -1,   110,    -1,    -1,   113,   114,   115,   116,   117,   118,
-     119,     3,     4,    -1,    -1,    -1,     8,     9,    -1,    -1,
-      12,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    27,    28,    29,    -1,    -1,
-      -1,    33,    -1,    -1,    36,    37,    38,    -1,    -1,    41,
-      -1,    -1,    44,    45,    46,    -1,    -1,    49,    -1,    51,
-      -1,    -1,    54,    -1,    -1,    57,    58,    59,    60,    -1,
-      -1,    63,    64,    -1,    66,    67,    -1,    -1,    70,    -1,
-      -1,    -1,    74,    75,    76,    77,    78,    -1,    80,    -1,
-      -1,    83,    84,    85,    -1,    87,    88,    -1,    90,    91,
-      92,    93,    94,    95,    96,    -1,    -1,    99,   100,    -1,
-     102,   103,    -1,   105,   106,    -1,    -1,    -1,   110,    -1,
-      -1,   113,   114,   115,   116,   117,   118,   119,     3,    -1,
-      -1,    -1,    -1,     8,     9,    -1,    -1,    12,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    27,    28,    29,    -1,    -1,    -1,    33,    -1,
-      -1,    36,    37,    38,    -1,    -1,    41,    -1,    -1,    44,
-      45,    46,    -1,    -1,    49,    -1,    51,    -1,    -1,    54,
-      -1,    -1,    57,    58,    59,    60,    -1,    -1,    63,    64,
-      -1,    66,    67,    -1,    -1,    70,    -1,    -1,    -1,    74,
-      75,    76,    77,    78,    -1,    80,    -1,    -1,    83,    84,
-      85,    -1,    87,    88,    -1,    90,    91,    92,    93,    94,
-      95,    96,    -1,    -1,    99,   100,    -1,   102,   103,    -1,
-     105,   106,    -1,    -1,    -1,   110,   111,    -1,   113,   114,
-     115,   116,   117,   118,   119,     3,    -1,    -1,    -1,    -1,
-       8,     9,    -1,    -1,    12,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    27,
-      28,    29,    -1,    -1,    -1,    33,    -1,    -1,    36,    37,
-      38,    -1,    -1,    41,    -1,    -1,    44,    45,    46,    -1,
-      -1,    49,    -1,    51,    52,    -1,    54,    -1,    -1,    57,
-      58,    59,    60,    -1,    -1,    63,    64,    -1,    66,    67,
-      -1,    -1,    70,    -1,    -1,    -1,    74,    75,    76,    77,
-      78,    -1,    80,    -1,    -1,    83,    84,    85,    -1,    87,
-      88,    -1,    90,    91,    92,    93,    94,    95,    96,    -1,
-      -1,    99,   100,    -1,   102,   103,    -1,   105,   106,    -1,
-      -1,    -1,   110,    -1,    -1,   113,   114,   115,   116,   117,
-     118,   119,     3,    -1,    -1,    -1,    -1,     8,     9,    -1,
-      -1,    12,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    27,    28,    29,    -1,
-      -1,    -1,    33,    -1,    -1,    36,    37,    38,    -1,    -1,
-      41,    -1,    -1,    44,    45,    46,    -1,    -1,    49,    -1,
-      51,    52,    -1,    54,    -1,    -1,    57,    58,    59,    60,
-      -1,    -1,    63,    64,    -1,    66,    67,    -1,    -1,    70,
-      -1,    -1,    -1,    74,    75,    76,    77,    78,    -1,    80,
-      -1,    -1,    83,    84,    85,    -1,    87,    88,    -1,    90,
-      91,    92,    93,    94,    95,    96,    -1,    -1,    99,   100,
-      -1,   102,   103,    -1,   105,   106,    -1,    -1,    -1,   110,
-      -1,    -1,   113,   114,   115,   116,   117,   118,   119,     3,
-       4,    -1,    -1,    -1,     8,     9,    -1,    -1,    12,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    27,    28,    29,    -1,    -1,    -1,    33,
-      -1,    -1,    36,    37,    38,    -1,    -1,    41,    -1,    -1,
-      44,    45,    46,    -1,    -1,    49,    -1,    51,    -1,    -1,
-      54,    -1,    -1,    57,    58,    59,    60,    -1,    -1,    63,
-      64,    -1,    66,    67,    -1,    -1,    70,    -1,    -1,    -1,
-      74,    75,    76,    77,    78,    -1,    80,    -1,    -1,    83,
-      84,    85,    -1,    87,    88,    -1,    90,    91,    92,    93,
-      94,    95,    96,    -1,    -1,    99,   100,    -1,   102,   103,
-      -1,   105,   106,    -1,    -1,    -1,   110,    -1,    -1,   113,
-     114,   115,   116,   117,   118,   119,     3,     4,    -1,    -1,
+      19,    20,    21,   111,   108,     6,    19,    20,    21,    77,
+      78,   432,    80,     8,     9,   231,   243,   286,   376,   162,
+     330,    52,   380,    35,    29,   102,    41,     0,    96,    55,
+      56,    41,    42,    51,    51,    51,    29,   105,   115,    49,
+     116,    53,    73,   119,     4,     4,     6,     6,    63,    55,
+      56,    69,    69,    69,    59,    65,    38,    38,    77,    78,
+      79,    80,    81,    68,    77,    78,    59,    80,    81,   177,
+      80,   381,    82,    88,    38,    68,    37,    96,    88,   110,
+       4,    91,     6,    96,    44,    44,   105,   113,    93,    45,
+     109,    96,   105,   362,   109,   238,   109,    79,    79,   109,
+      50,   102,   460,    96,   320,    66,   333,   113,    51,    70,
+      50,   532,    94,    94,   115,    79,    77,    78,   100,   100,
+      44,    82,   117,    50,    16,    17,    69,    49,     7,   233,
+      94,    92,    82,    50,   202,    49,   100,   156,     8,     9,
+      10,    11,    82,    50,    14,   103,    16,    50,     3,    49,
+      71,    78,   260,    80,   101,   174,    83,    27,    28,   375,
+      82,    78,   230,    80,   103,   112,    83,     4,    82,     6,
+      67,    78,    42,    80,    16,    78,    83,    80,   286,    34,
+      83,   200,    82,   202,    80,    27,    28,    20,    21,   202,
+       8,     9,    10,    11,    58,    13,    14,    15,    16,    36,
+      42,    19,    20,    21,    22,   224,     5,    25,    26,    27,
+      28,   230,   225,     5,   103,   104,   105,   230,   111,   435,
+     109,    83,   438,   112,    42,    10,    11,    99,   296,    14,
+     116,    16,   118,   119,     3,     3,     5,     5,     3,    57,
+       5,     3,    27,    28,     4,     4,   354,     6,   464,     4,
+       4,     6,     6,     4,   362,     6,     3,    42,   474,     4,
+       3,     6,     8,     9,    10,    11,     6,    13,    14,    15,
+      16,     3,   340,    19,    20,    21,    22,   296,     3,    25,
+      26,    27,    28,   296,   500,   114,     4,   355,     6,     4,
+     506,     6,     4,     4,     6,     6,    42,     3,     8,     9,
+      10,    11,   410,    13,    14,    15,    16,     4,     4,     6,
+       6,    57,     4,     3,     6,    25,    26,    27,    28,   117,
+       4,   340,     6,     4,     3,     6,   345,   340,     4,     3,
+       6,     3,    42,   117,     3,    83,   355,   103,   446,    76,
+      31,    82,   355,   411,     3,    34,    76,   113,   114,   115,
+     116,     3,    76,    97,     4,     6,    44,   376,     6,     6,
+     126,   380,     5,   376,     4,    42,    64,   380,    43,     3,
+       3,     3,   480,     3,    36,     4,   118,     8,     9,    10,
+      11,    64,    13,    14,    15,    16,     4,   118,    19,    20,
+      21,    22,   411,     4,    25,    26,    27,    28,   411,   118,
+       4,     4,   168,     4,     3,   171,     4,    72,     3,   428,
+     176,    42,   178,   179,   180,   181,   182,   183,   184,   185,
+     186,   187,   188,   189,   190,   191,   192,   193,   194,   195,
+     196,   197,   198,   199,    72,   201,   504,   203,    91,   205,
+     206,   460,     4,   209,   210,    72,    30,   460,    30,   215,
+       8,     9,    10,    11,    30,    13,    14,    15,    16,    72,
+      50,    19,    20,    21,    22,    50,   309,    25,    26,    27,
+      28,   340,   225,   225,   323,   170,   215,   159,   380,   525,
+     530,   247,   530,   249,    42,   504,   109,    -1,    -1,    -1,
+      -1,   504,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    57,
+      -1,     8,     9,    10,    11,    -1,    13,    14,    15,    16,
+      17,    18,    19,    20,    21,    22,    23,    24,    25,    26,
+      27,    28,    -1,    -1,   290,    32,    -1,    -1,   294,   295,
+      37,   297,   298,    -1,   300,    42,    -1,   303,    -1,    -1,
+      -1,    -1,    -1,    -1,   310,    -1,   312,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    66,
+      -1,   327,    -1,    70,   330,    -1,    -1,    74,    75,   335,
+      77,    78,   338,    80,    81,    -1,    -1,    84,    -1,    -1,
+      -1,    -1,    -1,   349,   350,    92,    -1,    -1,    -1,    -1,
+     356,    -1,   358,   359,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   368,    -1,    -1,    -1,   113,    -1,    -1,    -1,
+      -1,    -1,   378,    -1,    -1,   381,    -1,     3,     4,    -1,
+     386,    -1,     8,     9,    10,    -1,    12,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   402,    -1,    -1,   405,
+     406,    -1,    -1,    29,    30,    31,   412,   413,   414,    35,
+      -1,    -1,    38,    39,    40,    -1,    -1,    43,    -1,    -1,
+      46,    47,    48,    -1,    -1,    51,    -1,    53,    54,    -1,
+      56,    -1,    -1,    59,    60,    61,    62,    -1,    -1,    65,
+      66,    67,    68,    69,    -1,    -1,    72,    -1,    -1,    -1,
+      76,    77,    78,    79,    80,    -1,    82,    -1,    -1,    85,
+      86,    87,    -1,    89,    90,    -1,    92,    93,    94,    95,
+      96,    97,    98,    -1,    -1,   101,   102,    -1,   104,   105,
+      -1,   107,   108,    -1,    -1,    -1,   112,    -1,    -1,   115,
+     116,   117,   118,   119,   120,   121,     3,     4,    -1,    -1,
       -1,     8,     9,    -1,    -1,    12,    -1,    -1,    -1,    -1,
       -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      27,    28,    29,    -1,    -1,    -1,    33,    -1,    -1,    36,
-      37,    38,    -1,    -1,    41,    -1,    -1,    44,    45,    46,
-      -1,    -1,    49,    -1,    51,    -1,    -1,    54,    -1,    -1,
-      57,    58,    59,    60,    -1,    -1,    63,    64,    -1,    66,
-      67,    -1,    -1,    70,    -1,    -1,    -1,    74,    75,    76,
-      77,    78,    -1,    80,    -1,    -1,    83,    84,    85,    -1,
-      87,    88,    -1,    90,    91,    92,    93,    94,    95,    96,
-      -1,    -1,    99,   100,    -1,   102,   103,    -1,   105,   106,
-      -1,    -1,    -1,   110,    -1,    -1,   113,   114,   115,   116,
-     117,   118,   119,     3,    -1,    -1,    -1,    -1,     8,     9,
+      -1,    -1,    29,    30,    31,    -1,    -1,    -1,    35,    -1,
+      -1,    38,    39,    40,    -1,    -1,    43,    -1,    -1,    46,
+      47,    48,    -1,    -1,    51,    -1,    53,    -1,    -1,    56,
+      -1,    -1,    59,    60,    61,    62,    -1,    -1,    65,    66,
+      67,    68,    69,    -1,    -1,    72,    -1,    -1,    -1,    76,
+      77,    78,    79,    80,    -1,    82,    -1,    -1,    85,    86,
+      87,    -1,    89,    90,    -1,    92,    93,    94,    95,    96,
+      97,    98,    99,    -1,   101,   102,    -1,   104,   105,    -1,
+     107,   108,    -1,    -1,    -1,   112,    -1,    -1,   115,   116,
+     117,   118,   119,   120,   121,     3,     4,    -1,    -1,    -1,
+       8,     9,    -1,    -1,    12,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    29,    30,    31,    -1,    -1,    -1,    35,    -1,    -1,
+      38,    39,    40,    -1,    -1,    43,    -1,    -1,    46,    47,
+      48,    -1,    -1,    51,    -1,    53,    -1,    -1,    56,    -1,
+      -1,    59,    60,    61,    62,    -1,    -1,    65,    66,    67,
+      68,    69,    -1,    -1,    72,    -1,    -1,    -1,    76,    77,
+      78,    79,    80,    -1,    82,    -1,    -1,    85,    86,    87,
+      -1,    89,    90,    -1,    92,    93,    94,    95,    96,    97,
+      98,    99,    -1,   101,   102,    -1,   104,   105,    -1,   107,
+     108,    -1,    -1,    -1,   112,    -1,    -1,   115,   116,   117,
+     118,   119,   120,   121,     3,     4,    -1,    -1,    -1,     8,
+       9,    -1,    -1,    12,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      29,    30,    31,    -1,    -1,    -1,    35,    -1,    -1,    38,
+      39,    40,    -1,    -1,    43,    -1,    -1,    46,    47,    48,
+      -1,    -1,    51,    -1,    53,    -1,    -1,    56,    -1,    -1,
+      59,    60,    61,    62,    -1,    -1,    65,    66,    67,    68,
+      69,    -1,    -1,    72,    -1,    -1,    -1,    76,    77,    78,
+      79,    80,    -1,    82,    -1,    -1,    85,    86,    87,    -1,
+      89,    90,    -1,    92,    93,    94,    95,    96,    97,    98,
+      -1,    -1,   101,   102,    -1,   104,   105,    -1,   107,   108,
+      -1,    -1,    -1,   112,    -1,    -1,   115,   116,   117,   118,
+     119,   120,   121,     3,    -1,    -1,    -1,    -1,     8,     9,
       -1,    -1,    12,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    27,    28,    29,
-      -1,    -1,    -1,    33,    -1,    -1,    36,    37,    38,    -1,
-      -1,    41,    -1,    -1,    44,    45,    46,    -1,    -1,    49,
-      -1,    51,    -1,    -1,    54,    -1,    -1,    57,    58,    59,
-      60,    -1,    -1,    63,    64,    -1,    66,    67,    -1,    -1,
-      70,    -1,    -1,    -1,    74,    75,    76,    77,    78,    -1,
-      80,    -1,    -1,    83,    84,    85,    -1,    87,    88,    -1,
-      90,    91,    92,    93,    94,    95,    96,    -1,    -1,    99,
-     100,    -1,   102,   103,    -1,   105,   106,    -1,    -1,    -1,
-     110,    -1,    -1,   113,   114,   115,   116,   117,   118,   119,
-       3,    -1,    -1,    -1,    -1,     8,     9,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    29,
+      30,    31,    -1,    -1,    -1,    35,    -1,    -1,    38,    39,
+      40,    -1,    -1,    43,    -1,    -1,    46,    47,    48,    -1,
+      -1,    51,    -1,    53,    -1,    -1,    56,    -1,    -1,    59,
+      60,    61,    62,    -1,    -1,    65,    66,    67,    68,    69,
+      -1,    -1,    72,    -1,    -1,    -1,    76,    77,    78,    79,
+      80,    -1,    82,    -1,    -1,    85,    86,    87,    -1,    89,
+      90,    -1,    92,    93,    94,    95,    96,    97,    98,    -1,
+      -1,   101,   102,    -1,   104,   105,    -1,   107,   108,    -1,
+      -1,    -1,   112,   113,    -1,   115,   116,   117,   118,   119,
+     120,   121,     3,    -1,    -1,    -1,    -1,     8,     9,    -1,
+      -1,    12,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    29,    30,
+      31,    -1,    -1,    -1,    35,    -1,    -1,    38,    39,    40,
+      -1,    -1,    43,    -1,    -1,    46,    47,    48,    -1,    -1,
+      51,    -1,    53,    54,    -1,    56,    -1,    -1,    59,    60,
+      61,    62,    -1,    -1,    65,    66,    67,    68,    69,    -1,
+      -1,    72,    -1,    -1,    -1,    76,    77,    78,    79,    80,
+      -1,    82,    -1,    -1,    85,    86,    87,    -1,    89,    90,
+      -1,    92,    93,    94,    95,    96,    97,    98,    -1,    -1,
+     101,   102,    -1,   104,   105,    -1,   107,   108,    -1,    -1,
+      -1,   112,    -1,    -1,   115,   116,   117,   118,   119,   120,
+     121,     3,    -1,    -1,    -1,    -1,     8,     9,    -1,    -1,
+      12,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    29,    30,    31,
+      -1,    -1,    -1,    35,    -1,    -1,    38,    39,    40,    -1,
+      -1,    43,    -1,    -1,    46,    47,    48,    -1,    -1,    51,
+      -1,    53,    54,    -1,    56,    -1,    -1,    59,    60,    61,
+      62,    -1,    -1,    65,    66,    67,    68,    69,    -1,    -1,
+      72,    -1,    -1,    -1,    76,    77,    78,    79,    80,    -1,
+      82,    -1,    -1,    85,    86,    87,    -1,    89,    90,    -1,
+      92,    93,    94,    95,    96,    97,    98,    -1,    -1,   101,
+     102,    -1,   104,   105,    -1,   107,   108,    -1,    -1,    -1,
+     112,    -1,    -1,   115,   116,   117,   118,   119,   120,   121,
+       3,     4,    -1,    -1,    -1,     8,     9,    -1,    -1,    12,
       -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    27,    28,    29,    -1,    -1,    -1,
-      33,    -1,    -1,    36,    -1,    38,    -1,    -1,    41,    -1,
-      -1,    44,    45,    46,    -1,    -1,    49,    -1,    51,    -1,
-      -1,    54,    -1,    -1,    57,    58,    59,    60,    -1,    -1,
-      63,    64,    65,    66,    67,    -1,    -1,    70,    -1,    -1,
-      -1,    74,    75,    76,    77,    -1,    -1,    80,    -1,    -1,
-      83,    84,    85,    -1,    87,    88,    -1,    90,    91,    92,
-      93,    94,    95,    96,     3,    -1,    99,   100,    -1,   102,
-     103,    -1,   105,   106,    -1,    -1,    -1,   110,    -1,    -1,
-     113,   114,   115,   116,   117,   118,    -1,    -1,    27,    28,
-      29,    -1,    -1,    -1,    33,    -1,    -1,    36,    -1,    38,
-      -1,    -1,    41,    -1,    -1,    44,    45,    46,    -1,    -1,
-      49,    -1,    51,    -1,    -1,    54,    -1,    -1,    57,    -1,
-      59,    60,    -1,    -1,    63,    64,    -1,    66,    67,    -1,
-      -1,    70,    -1,    -1,    -1,    74,    75,    76,    77,    -1,
-      -1,    -1,    -1,    -1,    83,    84,    85,    -1,    87,    88,
-      -1,    90,    91,    92,    93,    94,    95,    96,     3,    -1,
-      99,   100,    -1,   102,   103,    -1,    -1,   106,    -1,    -1,
-      -1,   110,    -1,    -1,   113,   114,    -1,   116,   117,    -1,
-      -1,    -1,    27,    28,    29,    -1,    -1,    -1,    33,    -1,
-      -1,    36,    -1,    38,    -1,    -1,    41,    -1,    -1,    44,
-      45,    46,    -1,    -1,    49,    -1,    51,    -1,    -1,    54,
-      -1,    -1,    57,    -1,    59,    60,    -1,    -1,    63,    64,
-      -1,    66,    67,    -1,    -1,    70,    -1,    -1,    -1,    74,
-      75,    76,    77,    -1,    -1,    -1,    -1,    -1,    83,    84,
-      85,    -1,    87,    88,    -1,    90,    91,    92,    93,    94,
-      95,    96,     3,    -1,    99,   100,    -1,   102,   103,    -1,
-      -1,   106,    -1,    -1,    -1,   110,    -1,    -1,   113,   114,
-      -1,   116,   117,    -1,    -1,    -1,    27,    28,    29,    -1,
-      -1,    -1,    33,    -1,    -1,    36,    -1,    38,    -1,    -1,
-      41,    -1,    -1,    44,    45,    46,    -1,    -1,    49,    -1,
-      51,    -1,    -1,    54,    -1,    -1,    57,    -1,    59,    60,
-      -1,    -1,    63,    64,    -1,    66,    67,    -1,    -1,    70,
-      -1,    -1,    -1,    74,    75,    76,    77,    -1,    -1,    -1,
-      -1,    -1,    83,    84,    85,    -1,    87,    88,    -1,    90,
-      91,    92,    93,    94,    95,    96,    -1,    -1,    99,   100,
-      -1,   102,   103,    -1,    -1,   106,    -1,    -1,    -1,   110,
-      -1,    -1,   113,   114,    -1,   116,   117,     8,     9,    10,
-      11,    -1,    13,    14,    15,    16,    17,    18,    19,    20,
-      21,    22,    23,    24,    25,    26,    -1,    -1,    -1,    30,
-      -1,    -1,    -1,    -1,    35,    -1,    -1,    -1,    -1,    40,
-      -1,     8,     9,    10,    11,    -1,    13,    14,    15,    16,
-      -1,    -1,    19,    20,    21,    22,    -1,    -1,    25,    26,
-      -1,    -1,    -1,    64,    -1,    -1,    -1,    68,    -1,    -1,
-      -1,    72,    73,    40,    75,    76,    -1,    78,    79,    -1,
-      -1,    82,    -1,    -1,    -1,    -1,    -1,    -1,    55,    90,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     8,
-       9,    10,    11,   104,    13,    14,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,    26,    -1,    -1,
-      -1,    30,    -1,    -1,    -1,    -1,    35,    -1,    -1,    -1,
-      -1,    40,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     8,
-       9,    10,    11,    -1,    13,    14,    15,    16,    -1,    -1,
-      19,    20,    21,    22,    -1,    64,    25,    26,    -1,    68,
-      -1,    -1,    -1,    72,    73,    -1,    75,    76,    -1,    78,
-      79,    40,    -1,    82,    27,    28,    29,    -1,    -1,    -1,
-      33,    90,    -1,    36,    -1,    38,    55,    -1,    41,    42,
-      -1,    44,    45,    46,    -1,   104,    49,    -1,    51,    -1,
-      -1,    54,    -1,    -1,    57,    -1,    59,    60,    -1,    -1,
-      63,    64,    65,    66,    67,    -1,    -1,    70,    -1,    -1,
-      -1,    74,    75,    76,    77,    -1,    -1,    -1,    -1,    -1,
-      83,    84,    85,    -1,    87,    88,    -1,    90,    91,    92,
-      93,    94,    95,    96,    -1,    -1,    99,   100,    -1,   102,
-     103,    -1,    -1,   106,    -1,    -1,    -1,   110,    -1,    -1,
-     113,   114,    -1,   116,   117,    27,    28,    29,    -1,    -1,
-      -1,    33,    -1,    -1,    36,    -1,    38,    -1,    -1,    41,
-      -1,    -1,    44,    45,    46,    -1,    -1,    49,    -1,    51,
-      -1,    -1,    54,    -1,    -1,    57,    -1,    59,    60,    -1,
-      -1,    63,    64,    65,    66,    67,    -1,    -1,    70,    -1,
-      -1,    -1,    74,    75,    76,    77,    -1,    -1,    -1,    -1,
-      -1,    83,    84,    85,    -1,    87,    88,    -1,    90,    91,
-      92,    93,    94,    95,    96,    -1,    -1,    99,   100,    -1,
-     102,   103,    -1,    -1,   106,    -1,    -1,    -1,   110,    -1,
-      -1,   113,   114,    -1,   116,   117,    27,    28,    29,    -1,
-      -1,    -1,    33,    -1,    -1,    36,    -1,    38,    -1,    -1,
-      41,    -1,    -1,    44,    45,    46,    -1,    -1,    49,    -1,
-      51,    -1,    -1,    54,    -1,    -1,    57,    -1,    59,    60,
-      -1,    -1,    63,    64,    -1,    66,    67,    -1,    -1,    70,
-      -1,    -1,    -1,    74,    75,    76,    77,    -1,    -1,    -1,
-      -1,    -1,    83,    84,    85,    -1,    87,    88,    -1,    90,
-      91,    92,    93,    94,    95,    96,    -1,    -1,    99,   100,
-      -1,   102,   103,    -1,    -1,   106,    -1,    -1,    -1,   110,
-      -1,    -1,   113,   114,    -1,   116,   117,    27,    28,    29,
-      -1,    -1,    -1,    33,    -1,    -1,    36,    -1,    38,    -1,
-      -1,    41,    -1,    -1,    44,    45,    46,    -1,    -1,    49,
-      -1,    51,    -1,    -1,    54,    -1,    -1,    57,    -1,    59,
-      60,    -1,    -1,    63,    64,    -1,    66,    67,    -1,    -1,
-      70,    -1,    -1,    -1,    74,    75,    76,    77,    -1,    -1,
-      -1,    -1,    -1,    83,    84,    85,    -1,    87,    88,    -1,
-      90,    91,    92,    93,    94,    95,    96,    -1,    -1,    99,
-     100,    -1,   102,   103,    -1,    -1,   106,    -1,    -1,    -1,
-     110,    -1,    -1,   113,   114,     4,   116,   117,    -1,     8,
+      -1,    -1,    -1,    -1,    -1,    -1,    29,    30,    31,    -1,
+      -1,    -1,    35,    -1,    -1,    38,    39,    40,    -1,    -1,
+      43,    -1,    -1,    46,    47,    48,    -1,    -1,    51,    -1,
+      53,    -1,    -1,    56,    -1,    -1,    59,    60,    61,    62,
+      -1,    -1,    65,    66,    67,    68,    69,    -1,    -1,    72,
+      -1,    -1,    -1,    76,    77,    78,    79,    80,    -1,    82,
+      -1,    -1,    85,    86,    87,    -1,    89,    90,    -1,    92,
+      93,    94,    95,    96,    97,    98,    -1,    -1,   101,   102,
+      -1,   104,   105,    -1,   107,   108,    -1,    -1,    -1,   112,
+      -1,    -1,   115,   116,   117,   118,   119,   120,   121,     3,
+       4,    -1,    -1,    -1,     8,     9,    -1,    -1,    12,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    29,    30,    31,    -1,    -1,
+      -1,    35,    -1,    -1,    38,    39,    40,    -1,    -1,    43,
+      -1,    -1,    46,    47,    48,    -1,    -1,    51,    -1,    53,
+      -1,    -1,    56,    -1,    -1,    59,    60,    61,    62,    -1,
+      -1,    65,    66,    67,    68,    69,    -1,    -1,    72,    -1,
+      -1,    -1,    76,    77,    78,    79,    80,    -1,    82,    -1,
+      -1,    85,    86,    87,    -1,    89,    90,    -1,    92,    93,
+      94,    95,    96,    97,    98,    -1,    -1,   101,   102,    -1,
+     104,   105,    -1,   107,   108,    -1,    -1,    -1,   112,    -1,
+      -1,   115,   116,   117,   118,   119,   120,   121,     3,    -1,
+      -1,    -1,    -1,     8,     9,    -1,    -1,    12,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    29,    30,    31,    -1,    -1,    -1,
+      35,    -1,    -1,    38,    39,    40,    -1,    -1,    43,    -1,
+      -1,    46,    47,    48,    -1,    -1,    51,    -1,    53,    -1,
+      -1,    56,    -1,    -1,    59,    60,    61,    62,    -1,    -1,
+      65,    66,    67,    68,    69,    -1,    -1,    72,    -1,    -1,
+      -1,    76,    77,    78,    79,    80,    -1,    82,    -1,    -1,
+      85,    86,    87,    -1,    89,    90,    -1,    92,    93,    94,
+      95,    96,    97,    98,    -1,    -1,   101,   102,    -1,   104,
+     105,    -1,   107,   108,    -1,    -1,    -1,   112,    -1,    -1,
+     115,   116,   117,   118,   119,   120,   121,     3,    -1,    -1,
+      -1,    -1,     8,     9,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    29,    30,    31,    -1,    -1,    -1,    35,
+      -1,    -1,    38,    -1,    40,    -1,    -1,    43,    -1,    -1,
+      46,    47,    48,    -1,    -1,    51,    -1,    53,    -1,    -1,
+      56,    -1,    -1,    59,    60,    61,    62,    -1,    -1,    65,
+      66,    67,    68,    69,    -1,    -1,    72,    -1,    -1,    -1,
+      76,    77,    78,    79,    -1,    -1,    82,    -1,    -1,    85,
+      86,    87,    -1,    89,    90,    -1,    92,    93,    94,    95,
+      96,    97,    98,     3,    -1,   101,   102,    -1,   104,   105,
+      -1,   107,   108,    -1,    -1,    -1,   112,    -1,    -1,   115,
+     116,   117,   118,   119,   120,    -1,    -1,    -1,    -1,    29,
+      30,    31,    -1,    -1,    -1,    35,    -1,    -1,    38,    -1,
+      40,    -1,    -1,    43,    -1,    -1,    46,    47,    48,    -1,
+      -1,    51,    -1,    53,    -1,    -1,    56,    -1,    -1,    59,
+      -1,    61,    62,    -1,    -1,    65,    66,    -1,    68,    69,
+      -1,    -1,    72,    -1,    -1,    -1,    76,    77,    78,    79,
+      -1,    -1,    -1,    -1,    -1,    85,    86,    87,    -1,    89,
+      90,    -1,    92,    93,    94,    95,    96,    97,    98,     3,
+      -1,   101,   102,    -1,   104,   105,    -1,    -1,   108,    -1,
+      -1,    -1,   112,    -1,    -1,   115,   116,    -1,   118,   119,
+      -1,    -1,    -1,    -1,    -1,    29,    30,    31,    -1,    -1,
+      -1,    35,    -1,    -1,    38,    -1,    40,    -1,    -1,    43,
+      -1,    -1,    46,    47,    48,    -1,    -1,    51,    -1,    53,
+      -1,    -1,    56,    -1,    -1,    59,    -1,    61,    62,    -1,
+      -1,    65,    66,    -1,    68,    69,    -1,    -1,    72,    -1,
+      -1,    -1,    76,    77,    78,    79,    -1,    -1,    -1,    -1,
+      -1,    85,    86,    87,    -1,    89,    90,    -1,    92,    93,
+      94,    95,    96,    97,    98,     3,    -1,   101,   102,    -1,
+     104,   105,    -1,    -1,   108,    -1,    -1,    -1,   112,    -1,
+      -1,   115,   116,    -1,   118,   119,    -1,    -1,    -1,    -1,
+      -1,    29,    30,    31,    -1,    -1,    -1,    35,    -1,    -1,
+      38,    -1,    40,    -1,    -1,    43,    -1,    -1,    46,    47,
+      48,    -1,    -1,    51,    -1,    53,    -1,    -1,    56,    -1,
+      -1,    59,    -1,    61,    62,    -1,    -1,    65,    66,    -1,
+      68,    69,    -1,    -1,    72,    -1,    -1,    -1,    76,    77,
+      78,    79,    -1,    -1,    -1,    -1,    -1,    85,    86,    87,
+      -1,    89,    90,    -1,    92,    93,    94,    95,    96,    97,
+      98,    -1,    -1,   101,   102,    -1,   104,   105,    -1,    -1,
+     108,    -1,    -1,    -1,   112,    -1,    -1,   115,   116,    -1,
+     118,   119,     8,     9,    10,    11,    -1,    13,    14,    15,
+      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
+      26,    27,    28,    -1,    -1,    -1,    32,    -1,    -1,    -1,
+      -1,    37,     8,     9,    10,    11,    42,    13,    14,    15,
+      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
+      26,    27,    28,    -1,    -1,    -1,    32,    -1,    -1,    -1,
+      66,    37,    -1,    -1,    70,    -1,    42,    -1,    74,    75,
+      -1,    77,    78,    -1,    80,    81,    -1,    -1,    84,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    92,    -1,    -1,    -1,
+      66,    -1,    -1,    -1,    70,    -1,    -1,    -1,    74,    75,
+     106,    77,    78,    -1,    80,    81,    -1,    -1,    84,    29,
+      30,    31,    -1,    -1,    -1,    35,    92,    -1,    38,    -1,
+      40,    -1,    -1,    43,    44,    -1,    46,    47,    48,    -1,
+     106,    51,    -1,    53,    -1,    -1,    56,    -1,    -1,    59,
+      -1,    61,    62,    -1,    -1,    65,    66,    67,    68,    69,
+      -1,    -1,    72,    -1,    -1,    -1,    76,    77,    78,    79,
+      -1,    -1,    -1,    -1,    -1,    85,    86,    87,    -1,    89,
+      90,    -1,    92,    93,    94,    95,    96,    97,    98,    -1,
+      -1,   101,   102,    -1,   104,   105,    -1,    -1,   108,    -1,
+      -1,    -1,   112,    -1,    -1,   115,   116,    -1,   118,   119,
+      29,    30,    31,    -1,    -1,    -1,    35,    -1,    -1,    38,
+      -1,    40,    -1,    -1,    43,    -1,    -1,    46,    47,    48,
+      -1,    -1,    51,    -1,    53,    -1,    -1,    56,    -1,    -1,
+      59,    -1,    61,    62,    -1,    -1,    65,    66,    67,    68,
+      69,    -1,    -1,    72,    -1,    -1,    -1,    76,    77,    78,
+      79,    -1,    -1,    -1,    -1,    -1,    85,    86,    87,    -1,
+      89,    90,    -1,    92,    93,    94,    95,    96,    97,    98,
+      -1,    -1,   101,   102,    -1,   104,   105,    -1,    -1,   108,
+      -1,    -1,    -1,   112,    -1,    -1,   115,   116,    -1,   118,
+     119,    29,    30,    31,    -1,    -1,    -1,    35,    -1,    -1,
+      38,    -1,    40,    -1,    -1,    43,    -1,    -1,    46,    47,
+      48,    -1,    -1,    51,    -1,    53,    -1,    -1,    56,    -1,
+      -1,    59,    -1,    61,    62,    -1,    -1,    65,    66,    -1,
+      68,    69,    -1,    -1,    72,    -1,    -1,    -1,    76,    77,
+      78,    79,    -1,    -1,    -1,    -1,    -1,    85,    86,    87,
+      -1,    89,    90,    -1,    92,    93,    94,    95,    96,    97,
+      98,    -1,    -1,   101,   102,    -1,   104,   105,    -1,    -1,
+     108,    -1,    -1,    -1,   112,    -1,    -1,   115,   116,    -1,
+     118,   119,    29,    30,    31,    -1,    -1,    -1,    35,    -1,
+      -1,    38,    -1,    40,    -1,    -1,    43,    -1,    -1,    46,
+      47,    48,    -1,    -1,    51,    -1,    53,    -1,    -1,    56,
+      -1,    -1,    59,    -1,    61,    62,    -1,    -1,    65,    66,
+      -1,    68,    69,    -1,    -1,    72,    -1,    -1,    -1,    76,
+      77,    78,    79,    -1,    -1,    -1,    -1,    -1,    85,    86,
+      87,    -1,    89,    90,    -1,    92,    93,    94,    95,    96,
+      97,    98,    -1,    -1,   101,   102,    -1,   104,   105,    -1,
+      -1,   108,    -1,    -1,    -1,   112,    -1,    -1,   115,   116,
+       4,   118,   119,    -1,     8,     9,    10,    11,    -1,    13,
+      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    26,    27,    28,    -1,    -1,    -1,    32,    -1,
+       4,    -1,    -1,    37,     8,     9,    10,    11,    42,    13,
+      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    26,    27,    28,    -1,    -1,    -1,    32,    -1,
+      -1,    -1,    66,    37,    -1,    -1,    70,    -1,    42,    -1,
+      74,    75,    -1,    77,    78,    -1,    80,    81,    -1,    -1,
+      84,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    92,    -1,
+      -1,    -1,    66,    -1,    -1,    -1,    70,    -1,    -1,    -1,
+      74,    75,    -1,    77,    78,    -1,    80,    81,    -1,    -1,
+      84,    -1,    -1,    -1,    -1,     4,    -1,    -1,    92,     8,
        9,    10,    11,    -1,    13,    14,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,    26,    -1,    -1,
-      -1,    30,    -1,    -1,    -1,    -1,    35,    -1,    -1,    -1,
-      -1,    40,    -1,     8,     9,    10,    11,    -1,    13,    14,
-      15,    16,    -1,    -1,    19,    20,    21,    22,    -1,    -1,
-      25,    26,    -1,    -1,    -1,    64,    -1,    -1,    -1,    68,
-      -1,    -1,    -1,    72,    73,    40,    75,    76,    -1,    78,
-      79,    -1,    -1,    82,    -1,    -1,    -1,    -1,     4,    -1,
-      55,    90,     8,     9,    10,    11,    -1,    13,    14,    15,
-      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
-      26,    -1,    -1,    -1,    30,     8,     9,    10,    11,    35,
-      13,    14,    15,    16,    40,    -1,    19,    20,    21,    22,
-      -1,    -1,    25,    26,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    40,    64,    -1,
-      -1,    -1,    68,    -1,    -1,    -1,    72,    73,    -1,    75,
-      76,    -1,    78,    79,    -1,    -1,    82,    -1,    -1,    -1,
-      -1,     4,    -1,    -1,    90,     8,     9,    10,    11,    -1,
-      13,    14,    15,    16,    17,    18,    19,    20,    21,    22,
-      23,    24,    25,    26,    -1,    -1,    -1,    30,    -1,    -1,
-      -1,    -1,    35,    -1,    -1,    -1,    -1,    40,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    64,    -1,    -1,    -1,    68,    -1,    -1,    -1,    72,
-      73,    -1,    75,    76,    -1,    78,    79,    -1,    -1,    82,
-      -1,    -1,    -1,    -1,     4,    -1,    -1,    90,     8,     9,
-      10,    11,    -1,    13,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,    23,    24,    25,    26,    -1,    -1,    -1,
-      30,    -1,    -1,    -1,    -1,    35,    -1,    -1,    -1,    -1,
-      40,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    64,    -1,    -1,    -1,    68,    -1,
-      -1,    -1,    72,    73,    -1,    75,    76,    -1,    78,    79,
-      -1,    -1,    82,    -1,    -1,    -1,     8,     9,    10,    11,
-      90,    13,    14,    15,    16,    17,    18,    19,    20,    21,
-      22,    23,    24,    25,    26,    -1,    -1,    -1,    30,    -1,
-      -1,    33,    -1,    35,    -1,    -1,    -1,    -1,    40,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    51,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    64,    -1,    -1,    -1,    68,    -1,    -1,    -1,
-      72,    73,    -1,    75,    76,    -1,    78,    79,    -1,    -1,
-      82,    -1,    -1,    -1,     8,     9,    10,    11,    90,    13,
-      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,    26,    -1,    -1,    -1,    30,    -1,    32,    -1,
-      -1,    35,    -1,    -1,    -1,    -1,    40,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      64,    -1,    -1,    -1,    68,    -1,    -1,    -1,    72,    73,
-      -1,    75,    76,    -1,    78,    79,    -1,    -1,    82,    -1,
-      -1,    -1,     8,     9,    10,    11,    90,    13,    14,    15,
-      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
-      26,    -1,    -1,    -1,    30,    31,    -1,    -1,    -1,    35,
-      -1,    -1,    -1,    -1,    40,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    64,    -1,
-      -1,    -1,    68,    -1,    -1,    -1,    72,    73,    -1,    75,
-      76,    -1,    78,    79,    -1,    -1,    82,    -1,    -1,    -1,
-       8,     9,    10,    11,    90,    13,    14,    15,    16,    17,
-      18,    19,    20,    21,    22,    23,    24,    25,    26,    -1,
-      -1,    -1,    30,    -1,    -1,    -1,    -1,    35,    -1,    -1,
-      -1,    -1,    40,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    54,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    64,    -1,    -1,    -1,
-      68,    -1,    -1,    -1,    72,    73,    -1,    75,    76,    -1,
-      78,    79,    -1,    -1,    82,    -1,    -1,    -1,     8,     9,
-      10,    11,    90,    13,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,    23,    24,    25,    26,    -1,    -1,    -1,
-      30,    31,    -1,    -1,    -1,    35,    -1,    -1,    -1,    -1,
-      40,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    64,    -1,    -1,    -1,    68,    -1,
-      -1,    -1,    72,    73,    -1,    75,    76,    -1,    78,    79,
-      -1,    -1,    82,    -1,    -1,    -1,     8,     9,    10,    11,
-      90,    13,    14,    15,    16,    17,    18,    19,    20,    21,
-      22,    23,    24,    25,    26,    -1,    -1,    -1,    30,    -1,
-      -1,    -1,    -1,    35,    -1,    -1,    -1,    -1,    40,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    54,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    64,    -1,    -1,    -1,    68,    -1,    -1,    -1,
-      72,    73,    -1,    75,    76,    -1,    78,    79,    -1,    -1,
-      82,    -1,    -1,    -1,     8,     9,    10,    11,    90,    13,
-      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,    26,    -1,    -1,    -1,    30,    -1,    -1,    -1,
-      -1,    35,    -1,    -1,    -1,    -1,    40,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      64,    -1,    -1,    -1,    68,    -1,    -1,    -1,    72,    73,
-      -1,    75,    76,    -1,    78,    79,    -1,    -1,    82,    -1,
-      -1,    -1,     8,     9,    10,    11,    90,    13,    14,    15,
-      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
-      26,    -1,    -1,    -1,    30,    -1,    -1,    -1,    -1,    35,
-      -1,    -1,    -1,    -1,    40,    -1,     8,     9,    10,    11,
-      -1,    13,    14,    15,    16,    17,    18,    19,    20,    21,
-      22,    23,    24,    25,    26,    -1,    -1,    -1,    64,    -1,
-      -1,    -1,    68,    35,    -1,    -1,    72,    73,    40,    75,
-      76,    -1,    78,    79,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    90,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    64,    -1,    -1,    -1,    68,    -1,    -1,    -1,
-      72,    73,    -1,    75,    76,    -1,    78,    79,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    90
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,     4,    -1,    -1,    37,     8,
+       9,    10,    11,    42,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    -1,    -1,    66,    37,    -1,
+      -1,    70,    -1,    42,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    92,    -1,    -1,    -1,    66,    -1,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    -1,    35,    -1,    37,     8,
+       9,    10,    11,    42,    13,    14,    15,    16,    -1,    -1,
+      19,    20,    21,    22,    53,    -1,    25,    26,    27,    28,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    66,    -1,    -1,
+      -1,    70,    -1,    42,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    57,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    34,    -1,    -1,    37,     8,
+       9,    10,    11,    42,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    33,    -1,    -1,    66,    37,    -1,
+      -1,    70,    -1,    42,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    92,    -1,    -1,    -1,    66,    -1,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,     8,     9,    10,    11,    37,    13,
+      14,    15,    16,    42,    -1,    19,    20,    21,    22,    -1,
+      -1,    25,    26,    27,    28,    -1,    -1,    56,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    66,    42,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    57,    -1,    84,    -1,    -1,    -1,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    33,    -1,    -1,    -1,    37,     8,
+       9,    10,    11,    42,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    -1,    -1,    66,    37,    -1,
+      -1,    70,    -1,    42,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    56,    -1,    -1,
+      -1,    -1,    -1,    92,    -1,    -1,    -1,    66,    -1,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    -1,    -1,    -1,    37,     8,
+       9,    10,    11,    42,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    32,    -1,    -1,    -1,    66,    37,    -1,
+      -1,    70,    -1,    42,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    84,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    92,    -1,    -1,    -1,    66,    -1,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    -1,    -1,    -1,    -1,    -1,    -1,     8,
+       9,    10,    11,    92,    13,    14,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      -1,    -1,    -1,    -1,     8,     9,    10,    11,    37,    13,
+      14,    15,    16,    42,    -1,    19,    20,    21,    22,    -1,
+      -1,    25,    26,    27,    28,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    66,    42,    -1,
+      -1,    70,    -1,    -1,    -1,    74,    75,    -1,    77,    78,
+      -1,    80,    81,    57,     8,     9,    10,    11,    -1,    13,
+      14,    15,    16,    92,    -1,    19,    20,    21,    22,    -1,
+      -1,    25,    26,    27,    28,    -1,    -1,    -1,     8,     9,
+      10,    11,    -1,    13,    14,    15,    16,    -1,    42,    19,
+      20,    21,    22,    -1,    -1,    25,    26,    27,    28,    -1,
+      -1,    -1,    -1,    57,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    42,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    57
   };
 
   const unsigned char
   parser::yystos_[] =
   {
-       0,    43,   121,   122,   152,   154,   176,   102,   103,   107,
-     110,   147,   155,     0,     7,   101,    69,   101,    65,   145,
-     145,   145,    78,    27,    28,    29,    33,    36,    38,    41,
-      44,    45,    46,    49,    51,    54,    57,    59,    60,    63,
-      64,    66,    67,    70,    74,    75,    76,    77,    83,    84,
-      85,    87,    88,    90,    91,    92,    93,    94,    95,    96,
-      99,   100,   102,   103,   106,   110,   113,   114,   116,   117,
-     124,   125,   126,   149,   149,   149,    56,     5,     5,   109,
-      81,     3,    32,   102,   124,   126,   126,   124,   126,    44,
-      45,    46,    65,   116,   124,   125,   127,   165,   166,    97,
-     144,     3,   153,     3,   126,   130,   131,   160,   164,     6,
-     175,     3,     4,     8,     9,    12,    37,    38,    44,    45,
-      46,    58,    78,    80,    87,   105,   115,   116,   118,   119,
-     123,   124,   125,   132,   133,   134,   135,   136,   137,   138,
-     139,   141,   142,   143,   143,   150,   151,     3,   126,    42,
-     163,   167,   165,   167,   173,   174,     4,   135,   143,   143,
-     143,   111,   140,   143,     3,   143,     3,     3,     5,     4,
-       6,     8,     9,    10,    11,    13,    14,    15,    16,    17,
-      18,    19,    20,    21,    22,    23,    24,    25,    26,    30,
-      35,    40,    64,    68,    72,    73,    75,    76,    78,    79,
-      82,    90,    33,    51,   146,     4,     6,     8,     9,   115,
-     128,   129,   116,   124,    39,    40,    47,    63,    78,    80,
-      86,    89,   107,   162,   164,    39,    61,    86,   107,     6,
-     173,   100,   113,   156,   157,   158,     4,   143,    53,    54,
-     111,   140,   143,    27,    57,    66,    94,     4,    10,    52,
-     135,   124,   143,   143,   143,   143,   143,   143,   143,   143,
-     143,   143,   143,   143,   143,   143,   143,   143,   143,   143,
-     143,   143,   143,   124,   143,     3,   124,   126,    52,    78,
-     143,   143,   143,    35,    64,    68,    75,    76,    80,    90,
-     143,   143,   112,   148,   150,   115,   115,     4,     6,     3,
-     124,     3,    65,   114,   117,   123,   125,   128,    29,    80,
-      81,   159,    74,   126,   159,    32,     3,    74,    74,     3,
-     173,    95,     6,   156,   104,   143,   143,    53,    54,    32,
-       6,     6,     4,     6,     4,   135,     4,     5,    31,    55,
-       4,   135,   144,     3,     5,    62,    52,    55,    55,   143,
-     143,     3,   124,   126,   143,   143,   143,    55,   143,   129,
-     143,   143,   159,    41,   146,     3,   169,     3,   143,     3,
-       3,   151,   156,   143,    54,   104,   143,   131,   116,   116,
-     116,     4,   124,   143,   143,     4,     4,   135,   124,   126,
-     143,    62,   143,   143,    31,    55,     4,   135,   144,     3,
-       5,    55,    55,    55,   143,     4,     4,     4,    27,    57,
-      66,    91,    94,   159,   127,   168,    48,    76,    78,    81,
-     170,   171,   172,   143,     4,   168,   151,     4,   143,    54,
-       4,     4,     4,     4,     4,     3,   143,   143,   143,     4,
-       4,   135,   124,   126,   143,   143,   143,    34,     4,     6,
-      70,   124,    48,    80,    50,    71,   108,    48,    78,   170,
-       4,   159,     4,     4,    34,   159,     4,   135,     4,     3,
-     127,    49,    67,    70,   159,    36,    77,    92,    98,    36,
-      77,    92,    98,    36,    77,    92,    98,    70,    48,    80,
-      99,   110,   161,    89,   159,     4,     4,     4,   135,    49,
-      67,    28,    47,    80,    28,    47,    80,    28,    47,    80,
-      49,    67,    70,   159,   126,   159,     4,    49,    67,   169,
-      78,   171,   172,    78
+       0,    45,   123,   124,   155,   157,   179,   104,   105,   109,
+     112,   150,   158,     0,     7,   103,    71,   103,    67,   148,
+     148,   148,    80,    29,    30,    31,    35,    38,    40,    43,
+      46,    47,    48,    51,    53,    56,    59,    61,    62,    65,
+      66,    68,    69,    72,    76,    77,    78,    79,    85,    86,
+      87,    89,    90,    92,    93,    94,    95,    96,    97,    98,
+     101,   102,   104,   105,   108,   112,   115,   116,   118,   119,
+     126,   127,   128,   152,   152,   152,    58,     5,     5,   111,
+      83,     3,    34,   104,   126,   128,   128,   126,   128,    46,
+      47,    48,    67,   118,   126,   127,   129,   168,   169,    99,
+     147,     3,   156,     3,   128,   132,   133,   163,   167,     6,
+     178,     3,     4,     8,     9,    12,    39,    40,    46,    47,
+      48,    60,    66,    67,    77,    78,    80,    82,    89,    92,
+      93,   107,   117,   118,   120,   121,   125,   126,   127,   134,
+     135,   136,   137,   138,   139,   140,   141,   142,   144,   145,
+     146,   146,   153,   154,     3,   128,    44,   166,   170,   168,
+     170,   176,   177,     4,   137,   146,   146,   146,   113,   143,
+     146,     3,   146,     3,     5,     4,     6,     3,     8,     9,
+      10,    11,    13,    14,    15,    16,    17,    18,    19,    20,
+      21,    22,    23,    24,    25,    26,    27,    28,    32,    37,
+      42,    66,    70,    74,    75,    77,    78,    80,    81,    84,
+      92,    35,    53,   149,     4,     6,     8,     9,   117,   130,
+     131,   118,   126,    41,    42,    49,    65,    80,    82,    88,
+      91,   109,   165,   167,    41,    63,    88,   109,     6,   176,
+     102,   115,   159,   160,   161,     4,   146,    55,    56,   113,
+     143,   146,    29,    59,    68,    96,   126,   146,     4,    10,
+      54,   137,   146,   146,   146,   146,   146,   146,   146,   146,
+     146,   146,   146,   146,   146,   146,   146,   146,   146,   146,
+     146,   146,   146,   146,   126,   146,     3,   126,   128,    54,
+      80,   146,   146,   146,    37,    66,    70,    77,    78,    82,
+      92,   146,   146,   114,   151,   153,   117,   117,     4,     6,
+       3,   126,     3,    67,   116,   119,   125,   127,   130,    31,
+      82,    83,   162,    76,   128,   162,    34,     3,    76,    76,
+       3,   176,    97,     6,   159,   106,   146,   146,    55,    56,
+      34,     6,     6,     4,     6,     5,     4,   137,     4,    33,
+      57,     4,   137,   147,     3,     5,    64,    54,    57,    57,
+     146,   146,     3,   126,   128,   146,   146,   146,    57,   146,
+     131,   146,   146,   162,    43,   149,     3,   172,     3,   146,
+       3,     3,   154,   159,   146,    56,   106,   146,   133,   118,
+     118,   118,   126,     4,   146,   146,     4,     4,   137,   126,
+     128,   146,    64,   146,   146,    33,    57,     4,   137,   147,
+       3,     5,    57,    57,    57,   146,     4,     4,     4,    29,
+      59,    68,    93,    96,   162,   129,   171,    50,    78,    80,
+      83,   173,   174,   175,   146,     4,   171,   154,     4,   146,
+      56,     4,     4,     4,     4,     4,     3,   146,   146,   146,
+       4,     4,   137,   126,   128,   146,   146,   146,    36,     4,
+       6,    72,   126,    50,    82,    52,    73,   110,    50,    80,
+     173,     4,   162,     4,     4,    36,   162,     4,   137,     4,
+       3,   129,    51,    69,    72,   162,    38,    79,    94,   100,
+      38,    79,    94,   100,    38,    79,    94,   100,    72,    50,
+      82,   101,   112,   164,    91,   162,     4,     4,     4,   137,
+      51,    69,    30,    49,    82,    30,    49,    82,    30,    49,
+      82,    51,    69,    72,   162,   128,   162,     4,    51,    69,
+     172,    80,   174,   175,    80
   };
 
   const unsigned char
   parser::yyr1_[] =
   {
-       0,   120,   121,   121,   122,   122,   122,   123,   123,   123,
-     123,   123,   123,   123,   123,   123,   124,   124,   125,   125,
-     125,   125,   125,   125,   125,   125,   125,   125,   125,   125,
-     125,   125,   125,   125,   125,   125,   125,   125,   125,   125,
-     125,   125,   125,   125,   125,   125,   125,   125,   125,   125,
-     125,   125,   125,   125,   125,   125,   125,   125,   125,   126,
-     126,   126,   126,   126,   126,   127,   127,   127,   127,   127,
-     127,   127,   128,   128,   129,   129,   130,   130,   131,   131,
-     131,   132,   132,   132,   132,   133,   133,   133,   133,   133,
-     133,   133,   133,   133,   133,   133,   133,   133,   133,   133,
-     133,   133,   133,   133,   133,   133,   133,   133,   134,   134,
-     134,   134,   134,   134,   134,   134,   134,   134,   134,   134,
-     134,   134,   134,   134,   135,   135,   136,   136,   136,   136,
-     137,   137,   137,   138,   138,   139,   139,   139,   139,   139,
-     139,   139,   139,   139,   139,   139,   139,   139,   139,   139,
-     139,   140,   140,   141,   141,   141,   141,   142,   142,   142,
-     142,   143,   143,   143,   143,   143,   143,   143,   143,   143,
-     143,   143,   143,   143,   143,   143,   143,   143,   143,   144,
-     145,   145,   146,   146,   146,   147,   147,   148,   148,   149,
-     149,   149,   150,   151,   151,   152,   153,   153,   153,   154,
-     155,   155,   155,   156,   156,   157,   157,   157,   158,   158,
-     159,   159,   159,   159,   159,   159,   160,   160,   161,   161,
-     161,   162,   162,   163,   163,   163,   163,   163,   163,   163,
-     163,   163,   163,   163,   163,   163,   163,   163,   163,   163,
-     163,   164,   164,   165,   166,   166,   167,   167,   167,   168,
-     168,   169,   169,   170,   170,   170,   170,   170,   170,   170,
-     170,   170,   170,   170,   170,   170,   170,   170,   170,   171,
-     171,   172,   172,   172,   172,   172,   172,   172,   172,   172,
-     172,   172,   172,   172,   172,   173,   173,   173,   173,   173,
-     174,   174,   174,   175,   175,   176,   176
+       0,   122,   123,   123,   124,   124,   124,   125,   125,   125,
+     125,   125,   125,   125,   125,   125,   126,   126,   127,   127,
+     127,   127,   127,   127,   127,   127,   127,   127,   127,   127,
+     127,   127,   127,   127,   127,   127,   127,   127,   127,   127,
+     127,   127,   127,   127,   127,   127,   127,   127,   127,   127,
+     127,   127,   127,   127,   127,   127,   127,   127,   127,   128,
+     128,   128,   128,   128,   128,   129,   129,   129,   129,   129,
+     129,   129,   130,   130,   131,   131,   132,   132,   133,   133,
+     133,   134,   134,   134,   134,   135,   135,   135,   135,   135,
+     135,   135,   135,   135,   135,   135,   135,   135,   135,   135,
+     135,   135,   135,   135,   135,   135,   135,   135,   135,   135,
+     136,   136,   136,   136,   136,   136,   136,   136,   136,   136,
+     136,   136,   136,   136,   136,   136,   137,   137,   138,   138,
+     138,   138,   138,   138,   138,   139,   139,   139,   139,   140,
+     140,   140,   141,   141,   142,   142,   142,   142,   142,   142,
+     142,   142,   142,   142,   142,   142,   142,   142,   142,   142,
+     143,   143,   144,   144,   144,   144,   145,   145,   145,   145,
+     146,   146,   146,   146,   146,   146,   146,   146,   146,   146,
+     146,   146,   146,   146,   146,   146,   146,   146,   147,   148,
+     148,   149,   149,   149,   150,   150,   151,   151,   152,   152,
+     152,   153,   154,   154,   155,   156,   156,   156,   157,   158,
+     158,   158,   159,   159,   160,   160,   160,   161,   161,   162,
+     162,   162,   162,   162,   162,   163,   163,   164,   164,   164,
+     165,   165,   166,   166,   166,   166,   166,   166,   166,   166,
+     166,   166,   166,   166,   166,   166,   166,   166,   166,   166,
+     167,   167,   168,   169,   169,   170,   170,   170,   171,   171,
+     172,   172,   173,   173,   173,   173,   173,   173,   173,   173,
+     173,   173,   173,   173,   173,   173,   173,   173,   174,   174,
+     175,   175,   175,   175,   175,   175,   175,   175,   175,   175,
+     175,   175,   175,   175,   176,   176,   176,   176,   176,   177,
+     177,   177,   178,   178,   179,   179
   };
 
   const signed char
@@ -4784,26 +4814,27 @@ namespace  sqlb { namespace parser  {
        1,     1,     2,     2,     1,     1,     1,     2,     1,     4,
        6,     2,     2,     2,     2,     3,     3,     3,     3,     3,
        3,     3,     3,     3,     3,     3,     3,     3,     3,     3,
-       3,     3,     3,     3,     5,     6,     3,     3,     3,     3,
-       3,     3,     4,     4,     4,     4,     5,     5,     5,     5,
-       6,     6,     6,     6,     1,     3,     4,     5,     3,     4,
-       2,     2,     3,     5,     6,     4,     5,     5,     5,     3,
-       7,     8,     6,     5,     6,     6,     6,     4,     8,     9,
-       7,     4,     5,     6,     4,     5,     3,     4,     6,     6,
-       6,     1,     1,     1,     5,     3,     1,     1,     1,     1,
-       3,     6,     3,     1,     1,     1,     1,     1,     1,     1,
-       0,     3,     0,     1,     1,     0,     1,     0,     2,     3,
-       3,     1,     2,     1,     3,    11,     0,     2,     3,     8,
-       0,     1,     1,     2,     1,     1,     3,     2,     0,     1,
-       0,     3,     3,     3,     3,     3,     0,     1,     0,     1,
-       1,     0,     2,     5,     6,     4,     3,     3,     5,     3,
-       3,     3,     3,     3,     3,     5,     3,     5,     7,     8,
-       7,     0,     2,     2,     2,     4,     0,     2,     2,     1,
-       3,     0,     3,     4,     4,     3,     3,     4,     4,     4,
-       3,     3,     4,     4,     4,     3,     3,     4,     2,     1,
-       2,     0,     1,     4,     4,     2,     5,     5,     3,     3,
-       3,     1,     4,     4,     2,     7,     8,     6,     6,    10,
-       1,     3,     2,     0,     2,     7,    10
+       3,     3,     3,     3,     3,     3,     5,     6,     3,     3,
+       3,     3,     3,     3,     4,     4,     4,     4,     5,     5,
+       5,     5,     6,     6,     6,     6,     1,     3,     1,     1,
+       1,     1,     1,     1,     1,     4,     5,     3,     4,     2,
+       2,     3,     5,     6,     4,     5,     5,     5,     3,     7,
+       8,     6,     5,     6,     6,     6,     4,     8,     9,     7,
+       4,     5,     6,     4,     5,     3,     4,     6,     6,     6,
+       1,     1,     1,     5,     3,     1,     1,     1,     1,     3,
+       6,     3,     1,     1,     1,     1,     1,     1,     1,     0,
+       3,     0,     1,     1,     0,     1,     0,     2,     3,     3,
+       1,     2,     1,     3,    11,     0,     2,     3,     8,     0,
+       1,     1,     2,     1,     1,     3,     2,     0,     1,     0,
+       3,     3,     3,     3,     3,     0,     1,     0,     1,     1,
+       0,     2,     5,     6,     4,     3,     3,     5,     3,     3,
+       3,     3,     3,     3,     5,     3,     5,     7,     8,     7,
+       0,     2,     2,     2,     4,     0,     2,     2,     1,     3,
+       0,     3,     4,     4,     3,     3,     4,     4,     4,     3,
+       3,     4,     4,     4,     3,     3,     4,     2,     1,     2,
+       0,     1,     4,     4,     2,     5,     5,     3,     3,     3,
+       1,     4,     4,     2,     7,     8,     6,     6,    10,     1,
+       3,     2,     0,     2,     7,    10
   };
 
 
@@ -4817,35 +4848,35 @@ namespace  sqlb { namespace parser  {
   "\".\"", "\",\"", "\";\"", "\"+\"", "\"-\"", "\"*\"", "\"/\"", "\"~\"",
   "\"&\"", "\"%\"", "\"|\"", "\"||\"", "\"=\"", "\"==\"", "\">\"",
   "\">=\"", "\"<\"", "\"<=\"", "\"!=\"", "\"<>\"", "\"<<\"", "\">>\"",
-  "\"ABORT\"", "\"ACTION\"", "\"ALWAYS\"", "\"AND\"", "\"AND BETWEEN\"",
-  "\"AS\"", "\"ASC\"", "\"AUTOINCREMENT\"", "\"BETWEEN\"", "\"CASCADE\"",
-  "\"CASE\"", "\"CAST\"", "\"CHECK\"", "\"COLLATE\"", "\"CONFLICT\"",
-  "\"CONSTRAINT\"", "\"CREATE\"", "\"CURRENT_DATE\"", "\"CURRENT_TIME\"",
-  "\"CURRENT_TIMESTAMP\"", "\"DEFAULT\"", "\"DEFERRABLE\"", "\"DEFERRED\"",
-  "\"DELETE\"", "\"DESC\"", "\"DISTINCT\"", "\"ELSE\"", "\"END\"",
-  "\"ESCAPE\"", "\"EXISTS\"", "\"FAIL\"", "\"FALSE\"", "\"FILTER\"",
-  "\"FOLLOWING\"", "\"FOREIGN\"", "\"FROM\"", "\"GENERATED\"", "\"GLOB\"",
-  "\"IF\"", "\"IGNORE\"", "\"IMMEDIATE\"", "\"IN\"", "\"INDEX\"",
-  "\"INITIALLY\"", "\"INSERT\"", "\"IS\"", "\"ISNULL\"", "\"KEY\"",
-  "\"LIKE\"", "\"MATCH\"", "\"NO\"", "\"NOT\"", "\"NOTNULL\"", "\"NULL\"",
-  "\"ON\"", "\"OR\"", "\"OVER\"", "\"PARTITION\"", "\"PRECEDING\"",
-  "\"PRIMARY\"", "\"RAISE\"", "\"RANGE\"", "\"REFERENCES\"", "\"REGEXP\"",
-  "\"REPLACE\"", "\"RESTRICT\"", "\"RETURNING\"", "\"ROLLBACK\"",
-  "\"ROWID\"", "\"ROWS\"", "\"SELECT\"", "\"SET\"", "\"STORED\"",
-  "\"STRICT\"", "\"TABLE\"", "\"TEMP\"", "\"TEMPORARY\"", "\"THEN\"",
-  "\"TRUE\"", "\"UNBOUNDED\"", "\"UNIQUE\"", "\"UPDATE\"", "\"USING\"",
-  "\"VIRTUAL\"", "\"WHEN\"", "\"WHERE\"", "\"WITHOUT\"", "\"identifier\"",
-  "\"numeric\"", "\"string literal\"", "\"quoted literal\"",
-  "\"blob literal\"", "\"bind parameter\"", "$accept", "sql", "statement",
-  "literalvalue", "id", "allowed_keywords_as_identifier", "tableid",
-  "columnid", "signednumber", "signednumber_or_numeric",
-  "typename_namelist", "type_name", "unary_expr", "binary_expr",
-  "like_expr", "exprlist_expr", "function_expr", "isnull_expr",
-  "between_expr", "in_expr", "whenthenlist_expr", "case_expr",
-  "raise_expr", "expr", "select_stmt", "optional_if_not_exists",
-  "optional_sort_order", "optional_unique", "optional_where",
-  "tableid_with_uninteresting_schema", "indexed_column",
-  "indexed_column_list", "createindex_stmt",
+  "\"->\"", "\"->>\"", "\"ABORT\"", "\"ACTION\"", "\"ALWAYS\"", "\"AND\"",
+  "\"AND BETWEEN\"", "\"AS\"", "\"ASC\"", "\"AUTOINCREMENT\"",
+  "\"BETWEEN\"", "\"CASCADE\"", "\"CASE\"", "\"CAST\"", "\"CHECK\"",
+  "\"COLLATE\"", "\"CONFLICT\"", "\"CONSTRAINT\"", "\"CREATE\"",
+  "\"CURRENT_DATE\"", "\"CURRENT_TIME\"", "\"CURRENT_TIMESTAMP\"",
+  "\"DEFAULT\"", "\"DEFERRABLE\"", "\"DEFERRED\"", "\"DELETE\"",
+  "\"DESC\"", "\"DISTINCT\"", "\"ELSE\"", "\"END\"", "\"ESCAPE\"",
+  "\"EXISTS\"", "\"FAIL\"", "\"FALSE\"", "\"FILTER\"", "\"FOLLOWING\"",
+  "\"FOREIGN\"", "\"FROM\"", "\"GENERATED\"", "\"GLOB\"", "\"IF\"",
+  "\"IGNORE\"", "\"IMMEDIATE\"", "\"IN\"", "\"INDEX\"", "\"INITIALLY\"",
+  "\"INSERT\"", "\"IS\"", "\"ISNULL\"", "\"KEY\"", "\"LIKE\"", "\"MATCH\"",
+  "\"NO\"", "\"NOT\"", "\"NOTNULL\"", "\"NULL\"", "\"ON\"", "\"OR\"",
+  "\"OVER\"", "\"PARTITION\"", "\"PRECEDING\"", "\"PRIMARY\"", "\"RAISE\"",
+  "\"RANGE\"", "\"REFERENCES\"", "\"REGEXP\"", "\"REPLACE\"",
+  "\"RESTRICT\"", "\"RETURNING\"", "\"ROLLBACK\"", "\"ROWID\"", "\"ROWS\"",
+  "\"SELECT\"", "\"SET\"", "\"STORED\"", "\"STRICT\"", "\"TABLE\"",
+  "\"TEMP\"", "\"TEMPORARY\"", "\"THEN\"", "\"TRUE\"", "\"UNBOUNDED\"",
+  "\"UNIQUE\"", "\"UPDATE\"", "\"USING\"", "\"VIRTUAL\"", "\"WHEN\"",
+  "\"WHERE\"", "\"WITHOUT\"", "\"identifier\"", "\"numeric\"",
+  "\"string literal\"", "\"quoted literal\"", "\"blob literal\"",
+  "\"bind parameter\"", "$accept", "sql", "statement", "literalvalue",
+  "id", "allowed_keywords_as_identifier", "tableid", "columnid",
+  "signednumber", "signednumber_or_numeric", "typename_namelist",
+  "type_name", "unary_expr", "binary_expr", "like_expr", "exprlist_expr",
+  "function_name", "function_expr", "isnull_expr", "between_expr",
+  "in_expr", "whenthenlist_expr", "case_expr", "raise_expr", "expr",
+  "select_stmt", "optional_if_not_exists", "optional_sort_order",
+  "optional_unique", "optional_where", "tableid_with_uninteresting_schema",
+  "indexed_column", "indexed_column_list", "createindex_stmt",
   "optional_exprlist_with_paren", "createvirtualtable_stmt",
   "optional_temporary", "tableoption", "tableoptions_list",
   "optional_tableoptions_list", "optional_conflictclause",
@@ -4864,36 +4895,37 @@ namespace  sqlb { namespace parser  {
   const short
   parser::yyrline_[] =
   {
-       0,   281,   281,   282,   286,   287,   288,   296,   297,   298,
-     299,   300,   301,   302,   303,   304,   308,   309,   314,   315,
-     316,   317,   318,   319,   320,   321,   322,   323,   324,   325,
-     326,   327,   328,   329,   330,   331,   332,   333,   334,   335,
-     336,   337,   338,   339,   340,   341,   342,   343,   344,   345,
-     346,   347,   348,   349,   350,   351,   352,   353,   354,   358,
-     359,   360,   361,   362,   363,   367,   368,   369,   370,   371,
-     372,   373,   377,   378,   382,   383,   387,   388,   392,   393,
-     394,   398,   399,   400,   401,   405,   406,   407,   408,   409,
-     410,   411,   412,   413,   414,   415,   416,   417,   418,   419,
-     420,   421,   422,   423,   424,   425,   426,   427,   431,   432,
-     433,   434,   435,   436,   437,   438,   439,   440,   441,   442,
-     443,   444,   445,   446,   450,   451,   455,   456,   457,   458,
-     462,   463,   464,   468,   469,   473,   474,   475,   476,   477,
-     478,   479,   480,   481,   482,   483,   484,   485,   486,   487,
-     488,   492,   493,   497,   498,   499,   500,   504,   505,   506,
-     507,   511,   512,   513,   514,   515,   516,   517,   518,   519,
-     520,   521,   522,   523,   524,   525,   526,   527,   528,   537,
-     545,   546,   550,   551,   552,   560,   561,   565,   566,   570,
-     571,   572,   576,   593,   594,   598,   613,   614,   615,   619,
-     631,   632,   633,   637,   638,   642,   643,   644,   648,   649,
-     653,   654,   655,   656,   657,   658,   662,   663,   667,   668,
-     669,   673,   674,   678,   684,   691,   697,   699,   705,   713,
-     718,   723,   728,   734,   740,   745,   750,   755,   763,   775,
-     787,   808,   809,   826,   830,   831,   835,   836,   837,   841,
-     842,   846,   847,   851,   852,   853,   854,   855,   856,   857,
-     858,   859,   860,   861,   862,   863,   864,   865,   866,   870,
-     871,   875,   876,   877,   878,   879,   880,   881,   882,   883,
-     884,   885,   886,   887,   888,   892,   898,   905,   912,   918,
-     926,   927,   928,   932,   933,   937,   941
+       0,   287,   287,   288,   292,   293,   294,   302,   303,   304,
+     305,   306,   307,   308,   309,   310,   314,   315,   320,   321,
+     322,   323,   324,   325,   326,   327,   328,   329,   330,   331,
+     332,   333,   334,   335,   336,   337,   338,   339,   340,   341,
+     342,   343,   344,   345,   346,   347,   348,   349,   350,   351,
+     352,   353,   354,   355,   356,   357,   358,   359,   360,   364,
+     365,   366,   367,   368,   369,   373,   374,   375,   376,   377,
+     378,   379,   383,   384,   388,   389,   393,   394,   398,   399,
+     400,   404,   405,   406,   407,   411,   412,   413,   414,   415,
+     416,   417,   418,   419,   420,   421,   422,   423,   424,   425,
+     426,   427,   428,   429,   430,   431,   432,   433,   434,   435,
+     439,   440,   441,   442,   443,   444,   445,   446,   447,   448,
+     449,   450,   451,   452,   453,   454,   458,   459,   463,   465,
+     466,   467,   468,   469,   470,   474,   475,   476,   477,   481,
+     482,   483,   487,   488,   492,   493,   494,   495,   496,   497,
+     498,   499,   500,   501,   502,   503,   504,   505,   506,   507,
+     511,   512,   516,   517,   518,   519,   523,   524,   525,   526,
+     530,   531,   532,   533,   534,   535,   536,   537,   538,   539,
+     540,   541,   542,   543,   544,   545,   546,   547,   556,   564,
+     565,   569,   570,   571,   579,   580,   584,   585,   589,   590,
+     591,   595,   612,   613,   617,   632,   633,   634,   638,   650,
+     651,   652,   656,   657,   661,   662,   663,   667,   668,   672,
+     673,   674,   675,   676,   677,   681,   682,   686,   687,   688,
+     692,   693,   697,   703,   710,   716,   718,   724,   732,   737,
+     742,   747,   753,   759,   764,   769,   774,   782,   794,   806,
+     829,   830,   847,   851,   852,   856,   857,   858,   862,   863,
+     867,   868,   872,   873,   874,   875,   876,   877,   878,   879,
+     880,   881,   882,   883,   884,   885,   886,   887,   891,   892,
+     896,   897,   898,   899,   900,   901,   902,   903,   904,   905,
+     906,   907,   908,   909,   913,   919,   926,   933,   939,   947,
+     948,   949,   953,   954,   958,   962
   };
 
   void
@@ -4926,9 +4958,9 @@ namespace  sqlb { namespace parser  {
 
 #line 10 "sqlite3_parser.yy"
 } } //  sqlb::parser 
-#line 4930 "sqlite3_parser.cpp"
+#line 4962 "sqlite3_parser.cpp"
 
-#line 964 "sqlite3_parser.yy"
+#line 985 "sqlite3_parser.yy"
 
 
 void sqlb::parser::parser::error(const location_type& l, const std::string& m)
