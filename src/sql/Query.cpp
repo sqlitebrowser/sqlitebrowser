@@ -52,7 +52,7 @@ std::string Query::buildWherePart() const
             {
                 const auto it = findSelectedColumnByName(c);
                 std::string column = sqlb::escapeIdentifier(c);
-                if(it != m_selected_columns.cend() && it->selector != column)
+                if(it != m_selected_columns.cend() && it->selector != c)
                     column = it->selector;
 
                 where += column + " " + w + " OR ";
