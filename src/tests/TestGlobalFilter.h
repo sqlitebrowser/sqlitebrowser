@@ -12,6 +12,7 @@ private slots:
     void tokenizes();
     void issueFixtureReturnsNewYork();
     void ordinaryTermsRemainAndConnected();
+    void quotesColumnsNextToDisplayFormats();
     void projectRoundTripPreservesRegexTerm();
 };
 

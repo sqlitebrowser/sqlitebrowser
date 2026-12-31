@@ -116,6 +116,19 @@ void TestGlobalFilter::ordinaryTermsRemainAndConnected()
     QVERIFY(QString::fromStdString(query.buildQuery(false)).contains(") AND ("));
 }
 
+void TestGlobalFilter::quotesColumnsNextToDisplayFormats()
+{
+    // As soon as one column has a display format, all columns are selected explicitly
+    sqlb::Query query(sqlb::ObjectIdentifier("main", "People"));
+    query.setColumnNames({"First Name", "City"});
+    query.selectedColumns().emplace_back("First Name", "First Name");
+    query.selectedColumns().emplace_back("City", "lower(\"City\")");
+    query.globalWhere().push_back("= 'x'");
+
+    QCOMPARE(QString::fromStdString(query.buildCountQuery()),
+             QString("SELECT COUNT(*) FROM \"main\".\"People\" WHERE (\"First Name\" = 'x' OR lower(\"City\") = 'x')"));
+}
+
 void TestGlobalFilter::projectRoundTripPreservesRegexTerm()
 {
     QByteArray project;
