@@ -352,7 +352,7 @@ private:
     // Private utility functions
     void init();
     void readBuffers();
-    QString toReadable(const QByteArray &ba);
+    QString toReadable(const QByteArray &ba, qint64 start);
 
 private slots:
     void adjust();                              // recalc pixel positions

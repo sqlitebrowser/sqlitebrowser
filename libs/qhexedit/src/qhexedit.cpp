@@ -420,7 +420,7 @@ void QHexEdit::redo()
 QString QHexEdit::selectionToReadableString()
 {
     QByteArray ba = _chunks->data(getSelectionBegin(), getSelectionEnd() - getSelectionBegin());
-    return toReadable(ba);
+    return toReadable(ba, getSelectionBegin());
 }
 
 QString QHexEdit::selectedData()
@@ -445,7 +445,7 @@ void QHexEdit::setFont(const QFont &font)
 QString QHexEdit::toReadableString()
 {
     QByteArray ba = _chunks->data();
-    return toReadable(ba);
+    return toReadable(ba, 0);
 }
 
 void QHexEdit::undo()
@@ -1110,13 +1110,13 @@ void QHexEdit::readBuffers()
     _hexDataShown = QByteArray(_dataShown.toHex());
 }
 
-QString QHexEdit::toReadable(const QByteArray &ba)
+QString QHexEdit::toReadable(const QByteArray &ba, qint64 start)
 {
     QString result;
 
     for (int i=0; i < ba.size(); i += 16)
     {
-        QString addrStr = QString("%1").arg(_addressOffset + i, addressWidth(), 16, QChar('0'));
+        QString addrStr = QString("%1").arg(_addressOffset + start + i, addressWidth(), 16, QChar('0'));
         QString hexStr;
         QString ascStr;
         for (int j=0; j<16; j++)
