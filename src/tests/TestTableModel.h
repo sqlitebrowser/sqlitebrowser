@@ -13,6 +13,11 @@ private slots:
     void dumpViewWithTrailingComment();
     void returningClause_data();
     void returningClause();
+    void alterTableUsedByOtherObjects_data();
+    void alterTableUsedByOtherObjects();
+    void alterTableRemoveColumn_data();
+    void alterTableRemoveColumn();
+    void alterTableMoveToOtherSchema();
 };
 
 #endif // TESTTABLEMODEL_H

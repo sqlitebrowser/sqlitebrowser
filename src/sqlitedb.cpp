@@ -1958,6 +1958,9 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
     // P A R T   3
     //
 
+    // Remember if there are any strings in double quotes, so they aren't mistaken for missing columns later
+    const bool strict_check_ok = checkSchema(tablename.schema(), false);
+
     // Create a new table with the desired schema and a name that doesn't exist yet
     std::string new_table_name = new_table.name();
     sqlb::Table new_table_with_random_name(new_table);
@@ -2079,10 +2082,26 @@ bool DBBrowserDB::alterTable(const sqlb::ObjectIdentifier& tablename, const sqlb
         return false;
     }
 
-    // Rename the temporary table
-    if(!renameTable(newSchemaName, new_table_with_random_name.name(), new_table.name()))
+    // Rename the temporary table. Since version 3.25.0 SQLite checks all views and triggers when renaming a table. This fails if any of them uses the
+    // table we have just deleted. The legacy behaviour skips this check, so do it afterwards when the table exists again.
+    QString legacyAlterTableOldSettings = getPragma("legacy_alter_table");
+    setPragma("legacy_alter_table", "1");
+    bool renamed = renameTable(newSchemaName, new_table_with_random_name.name(), new_table.name());
+    setPragma("legacy_alter_table", legacyAlterTableOldSettings);
+    if(!renamed)
     {
         revertToSavepoint(savepointName);
+        return false;
+    }
+
+    // Don't break any views or triggers, e.g. by removing a column they use. SQLite takes a missing column in double quotes for a string, so check
+    // for this, too. Double quotes in the new table itself are fine because it could be created.
+    if(!checkSchema(tablename.schema(), true) || (strict_check_ok && !checkSchema(tablename.schema(), false) &&
+            (lastErrorMessage.startsWith("error in view") || lastErrorMessage.startsWith("error in trigger"))))
+    {
+        QString error(tr("A view or a trigger would not work after changing the table. DB says:\n%1").arg(lastErrorMessage));
+        revertToSavepoint(savepointName);
+        lastErrorMessage = error;
         return false;
     }
 
@@ -2151,6 +2170,40 @@ bool DBBrowserDB::renameTable(const std::string& schema, const std::string& from
     } else {
         return true;
     }
+}
+
+bool DBBrowserDB::checkSchema(const std::string& schema, bool allow_double_quoted_strings)
+{
+    const std::string savepointName = generateSavepointName("checkschema");
+    if(!setSavepoint(savepointName))
+        return false;
+
+#ifdef SQLITE_DBCONFIG_DQS_DDL
+    int dqs_ddl = 1, dqs_dml = 1;
+    sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DDL, -1, &dqs_ddl);
+    sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DML, -1, &dqs_dml);
+    if(!allow_double_quoted_strings)
+    {
+        sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DDL, 0, nullptr);
+        sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DML, 0, nullptr);
+    }
+#else
+    Q_UNUSED(allow_double_quoted_strings)
+#endif
+
+    // SQLite checks the entire schema when any of its tables is renamed. So do this with a table which is only created for the check.
+    // If the user has enabled the legacy_alter_table pragma there is no check, just like when renaming a table.
+    const sqlb::ObjectIdentifier table(schema, generateTemporaryTableName(schema));
+    const bool ok = executeSQL("CREATE TABLE " + table.toString() + "(x);", false) &&
+            executeSQL("ALTER TABLE " + table.toString() + " RENAME TO " + sqlb::escapeIdentifier(generateTemporaryTableName(schema)) + ";", false);
+
+#ifdef SQLITE_DBCONFIG_DQS_DDL
+    sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DDL, dqs_ddl, nullptr);
+    sqlite3_db_config(_db, SQLITE_DBCONFIG_DQS_DML, dqs_dml, nullptr);
+#endif
+
+    revertToSavepoint(savepointName);
+    return ok;
 }
 
 void DBBrowserDB::logSQL(const QString& statement, LogMessageType msgtype) const
@@ -2263,10 +2316,10 @@ bool DBBrowserDB::setPragma(const std::string& pragma, const QString& value)
     std::string sql = "PRAGMA " + pragma + " = '" + value.toStdString() + "';";
 
     // In general, we want to commit changes before running pragmas because most of them can't be rolled back and some of them
-    // even fail when run in a transaction. However, the defer_foreign_keys pragma has neither problem and we need it to be settable
-    // inside transactions (see the renameColumn() function where it is set and reset at some point and where we don't want the changes
-    // to be committed just because of this pragma).
-    if(pragma != "defer_foreign_keys")
+    // even fail when run in a transaction. However, the defer_foreign_keys and legacy_alter_table pragmas have neither problem and we need
+    // them to be settable inside transactions (see the alterTable() function where they are set and reset at some point and where we don't
+    // want the changes to be committed just because of these pragmas).
+    if(pragma != "defer_foreign_keys" && pragma != "legacy_alter_table")
         releaseSavepoint();
 
     bool res = executeSQL(sql, false, true); // PRAGMA statements are usually not transaction bound, so we can't revert

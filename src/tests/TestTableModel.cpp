@@ -148,6 +148,158 @@ void TestTableModel::returningClause()
     QCOMPARE(QString(f.db.querySingleValueFromDb("SELECT COUNT(*) FROM t;")), QString::number(rowCount));
 }
 
+void TestTableModel::alterTableUsedByOtherObjects_data()
+{
+    QTest::addColumn<QString>("objects");
+    QTest::addColumn<QString>("query");             // Uses the objects after the table has been changed
+    QTest::addColumn<QString>("expected");
+    QTest::addColumn<QString>("legacyAlterTable");  // Setting of the user, which must be kept
+
+    QTest::newRow("no other object") << "" << "SELECT count(*) FROM p;" << "2" << "0";
+    QTest::newRow("double-quoted string") << "CREATE TABLE d(x CHECK(x <> \"text\"));" << "SELECT count(*) FROM p;" << "2" << "0";
+    QTest::newRow("view") << "CREATE VIEW v AS SELECT val FROM p WHERE id = 1;" << "SELECT val FROM v;" << "one" << "0";
+    QTest::newRow("view, legacy setting enabled") << "CREATE VIEW v AS SELECT val FROM p WHERE id = 1;" << "SELECT val FROM v;" << "one" << "1";
+    QTest::newRow("view using a view") << "CREATE VIEW v AS SELECT val FROM p WHERE id = 1; CREATE VIEW w AS SELECT val FROM v;"
+        << "SELECT val FROM w;" << "one" << "0";
+    QTest::newRow("trigger of another table") << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN INSERT INTO p(id, val) VALUES(new.x, 'new'); END;"
+        << "INSERT INTO c(x) VALUES(3); SELECT val FROM p WHERE id = 3;" << "new" << "0";
+    QTest::newRow("trigger of the table") << "CREATE TRIGGER tr AFTER INSERT ON p BEGIN INSERT INTO c(x) VALUES(new.id); END;"
+        << "INSERT INTO p(id) VALUES(3); SELECT max(x) FROM c;" << "3" << "0";
+    QTest::newRow("foreign keys") << "CREATE TABLE f(pid INTEGER REFERENCES p(id)); INSERT INTO f VALUES(1); CREATE VIEW v AS SELECT val FROM p;"
+        << "SELECT (SELECT \"table\" FROM pragma_foreign_key_list('f')) || (SELECT \"table\" FROM pragma_foreign_key_list('p'));" << "pp" << "0";
+
+    QString similarNames;
+    for(int i=1;i<=500;i++)
+        similarNames += QString("CREATE TABLE sqlb_temp_table_%1_renamed(x);").arg(i);
+    QTest::newRow("tables named like temporary ones") << similarNames << "SELECT count(*) FROM p;" << "2" << "0";
+}
+
+void TestTableModel::alterTableUsedByOtherObjects()
+{
+    QFETCH(QString, objects);
+    QFETCH(QString, query);
+    QFETCH(QString, expected);
+    QFETCH(QString, legacyAlterTable);
+
+    DBBrowserDB db;
+    QVERIFY(db.open(":memory:"));
+    // The main window disables foreign keys, too, before editing a table
+    QVERIFY(db.setPragma("foreign_keys", "0"));
+    QVERIFY(db.setPragma("legacy_alter_table", legacyAlterTable));
+    QVERIFY(db.executeSQL("CREATE TABLE p(id INTEGER PRIMARY KEY, val, parent INTEGER REFERENCES p(id));"));
+    QVERIFY(db.executeSQL("CREATE TABLE c(x INTEGER);"));
+    QVERIFY(db.executeSQL("INSERT INTO p VALUES(1, 'one', NULL), (2, 'two', 1);"));
+    QVERIFY(db.executeSQL(objects.toStdString()));
+    QVERIFY(db.releaseAllSavepoints());
+    db.updateSchema();
+
+    // Like in the dialog for editing a table, there already is a savepoint
+    QVERIFY(db.setSavepoint());
+
+    // Changing the type of a column requires creating a new table and replacing the old one with it
+    const sqlb::ObjectIdentifier name("main", "p");
+    sqlb::Table table(*db.getTableByName(name));
+    sqlb::findField(table, "val")->setType("TEXT");
+    sqlb::findField(table, "val")->setCheck("val <> \"text\"");
+    QVERIFY2(db.alterTable(name, table, {}), qPrintable(db.lastError()));
+
+    QCOMPARE(db.getPragma("legacy_alter_table"), legacyAlterTable);
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT group_concat(id || val || ifnull(parent, '')) FROM p;")), QString("1one,2two1"));
+    const auto typeQuery = "SELECT type FROM pragma_table_info('p') WHERE name = 'val';";
+    QCOMPARE(QString(db.querySingleValueFromDb(typeQuery)), QString("TEXT"));
+
+    // Changing the pragma must not have saved the changes
+    QVERIFY(db.getDirty());
+
+    const int split = query.indexOf(';') + 1;
+    if(split < query.size())
+        QVERIFY2(db.executeSQL(query.left(split).toStdString()), qPrintable(db.lastError()));
+    QCOMPARE(QString(db.querySingleValueFromDb(query.mid(split < query.size() ? split : 0).toStdString())), expected);
+
+    QVERIFY(db.revertAll());
+    QCOMPARE(QString(db.querySingleValueFromDb(typeQuery)), QString());
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT count(*) FROM p;")), QString("2"));
+}
+
+void TestTableModel::alterTableRemoveColumn_data()
+{
+    QTest::addColumn<QString>("objects");
+    QTest::addColumn<QString>("error");     // Empty if the column can be removed
+    QTest::addColumn<QString>("legacyAlterTable");
+
+    QTest::newRow("view not using the column") << "CREATE VIEW v AS SELECT id FROM p;" << "" << "0";
+    QTest::newRow("view selecting all columns") << "CREATE VIEW v AS SELECT * FROM p;" << "" << "0";
+    QTest::newRow("view") << "CREATE VIEW v AS SELECT val FROM p;" << "error in view v" << "0";
+    QTest::newRow("trigger of another table") << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE val = new.x; END;" << "error in trigger tr" << "0";
+    QTest::newRow("view, quoted column") << "CREATE VIEW v AS SELECT \"id\", \"val\" FROM \"p\";" << "error in view v" << "0";
+    QTest::newRow("trigger of another table, quoted column")
+        << "CREATE TRIGGER tr AFTER INSERT ON c BEGIN DELETE FROM p WHERE \"val\" = new.x; END;" << "error in trigger tr" << "0";
+    QTest::newRow("view with double-quoted string") << "CREATE VIEW v AS SELECT id, \"text\" FROM p;" << "" << "0";
+    QTest::newRow("view which is broken already") << "CREATE VIEW v AS SELECT x FROM missing;" << "error in view v" << "0";
+
+    // Without the check the column can be removed, even if this breaks a view
+    QTest::newRow("view, legacy setting enabled") << "CREATE VIEW v AS SELECT val FROM p;" << "" << "1";
+    QTest::newRow("view which is broken already, legacy setting enabled") << "CREATE VIEW v AS SELECT x FROM missing;" << "" << "1";
+}
+
+void TestTableModel::alterTableRemoveColumn()
+{
+    QFETCH(QString, objects);
+    QFETCH(QString, error);
+    QFETCH(QString, legacyAlterTable);
+
+    DBBrowserDB db;
+    QVERIFY(db.open(":memory:"));
+    QVERIFY(db.setPragma("foreign_keys", "0"));
+    QVERIFY(db.setPragma("legacy_alter_table", legacyAlterTable));
+    QVERIFY(db.executeSQL("CREATE TABLE p(id INTEGER PRIMARY KEY, val);"));
+    QVERIFY(db.executeSQL("CREATE TABLE c(x INTEGER);"));
+    QVERIFY(db.executeSQL("INSERT INTO p VALUES(1, 'one');"));
+    QVERIFY(db.executeSQL(objects.toStdString()));
+    db.updateSchema();
+    const auto schemaQuery = "SELECT group_concat(name || sql) FROM sqlite_master;";
+    const QByteArray schemaBefore = db.querySingleValueFromDb(schemaQuery);
+
+    const sqlb::ObjectIdentifier name("main", "p");
+    sqlb::Table table(*db.getTableByName(name));
+    sqlb::removeField(table, "val");
+    const bool ok = db.alterTable(name, table, {{"val", QString()}});
+
+    QCOMPARE(ok, error.isEmpty());
+    if(!ok)
+    {
+        // The table must be unchanged
+        QVERIFY2(db.lastError().contains(error), qPrintable(db.lastError()));
+        QCOMPARE(db.querySingleValueFromDb(schemaQuery), schemaBefore);
+    }
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT count(*) FROM pragma_table_info('p');")), QString(ok ? "1" : "2"));
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT id FROM p;")), QString("1"));
+    QCOMPARE(db.getPragma("legacy_alter_table"), legacyAlterTable);
+
+    // Nothing is left over from the checks, and strings in double quotes are still accepted
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT \"text\";")), QString("text"));
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT count(*) FROM sqlite_master WHERE name LIKE 'sqlb_temp%';")), QString("0"));
+}
+
+void TestTableModel::alterTableMoveToOtherSchema()
+{
+    DBBrowserDB db;
+    QVERIFY(db.open(":memory:"));
+    QVERIFY(db.setPragma("foreign_keys", "0"));
+    QVERIFY(db.executeSQL("ATTACH ':memory:' AS other;", false));
+    QVERIFY(db.executeSQL("CREATE TABLE p(id INTEGER PRIMARY KEY, val);"));
+    QVERIFY(db.executeSQL("INSERT INTO p VALUES(1, 'one');"));
+    QVERIFY(db.executeSQL("CREATE VIEW v AS SELECT val FROM p;"));
+    db.updateSchema();
+
+    // The view can't use the table in the other schema
+    const sqlb::ObjectIdentifier name("main", "p");
+    const sqlb::Table table(*db.getTableByName(name));
+    QVERIFY(!db.alterTable(name, table, {}, "other"));
+    QVERIFY2(db.lastError().contains("error in view v"), qPrintable(db.lastError()));
+    QCOMPARE(QString(db.querySingleValueFromDb("SELECT val FROM v;")), QString("one"));
+}
+
 int main(int argc, char* argv[])
 {
     // The model needs a QApplication, but the tests must also run on machines without a display (e.g. CI)
