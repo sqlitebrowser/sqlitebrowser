@@ -78,6 +78,7 @@ private:
     DBBrowserDB db;
 
     SqliteTableModel* m_currentTabTableModel;
+    bool m_changingEditCell = false;
 
     QMenu* popupTableMenu;
     QMenu* popupSchemaDockMenu;
@@ -146,6 +147,8 @@ private:
     bool closeProject();
     bool askSaveSqlTab(int index, bool& ignoreUnattachedBuffers, bool singleTabClose = false);
     void focusSqlEditor();
+    void changeEditCell(const QModelIndex& index);
+    void setEditDockReadOnly(bool readOnly);
     void moveDocksTo(Qt::DockWidgetArea area);
 
     // Identifier of the currently browsed table in the current data browser tab

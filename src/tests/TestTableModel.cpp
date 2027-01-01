@@ -71,6 +71,67 @@ void TestTableModel::setDataOnUncachedRowLoadsRowAndUpdates()
     QCOMPARE(f.model->data(idx, Qt::EditRole).toString(), QString("changed"));
 }
 
+void TestTableModel::updateChangedCell()
+{
+    Fixture f;
+
+    // A second model showing the same table in reverse order and with a display format, like in another Browse Data tab
+    SqliteTableModel other(f.db, nullptr, QString(), true);
+    sqlb::Query query(sqlb::ObjectIdentifier("main", "t"));
+    query.orderBy() = {sqlb::OrderBy("id", sqlb::OrderBy::Descending)};
+    query.selectedColumns() = {{"id", "id"}, {"val", "upper(val)"}};
+    other.setQuery(query);
+    QTRY_COMPARE_WITH_TIMEOUT(other.rowCount(), rowCount, 5000);
+    QVERIFY(other.completeCache());
+    QCoreApplication::processEvents();
+
+    connect(f.model.get(), &SqliteTableModel::cellSaved, &other, &SqliteTableModel::updateChangedCell);
+
+    // Change the text of the first record
+    const QModelIndex val = f.model->index(0, 2);
+    QVERIFY(f.model->setData(val, "changed"));
+    QCOMPARE(other.data(other.index(rowCount - 1, 2), Qt::EditRole).toString(), QString("changed"));
+    QCOMPARE(other.data(other.index(0, 2), Qt::EditRole).toString(), QString("V%1").arg(rowCount));
+
+    // Change its primary key and use the old one for the second record. Both can still be edited in the other model then.
+    QVERIFY(f.model->setData(f.model->index(0, 1), "1000"));
+    QVERIFY(f.model->setData(f.model->index(1, 1), "1"));
+    QVERIFY(other.setData(other.index(rowCount - 1, 2), "first"));
+    QVERIFY(other.setData(other.index(rowCount - 2, 2), "second"));
+    QCOMPARE(f.db.querySingleValueFromDb("SELECT val FROM t WHERE id = 1000;"), QByteArray("first"));
+    QCOMPARE(f.db.querySingleValueFromDb("SELECT val FROM t WHERE id = 1;"), QByteArray("second"));
+
+    // The first model still has the old text. Setting it again writes nothing, so the other model keeps its text.
+    QVERIFY(f.model->setData(val, "changed"));
+    QCOMPARE(other.data(other.index(rowCount - 1, 2), Qt::EditRole).toString(), QString("first"));
+}
+
+void TestTableModel::updateChangedCellWithSimilarKeys()
+{
+    Fixture f;
+    QVERIFY(f.db.executeSQL("CREATE TABLE codes (code TEXT PRIMARY KEY, val TEXT) WITHOUT ROWID;"));
+    QVERIFY(f.db.executeSQL("INSERT INTO codes VALUES ('001', 'a'), ('1', 'b');"));
+
+    // '1' comes first in the other model
+    sqlb::Query query(sqlb::ObjectIdentifier("main", "codes"));
+    f.model->setQuery(query);
+    QTRY_COMPARE_WITH_TIMEOUT(f.model->rowCount(), 2, 5000);
+    QVERIFY(f.model->completeCache());
+    query.orderBy() = {sqlb::OrderBy("code", sqlb::OrderBy::Descending)};
+    SqliteTableModel other(f.db, nullptr, QString(), true);
+    other.setQuery(query);
+    QTRY_COMPARE_WITH_TIMEOUT(other.rowCount(), 2, 5000);
+    QVERIFY(other.completeCache());
+    QCoreApplication::processEvents();
+
+    connect(f.model.get(), &SqliteTableModel::cellSaved, &other, &SqliteTableModel::updateChangedCell);
+    QVERIFY(f.model->setData(f.model->index(0, 2), "changed"));
+
+    // Editing the other record must not change this one
+    QVERIFY(other.setData(other.index(0, 2), "edited"));
+    QCOMPARE(f.db.querySingleValueFromDb("SELECT group_concat(code || '=' || val) FROM (SELECT * FROM codes ORDER BY code);"), QByteArray("001=changed,1=edited"));
+}
+
 void TestTableModel::dumpViewWithTrailingComment()
 {
     QTemporaryDir dir;

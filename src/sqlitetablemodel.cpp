@@ -581,6 +581,7 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
 
         if(m_db.updateRecord(m_query.table(), m_headers.at(column), cached_row.at(0), newValue, type, m_query.rowIdColumns(), requestRowid ? &newRowid : nullptr))
         {
+            const QByteArray oldRowId = cached_row.at(0);
             cached_row[column] = newValue;
 
             // After updating the value itself in the cache, we need to check if we need to update the rowid too.
@@ -639,6 +640,7 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
                 lock.unlock();
             }
             emit dataChanged(index, index);
+            emit cellSaved(index, oldRowId);
             return true;
         } else {
             lock.unlock();
@@ -648,6 +650,44 @@ bool SqliteTableModel::setTypedData(const QModelIndex& index, bool isBlob, const
     }
 
     return false;
+}
+
+void SqliteTableModel::updateChangedCell(const QModelIndex& source, const QByteArray& oldRowId)
+{
+    const SqliteTableModel* other = qobject_cast<const SqliteTableModel*>(source.model());
+    if(!other || other == this || !(m_query.table() == other->m_query.table()) ||
+            m_headers != other->m_headers || m_query.rowIdColumns() != other->m_query.rowIdColumns())
+        return;
+
+    const size_t sourceRow = static_cast<size_t>(source.row());
+    const size_t column = static_cast<size_t>(source.column());
+    QByteArray rowId, value;
+    {
+        std::lock_guard<std::mutex> lock(other->m_mutexDataCache);
+        if(!other->m_cache.count(sourceRow))
+            return;
+        rowId = other->m_cache.at(sourceRow).at(0);
+        value = other->m_cache.at(sourceRow).at(column);
+    }
+
+    // The record can be in another row here because of a different filter or sort order. If it isn't loaded yet, there is nothing to do.
+    std::unique_lock<std::mutex> lock(m_mutexDataCache);
+    size_t rowsLeft = m_cache.numSet();
+    for(size_t row=0;rowsLeft>0;row++)
+    {
+        if(!m_cache.count(row))
+            continue;
+        rowsLeft--;
+        if(m_cache.at(row).at(0) != oldRowId)
+            continue;
+
+        const QModelIndex changed = index(static_cast<int>(row), source.column());
+        m_cache.at(row)[0] = rowId;
+        m_cache.at(row)[column] = value;
+        lock.unlock();
+        emit dataChanged(changed, changed);
+        return;
+    }
 }
 
 // Custom display format set?
