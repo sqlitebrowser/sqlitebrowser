@@ -214,7 +214,7 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
             int columns = sqlite3_column_count(stmt);
             size_t counter = 0;
             std::vector<std::string> column_names;
-            while(sqlite3_step(stmt) == SQLITE_ROW)
+            while((status = sqlite3_step(stmt)) == SQLITE_ROW)
             {
                 // Get column names if we didn't do so before
                 if(!column_names.size())
@@ -268,6 +268,8 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
                     qApp->processEvents();
                 counter++;
             }
+            if(status == SQLITE_DONE && counter == 0)
+                json_table = json::array();
         }
 
         sqlite3_finalize(stmt);
