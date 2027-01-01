@@ -56,8 +56,7 @@ ColumnDisplayFormatDialog::ColumnDisplayFormatDialog(DBBrowserDB& db, const sqlb
     formatFunctions["octal"] = "printf('%o', " + e_column_name + ")";
     formatFunctions["round"] = "round(" + e_column_name + ")";
     formatFunctions["appleDate"] = "datetime('2001-01-01', " + e_column_name + " || ' seconds')";
-    formatFunctions["javaEpoch"] = "strftime('%Y-%m-%d %H:%M:%S.', " + e_column_name +
-            "/1000, 'unixepoch') || (" + e_column_name + "%1000)";
+    formatFunctions["javaEpoch"] = "strftime('%Y-%m-%d %H:%M:%f', " + e_column_name + " / 1000.0, 'unixepoch')";
     formatFunctions["dotNetTicks"] = "datetime(" + e_column_name + " / 10000000 - 62135596800, 'unixepoch')";
     formatFunctions["julian"] = "datetime(" + e_column_name + ")";
     formatFunctions["epoch"] = "datetime(" + e_column_name + ", 'unixepoch')";
