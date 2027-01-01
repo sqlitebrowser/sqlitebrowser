@@ -44,6 +44,9 @@ public:
     bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) override;
     bool setTypedData(const QModelIndex& index, bool isBlob, const QVariant& value, int role = Qt::EditRole);
 
+    /// take over the value of a cell which was changed in another model, if that one shows the same table. See cellSaved().
+    void updateChangedCell(const QModelIndex& source, const QByteArray& oldRowId);
+
     enum class RowCount
     {
         Unknown,  //< still finding out in background...
@@ -153,6 +156,9 @@ public slots:
 signals:
     void finishedFetch(int fetched_row_begin, int fetched_row_end);
     void finishedRowCount();
+
+    /// a changed cell was written to the database. oldRowId is the rowid of the record before the change.
+    void cellSaved(const QModelIndex& index, const QByteArray& oldRowId);
 
 protected:
     Qt::DropActions supportedDropActions() const override;

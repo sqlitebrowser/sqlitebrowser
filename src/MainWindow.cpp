@@ -61,6 +61,7 @@
 #include <QToolButton>
 #include <QUrl>
 #include <QActionGroup>
+#include <QScopedValueRollback>
 
 #ifdef Q_OS_MACX //Needed only on macOS
     #include <QOpenGLWidget>
@@ -777,7 +778,7 @@ bool MainWindow::fileClose()
     allTableBrowserDocks().at(0)->tableBrowser()->setEnabled(false);
 
     // Clear edit dock
-    editDock->setCurrentIndex(QModelIndex());
+    changeEditCell(QModelIndex());
 
     // Clear the SQL Log
     ui->editLogApplication->clear();
@@ -1075,15 +1076,36 @@ void MainWindow::helpAbout()
     dialog.exec();
 }
 
+// The Edit Cell dock might still hold a cell of another tab. So always change the model of that cell, not the one of the current tab.
+static void setCellData(const QPersistentModelIndex& idx, bool isBlob, const QByteArray& data)
+{
+    SqliteTableModel* model = qobject_cast<SqliteTableModel*>(const_cast<QAbstractItemModel*>(idx.model()));
+    if(model)
+        model->setTypedData(idx, isBlob, data);
+}
+
 void MainWindow::updateRecordText(const QPersistentModelIndex& idx, const QByteArray& text, bool isBlob)
 {
-    m_currentTabTableModel->setTypedData(idx, isBlob, text);
+    setCellData(idx, isBlob, text);
 }
 
 void MainWindow::evaluateText(const QPersistentModelIndex& idx, const std::string& text)
 {
     QByteArray value = db.querySingleValueFromDb("SELECT " + text, /* log */ true, DBBrowserDB::Wait);
-    m_currentTabTableModel->setTypedData(idx, !isTextOnly(value), value);
+    setCellData(idx, !isTextOnly(value), value);
+}
+
+void MainWindow::changeEditCell(const QModelIndex& index)
+{
+    const QScopedValueRollback<bool> guard(m_changingEditCell, true);
+    editDock->setCurrentIndex(index);
+}
+
+void MainWindow::setEditDockReadOnly(bool readOnly)
+{
+    // This might save the old cell too
+    const QScopedValueRollback<bool> guard(m_changingEditCell, true);
+    editDock->setReadOnly(readOnly);
 }
 
 void MainWindow::toggleEditDock(bool visible)
@@ -1096,7 +1118,7 @@ void MainWindow::toggleEditDock(bool visible)
         // (note that this signal is also emitted when the widget is docked or undocked, so we have to avoid
         // reloading data when the user is editing and (un)docks the editor).
         if (currentTableBrowser && editDock->currentIndex() != currentTableBrowser->currentIndex())
-            editDock->setCurrentIndex(currentTableBrowser->currentIndex());
+            changeEditCell(currentTableBrowser->currentIndex());
     }
 }
 
@@ -1112,9 +1134,9 @@ void MainWindow::doubleClickTable(const QModelIndex& index)
 
     // Enable or disable the Apply, Null, & Import buttons in the Edit Cell
     // dock depending on the value of the "isEditingAllowed" bool above
-    editDock->setReadOnly(!isEditingAllowed);
+    setEditDockReadOnly(!isEditingAllowed);
 
-    editDock->setCurrentIndex(index);
+    changeEditCell(index);
 
     // Show the edit dock
     ui->dockEdit->setVisible(true);
@@ -1127,7 +1149,7 @@ void MainWindow::dataTableSelectionChanged(const QModelIndex& index)
 {
     // Cancel on invalid index
     if(!index.isValid()) {
-        editDock->setCurrentIndex(QModelIndex());
+        changeEditCell(QModelIndex());
         return;
     }
 
@@ -1138,11 +1160,11 @@ void MainWindow::dataTableSelectionChanged(const QModelIndex& index)
     bool editingAllowed = !db.readOnly() && currentTableBrowser && m_currentTabTableModel == currentTableBrowser->model() && currentTableBrowser->model()->isEditable(index);
 
     // Don't allow editing of other objects than tables and editable views
-    editDock->setReadOnly(!editingAllowed);
+    setEditDockReadOnly(!editingAllowed);
 
     // If the Edit Cell dock is visible, load the new value into it
     if (editDock->isVisible()) {
-        editDock->setCurrentIndex(index);
+        changeEditCell(index);
     }
     changeObjectSelection();
 }
@@ -4083,12 +4105,23 @@ TableBrowserDock* MainWindow::newTableBrowserTab(const sqlb::ObjectIdentifier& t
        isProjectModified = true;
     });
     connect(d->tableBrowser()->model(), &SqliteTableModel::dataChanged, this, [this](const QModelIndex& topLeft, const QModelIndex& bottomRight) {
+        // The Edit Cell dock is saving its old cell before it goes to another one, or the record is updated in another tab. Stay at the
+        // current cell then.
+        if(m_changingEditCell)
+            return;
+
         // When an edit changes the rowid of a record, e.g. when changing its primary key, the model reports the change of the rowid
         // column 0 before the change of the edited cell. Don't move the Edit Cell dock to the usually hidden rowid column for this,
         // unless the dock is on that column. The dock might be applying its data at this moment and would then ask whether to apply it.
         if(topLeft.column() == 0 && bottomRight.column() == 0 && editDock->currentIndex().column() != 0)
             return;
         dataTableSelectionChanged(topLeft);
+    });
+    connect(d->tableBrowser()->model(), &SqliteTableModel::cellSaved, this, [this](const QModelIndex& index, const QByteArray& oldRowId) {
+        // Other tabs might show the same table. Update the record there too, so the next edit does not start with the old value.
+        const QScopedValueRollback<bool> guard(m_changingEditCell, true);
+        for(const auto& dock : allTableBrowserDocks())
+            dock->tableBrowser()->model()->updateChangedCell(index, oldRowId);
     });
     connect(d->tableBrowser(), &TableBrowser::dataAboutToBeEdited, this, &MainWindow::dataTableSelectionChanged);
     connect(d->tableBrowser(), &TableBrowser::selectionChanged, this, &MainWindow::dataTableSelectionChanged);

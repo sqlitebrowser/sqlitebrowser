@@ -10,6 +10,8 @@ class TestTableModel : public QObject
 private slots:
     void setDataOnCachedRow();
     void setDataOnUncachedRowLoadsRowAndUpdates();
+    void updateChangedCell();
+    void updateChangedCellWithSimilarKeys();
     void dumpViewWithTrailingComment();
     void returningClause_data();
     void returningClause();
