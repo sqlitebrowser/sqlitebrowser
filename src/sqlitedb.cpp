@@ -1065,6 +1065,10 @@ bool DBBrowserDB::dump(const QString& filePath,
         // Now export the data as well
         if(exportData)
         {
+            // The sqlite_sequence table can't be created or inserted like the other tables. If it is selected, its records are exported together with the
+            // tables they belong to. Don't do this without the schema because the table only exists in databases with an AUTOINCREMENT column.
+            const bool exportCounters = exportSchema && objMap.tables.count("sqlite_sequence") && contains(tablesToDump, std::string("sqlite_sequence"));
+
             for(const auto& it : tables)
             {
                 // get columns
@@ -1158,6 +1162,22 @@ bool DBBrowserDB::dump(const QString& filePath,
                     if (counter > 0) stream << ");\n";
                 }
                 sqlite3_finalize(stmt);
+
+                if(exportCounters)
+                {
+                    // Write the AUTOINCREMENT counter of this table. The INSERT statements above only set it to the highest exported rowid, so without
+                    // this the rowids of records which were deleted at the end of the table could be used again after importing the file. When importing
+                    // into an existing table, never decrease its counter. There is no counter yet if no records were inserted into the table.
+                    const std::string name = sqlb::escapeString(it->name());
+                    const QByteArray seq = querySingleValueFromDb("SELECT MAX(seq) FROM main.sqlite_sequence WHERE typeof(seq)='integer' AND name=" + name);
+                    if(!seq.isEmpty())
+                    {
+                        const QString sName = QString::fromStdString(name);
+                        stream << "UPDATE \"sqlite_sequence\" SET \"seq\"=max(\"seq\"," << seq << ") WHERE \"name\"=" << sName << ";\n";
+                        stream << "INSERT INTO \"sqlite_sequence\" (\"name\",\"seq\") SELECT " << sName << "," << seq <<
+                                  " WHERE NOT EXISTS (SELECT 1 FROM \"sqlite_sequence\" WHERE \"name\"=" << sName << ");\n";
+                    }
+                }
             }
         }
 

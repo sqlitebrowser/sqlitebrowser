@@ -91,6 +91,58 @@ void TestTableModel::dumpViewWithTrailingComment()
     QCOMPARE(restored.querySingleValueFromDb("SELECT value FROM v"), QByteArray("42"));
 }
 
+void TestTableModel::dumpAutoincrementCounters()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    DBBrowserDB source;
+    QVERIFY(source.open(":memory:"));
+    QVERIFY(source.executeMultiSQL("CREATE TABLE \"it's\" (id INTEGER PRIMARY KEY AUTOINCREMENT, value TEXT);"
+                                   "INSERT INTO \"it's\" VALUES (1, 'a'), (2, 'b'), (7, 'c');"
+                                   "DELETE FROM \"it's\" WHERE id = 7;"
+                                   "CREATE TABLE emptied (id INTEGER PRIMARY KEY AUTOINCREMENT);"
+                                   "INSERT INTO emptied VALUES (5);"
+                                   "DELETE FROM emptied;"
+                                   "CREATE TABLE unused (id INTEGER PRIMARY KEY AUTOINCREMENT);"
+                                   "CREATE TABLE plain (id INTEGER PRIMARY KEY);"
+                                   "INSERT INTO plain VALUES (3);", false));
+    const std::string counters = "SELECT group_concat(name || '=' || seq) FROM (SELECT * FROM sqlite_sequence ORDER BY name)";
+    QCOMPARE(source.querySingleValueFromDb(counters), QByteArray("emptied=5,it's=7"));
+
+    const auto dump = [&](const std::vector<std::string>& tables, bool schema) {
+        QFile file(dir.filePath("export.sql"));
+        if(!source.dump(file.fileName(), tables, false, false, false, schema, true, true) || !file.open(QIODevice::ReadOnly))
+            return QByteArray();
+        return file.readAll();
+    };
+    const QByteArray sql = dump({"it's", "emptied", "unused", "plain", "sqlite_sequence"}, true);
+
+    // The counters are the same in a new database, so the ids of deleted records aren't used again
+    DBBrowserDB restored;
+    QVERIFY(restored.open(":memory:"));
+    QVERIFY2(restored.executeMultiSQL(sql, false), qPrintable(restored.lastError()));
+    QCOMPARE(restored.querySingleValueFromDb(counters), QByteArray("emptied=5,it's=7"));
+    QCOMPARE(restored.querySingleValueFromDb("INSERT INTO \"it's\" (value) VALUES ('d') RETURNING id"), QByteArray("8"));
+
+    // The counter of an existing table isn't decreased
+    DBBrowserDB existing;
+    QVERIFY(existing.open(":memory:"));
+    QVERIFY(existing.executeMultiSQL("CREATE TABLE emptied (id INTEGER PRIMARY KEY AUTOINCREMENT);"
+                                     "INSERT INTO emptied VALUES (9);"
+                                     "DELETE FROM emptied;", false));
+    QVERIFY2(existing.executeMultiSQL(sql, false), qPrintable(existing.lastError()));
+    QCOMPARE(existing.querySingleValueFromDb(counters), QByteArray("emptied=9,it's=7"));
+
+    // Only export the counters when they are selected, and never without the tables they belong to
+    QVERIFY(!dump({"plain", "sqlite_sequence"}, true).contains("sqlite_sequence"));
+    const QByteArray unselected = dump({"it's", "emptied"}, true);
+    QVERIFY(unselected.contains("INSERT INTO"));
+    QVERIFY(!unselected.contains("sqlite_sequence"));
+    const QByteArray data_only = dump({"it's", "emptied", "sqlite_sequence"}, false);
+    QVERIFY(data_only.contains("INSERT INTO"));
+    QVERIFY(!data_only.contains("sqlite_sequence"));
+}
+
 void TestTableModel::returningClause_data()
 {
     QTest::addColumn<QString>("sql");
