@@ -195,7 +195,7 @@ void TestTableModel::dumpDamagedDatabase()
 
     // Everything that can be read is still exported
     QFile dump(sqlFile);
-    QVERIFY(dump.open(QIODevice::ReadOnly));
+    QVERIFY(dump.open(QIODevice::ReadOnly | QIODevice::Text));
     const QByteArray sql = dump.readAll();
     const int exported = sql.count("INSERT INTO \"big\"");
     QVERIFY(exported > 0 && exported < bigRows);
