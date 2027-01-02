@@ -11,6 +11,7 @@ private slots:
     void setDataOnCachedRow();
     void setDataOnUncachedRowLoadsRowAndUpdates();
     void dumpViewWithTrailingComment();
+    void dumpAutoincrementCounters();
     void returningClause_data();
     void returningClause();
 };
