@@ -13,6 +13,7 @@ private slots:
     void dumpViewWithTrailingComment();
     void returningClause_data();
     void returningClause();
+    void dumpDamagedDatabase();
 };
 
 #endif // TESTTABLEMODEL_H

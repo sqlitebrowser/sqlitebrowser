@@ -138,7 +138,7 @@ bool ExportDataDialog::exportQueryCsv(const std::string& sQuery, const QString& 
             QApplication::setOverrideCursor(Qt::WaitCursor);
             int columns = sqlite3_column_count(stmt);
             size_t counter = 0;
-            while(!writeError && sqlite3_step(stmt) == SQLITE_ROW)
+            while(!writeError && (status = sqlite3_step(stmt)) == SQLITE_ROW)
             {
                 for (int i = 0; i < columns; ++i)
                 {
@@ -169,6 +169,7 @@ bool ExportDataDialog::exportQueryCsv(const std::string& sQuery, const QString& 
                 writeError = stream.status() != QTextStream::Ok;
             }
         }
+        const QString readError = QString::fromUtf8(sqlite3_errmsg(pDb.get()));
         sqlite3_finalize(stmt);
 
         QApplication::restoreOverrideCursor();
@@ -183,6 +184,11 @@ bool ExportDataDialog::exportQueryCsv(const std::string& sQuery, const QString& 
             QMessageBox::warning(this, QApplication::applicationName(),
                                  tr("Error while writing the file '%1': %2")
                                  .arg(sFilename, file.errorString()));
+            return false;
+        }
+
+        if(status != SQLITE_DONE) {
+            m_readErrors << QString("%1: %2").arg(sFilename, readError);
             return false;
         }
 
@@ -214,7 +220,7 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
             int columns = sqlite3_column_count(stmt);
             size_t counter = 0;
             std::vector<std::string> column_names;
-            while(sqlite3_step(stmt) == SQLITE_ROW)
+            while((status = sqlite3_step(stmt)) == SQLITE_ROW)
             {
                 // Get column names if we didn't do so before
                 if(!column_names.size())
@@ -270,6 +276,7 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
             }
         }
 
+        const QString readError = QString::fromUtf8(sqlite3_errmsg(pDb.get()));
         sqlite3_finalize(stmt);
 
         // Create JSON document
@@ -289,6 +296,11 @@ bool ExportDataDialog::exportQueryJson(const std::string& sQuery, const QString&
                                tr("Error while writing the file '%1': %2")
                                .arg(sFilename, file.errorString()));
           return false;
+        }
+
+        if(status != SQLITE_DONE) {
+            m_readErrors << QString("%1: %2").arg(sFilename, readError);
+            return false;
         }
 
     } else {
@@ -405,6 +417,12 @@ void ExportDataDialog::accept()
     // Notify the user the export has completed
     if(success) {
         QMessageBox::information(this, QApplication::applicationName(), tr("Export completed."));
+    } else if(!m_readErrors.isEmpty()) {
+        QMessageBox msgBox(QMessageBox::Warning, QApplication::applicationName(),
+                           tr("Export finished with errors. Not all rows could be read, so the exported data is incomplete."),
+                           QMessageBox::Ok, this);
+        msgBox.setDetailedText(m_readErrors.join('\n'));
+        msgBox.exec();
     } else {
         QMessageBox::warning(this, QApplication::applicationName(), tr("Export finished with errors."));
     }

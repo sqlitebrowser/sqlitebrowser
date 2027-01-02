@@ -134,8 +134,12 @@ public:
     bool revertToUndoSavepoint() { return revertToSavepoint("UNDOPOINT"); };
     bool releaseUndoSavepoint() { return releaseSavepoint("UNDOPOINT"); };
 
+    // Returns false if the export was cancelled, the file could not be written or not all rows could be read, e.g. because the database is
+    // damaged. In the last case the file is complete except for the missing rows, and incompleteTables gets a line with the name and the
+    // error message for each table concerned.
     bool dump(const QString& filename, const std::vector<std::string>& tablesToDump,
-              bool insertColNames, bool insertNew, bool keepOriginal, bool exportSchema, bool exportData, bool keepOldSchema) const;
+              bool insertColNames, bool insertNew, bool keepOriginal, bool exportSchema, bool exportData, bool keepOldSchema,
+              QStringList* incompleteTables = nullptr) const;
 
     enum ChoiceOnUse
     {

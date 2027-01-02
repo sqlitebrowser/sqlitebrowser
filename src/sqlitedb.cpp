@@ -990,7 +990,8 @@ bool DBBrowserDB::dump(const QString& filePath,
     bool keepOriginal,
     bool exportSchema,
     bool exportData,
-    bool keepOldSchema) const
+    bool keepOldSchema,
+    QStringList* incompleteTables) const
 {
     waitForDbRelease();
 
@@ -1063,6 +1064,7 @@ bool DBBrowserDB::dump(const QString& filePath,
         }
 
         // Now export the data as well
+        QStringList readErrors;
         if(exportData)
         {
             for(const auto& it : tables)
@@ -1093,7 +1095,7 @@ bool DBBrowserDB::dump(const QString& filePath,
                     size_t counter = 0;
                     size_t numRecordsCurrent = 0;
                     qApp->processEvents();
-                    while(sqlite3_step(stmt) == SQLITE_ROW)
+                    while((status = sqlite3_step(stmt)) == SQLITE_ROW)
                     {
                         if (counter) stream << lineSep;
 
@@ -1157,6 +1159,9 @@ bool DBBrowserDB::dump(const QString& filePath,
                     }
                     if (counter > 0) stream << ");\n";
                 }
+                // Keep the rows which could be read and go on with the next table, so as much as possible is saved from a damaged database
+                if(status != SQLITE_DONE)
+                    readErrors << QString("%1: %2").arg(QString::fromStdString(it->name()), QString::fromUtf8(sqlite3_errmsg(_db)));
                 sqlite3_finalize(stmt);
             }
         }
@@ -1203,7 +1208,10 @@ bool DBBrowserDB::dump(const QString& filePath,
 
         QApplication::restoreOverrideCursor();
         qApp->processEvents();
-        return stream.status() == QTextStream::Ok && file.error() == QFileDevice::NoError;
+        const bool written = stream.status() == QTextStream::Ok && file.error() == QFileDevice::NoError;
+        if(written && incompleteTables)
+            *incompleteTables = readErrors;
+        return written && readErrors.isEmpty();
     }
     return false;
 }
