@@ -34,6 +34,7 @@ struct CSVField
     char* buffer;                   // Start of the field buffer
     uint64_t buffer_length;         // Current length of the buffer content. The content is NOT null-terminated
     uint64_t buffer_max_length;     // Size of the entire buffer
+    bool blank;                     // True if there is nothing but whitespace in the buffer so far
 
     // These variables point to the parsed contents of the field and can be directly passed to SQLite functions
     char* data;                     // Pointer to the start of the field contents
